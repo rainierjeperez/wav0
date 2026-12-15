@@ -515,7 +515,7 @@ fun VintageAudioVideoModeSwitcher(
         monochromeControls &&
             isLightAppTheme &&
             !darkBackdrop &&
-            Settings.shared.playerBackgroundStyle == PlayerBackgroundStyle.SOLID
+            Settings.shared.effectivePlayerBackgroundStyle == PlayerBackgroundStyle.SOLID
     val selectedColor =
         if (adaptive) {
             Color.White

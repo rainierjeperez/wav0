@@ -1084,7 +1084,7 @@ fun PlayerScreen(
             !bottomSheetState.isCollapsed &&
             !showVideoSurface &&
             !uiState.isLyricsVisible
-    val playerBackground = Settings.shared.playerBackgroundStyle
+    val playerBackground = Settings.shared.effectivePlayerBackgroundStyle
     val playerAppColorScheme = MaterialTheme.colorScheme
     val usesArtworkBackdrop =
         playerBackground != PlayerBackgroundStyle.SOLID ||

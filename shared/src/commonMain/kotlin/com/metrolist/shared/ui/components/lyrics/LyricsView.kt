@@ -262,7 +262,7 @@ fun LyricsView(
     isCasting: Boolean = false,
     isBuffering: Boolean = false,
     isVisible: Boolean = true,
-    isLiquidBackground: Boolean = Settings.shared.playerBackgroundStyle == PlayerBackgroundStyle.LIQUID,
+    isLiquidBackground: Boolean = Settings.shared.effectivePlayerBackgroundStyle == PlayerBackgroundStyle.LIQUID,
 ) {
     val compactLines = LocalCompactPlayerLyrics.current
     val itemGap = if (compactLines) 2.dp else 16.dp

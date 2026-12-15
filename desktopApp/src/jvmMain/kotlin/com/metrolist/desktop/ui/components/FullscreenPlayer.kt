@@ -129,7 +129,7 @@ fun FullscreenPlayerView(
     onFocus: (() -> Unit)? = null,
     onBackgroundFocusChanged: (Boolean) -> Unit = {},
 ) {
-    val playerBackgroundStyle = Settings.shared.playerBackgroundStyle
+    val playerBackgroundStyle = Settings.shared.effectivePlayerBackgroundStyle
     val currentTrack = PlayerState.currentTrack
     val fullscreenFocusRequester = remember { FocusRequester() }
     LaunchedEffect(PlayerState.isExpanded) {

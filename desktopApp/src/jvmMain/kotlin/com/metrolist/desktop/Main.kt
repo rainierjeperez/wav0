@@ -349,7 +349,7 @@ private fun DesktopWindowScope.AppContent(
         val settingsObscuresContent = UiState.showSettings && settingsFullyVisible
         checkDarkMode(
             if (isExpandedPlayerVisible && !UiState.showSettings && !UiState.isRefreshingApp) {
-                Settings.shared.playerBackgroundStyle != PlayerBackgroundStyle.SOLID || !colorScheme.surfaceContainer.isLight()
+                Settings.shared.effectivePlayerBackgroundStyle != PlayerBackgroundStyle.SOLID || !colorScheme.surfaceContainer.isLight()
             } else {
                 !colorScheme.background.isLight()
             },

@@ -323,9 +323,9 @@ private fun WidePlayerControls(
 @Composable
 private fun LyricsSection(textSizeMultiplier: Float = 1.2f) {
     val colorScheme = MaterialTheme.colorScheme
-    val isSolid = Settings.shared.playerBackgroundStyle == PlayerBackgroundStyle.SOLID
+    val isSolid = Settings.shared.effectivePlayerBackgroundStyle == PlayerBackgroundStyle.SOLID
     val lightLiquid =
-        Settings.shared.playerBackgroundStyle == PlayerBackgroundStyle.LIQUID && colorScheme.surface.luminance() >= 0.5f
+        Settings.shared.effectivePlayerBackgroundStyle == PlayerBackgroundStyle.LIQUID && colorScheme.surface.luminance() >= 0.5f
     val lyricsTextColor by animateColorAsState(
         targetValue =
             if (isSolid) {

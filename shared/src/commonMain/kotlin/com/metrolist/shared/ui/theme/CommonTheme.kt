@@ -235,6 +235,8 @@ fun ColorScheme.pureBlack() =
         surfaceContainerHigh = Color.Black,
         surfaceContainerHighest = Color.Black,
         surfaceVariant = Color.Black,
+        // Tonal elevation blends surfaceTint over surface; black keeps raised surfaces black.
+        surfaceTint = Color.Black,
     )
 
 expect class ThemeColorExtractor() {

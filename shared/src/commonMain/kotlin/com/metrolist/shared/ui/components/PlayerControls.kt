@@ -146,7 +146,7 @@ internal fun playerInactiveControlContainerColor(): Color {
 }
 
 internal fun usesSolidMonochromePlayerControls(): Boolean =
-    Settings.shared.monochromePlayerControls && Settings.shared.playerBackgroundStyle == PlayerBackgroundStyle.SOLID
+    Settings.shared.monochromePlayerControls && Settings.shared.effectivePlayerBackgroundStyle == PlayerBackgroundStyle.SOLID
 
 internal val LocalPlayerDarkBackdrop = staticCompositionLocalOf { false }
 
@@ -213,7 +213,7 @@ internal fun classicPlayerControlContainerColor(): Color =
             adaptivePlayerControlContainerColor()
         }
 
-        Settings.shared.monochromePlayerControls && Settings.shared.playerBackgroundStyle == PlayerBackgroundStyle.SOLID -> {
+        Settings.shared.monochromePlayerControls && Settings.shared.effectivePlayerBackgroundStyle == PlayerBackgroundStyle.SOLID -> {
             playerInactiveControlContainerColor()
         }
 
@@ -240,7 +240,7 @@ internal fun classicPlayerControlContentColor(): Color =
     if (usesAdaptiveMonochromePlayerControls()) {
         adaptivePlayerControlContentColor()
     } else if (Settings.shared.monochromePlayerControls) {
-        if (Settings.shared.playerBackgroundStyle == PlayerBackgroundStyle.SOLID) {
+        if (Settings.shared.effectivePlayerBackgroundStyle == PlayerBackgroundStyle.SOLID) {
             if (isLightPlayerAppTheme()) Color.Black else Color.White
         } else if (isLightPlayerAppTheme()) {
             Color.White
@@ -309,7 +309,7 @@ val LocalPlayerControlBlendMode = compositionLocalOf<BlendMode?> { null }
 
 @Composable
 fun Modifier.playerControlBlend(): Modifier {
-    val playerBackground = Settings.shared.playerBackgroundStyle
+    val playerBackground = Settings.shared.effectivePlayerBackgroundStyle
     val darkTheme = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val blendMode = LocalPlayerControlBlendMode.current
     return graphicsLayer {

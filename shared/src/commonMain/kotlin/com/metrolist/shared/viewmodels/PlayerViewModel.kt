@@ -388,7 +388,7 @@ class PlayerViewModel(
         viewModelScope.launch {
             combine(
                 playerConnection.currentSong.map { it?.id to it?.thumbnail }.distinctUntilChanged(),
-                snapshotFlow { Settings.shared.playerBackgroundStyle },
+                snapshotFlow { Settings.shared.effectivePlayerBackgroundStyle },
             ) { (id, thumbnail), style ->
                 id to
                     thumbnail.takeIf {

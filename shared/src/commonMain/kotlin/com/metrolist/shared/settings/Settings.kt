@@ -1502,6 +1502,10 @@ class Settings(
     fun isPureBlackTheme(darkTheme: Boolean = getCurrentThemeIsDark()): Boolean =
         darkTheme && (themeMode == ThemeMode.PURE_BLACK || (themeMode == ThemeMode.AUTO && autoPureBlack))
 
+    /** Player background that is drawn: pure black keeps the player, lyrics and queue black too. */
+    val effectivePlayerBackgroundStyle: PlayerBackgroundStyle
+        get() = if (isPureBlackTheme()) PlayerBackgroundStyle.SOLID else playerBackgroundStyle
+
     companion object {
         private val backupCredentialKeys =
             secureSettingsKeys -

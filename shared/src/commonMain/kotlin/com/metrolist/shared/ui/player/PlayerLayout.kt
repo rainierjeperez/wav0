@@ -964,7 +964,7 @@ internal fun LandscapePlayerContent(
     val isShuffleOn = uiState.isShuffleOn
     val isTv = LocalIsTv.current
     val artworkBehindControls =
-        Settings.shared.playerBackgroundStyle != PlayerBackgroundStyle.SOLID && currentSong?.displayThumbnail != null
+        Settings.shared.effectivePlayerBackgroundStyle != PlayerBackgroundStyle.SOLID && currentSong?.displayThumbnail != null
     val controlsColor =
         if (isTv) {
             val color by animateColorAsState(

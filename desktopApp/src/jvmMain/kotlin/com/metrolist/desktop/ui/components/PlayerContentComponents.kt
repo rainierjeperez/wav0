@@ -143,12 +143,12 @@ internal fun playerContentColor(): Color {
     val color by animateColorAsState(
         targetValue =
             when {
-                Settings.shared.playerBackgroundStyle == PlayerBackgroundStyle.SOLID && !usesFullscreenPlayerArtwork() -> {
+                Settings.shared.effectivePlayerBackgroundStyle == PlayerBackgroundStyle.SOLID && !usesFullscreenPlayerArtwork() -> {
                     MaterialTheme.colorScheme.onSurface
                 }
 
                 !LocalFullscreenArtworkIsStacked.current &&
-                    Settings.shared.playerBackgroundStyle == PlayerBackgroundStyle.LIQUID &&
+                    Settings.shared.effectivePlayerBackgroundStyle == PlayerBackgroundStyle.LIQUID &&
                     MaterialTheme.colorScheme.surface.luminance() >= 0.5f -> {
                     Color.Black
                 }
@@ -624,7 +624,7 @@ fun PlayerProgressSection() {
         }
     }
 
-    val isSolid = Settings.shared.playerBackgroundStyle == PlayerBackgroundStyle.SOLID && !usesFullscreenPlayerArtwork()
+    val isSolid = Settings.shared.effectivePlayerBackgroundStyle == PlayerBackgroundStyle.SOLID && !usesFullscreenPlayerArtwork()
     val fullscreenTextColor = LocalFullscreenArtworkTextColor.current
     val textSecondaryColor by animateColorAsState(
         targetValue =
@@ -634,7 +634,7 @@ fun PlayerProgressSection() {
                 isSolid -> MaterialTheme.colorScheme.onSurfaceVariant
 
                 !LocalFullscreenArtworkIsStacked.current &&
-                    Settings.shared.playerBackgroundStyle == PlayerBackgroundStyle.LIQUID &&
+                    Settings.shared.effectivePlayerBackgroundStyle == PlayerBackgroundStyle.LIQUID &&
                     MaterialTheme.colorScheme.surface.luminance() >= 0.5f -> Color.Black.copy(alpha = 0.7f)
 
                 else -> Color.White.copy(alpha = 0.7f)
