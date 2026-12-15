@@ -192,8 +192,8 @@ java {
 
 val sentryAuthToken = providers.environmentVariable("SENTRY_AUTH_TOKEN").filter(String::isNotBlank)
 val appVersion = providers.gradleProperty("appVersion").get()
-// Match isCrashReportingAvailable. Nightlies never initialize Sentry.
-val includeCrashReporting = '+' !in appVersion
+// WAV0 does not report crashes: the bundled Sentry project belongs to Metrolist.
+val includeCrashReporting = false
 val bundledLanguageParser =
     DocumentBuilderFactory
         .newInstance()
@@ -267,7 +267,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.metrolist.music"
+        applicationId = "com.wav0.music"
         minSdk = 24
         targetSdk = 37
         versionCode = 156

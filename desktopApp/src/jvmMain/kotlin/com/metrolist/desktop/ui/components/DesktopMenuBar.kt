@@ -123,6 +123,7 @@ import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.Navigator
 import com.metrolist.shared.ui.navigation.Screen
 import com.metrolist.shared.ui.navigation.screenForNavigationId
+import com.metrolist.shared.update.APP_REPOSITORY_URL
 import com.metrolist.shared.utils.OsUtil
 import com.metrolist.shared.utils.ShareUrls
 import kotlinx.coroutines.launch
@@ -728,7 +729,7 @@ fun FrameWindowScope.DesktopMenuBar(
                 text = stringResource(Res.string.menu_report_issue),
                 onClick = {
                     try {
-                        Desktop.getDesktop().browse(URI("https://github.com/MetrolistGroup/Metrolist/issues"))
+                        Desktop.getDesktop().browse(URI("$APP_REPOSITORY_URL/issues"))
                     } catch (_: Exception) {
                     }
                 },

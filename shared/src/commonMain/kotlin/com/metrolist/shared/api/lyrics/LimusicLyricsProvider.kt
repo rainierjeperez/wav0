@@ -1,6 +1,7 @@
 package com.metrolist.shared.api.lyrics
 
 import com.metrolist.shared.model.AgentType
+import com.metrolist.shared.update.APP_REPOSITORY_URL
 import io.ktor.client.HttpClient
 import io.ktor.client.request.header
 import io.ktor.client.request.prepareGet
@@ -22,7 +23,7 @@ internal class LimusicLyricsProvider(
             httpClient
                 .prepareGet("https://lyrics.limusic.app/v1/lyrics/$videoId") {
                     expectMissingLyrics()
-                    header("User-Agent", "Metrolist (https://github.com/MetrolistGroup/Metrolist)")
+                    header("User-Agent", "WAV0 ($APP_REPOSITORY_URL)")
                 }.readLyricsText() ?: return null
         return limusicToMlx(body, videoId, title, artist, isVideoContext)
     }

@@ -183,7 +183,7 @@ object TealFm {
             duration?.takeIf { it > 0L }?.let { put("duration", it) }
             album?.limitUtf8()?.takeIf { it.isNotBlank() }?.let { put("releaseName", it) }
             put("playedTime", playedAt.toString())
-            put("submissionClientAgent", "com.metrolist.music/${BuildConfig.APP_VERSION}")
+            put("submissionClientAgent", "com.wav0.music/${BuildConfig.APP_VERSION}")
             put("musicServiceUri", MUSIC_SERVICE_URI)
         }
     }

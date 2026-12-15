@@ -47,7 +47,7 @@ import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.SecretKeySpec
 import com.russhwolf.settings.Settings as MultiplatformSettings
 
-private const val APP_DIR_NAME = "metrolist"
+private const val APP_DIR_NAME = "wav0"
 private const val SETTINGS_FILE_NAME = "settings.properties"
 private const val SECRETS_FILE_NAME = "secrets.properties"
 private const val WINDOWS_SECRET_ENTROPY = "MetrolistDesktopSecretsV1"
@@ -682,7 +682,7 @@ internal class UnavailableSecretStore(
 
     init {
         System.err.println(
-            "Metrolist secure credential storage is unavailable; using an owner-only local fallback: ${cause.javaClass.simpleName}",
+            "WAV0 secure credential storage is unavailable; using an owner-only local fallback: ${cause.javaClass.simpleName}",
         )
     }
 
@@ -713,7 +713,7 @@ internal class UnavailableSecretStore(
                 runCatching { MacOsKeychainSecretStore(legacyFile) }
                     .getOrElse {
                         throw IllegalStateException(
-                            "Metrolist could not persist credentials while macOS Keychain is unavailable",
+                            "WAV0 could not persist credentials while macOS Keychain is unavailable",
                             it,
                         )
                     }
@@ -821,7 +821,7 @@ internal class LinuxSecretServiceStore(
                 val tool =
                     secretToolPath ?: findSecretTool() ?: run {
                         credentialWarning(
-                            "Metrolist cannot read the Linux keyring: install secret-tool; recovery will retry automatically",
+                            "WAV0 cannot read the Linux keyring: install secret-tool; recovery will retry automatically",
                         )
                         return false
                     }
@@ -853,7 +853,7 @@ internal class LinuxSecretServiceStore(
                                     }.store(output, "Metrolist desktop secrets")
                                 output.toString(StandardCharsets.UTF_8)
                             }
-                        val result = runCommand(listOf(tool, "store", "--label=Metrolist Desktop Secrets") + attributes, payload)
+                        val result = runCommand(listOf(tool, "store", "--label=WAV0 Desktop Secrets") + attributes, payload)
                         if (result.exit != 0) credentialWarning("Credential keyring save failed exit=${result.exit}")
                         check(result.exit == 0) { "Secret Service write failed (${result.exit})" }
                         operation = "verify"

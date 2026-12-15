@@ -5,7 +5,13 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /** The repository's latest stable release; GitHub excludes drafts and prereleases from `releases/latest`. */
-const val LATEST_RELEASE_URL = "https://api.github.com/repos/MetrolistGroup/Metrolist/releases/latest"
+/** GitHub repository that publishes WAV0 releases. */
+const val APP_REPOSITORY_URL = "https://github.com/rainierjeperez/wav0"
+
+/** GitHub API base for the WAV0 release repository. */
+const val APP_REPOSITORY_API = "https://api.github.com/repos/rainierjeperez/wav0"
+
+const val LATEST_RELEASE_URL = "$APP_REPOSITORY_API/releases/latest"
 
 @Serializable
 data class LatestRelease(

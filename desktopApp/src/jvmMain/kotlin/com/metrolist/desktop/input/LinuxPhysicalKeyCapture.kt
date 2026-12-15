@@ -194,7 +194,7 @@ internal class LinuxPhysicalKeyCapture : PlatformPhysicalKeyCapture {
                         }
                     }
                 },
-                "Metrolist Linux shortcut key capture",
+                "WAV0 Linux shortcut key capture",
             ).apply {
                 isDaemon = true
                 start()

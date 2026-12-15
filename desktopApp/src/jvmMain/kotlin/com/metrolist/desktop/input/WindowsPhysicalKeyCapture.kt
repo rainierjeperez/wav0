@@ -99,7 +99,7 @@ internal class WindowsPhysicalKeyCapture : PlatformPhysicalKeyCapture {
                         if (enabled && hookThread == null) startHookThread()
                     }
                 },
-                "Metrolist Windows shortcut key capture",
+                "WAV0 Windows shortcut key capture",
             ).apply {
                 isDaemon = true
                 start()
