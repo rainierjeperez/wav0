@@ -9,13 +9,23 @@ import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.sp
+import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.ibm_plex_sans_bold
+import com.metrolist.shared.generated.resources.ibm_plex_sans_bold_italic
+import com.metrolist.shared.generated.resources.ibm_plex_sans_italic
+import com.metrolist.shared.generated.resources.ibm_plex_sans_light
+import com.metrolist.shared.generated.resources.ibm_plex_sans_medium
+import com.metrolist.shared.generated.resources.ibm_plex_sans_regular
+import com.metrolist.shared.generated.resources.ibm_plex_sans_semi_bold
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.resolveAppLanguageTag
 import com.metrolist.shared.state.GlobalYouTube
+import org.jetbrains.compose.resources.Font
 
 @Composable
 fun currentAppLocaleList(): LocaleList = resolveAppLocaleList(Settings.shared.appLanguage, systemLocaleList())
@@ -40,9 +50,22 @@ internal fun resolveAppLocaleList(
 @Composable
 expect fun localeAwareSystemFontFamily(languageTag: String): FontFamily
 
+/** WAV0's only UI typeface. Scripts Plex lacks fall back to the platform's system fonts. */
+@Composable
+fun ibmPlexSansFontFamily(): FontFamily =
+    FontFamily(
+        Font(Res.font.ibm_plex_sans_light, FontWeight.Light),
+        Font(Res.font.ibm_plex_sans_regular, FontWeight.Normal),
+        Font(Res.font.ibm_plex_sans_italic, FontWeight.Normal, FontStyle.Italic),
+        Font(Res.font.ibm_plex_sans_medium, FontWeight.Medium),
+        Font(Res.font.ibm_plex_sans_semi_bold, FontWeight.SemiBold),
+        Font(Res.font.ibm_plex_sans_bold, FontWeight.Bold),
+        Font(Res.font.ibm_plex_sans_bold_italic, FontWeight.Bold, FontStyle.Italic),
+    )
+
 @Composable
 fun MetrolistTypography(localeList: LocaleList = currentAppLocaleList()): Typography {
-    val font = localeAwareSystemFontFamily(localeList[0].toLanguageTag())
+    val font = ibmPlexSansFontFamily()
 
     return Typography(
         fontFamily = font,

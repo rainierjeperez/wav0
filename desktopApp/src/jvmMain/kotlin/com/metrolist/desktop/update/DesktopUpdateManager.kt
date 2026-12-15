@@ -43,7 +43,7 @@ import java.security.MessageDigest
 object DesktopUpdateManager {
     private const val API_BASE = APP_REPOSITORY_API
     internal const val RELEASES_URL = "$API_BASE/releases?per_page=50"
-    private const val REGISTRY_PATH = "Software\\Metrolist\\Desktop"
+    private const val REGISTRY_PATH = "Software\\WAV0\\Desktop"
     private const val MAX_MANAGER_BYTES = 128L * 1024 * 1024
 
     private val client = sharedOkHttpClient
@@ -150,7 +150,7 @@ object DesktopUpdateManager {
                 val release = getRelease("$API_BASE/releases/tags/v$version")
                 val errorMsg = getString(Res.string.update_not_published_stable)
                 check(release.tagName == "v$version" && release.canInstall(registeredInstallation = true)) { errorMsg }
-                val expectedName = "metrolist-installer-windows-x64-$version.exe"
+                val expectedName = "wav0-installer-windows-x64-$version.exe"
                 val asset =
                     checkNotNull(release.installer) {
                         "Release v$version does not contain $expectedName"
@@ -161,8 +161,8 @@ object DesktopUpdateManager {
 
                 val managerDirectory = root.resolve("manager")
                 Files.createDirectories(managerDirectory)
-                val partial = managerDirectory.resolve("MetrolistManager.new.exe")
-                val destination = managerDirectory.resolve("MetrolistManager.exe")
+                val partial = managerDirectory.resolve("WAV0Manager.new.exe")
+                val destination = managerDirectory.resolve("WAV0Manager.exe")
                 Files.deleteIfExists(partial)
                 try {
                     download(asset, partial, expectedDigest)
@@ -312,7 +312,7 @@ data class GitHubDesktopRelease(
                     }
             }
     val installer: GitHubDesktopAsset?
-        get() = assets.singleOrNull { it.name == "metrolist-installer-windows-x64-$version.exe" }
+        get() = assets.singleOrNull { it.name == "wav0-installer-windows-x64-$version.exe" }
     val url: String get() =
         nightlyAsset?.takeIf { isNightly }?.downloadUrl
             ?: "$APP_REPOSITORY_URL/releases/tag/$tagName"

@@ -1508,7 +1508,6 @@ fun MobileApp(
                                                 addAll(
                                                     listOf(
                                                         SettingsPageId.APPEARANCE,
-                                                        SettingsPageId.FONTS,
                                                         SettingsPageId.PLAYER,
                                                         SettingsPageId.CONTENT,
                                                         SettingsPageId.LYRICS,

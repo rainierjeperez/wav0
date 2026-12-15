@@ -416,7 +416,7 @@ registerWindowsPortableArchive(
     buildType = "Release",
     distributableTask = "createReleaseDistributable",
     appDirectory = "main-release",
-    archiveName = "WAV0-Desktop-Windows.zip",
+    archiveName = "WAV0-Desktop-windows.zip",
 )
 
 registerWindowsPortableArchive(
@@ -424,5 +424,5 @@ registerWindowsPortableArchive(
     buildType = "Debug",
     distributableTask = "createDistributable",
     appDirectory = "main",
-    archiveName = "WAV0-Desktop-Windows-Debug.zip",
+    archiveName = "WAV0-Desktop-windows-debug.zip",
 )

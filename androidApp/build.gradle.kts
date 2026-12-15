@@ -270,7 +270,14 @@ android {
         applicationId = "com.wav0.music"
         minSdk = 24
         targetSdk = 37
-        versionCode = 156
+        // WAV0 derives the version code from appVersion so every release installs over the previous one.
+        versionCode =
+            appVersion
+                .substringBefore('-')
+                .substringBefore('+')
+                .split('.')
+                .map(String::toInt)
+                .let { (major, minor, patch) -> major * 10_000 + minor * 100 + patch }
         versionName = appVersion
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
