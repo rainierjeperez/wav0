@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/wav0-logo.png" alt="Logo de WAV0" width="160"></p>
+
 # WAV0
 
 Cliente de YouTube Music con Material Design para Android y escritorio.
