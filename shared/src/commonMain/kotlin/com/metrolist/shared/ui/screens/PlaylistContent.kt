@@ -205,6 +205,7 @@ fun PlaylistContent(
     download: CollectionDownload? = null,
     onPlaySearchResult: ((List<SongItem>, Int) -> Unit)? = null,
     onSwipeAddToQueue: ((SongItem) -> Unit)? = null,
+    topBarActions: (@Composable () -> Unit)? = null,
 ) {
     val currentSongIdState = rememberUpdatedState(currentSongId)
     val currentQueueItemIdState = rememberUpdatedState(currentQueueItemId)
@@ -359,6 +360,7 @@ fun PlaylistContent(
                 }
             },
             selectionControls = selectionControls.takeIf { selectionActive },
+            extraActions = topBarActions,
         ) {
             BoxWithConstraints(modifier = Modifier.fillMaxSize().then(hingeSplit.modifier), contentAlignment = Alignment.TopCenter) {
                 val isWide = maxWidth.widthBreakpoint >= AdaptiveWidthBreakpoint.EXPANDED || hingeSplit.splitsPanes

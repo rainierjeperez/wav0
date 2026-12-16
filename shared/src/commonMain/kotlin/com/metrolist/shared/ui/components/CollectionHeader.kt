@@ -132,6 +132,7 @@ fun CollectionHeaderNavigation(
     onMoreOptions: (() -> Unit)? = null,
     title: (@Composable () -> Unit)? = null,
     selectionControls: (@Composable () -> Unit)? = null,
+    extraActions: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
     Box(Modifier.fillMaxSize()) {
@@ -147,19 +148,25 @@ fun CollectionHeaderNavigation(
                     Box(Modifier.fillMaxWidth().height(64.dp), contentAlignment = Alignment.CenterStart) { title() }
                 }
                 DetailBackButton(onBackClick)
-                if (onMoreOptions != null) {
-                    IconButton(
-                        onClick = onMoreOptions,
-                        modifier =
-                            Modifier
-                                .align(
-                                    Alignment.TopEnd,
-                                ).padding(end = 8.dp, top = 8.dp)
-                                .tvFocusHighlight(CircleShape)
-                                .navigationPopupSource(),
-                        shapes = IconButtonDefaults.shapes(),
+                if (onMoreOptions != null || extraActions != null) {
+                    // WAV0: extra icons (such as the edit pencil) sit just before the "more" button.
+                    Row(
+                        modifier = Modifier.align(Alignment.TopEnd).padding(end = 8.dp, top = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(MetrolistIcons.Default.MoreVert, stringResource(Res.string.more_options))
+                        extraActions?.invoke()
+                        if (onMoreOptions != null) {
+                            IconButton(
+                                onClick = onMoreOptions,
+                                modifier =
+                                    Modifier
+                                        .tvFocusHighlight(CircleShape)
+                                        .navigationPopupSource(),
+                                shapes = IconButtonDefaults.shapes(),
+                            ) {
+                                Icon(MetrolistIcons.Default.MoreVert, stringResource(Res.string.more_options))
+                            }
+                        }
                     }
                 }
             }

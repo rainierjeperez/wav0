@@ -1334,6 +1334,8 @@ fun MobileApp(
                             }
 
                             MobileRoute.Library -> {
+                                // WAV0: sync the Library and saved playlists on every visit.
+                                LaunchedEffect(Unit) { libraryViewModel.syncOnOpen() }
                                 MobileLibrary(
                                     bottomContentPadding = playerContentPadding,
                                     database = database,

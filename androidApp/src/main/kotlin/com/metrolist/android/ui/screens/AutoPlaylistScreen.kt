@@ -813,12 +813,15 @@ fun AutoPlaylistScreen(
                         }
                     },
                     actions = {
-                        IconButton(
-                            onClick = { editingCover = currentType },
-                            modifier = Modifier.tvFocusHighlight(CircleShape),
-                            shapes = IconButtonDefaults.shapes(),
-                        ) {
-                            Icon(MetrolistIcons.Outlined.Edit, contentDescription = stringResource(Res.string.edit_playlist_cover))
+                        // WAV0: Liked songs and Downloads cannot be edited.
+                        if (currentType != "liked" && currentType != "downloaded") {
+                            IconButton(
+                                onClick = { editingCover = currentType },
+                                modifier = Modifier.tvFocusHighlight(CircleShape),
+                                shapes = IconButtonDefaults.shapes(),
+                            ) {
+                                Icon(MetrolistIcons.Outlined.Edit, contentDescription = stringResource(Res.string.edit_playlist_cover))
+                            }
                         }
                         val action =
                             when (currentType) {
@@ -1072,6 +1075,11 @@ fun AutoPlaylistScreen(
                         },
                     orderControls = {
                         when {
+                            // WAV0: no sorting or editing in Liked songs and Downloads.
+                            currentType == "liked" || currentType == "downloaded" -> {
+                                Unit
+                            }
+
                             isStoredCollection -> {
                                 val isCachedCollection = currentType == "cached"
                                 Column {

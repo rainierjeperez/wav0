@@ -198,6 +198,8 @@ fun LibraryScreen(
     scrollToTopEvents: Flow<Long> = emptyFlow(),
     viewModel: LibraryViewModel = koinViewModel(),
 ) {
+    // WAV0: sync the Library and saved playlists on every visit.
+    LaunchedEffect(Unit) { viewModel.shared.syncOnOpen() }
     val shareAlbumText = stringResource(Res.string.share_album)
     val shareArtistText = stringResource(Res.string.share_artist)
     val sharePlaylistText = stringResource(Res.string.share_playlist)

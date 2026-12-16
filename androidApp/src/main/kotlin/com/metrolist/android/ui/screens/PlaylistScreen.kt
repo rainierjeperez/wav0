@@ -5,6 +5,8 @@
 
 package com.metrolist.android.ui.screens
 
+import com.metrolist.shared.model.SortDirection
+import com.metrolist.shared.model.PlaylistSongSort
 import com.metrolist.shared.ui.components.CollectionDownload
 import com.metrolist.android.ui.menu.rememberMediaDownloadAction
 import android.content.Intent
@@ -273,8 +275,11 @@ fun PlaylistScreen(
             Settings.shared.playlistSongSort,
             Settings.shared.playlistSongSortDirection,
         )
-    val sortType = sorting.sort
-    val sortDirection = sorting.direction
+    // WAV0: playlists always show their own order; the owner changes it by hand in edit mode.
+    @Suppress("UNUSED_VARIABLE")
+    val savedSorting = sorting
+    val sortType = PlaylistSongSort.ORIGINAL
+    val sortDirection = SortDirection.ASCENDING
     val listState = rememberLazyListState()
     val selection = rememberSelectionState(playlistInfo?.id)
     val isEditablePlaylist =
@@ -418,9 +423,17 @@ fun PlaylistScreen(
                 } else {
                     withContext(Dispatchers.Main) {
                         viewModel.uploadPlaylistCover(bytes) { result ->
-                            result.onSuccess {
+                            result.onSuccess { remoteThumbnail ->
                                 Toast.makeText(context, coverUpdatedText, Toast.LENGTH_SHORT).show()
-                                coroutineScope.launch(Dispatchers.IO) { previousCovers.forEach { val _ = runCatching { it.delete() } } }
+                                coroutineScope.launch(Dispatchers.IO) {
+                                    previousCovers.forEach { val _ = runCatching { it.delete() } }
+                                    // WAV0: YouTube processes a new cover later and answers without its URL, which left
+                                    // the old or default cover on screen. Keep a local copy so the picked image shows now.
+                                    if (remoteThumbnail.isNullOrBlank()) {
+                                        val path = persistLocalCoverBytes(bytes, info.id)
+                                        if (path != null) withContext(Dispatchers.Main) { viewModel.setPlaylistCover(path) {} }
+                                    }
+                                }
                             }
                             result.onFailure {
                                 Toast.makeText(context, coverUpdateFailedText, Toast.LENGTH_SHORT).show()
@@ -955,38 +968,45 @@ fun PlaylistScreen(
                         },
                     onMoreOptions = { showMenu = true },
                     onAddSong = if (isEditablePlaylist) ({ showAddSongSheet = true }) else null,
-                    orderControls = {
-                        PlaylistOrderControls(
-                            text = playlistOrderControlsText(),
-                            sort = sortType,
-                            sortDirection = sortDirection,
-                            reorderMode = reorderMode,
-                            canReorder = isEditablePlaylist,
-                            onEditDetails = { openFullEdit() },
-                            onSortChange = {
-                                Settings.shared.setPlaylistSongSorting(
-                                    "playlist:$playlistId",
-                                    SavedPlaylistSongSorting(it, it.directionOnSelection(sortDirection)),
-                                )
-                            },
-                            onSortDirectionChange = {
-                                Settings.shared.setPlaylistSongSorting(
-                                    "playlist:$playlistId",
-                                    SavedPlaylistSongSorting(sortType, it),
-                                )
-                            },
-                            onReorderModeChange = {
-                                searchQuery = ""
-                                val enabled = it
-                                if (enabled && page?.hasMore == true) {
-                                    viewModel.withAllSongs { Settings.shared.playlistEditLock = false }
-                                } else {
-                                    Settings.shared.playlistEditLock = !enabled
+                    // WAV0: in edit mode the row offers name, cover and description; songs move by dragging.
+                    orderControls =
+                        if (reorderMode) {
+                            {
+                                TextButton(onClick = { openFullEdit() }, shapes = ButtonDefaults.shapes()) {
+                                    Text(stringResource(Res.string.edit_playlist))
                                 }
-                            },
-                            modifier = Modifier.padding(vertical = 8.dp),
-                        )
-                    },
+                            }
+                        } else {
+                            null
+                        },
+                    topBarActions =
+                        if (isEditablePlaylist) {
+                            {
+                                IconButton(
+                                    onClick = {
+                                        if (reorderMode) {
+                                            Settings.shared.playlistEditLock = true
+                                        } else {
+                                            searchQuery = ""
+                                            if (page?.hasMore == true) {
+                                                viewModel.withAllSongs { Settings.shared.playlistEditLock = false }
+                                            } else {
+                                                Settings.shared.playlistEditLock = false
+                                            }
+                                        }
+                                    },
+                                    modifier = Modifier.tvFocusHighlight(CircleShape),
+                                    shapes = IconButtonDefaults.shapes(),
+                                ) {
+                                    Icon(
+                                        if (reorderMode) MetrolistIcons.Filled.Check else MetrolistIcons.Outlined.Edit,
+                                        contentDescription = stringResource(Res.string.edit_playlist),
+                                    )
+                                }
+                            }
+                        } else {
+                            null
+                        },
                     trackTrailingContent =
                         if (selection.active) {
                             { song, _ ->
@@ -1015,7 +1035,7 @@ fun PlaylistScreen(
                     trackContainer = { song, isSuggestion, content ->
                         val queuePlaylistId = playlistId.takeUnless { isSuggestion }
                         val canRemove =
-                            !isSuggestion && isEditablePlaylist && !reorderMode && Settings.shared.swipeToRemoveSong
+                            !isSuggestion && isEditablePlaylist && !reorderMode && false /* WAV0: swipe left gives the star */
                         SwipeGestureHandler(
                             onSwipeLeft = {
                                 if (canRemove) {
@@ -1125,24 +1145,8 @@ fun PlaylistScreen(
                                 .let { playerConnection?.addToQueue(it.fromPlaylist(playlistId)) }
                         }
                     },
-                    onRename =
-                        if (canEditSingle) {
-                            { openFullEdit() }
-                        } else {
-                            null
-                        },
-                    additionalActions =
-                        if (!canEditSingle) {
-                            listOf(
-                                PlayerMenuAction(
-                                    icon = MetrolistIcons.Outlined.Edit,
-                                    title = stringResource(Res.string.edit_playlist_cover),
-                                    onClick = { openFullEdit() },
-                                ),
-                            )
-                        } else {
-                            emptyList()
-                        },
+                    // WAV0: editing lives in the pencil beside this menu.
+                    onRename = null,
                     onDelete =
                         if ((isEditablePlaylist && isLocalPlaylist) || canRemoveFromLibrary) {
                             { showDeleteDialog = true }
@@ -1150,7 +1154,7 @@ fun PlaylistScreen(
                             null
                         },
                     onHideFromLibrary = { HiddenLibraryItems.hide(playlist) }.takeUnless { isHistoryPlaylistId(playlist.id) },
-                    onExport = { viewModel.withAllSongs { exportSongs = it } },
+                    onExport = null,
                     loadSongs = { songs },
                 )
             }

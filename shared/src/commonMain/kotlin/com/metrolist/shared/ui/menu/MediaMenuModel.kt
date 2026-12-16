@@ -579,8 +579,6 @@ fun playlistMediaMenuModel(
     onDelete: (() -> Unit)? = null,
     additionalActions: List<PlayerMenuAction> = emptyList(),
 ): MediaMenuModel {
-    val exportPlaylistLabel = stringResource(Res.string.export_playlist)
-    val syncPlaylistAction = rememberPlaylistSyncAction(playlist, onDismiss)
     val selectSongsLabel = stringResource(Res.string.select_songs)
     val renameLabel = stringResource(Res.string.rename)
     val renameDesc = stringResource(Res.string.rename_playlist_description)
@@ -611,12 +609,7 @@ fun playlistMediaMenuModel(
         extraLibraryAction = collectionLibraryAction(isFavorite, onFavorite, onDismiss),
         trailingGroups =
             listOf(
-                listOfNotNull(
-                    onExport?.let {
-                        action(MetrolistIcons.Outlined.Share, exportPlaylistLabel, onDismiss, it)
-                    },
-                    syncPlaylistAction,
-                ),
+                // WAV0: no export or manual sync; playlists sync each time the Library opens.
                 listOfNotNull(
                     onSelect?.let {
                         action(MetrolistIcons.Outlined.LibraryMusic, selectSongsLabel, onDismiss, it)

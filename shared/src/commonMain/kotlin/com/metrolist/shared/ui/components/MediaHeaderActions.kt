@@ -2,6 +2,7 @@
 
 package com.metrolist.shared.ui.components
 
+import androidx.compose.foundation.layout.offset
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.tween
@@ -130,8 +131,16 @@ fun InlineSearchRow(
                     Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    leadingActions?.invoke()
-                    Box(Modifier.weight(1f, fill = trailingActions == null)) { orderControls?.invoke() }
+                    if (leadingActions != null) {
+                        // Line the first icon up with the title's left edge.
+                        Row(Modifier.offset(x = (-12).dp), verticalAlignment = Alignment.CenterVertically) { leadingActions() }
+                    }
+                    if (trailingActions == null) {
+                        Box(Modifier.weight(1f)) { orderControls?.invoke() }
+                    } else if (orderControls != null) {
+                        // WAV0: wrap the controls so shuffle and play stay pinned to the far end.
+                        Box { orderControls() }
+                    }
                     if (onSearchToggle != null) {
                         IconButton(
                             onClick = onSearchToggle,

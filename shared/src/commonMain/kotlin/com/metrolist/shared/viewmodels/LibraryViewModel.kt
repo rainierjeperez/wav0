@@ -1,5 +1,6 @@
 package com.metrolist.shared.viewmodels
 
+import com.metrolist.shared.db.refreshStoredPlaylist
 import androidx.compose.runtime.snapshotFlow
 import com.metrolist.shared.api.YouTubeRepository
 import com.metrolist.shared.auth.YouTubeSyncState
@@ -506,6 +507,37 @@ class LibraryViewModel(
         }
 
     fun refresh(force: Boolean = true) = refresh(force, retryAttempt = 0)
+
+    private var openSyncJob: Job? = null
+
+    /**
+     * WAV0: every visit to the Library refreshes it from YouTube Music and re-reads the songs of each
+     * saved or owned YouTube playlist, in place of the old per-playlist "Sync" menu action.
+     */
+    fun syncOnOpen() {
+        refresh(force = true)
+        val db = database ?: return
+        if (openSyncJob?.isActive == true) return
+        openSyncJob =
+            scope.launch(Dispatchers.Default) {
+                val ids =
+                    db
+                        .dao()
+                        .allPlaylists()
+                        .first()
+                        .filter { !it.isLocal && it.browseId != null && (it.bookmarkedAt != null || it.isEditable) }
+                        .map { it.id }
+                ids.forEach { id ->
+                    try {
+                        db.refreshStoredPlaylist(repository, id)
+                    } catch (error: CancellationException) {
+                        throw error
+                    } catch (_: Exception) {
+                        // Offline or removed: the next visit tries again.
+                    }
+                }
+            }
+    }
 
     private fun refresh(
         force: Boolean,
