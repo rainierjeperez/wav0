@@ -742,6 +742,9 @@ fun PlayerLikeShareButtons(
     onMoreClick: (() -> Unit)? = null,
     isMoreActive: Boolean = false,
     onAltShareClick: ((onCopied: () -> Unit) -> Unit)? = null,
+    // WAV0 puts lyrics in this slot; share lives in the swipe-up panel.
+    shareIcon: ImageVector = MetrolistIcons.Outlined.Share,
+    shareLabel: String? = null,
 ) {
     val isTv = LocalIsTv.current
 
@@ -755,7 +758,7 @@ fun PlayerLikeShareButtons(
     val hapticFeedback = rememberMetrolistHaptics()
 
     val linkCopiedDesc = stringResource(Res.string.link_copied_to_clipboard)
-    val shareDesc = stringResource(Res.string.share)
+    val shareDesc = shareLabel ?: stringResource(Res.string.share)
     val likeDesc = stringResource(Res.string.action_like)
     val moreDesc = stringResource(Res.string.more_options)
 
@@ -848,7 +851,7 @@ fun PlayerLikeShareButtons(
                                 modifier = Modifier.fillMaxSize(),
                             ) {
                                 Icon(
-                                    if (isCopied) MetrolistIcons.Default.Check else MetrolistIcons.Outlined.Share,
+                                    if (isCopied) MetrolistIcons.Default.Check else shareIcon,
                                     contentDescription = null,
                                     modifier = Modifier.size(iconSize),
                                 )
@@ -859,11 +862,11 @@ fun PlayerLikeShareButtons(
                         DropdownMenuItem(
                             leadingIcon = {
                                 Icon(
-                                    if (isCopied) MetrolistIcons.Default.Check else MetrolistIcons.Outlined.Share,
+                                    if (isCopied) MetrolistIcons.Default.Check else shareIcon,
                                     contentDescription = null,
                                 )
                             },
-                            text = { Text(if (isCopied) stringResource(Res.string.copied) else stringResource(Res.string.share)) },
+                            text = { Text(if (isCopied) stringResource(Res.string.copied) else shareDesc) },
                             onClick = {
                                 if (isShiftPressed && onAltShareClick != null) {
                                     handleAltShareClick()

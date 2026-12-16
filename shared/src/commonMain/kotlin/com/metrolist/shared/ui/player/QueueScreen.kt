@@ -1317,7 +1317,7 @@ private fun QueueTrackSwipeToDismissBox(
                     Icon(
                         imageVector = if (playNext) MetrolistIcons.AutoMirrored.Filled.PlaylistPlay else MetrolistIcons.Outlined.Delete,
                         contentDescription = stringResource(if (playNext) Res.string.play_next else Res.string.delete),
-                        tint = iconColor,
+                        tint = if (playNext) Color.Black else iconColor,
                         modifier =
                             Modifier.graphicsLayer {
                                 scaleX = iconScale

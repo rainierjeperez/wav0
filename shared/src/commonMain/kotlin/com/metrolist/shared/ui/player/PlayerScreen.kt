@@ -2808,16 +2808,13 @@ fun PlayerScreen(
                                                     hapticManager.toggle(!isLiked)
                                                     toggleDisplayedLike()
                                                 },
+                                                // WAV0: this slot opens the lyrics; share is in the swipe-up panel.
                                                 onShareClick = {
-                                                    Logger.d("Haptics", "Trigger PlayerScreen share click")
-                                                    hapticManager.perform(HapticEvent.PRESS)
-                                                    shareDisplayedSong()
+                                                    hapticManager.toggle(!uiState.isLyricsVisible)
+                                                    viewModel.setLyricsVisible(!uiState.isLyricsVisible)
                                                 },
-                                                onAltShareClick = { onCopied ->
-                                                    Logger.d("Haptics", "Trigger PlayerScreen alt share click")
-                                                    hapticManager.perform(HapticEvent.PRESS)
-                                                    copyDisplayedSongLink(onCopied)
-                                                },
+                                                shareIcon = MetrolistIcons.Outlined.Lyrics,
+                                                shareLabel = stringResource(Res.string.lyrics),
                                             )
                                         }
                                     }

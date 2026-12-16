@@ -149,7 +149,8 @@ fun ScrollingAddButton(
     val effects = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.fastSpatialSpec<IntOffset>()
     val labelSpatial = MaterialTheme.motionScheme.fastSpatialSpec<IntSize>()
-    val expanded = isTv || state == ScrollingFabState.Expanded
+    // WAV0: phones show only the + icon; the label stays for TV focus.
+    val expanded = isTv
     AnimatedVisibility(
         visible = visible && (isTv || state != ScrollingFabState.Hidden),
         modifier = modifier,
@@ -166,7 +167,7 @@ fun ScrollingAddButton(
                         ).tvFocusHighlight(FloatingActionButtonDefaults.shape),
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 16.dp),
+                    modifier = Modifier.padding(horizontal = if (expanded) 16.dp else 0.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(MetrolistIcons.Default.Add, contentDescription = label.takeUnless { expanded })

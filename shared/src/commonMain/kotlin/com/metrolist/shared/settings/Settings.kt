@@ -916,22 +916,17 @@ class Settings(
     var libraryGridView by preference(true)
     private var libraryViewsByFilterJson by preference(LibraryViewsByFilterKey, "{}")
 
-    fun libraryGridView(
-        filter: LibraryFilterType,
-        defaultValue: Boolean = libraryGridView,
-    ): Boolean =
-        libraryViewsByFilter()[(filter.takeUnless { it == LibraryFilterType.DEFAULT } ?: LibraryFilterType.ALL).name] ?: defaultValue
+    // WAV0: one list/grid choice for every library tab, kept until the user changes it.
+    @Suppress("UNUSED_PARAMETER")
+    fun libraryGridView(filter: LibraryFilterType): Boolean = libraryGridView
 
+    @Suppress("UNUSED_PARAMETER")
     fun setLibraryGridView(
         filter: LibraryFilterType,
         grid: Boolean,
     ) {
-        val key = filter.takeUnless { it == LibraryFilterType.DEFAULT } ?: LibraryFilterType.ALL
-        libraryViewsByFilterJson = Json.encodeToString(libraryViewsByFilter() + (key.name to grid))
+        libraryGridView = grid
     }
-
-    private fun libraryViewsByFilter(): Map<String, Boolean> =
-        runCatching { Json.decodeFromString<Map<String, Boolean>>(libraryViewsByFilterJson) }.getOrDefault(emptyMap())
 
     var gridItemSize by preference(GridItemSizeKey, GridItemSize.BIG)
 

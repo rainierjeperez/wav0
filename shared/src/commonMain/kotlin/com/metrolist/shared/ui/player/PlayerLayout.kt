@@ -1988,6 +1988,8 @@ internal fun PlayerActionRow(
     onShareClick: () -> Unit,
     modifier: Modifier = Modifier,
     onAltShareClick: ((onCopied: () -> Unit) -> Unit)? = null,
+    shareIcon: ImageVector = MetrolistIcons.Outlined.Share,
+    shareLabel: String? = null,
 ) {
     if (isLyricsVisible) {
         val colors =
@@ -2101,6 +2103,8 @@ internal fun PlayerActionRow(
             buttonWidth = 48.dp,
             iconSize = 20.dp,
             modifier = modifier,
+            shareIcon = shareIcon,
+            shareLabel = shareLabel,
         )
     }
 }
