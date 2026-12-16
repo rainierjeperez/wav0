@@ -380,7 +380,10 @@ class Settings(
     var themeMode by preference(ThemeMode.AUTO)
     var autoPureBlack by preference(AutoPureBlackKey, false)
     var selectedThemeColor by preference(0L)
-    var themePaletteStyle by preference(ThemePaletteStyle.DYNAMIC)
+    // WAV0: the palette is always monochrome.
+    var themePaletteStyle: ThemePaletteStyle
+        get() = ThemePaletteStyle.MONOCHROME
+        set(@Suppress("UNUSED_PARAMETER") value) {}
     var matugenTheme by preference(MatugenThemeKey, false)
 
     var appFont by preference(FontOption.SYSTEM)
