@@ -34,7 +34,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboard
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.api.lyrics.LyricsUtils
@@ -69,7 +68,6 @@ import com.metrolist.shared.ui.components.Material3MenuItemData
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.PlayerMenuPrimaryActions
 import com.metrolist.shared.ui.components.PopupVisibility
-import com.metrolist.shared.ui.components.lyrics.LyricsEditorScreen
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.player.LocalPlayerPlatform
 import com.metrolist.shared.ui.utils.setText
@@ -98,41 +96,13 @@ fun LyricsMenu(
     val clipboard = LocalClipboard.current
     val coroutineScope = rememberCoroutineScope()
 
-    var editorSong by remember { mutableStateOf(song.id to song.title) }
-    var showEditDialog by rememberSaveable { mutableStateOf(false) }
     var showProviderDialog by rememberSaveable { mutableStateOf(false) }
     var showSearchDialog by rememberSaveable { mutableStateOf(false) }
 
     val queryTitle = lyricsUiState.queryTitle ?: song.title
     val queryArtist = lyricsUiState.queryArtist ?: song.artists.joinToString { it.name }
-    var editText by rememberSaveable(
-        stateSaver = TextFieldValue.Saver,
-    ) { mutableStateOf(TextFieldValue(lyricsUiState.rawLyrics.orEmpty())) }
     val snackbarHostState = remember { SnackbarHostState() }
     val copiedMessage = stringResource(Res.string.copied)
-    val romanizeAsMain = Settings.shared.isLyricsRomanizationActive && Settings.shared.lyricsRomanizeAsMain
-    val toggleChecked =
-        if (romanizeAsMain) {
-            Settings.shared.lyricsShowOriginalLyrics
-        } else {
-            Settings.shared.lyricsRomanizationEnabled
-        }
-    var manualAiTranslationChecked by remember(lyricsUiState.manualAiTranslationEnabled) {
-        mutableStateOf(lyricsUiState.manualAiTranslationEnabled)
-    }
-
-    PopupVisibility(visible = showEditDialog) {
-        LyricsEditorScreen(
-            songId = editorSong.first,
-            songTitle = editorSong.second,
-            rawLyrics = editText.text,
-            onChanged = onLyricsChanged,
-            onDismiss = {
-                showEditDialog = false
-                onDismiss()
-            },
-        )
-    }
 
     PopupVisibility(visible = showSearchDialog) {
         LyricsSearchDialog(
@@ -193,15 +163,6 @@ fun LyricsMenu(
                 actions =
                     listOf(
                         PlayerMenuAction(
-                            icon = MetrolistIcons.Outlined.Edit,
-                            title = stringResource(Res.string.edit),
-                            onClick = {
-                                editText = TextFieldValue(LyricsUtils.lyricsForEditing(lyricsUiState.rawLyrics, lyricsUiState.lyrics))
-                                editorSong = song.id to song.title
-                                showEditDialog = true
-                            },
-                        ),
-                        PlayerMenuAction(
                             icon = MetrolistIcons.Outlined.Cached,
                             title = stringResource(Res.string.refetch),
                             onClick = {
@@ -222,116 +183,6 @@ fun LyricsMenu(
             Material3MenuGroup(
                 items =
                     listOfNotNull(
-                        if (Settings.shared.lyricsAiTranslationEnabled || onNewAiTranslation != null) {
-                            Material3MenuItemData(
-                                title = { Text(stringResource(Res.string.ai_translation_for_track)) },
-                                icon = {
-                                    Icon(
-                                        imageVector = MetrolistIcons.Outlined.Translate,
-                                        contentDescription = null,
-                                    )
-                                },
-                                onClick = {
-                                    if (Settings.shared.lyricsAiTranslationEnabled) {
-                                        manualAiTranslationChecked = !manualAiTranslationChecked
-                                        onManualAiTranslationChange?.invoke(manualAiTranslationChecked)
-                                    }
-                                },
-                                trailingContent = {
-                                    ExpressiveSwitch(
-                                        checked = manualAiTranslationChecked,
-                                        enabled = Settings.shared.lyricsAiTranslationEnabled,
-                                        onCheckedChange = {
-                                            manualAiTranslationChecked = it
-                                            onManualAiTranslationChange?.invoke(it)
-                                        },
-                                    )
-                                },
-                            )
-                        } else {
-                            null
-                        },
-                        onNewAiTranslation
-                            ?.takeIf { Settings.shared.lyricsAiTranslationEnabled && manualAiTranslationChecked }
-                            ?.let { translate ->
-                                Material3MenuItemData(
-                                    title = { Text(stringResource(Res.string.ai_translation_new_title)) },
-                                    description = { Text(stringResource(Res.string.ai_translation_new_desc)) },
-                                    icon = {
-                                        Icon(
-                                            imageVector = MetrolistIcons.Outlined.Cached,
-                                            contentDescription = null,
-                                        )
-                                    },
-                                    onClick = {
-                                        translate()
-                                        onDismiss()
-                                    },
-                                )
-                            },
-                        if (lyricsUiState.lyrics.any {
-                                !it.translatedText.isNullOrBlank() || !it.backgroundTranslatedText.isNullOrBlank()
-                            }
-                        ) {
-                            Material3MenuItemData(
-                                title = { Text(stringResource(Res.string.lyrics_show_translations)) },
-                                icon = {
-                                    Icon(
-                                        imageVector = MetrolistIcons.Outlined.Translate,
-                                        contentDescription = null,
-                                    )
-                                },
-                                onClick = {
-                                    Settings.shared.lyricsShowTranslations = !Settings.shared.lyricsShowTranslations
-                                },
-                                trailingContent = {
-                                    ExpressiveSwitch(
-                                        checked = Settings.shared.lyricsShowTranslations,
-                                        onCheckedChange = { Settings.shared.lyricsShowTranslations = it },
-                                    )
-                                },
-                            )
-                        } else {
-                            null
-                        },
-                        Material3MenuItemData(
-                            title = {
-                                Text(
-                                    stringResource(
-                                        if (romanizeAsMain) {
-                                            Res.string.lyrics_romanization_show_original
-                                        } else {
-                                            Res.string.lyrics_romanize_title
-                                        },
-                                    ),
-                                )
-                            },
-                            icon = {
-                                Icon(
-                                    imageVector = MetrolistIcons.Outlined.Translate,
-                                    contentDescription = null,
-                                )
-                            },
-                            onClick = {
-                                if (romanizeAsMain) {
-                                    Settings.shared.lyricsShowOriginalLyrics = !toggleChecked
-                                } else {
-                                    Settings.shared.lyricsRomanizationEnabled = !toggleChecked
-                                }
-                            },
-                            trailingContent = {
-                                ExpressiveSwitch(
-                                    checked = toggleChecked,
-                                    onCheckedChange = {
-                                        if (romanizeAsMain) {
-                                            Settings.shared.lyricsShowOriginalLyrics = it
-                                        } else {
-                                            Settings.shared.lyricsRomanizationEnabled = it
-                                        }
-                                    },
-                                )
-                            },
-                        ),
                         if (lyricsUiState.lyrics.any { it.time > 0L }) {
                             Material3MenuItemData(
                                 title = { Text(stringResource(Res.string.lyrics_offset)) },

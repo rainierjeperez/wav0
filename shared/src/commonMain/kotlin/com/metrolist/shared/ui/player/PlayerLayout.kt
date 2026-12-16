@@ -1992,6 +1992,10 @@ internal fun PlayerActionRow(
     shareLabel: String? = null,
 ) {
     if (isLyricsVisible) {
+        // WAV0: on phones the first button closes the lyrics (it is the same lyrics button,
+        // shown highlighted); the full-screen lyrics come from dragging the lyrics instead.
+        val lyricsToggle = !LocalIsTv.current
+        val lyricsDescription = stringResource(Res.string.lyrics)
         val colors =
             if (LocalIsTv.current) {
                 FilledTonalToggleButtonDefaults.colors()
@@ -1999,9 +2003,9 @@ internal fun PlayerActionRow(
                 // Match the share button these replace while lyrics are visible.
                 FilledTonalToggleButtonDefaults.colors(
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    checkedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    checkedContainerColor = Color.White,
                     contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                    checkedContentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    checkedContentColor = Color.Black,
                 )
             }
         val expandDescription = stringResource(Res.string.expand)
@@ -2020,8 +2024,8 @@ internal fun PlayerActionRow(
             customItem(
                 buttonGroupContent = {
                     ToggleButton(
-                        checked = isLyricsExpanded,
-                        onCheckedChange = { onToggleLyricsExpanded() },
+                        checked = lyricsToggle || isLyricsExpanded,
+                        onCheckedChange = { if (lyricsToggle) onShareClick() else onToggleLyricsExpanded() },
                         shapes = staticConnectedLeadingButtonShapes(),
                         contentPadding = PaddingValues(0.dp),
                         colors = colors,
@@ -2031,11 +2035,20 @@ internal fun PlayerActionRow(
                                 .animateWidth(expandInteractionSource, 12.dp)
                                 .size(width = 48.dp, height = 40.dp)
                                 .semantics {
-                                    contentDescription = if (isLyricsExpanded) collapseDescription else expandDescription
+                                    contentDescription =
+                                        when {
+                                            lyricsToggle -> lyricsDescription
+                                            isLyricsExpanded -> collapseDescription
+                                            else -> expandDescription
+                                        }
                                 },
                     ) {
                         Icon(
-                            if (isLyricsExpanded) MetrolistIcons.Default.FullscreenExit else MetrolistIcons.Default.Fullscreen,
+                            when {
+                                lyricsToggle -> shareIcon
+                                isLyricsExpanded -> MetrolistIcons.Default.FullscreenExit
+                                else -> MetrolistIcons.Default.Fullscreen
+                            },
                             contentDescription = null,
                             modifier = Modifier.size(20.dp),
                         )

@@ -887,6 +887,8 @@ fun PlayerLikeShareButtons(
                         leading = isTv,
                         trailing = true,
                         height = groupHeight,
+                        // WAV0: a liked song shows a gold star on the usual dark button.
+                        keepContainerWhenChecked = !isTv,
                         modifier =
                             Modifier
                                 .width(buttonWidth)
@@ -899,6 +901,7 @@ fun PlayerLikeShareButtons(
                         Icon(
                             if (isLiked) MetrolistIcons.Default.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
                             contentDescription = null,
+                            tint = if (isLiked && !isTv) WavStarGold else LocalContentColor.current,
                             modifier = Modifier.size(iconSize),
                         )
                     }

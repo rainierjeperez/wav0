@@ -136,6 +136,8 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
@@ -1916,7 +1918,38 @@ fun PlayerScreen(
                                     modifier = Modifier.weight(1f),
                                 ) { showLyrics ->
                                     if (showLyrics) {
+                                        // WAV0: dragging the lyrics hides the controls (Apple Music style); a tap on an
+                                        // empty spot brings them back, while a tap on a line still seeks to it.
+                                        val lyricsExpanded = uiState.isLyricsExpanded
+                                        val expandOnDrag =
+                                            remember(viewModel) {
+                                                object : NestedScrollConnection {
+                                                    var dragged = 0f
+                                                    override fun onPostScroll(
+                                                        consumed: Offset,
+                                                        available: Offset,
+                                                        source: NestedScrollSource,
+                                                    ): Offset {
+                                                        if (source == NestedScrollSource.UserInput) {
+                                                            dragged += abs(consumed.y) + abs(available.y)
+                                                            if (dragged > 40f && !viewModel.uiState.value.isLyricsExpanded) {
+                                                                dragged = 0f
+                                                                viewModel.setLyricsExpanded(true)
+                                                            }
+                                                        }
+                                                        return Offset.Zero
+                                                    }
+                                                }
+                                            }
                                         LyricsViewWithPosition(
+                                            modifier =
+                                                Modifier
+                                                    .nestedScroll(expandOnDrag)
+                                                    .pointerInput(lyricsExpanded) {
+                                                        detectTapGestures {
+                                                            if (lyricsExpanded) viewModel.setLyricsExpanded(false)
+                                                        }
+                                                    },
                                             viewModel = viewModel,
                                             lyrics = uiState.lyrics,
                                             songwriters = uiState.lyricsSongwriters,

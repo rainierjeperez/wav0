@@ -568,8 +568,13 @@ class Settings(
     var preferWordSyncedLyrics by preference(PreferWordSyncedLyricsKey, true)
     var canvasContentOrder by preference(CanvasContentOrderKey, "YOUTUBE_MUSIC_VIDEO,SPOTIFY_CANVAS,APPLE_MUSIC")
     var canvasEnabledSources by preference(CanvasEnabledSourcesKey, "")
-    var lyricsShowTranslations by preference(false)
-    var lyricsAiTranslationEnabled by preference(false)
+    // WAV0 removed translations, AI translation and romanization; they stay off.
+    var lyricsShowTranslations: Boolean
+        get() = false
+        set(@Suppress("UNUSED_PARAMETER") value) {}
+    var lyricsAiTranslationEnabled: Boolean
+        get() = false
+        set(@Suppress("UNUSED_PARAMETER") value) {}
     var lyricsAiProvider by preference("OpenRouter")
     var lyricsAiApiKey by preference("")
     var lyricsOpenRouterOAuthKey by preference(LyricsOpenRouterOAuthKey, "")
@@ -627,7 +632,9 @@ class Settings(
     var lyricsAiSystemPrompt by preference("")
     var lyricsDeepLApiKey by preference("")
     var lyricsDeepLFormality by preference("default")
-    var lyricsRomanizationEnabled by preference(false)
+    var lyricsRomanizationEnabled: Boolean
+        get() = false
+        set(@Suppress("UNUSED_PARAMETER") value) {}
     var lyricsRomanizeAsMain by preference(false)
     var lyricsShowOriginalLyrics by preference(LyricsShowOriginalLyricsKey, true)
     val isLyricsRomanizationActive: Boolean

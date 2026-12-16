@@ -57,6 +57,7 @@ fun PlayerGroupToggleButton(
     enabled: Boolean = true,
     interactionSource: MutableInteractionSource? = null,
     contentPadding: PaddingValues = PaddingValues(0.dp),
+    keepContainerWhenChecked: Boolean = false,
     content: @Composable RowScope.() -> Unit,
 ) {
     ToggleButton(
@@ -71,9 +72,17 @@ fun PlayerGroupToggleButton(
                 containerColor = playerInactiveControlContainerColor(),
                 contentColor = playerControlContentColor(),
                 checkedContainerColor =
-                    if (usesAdaptiveMonochromePlayerControls()) playerAccentContainerColor() else MaterialTheme.colorScheme.secondary,
+                    when {
+                        keepContainerWhenChecked -> playerInactiveControlContainerColor()
+                        usesAdaptiveMonochromePlayerControls() -> playerAccentContainerColor()
+                        else -> MaterialTheme.colorScheme.secondary
+                    },
                 checkedContentColor =
-                    if (usesAdaptiveMonochromePlayerControls()) playerOnAccentContentColor() else MaterialTheme.colorScheme.onSecondary,
+                    when {
+                        keepContainerWhenChecked -> playerControlContentColor()
+                        usesAdaptiveMonochromePlayerControls() -> playerOnAccentContentColor()
+                        else -> MaterialTheme.colorScheme.onSecondary
+                    },
             ),
         contentPadding = contentPadding,
         interactionSource = interactionSource,

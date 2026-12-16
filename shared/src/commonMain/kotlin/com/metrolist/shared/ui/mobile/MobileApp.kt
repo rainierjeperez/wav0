@@ -1516,8 +1516,6 @@ fun MobileApp(
                                                         SettingsPageId.PLAYER_ARTWORK,
                                                         SettingsPageId.MINI_PLAYER_STYLE,
                                                         SettingsPageId.LYRICS_SOURCES,
-                                                        SettingsPageId.LYRICS_AI_TRANSLATION,
-                                                        SettingsPageId.LYRICS_ROMANIZATION,
                                                         SettingsPageId.HIDDEN_HOME_ITEMS,
                                                         SettingsPageId.HIDDEN_LIBRARY_ITEMS,
                                                         SettingsPageId.BLOCKED_ARTISTS,
