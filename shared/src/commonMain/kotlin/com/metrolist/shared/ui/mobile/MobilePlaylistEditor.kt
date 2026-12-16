@@ -143,7 +143,9 @@ internal class MobilePlaylistEditor(
         choosingCoverMethod = false
     }
 
-    fun confirm(uploadToYouTube: Boolean? = null) {
+    fun confirm(requestedUpload: Boolean? = null) {
+        // WAV0: no "app only or YouTube Music" question; covers go to YouTube Music whenever it can take them.
+        val uploadToYouTube = requestedUpload ?: canUploadCover
         val selected = playlist ?: return
         if (busy) return
         if (deleting && !canEditMetadata) {

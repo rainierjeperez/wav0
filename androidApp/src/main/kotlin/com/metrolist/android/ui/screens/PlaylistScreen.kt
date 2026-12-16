@@ -5,6 +5,8 @@
 
 package com.metrolist.android.ui.screens
 
+import kotlin.coroutines.resume
+import kotlinx.coroutines.suspendCancellableCoroutine
 import com.metrolist.shared.model.SortDirection
 import com.metrolist.shared.model.PlaylistSongSort
 import com.metrolist.shared.ui.components.CollectionDownload
@@ -421,18 +423,20 @@ fun PlaylistScreen(
                         }
                     }
                 } else {
+                    // WAV0: show the picked image in the app right away, then send it to YouTube Music, which can take
+                    // a while to process it. The local copy stays until YouTube Music returns its own image address.
+                    val path = persistLocalCoverBytes(bytes, info.id)
+                    if (path != null) {
+                        withContext(Dispatchers.Main) {
+                            suspendCancellableCoroutine { done -> viewModel.setPlaylistCover(path) { done.resume(Unit) } }
+                        }
+                    }
                     withContext(Dispatchers.Main) {
                         viewModel.uploadPlaylistCover(bytes) { result ->
-                            result.onSuccess { remoteThumbnail ->
+                            result.onSuccess {
                                 Toast.makeText(context, coverUpdatedText, Toast.LENGTH_SHORT).show()
                                 coroutineScope.launch(Dispatchers.IO) {
                                     previousCovers.forEach { val _ = runCatching { it.delete() } }
-                                    // WAV0: YouTube processes a new cover later and answers without its URL, which left
-                                    // the old or default cover on screen. Keep a local copy so the picked image shows now.
-                                    if (remoteThumbnail.isNullOrBlank()) {
-                                        val path = persistLocalCoverBytes(bytes, info.id)
-                                        if (path != null) withContext(Dispatchers.Main) { viewModel.setPlaylistCover(path) {} }
-                                    }
                                 }
                             }
                             result.onFailure {
@@ -494,13 +498,10 @@ fun PlaylistScreen(
     fun saveFullEdit(uploadToYouTube: Boolean? = null) {
         if (coverReadJob != null) return
         val info = playlistInfo ?: return
-        if (uploadToYouTube == null && (stagedCoverBytes != null || stagedCoverRemove) &&
-            !info.isLocal && info.canEdit && GlobalYouTubeRepository.instance.canManagePlaylists()
-        ) {
-            showCoverMethodDialog = true
-            return
-        }
-        applyStagedCover(uploadToYouTube == true)
+        // WAV0: no "app only or YouTube Music" question; covers always go to YouTube Music when it can take them.
+        applyStagedCover(
+            uploadToYouTube ?: (!info.isLocal && info.canEdit && GlobalYouTubeRepository.instance.canManagePlaylists()),
+        )
         val nameText = draftName.text.toString()
         val descriptionText = draftDescription.text.toString()
         nameEdited = nameEdited || nameText != defaultName

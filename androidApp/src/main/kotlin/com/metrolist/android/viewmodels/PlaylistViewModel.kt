@@ -1086,8 +1086,10 @@ class PlaylistViewModel(
                 val current = _playlistInfo.value
                 if (current != null) {
                     val effective = remoteThumbnail?.takeIf { it.isNotBlank() }
-                    val thumbnail = effective ?: database.dao().findPlaylistEntity(id)?.thumbnailUrl
-                    _playlistInfo.value = current.copy(thumbnail = thumbnail, customThumbnail = effective)
+                    val stored = database.dao().findPlaylistEntity(id)
+                    val thumbnail = effective ?: stored?.thumbnailUrl
+                    _playlistInfo.value =
+                        current.copy(thumbnail = thumbnail, customThumbnail = effective ?: stored?.customThumbnailUrl ?: current.customThumbnail)
                 }
             }
             result

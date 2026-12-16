@@ -381,7 +381,8 @@ suspend fun uploadStoredPlaylistCover(
             val current = database.dao().findPlaylistEntity(entity.id) ?: entity
             database.dao().upsert(
                 current.copy(
-                    customThumbnailUrl = effective,
+                    // WAV0: keep the cover shown in the app while YouTube Music is still processing the upload.
+                    customThumbnailUrl = effective ?: current.customThumbnailUrl,
                     thumbnailUrl = effective ?: current.thumbnailUrl,
                     isEditable = isEditable,
                     lastUpdateTime = Clock.System.now().toLocalDateTime(TimeZone.UTC),
