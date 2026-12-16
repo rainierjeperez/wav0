@@ -385,17 +385,8 @@ fun HomeScreen(
                         }
                     }
 
-                    else -> {
-                        item {
-                            ChipShelf(
-                                options = uiState.chips,
-                                selectedOption = selectedChip,
-                                onSelectionChange = viewModel.shared::toggleChip,
-                                label = { it.title },
-                                modifier = Modifier.padding(top = 1.dp),
-                            )
-                        }
-                    }
+                    // WAV0: no category chips on Home; they still feed the endless Home list behind the scenes.
+                    else -> Unit
                 }
             },
         )

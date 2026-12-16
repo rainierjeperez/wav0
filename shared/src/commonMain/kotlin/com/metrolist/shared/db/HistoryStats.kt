@@ -107,9 +107,13 @@ private fun historyStatsQuery(
     suffixArgs: List<String> = emptyList(),
     mergeSourcesByDay: Boolean = false,
     includeExcluded: Boolean = false,
+    wav0PlaysOnly: Boolean = false,
 ): RoomRawQuery {
     val args = mutableListOf<Any>(sinceMs, untilMs)
     val filters = mutableListOf("e.timestamp BETWEEN ? AND ?")
+    // WAV0: statistics count only what was played in the app. YouTube history has only date groups
+    // ("this week") and one row per song, which put plays on wrong days and without listening time.
+    if (wav0PlaysOnly) filters += "e.source != 'YOUTUBE'"
     if (!includeExcluded) {
         filters += "NOT EXISTS (SELECT 1 FROM history_stat_exclusion b WHERE b.kind = 'song' AND b.value = e.songId)"
         filters +=
@@ -302,6 +306,7 @@ private suspend fun MusicDatabase.statGroups(
                 // Statistics and Wrapped share one play count, so a local play and its synced YouTube copy count once.
                 mergeSourcesByDay = true,
                 includeExcluded = includeExcluded,
+                wav0PlaysOnly = true,
             ),
         )
     }
@@ -460,6 +465,7 @@ private suspend fun MusicDatabase.timeBuckets(
                 catalogArtistIds,
                 "$precisionFilter GROUP BY bucket ORDER BY bucket",
                 mergeSourcesByDay = !hourly,
+                wav0PlaysOnly = true,
             ),
         )
     }
@@ -600,6 +606,9 @@ private suspend fun MusicDatabase.statisticsSnapshot(
     lastFm: List<LastFmListen> = emptyList(),
 ): HistoryStatisticsSnapshot =
     withContext(Dispatchers.Default) {
+        // WAV0: Last.fm scrobbles include other apps, so statistics leave them out.
+        @Suppress("NAME_SHADOWING", "UNUSED_VARIABLE")
+        val lastFm = emptyList<LastFmListen>()
         withHistoryStatExclusions(sinceMs, untilMs) {
             val stored =
                 statGroups(sinceMs, untilMs, catalogArtistIds, groupByDay = lastFm.isNotEmpty())

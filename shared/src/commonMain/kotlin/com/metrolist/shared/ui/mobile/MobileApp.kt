@@ -1222,17 +1222,6 @@ fun MobileApp(
                                                             }
                                                         }
                                                     }
-                                                    if (homeState.chips.isNotEmpty()) {
-                                                        item(key = "home_chips") {
-                                                            ChipShelf(
-                                                                options = homeState.chips,
-                                                                selectedOption = homeState.selectedChip,
-                                                                onSelectionChange = homeViewModel::toggleChip,
-                                                                label = { it.title },
-                                                                modifier = Modifier.padding(top = MdSpacing.xs + MdSpacing.xxs),
-                                                            )
-                                                        }
-                                                    }
                                                 },
                                             )
                                         }
