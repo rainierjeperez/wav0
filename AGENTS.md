@@ -2,6 +2,10 @@
 
 WAV0 (a fork of Metrolist) is a YouTube Music client for Android and iOS. The desktop app was removed from this fork.
 
+## Owner workflow
+
+When the repository owner (rainierjeperez) asks for a change, commit it directly to `main`, bump `appVersion` in `gradle.properties` to the next patch version (for example 1.4.7 to 1.4.8) and push. Do not open a PR or leave the change on another branch unless the owner asks. This overrides the PR and version rules below for the owner's own requests. Releases are still built and published from the owner's PC with `scripts/wav0_release.ps1`.
+
 ## One task per PR
 
 - Keep each PR to one task or issue. Include all affected callers and platforms needed to complete it.
@@ -9,10 +13,9 @@ WAV0 (a fork of Metrolist) is a YouTube Music client for Android and iOS. The de
 - Agree on separate changes for independent goals before implementing them. Ask about unclear behavior; do not invent requirements.
 - Check `git status` first. Preserve existing work; never stage, revert or format unrelated files.
 - Commit, push, open PRs, merge and rewrite branch history as needed to complete the requested task without separate human approval. Follow the review and verification requirements below.
-- Do not change `appVersion` unless release work is explicitly authorized.
+- Do not change `appVersion` unless release work is explicitly authorized or the [owner workflow](#owner-workflow) applies.
 - Never force push to `main`. On other branches, use `--force-with-lease` when rewriting history requires a force push.
-- Prefer a PR over a direct push to the target branch, including when write permissions allow direct pushes. Permission to write is not permission to bypass review.
-- Do **not** bump app version
+- Outside the [owner workflow](#owner-workflow), prefer a PR over a direct push to the target branch, including when write permissions allow direct pushes. Permission to write is not permission to bypass review.
 - Build before requesting review; ask humans when requirements are unclear
 - Match existing code style; comment only non-obvious logic
 - Do **not** use hardcoded English (`"en"`) or country (`"US"`) defaults. Always derive locale from system locale, user settings, or resource directories. Never silently fall back to English.
