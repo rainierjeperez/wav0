@@ -1351,20 +1351,19 @@ class ExoPlaybackPlayer(
             request(queue.currentSong(), target, resumePlayback = exo.playWhenReady)
             return
         }
-        minimumPositionMs = target
-        _currentPosition.value = target
+        val fromPositionMs = exo.currentPosition.coerceAtLeast(0L)
         Timber.tag(MUSIC_VIDEO_TAG).d(
             "seek player=%s instance=%d videoId=%s fromMs=%d toMs=%d hasVideo=%s",
             playerId(),
             currentInstance,
             currentResource?.videoId,
-            exo.currentPosition.coerceAtLeast(0L),
+            fromPositionMs,
             target,
             currentResource?.hasVideo,
         )
         playbackReporter.onSeek(
             playbackInstanceId = currentInstance,
-            fromPositionMs = exo.currentPosition.coerceAtLeast(0L),
+            fromPositionMs = fromPositionMs,
             toPositionMs = target,
             continuePlaying = exo.playWhenReady,
         )
@@ -1372,6 +1371,9 @@ class ExoPlaybackPlayer(
         activeAudioSource?.updatePlaybackPosition(target)
         activeVideoSource?.updatePlaybackPosition(target)
         exo.seekTo(target)
+        // Reset the floor only after exo reports the target; a position read before the seek would raise it again.
+        minimumPositionMs = target
+        _currentPosition.value = target
         maybeRecoverAudioOutput(userAction = AudioOutputUserAction.SEEK)
     }
 
