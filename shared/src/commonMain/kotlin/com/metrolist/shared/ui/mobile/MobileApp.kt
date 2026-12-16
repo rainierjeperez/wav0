@@ -13,6 +13,7 @@ import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -1037,7 +1038,7 @@ fun MobileApp(
                                             if (pureBlack) {
                                                 Color.Black
                                             } else {
-                                                MaterialTheme.colorScheme.surfaceContainer
+                                                MaterialTheme.colorScheme.surface
                                             },
                                         titleContentColor = MaterialTheme.colorScheme.onSurface,
                                         actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -2328,6 +2329,9 @@ private fun MobileHomeShuffleFab(
         FloatingActionButton(
             onClick = onShuffle,
             shape = RoundedCornerShape(16.dp),
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp)),
         ) {
             Icon(
                 MetrolistIcons.Rounded.Shuffle,

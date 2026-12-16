@@ -1637,13 +1637,13 @@ fun MetrolistApp(
                                                                     if (pureBlack) {
                                                                         Color.Black
                                                                     } else {
-                                                                        MaterialTheme.colorScheme.surfaceContainer
+                                                                        MaterialTheme.colorScheme.surface
                                                                     },
                                                                 scrolledContainerColor =
                                                                     if (pureBlack) {
                                                                         Color.Black
                                                                     } else {
-                                                                        MaterialTheme.colorScheme.surfaceContainer
+                                                                        MaterialTheme.colorScheme.surface
                                                                     },
                                                                 titleContentColor = MaterialTheme.colorScheme.onSurface,
                                                                 actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,

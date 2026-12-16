@@ -637,7 +637,8 @@ private fun Dice(
                 .then(if (morphing) Modifier.onSizeChanged { diceWidthPx = it.width } else Modifier)
                 .navigationPopupSource(shape)
                 .clip(shape)
-                .background(MaterialTheme.colorScheme.secondaryContainer)
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
                 .focusedItemBorder(shape)
                 .onPreviewKeyEvent { event ->
                     if (event.type == KeyEventType.KeyDown &&
@@ -679,7 +680,7 @@ private fun Dice(
             DiceFace(
                 face = diceFace,
                 modifier = Modifier.fillMaxSize(),
-                dotColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                dotColor = MaterialTheme.colorScheme.onSurface,
             )
         }
     }
