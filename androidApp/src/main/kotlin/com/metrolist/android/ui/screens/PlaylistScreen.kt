@@ -805,6 +805,7 @@ fun PlaylistScreen(
                 headerDownload?.confirmationDialog?.invoke {}
                 PlaylistContent(
                     download = headerDownload?.let { CollectionDownload(it.isDownloaded, it.invoke) },
+                    onSwipeAddToQueue = { playerConnection?.addToQueue(it) },
                     onPlaySearchResult = { results, index -> playerConnection?.playQueue(results, index, suggestionsTitle) },
                     selectionActive = selection.active,
                     playlist = playlistInfo ?: preview,
@@ -961,6 +962,7 @@ fun PlaylistScreen(
                             sortDirection = sortDirection,
                             reorderMode = reorderMode,
                             canReorder = isEditablePlaylist,
+                            onEditDetails = { openFullEdit() },
                             onSortChange = {
                                 Settings.shared.setPlaylistSongSorting(
                                     "playlist:$playlistId",
@@ -1024,9 +1026,9 @@ fun PlaylistScreen(
                             },
                             onSwipeRight = { playerConnection?.addToQueue(song.fromPlaylist(queuePlaylistId), playNext = true) },
                             enabled =
-                                playerConnection != null && !reorderMode && !selection.active && (canRemove || Settings.shared.swipeToSong),
+                                playerConnection != null && !reorderMode && !selection.active && (canRemove || false /* WAV0: rows use the built-in queue and star swipes */),
                             removeOnSwipeLeft = canRemove,
-                            enableSwipeRight = Settings.shared.swipeToSong,
+                            enableSwipeRight = false /* WAV0: rows use the built-in queue and star swipes */,
                             content = content,
                         )
                     },
@@ -1057,6 +1059,7 @@ fun PlaylistScreen(
         playlistInfo?.let { playlist ->
             PopupVisibility(visible = showMenu) {
                 PlaylistMenu(
+                    insideCollection = true,
                     playlist = playlist,
                     isFavorite = isFavorite,
                     onFavorite =

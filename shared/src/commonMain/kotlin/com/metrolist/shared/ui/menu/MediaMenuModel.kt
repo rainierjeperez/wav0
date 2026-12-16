@@ -315,15 +315,16 @@ fun songMediaMenuModel(
                 ),
             library =
                 listOfNotNull(
+                    // WAV0: song lists keep a short menu; dislike, block and details stay in the player's menu.
                     download.takeIf { isPlayerMenu },
-                    pinAction(isPinned, onDismiss, onTogglePin),
+                    pinAction(isPinned, onDismiss, onTogglePin).takeIf { isPlayerMenu },
                     libraryAction,
                     hideAction(onDismiss, onHideFromLibrary),
-                    dislikeMenuAction(isDisliked, onDismiss, onDislike),
-                    blockArtistMenuAction(onDismiss, onBlockArtist),
+                    dislikeMenuAction(isDisliked, onDismiss, onDislike).takeIf { isPlayerMenu },
+                    blockArtistMenuAction(onDismiss, onBlockArtist).takeIf { isPlayerMenu },
                     download.takeUnless { isPlayerMenu },
                     deleteUploadAction,
-                    onEdit?.let {
+                    onEdit?.takeIf { isPlayerMenu }?.let {
                         PlayerMenuAction(
                             MetrolistIcons.Outlined.Edit,
                             editLabel,
@@ -342,7 +343,7 @@ fun songMediaMenuModel(
                     )?.let(::add)
                     if (isPlayerMenu) detailsAction?.let(::add)
                 },
-            additional = listOfNotNull(detailsAction.takeUnless { isPlayerMenu }) + additionalActions,
+            additional = additionalActions,
         )
 
     return MediaMenuModel(

@@ -2,6 +2,7 @@
 
 package com.metrolist.shared.ui.screens
 
+import com.metrolist.shared.ui.components.SongSwipeActions
 import com.metrolist.shared.ui.components.CollectionPlayActions
 import com.metrolist.shared.ui.components.CollectionLeadingActions
 import com.metrolist.shared.ui.components.CollectionDownload
@@ -140,6 +141,7 @@ fun AlbumContent(
     trackTrailingContent: @Composable ((SongItem, Int) -> Unit)? = null,
     isTrackSelected: (SongItem) -> Boolean = { false },
     download: CollectionDownload? = null,
+    onSwipeAddToQueue: ((SongItem) -> Unit)? = null,
 ) {
     val currentSongIdState = rememberUpdatedState(currentSongId)
     val isPlayingState = rememberUpdatedState(isPlaying)
@@ -406,21 +408,23 @@ fun AlbumContent(
                                                             isSelected = isTrackSelected(song),
                                                             isCurrent = playback.isCurrent,
                                                         ) {
-                                                            SongListItem(
-                                                                song = song,
-                                                                index = trackIndex(song, index),
-                                                                isCurrent = playback.isCurrent,
-                                                                isPlaying = playback.isPlaying,
-                                                                isDownloaded = song.id in downloadedSongIds,
-                                                                onClick = { clickTrack(index) },
-                                                                onShowMenu = { onTrackMenuClick(song) },
-                                                                onArtistClick = onArtistClick,
-                                                                onLongClick = onTrackLongClick?.let { { it(song, displayedSongs) } },
-                                                                trailingContent = trackTrailingContent?.let { { it(song, index) } },
-                                                                showThumbnail = false,
-                                                                showAlbum = false,
-                                                                clickableMetadata = isDesktop,
-                                                            )
+                                                            SongSwipeActions(song = song, key = song.id, onAddToQueue = onSwipeAddToQueue.takeUnless { selectionActive }) {
+                                                                SongListItem(
+                                                                    song = song,
+                                                                    index = trackIndex(song, index),
+                                                                    isCurrent = playback.isCurrent,
+                                                                    isPlaying = playback.isPlaying,
+                                                                    isDownloaded = song.id in downloadedSongIds,
+                                                                    onClick = { clickTrack(index) },
+                                                                    onShowMenu = { onTrackMenuClick(song) },
+                                                                    onArtistClick = onArtistClick,
+                                                                    onLongClick = { onTrackMenuClick(song) },
+                                                                    trailingContent = trackTrailingContent?.let { { it(song, index) } },
+                                                                    showThumbnail = false,
+                                                                    showAlbum = false,
+                                                                    clickableMetadata = isDesktop,
+                                                                )
+                                                            }
                                                         }
                                                     }
                                                 }
@@ -528,7 +532,8 @@ fun AlbumContent(
                                             query = effectiveQuery,
                                             onQueryChange = updateQuery,
                                             onClose = toggleSearch,
-                                            onSearchToggle = toggleSearch.takeIf { searchAvailable },
+                                            // WAV0: albums show no sort or search, only download, star, shuffle and play.
+                                            onSearchToggle = null,
                                             leadingActions = { CollectionLeadingActions(isFavorite, onFavorite, download) },
                                             trailingActions =
                                                 if (showPlayback) {
@@ -543,20 +548,7 @@ fun AlbumContent(
                                                 } else {
                                                     null
                                                 },
-                                        ) {
-                                            if (sortAvailable) {
-                                                PlaylistOrderControls(
-                                                    text = orderText,
-                                                    sort = sort,
-                                                    sortDirection = sortDirection,
-                                                    reorderMode = false,
-                                                    canReorder = false,
-                                                    onSortChange = { sort = it },
-                                                    onSortDirectionChange = { sortDirection = it },
-                                                    onReorderModeChange = {},
-                                                )
-                                            }
-                                        }
+                                        )
                                     }
                                 }
                             }
@@ -589,21 +581,23 @@ fun AlbumContent(
                                             modifier = itemModifier.padding(horizontal = CollectionHeaderHorizontalPadding),
                                             isCurrent = playback.isCurrent,
                                         ) {
-                                            SongListItem(
-                                                song = song,
-                                                index = trackIndex(song, index),
-                                                isCurrent = playback.isCurrent,
-                                                isPlaying = playback.isPlaying,
-                                                isDownloaded = song.id in downloadedSongIds,
-                                                onClick = { clickTrack(index) },
-                                                onShowMenu = { onTrackMenuClick(song) },
-                                                onArtistClick = onArtistClick,
-                                                onLongClick = onTrackLongClick?.let { { it(song, displayedSongs) } },
-                                                trailingContent = trackTrailingContent?.let { { it(song, index) } },
-                                                showThumbnail = false,
-                                                showAlbum = false,
-                                                clickableMetadata = isDesktop,
-                                            )
+                                            SongSwipeActions(song = song, key = song.id, onAddToQueue = onSwipeAddToQueue.takeUnless { selectionActive }) {
+                                                SongListItem(
+                                                    song = song,
+                                                    index = trackIndex(song, index),
+                                                    isCurrent = playback.isCurrent,
+                                                    isPlaying = playback.isPlaying,
+                                                    isDownloaded = song.id in downloadedSongIds,
+                                                    onClick = { clickTrack(index) },
+                                                    onShowMenu = { onTrackMenuClick(song) },
+                                                    onArtistClick = onArtistClick,
+                                                    onLongClick = { onTrackMenuClick(song) },
+                                                    trailingContent = trackTrailingContent?.let { { it(song, index) } },
+                                                    showThumbnail = false,
+                                                    showAlbum = false,
+                                                    clickableMetadata = isDesktop,
+                                                )
+                                            }
                                         }
                                     }
                                 }

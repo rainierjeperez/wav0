@@ -101,10 +101,11 @@ fun CollectionLeadingActions(
             modifier = Modifier.tvFocusHighlight(CircleShape),
             shapes = IconButtonDefaults.shapes(),
         ) {
+            // WAV0: saving a collection uses the same gold star as liked songs.
             Icon(
-                if (isFavorite) MetrolistIcons.Filled.Favorite else MetrolistIcons.Default.FavoriteBorder,
+                if (isFavorite) MetrolistIcons.Filled.Star else MetrolistIcons.Outlined.Star,
                 stringResource(if (isFavorite) Res.string.remove_from_favorites else Res.string.add_to_favorites),
-                tint = if (isFavorite) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = if (isFavorite) WavStarGold else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }

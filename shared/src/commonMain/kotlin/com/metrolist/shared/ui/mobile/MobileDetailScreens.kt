@@ -198,6 +198,7 @@ internal fun MobileAlbumScreen(
             fun occurrenceKey(song: SongItem): String = occurrenceKeys[song.id]?.firstOrNull { it.first === song }?.second ?: song.id
 
             AlbumContent(
+                onSwipeAddToQueue = { playbackController.addToQueue(listOf(it)) },
                 header =
                     if (loader.failed) {
                         {
@@ -802,6 +803,7 @@ internal fun MobilePlaylistScreen(
                         sortDirection = sorting.direction,
                         reorderMode = reorderMode,
                         canReorder = canEdit,
+                        onEditDetails = if (canEdit) ({ onEdit(playlist) }) else null,
                         onSortChange = {
                             Settings.shared.setPlaylistSongSorting(
                                 "playlist:$playlistId",
@@ -879,7 +881,9 @@ internal fun MobilePlaylistScreen(
                     }
                 },
                 onMoreOptions = { onMoreOptions(playlist) },
-                onEdit = if (canEdit) ({ onEdit(playlist) }) else null,
+                onSwipeAddToQueue = { playbackController.addToQueue(listOf(it)) },
+                // WAV0: editing lives in the pencil of the action row.
+                onEdit = null,
                 onTrackClick = { song, index ->
                     if (selection.active) {
                         selection.toggle(displayedRows[index].second)

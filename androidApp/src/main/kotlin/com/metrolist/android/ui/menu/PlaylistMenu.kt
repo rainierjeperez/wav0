@@ -38,12 +38,15 @@ fun PlaylistMenu(
     loadSongs: suspend () -> List<SongItem> = { loadMediaItemSongs(playlist) },
     showSpeedDialAction: Boolean = true,
     hideFromLibraryLabel: String? = null,
+    insideCollection: Boolean = false,
 ) {
+    // WAV0: inside the playlist or mix, download and the star are already on screen.
+    val onFavorite = onFavorite.takeUnless { insideCollection }
     val playlist = localizedBuiltinPlaylist(playlist)
     val download = rememberMediaDownloadAction(playlist, onDismiss, onDownload, loadSongs)
     val downloadManager: SongDownloadManager = koinInject()
     val stopDownload =
-        if (!download.isDownloaded && downloadManager.isTrackingPlaylist(playlist.id)) {
+        if (!insideCollection && !download.isDownloaded && downloadManager.isTrackingPlaylist(playlist.id)) {
             PlayerMenuAction(MetrolistIcons.Default.Close, stringResource(Res.string.stop_downloading)) {
                 downloadManager.stopTrackingPlaylist(playlist.id)
                 onDismiss()
@@ -68,7 +71,7 @@ fun PlaylistMenu(
             onPlayNext = onPlayNext,
             onAddToQueue = onAddToQueue,
             onTogglePin = pin.toggle,
-            onDownload = download.invoke,
+            onDownload = download.invoke.takeUnless { insideCollection },
             onHideFromLibrary = onHideFromLibrary,
             hideFromLibraryLabel = hideFromLibraryLabel,
             onExport = onExport,

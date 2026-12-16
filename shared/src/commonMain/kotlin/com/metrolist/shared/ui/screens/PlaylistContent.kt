@@ -2,6 +2,7 @@
 
 package com.metrolist.shared.ui.screens
 
+import com.metrolist.shared.ui.components.SongSwipeActions
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
@@ -203,6 +204,7 @@ fun PlaylistContent(
     onAddSong: (() -> Unit)? = null,
     download: CollectionDownload? = null,
     onPlaySearchResult: ((List<SongItem>, Int) -> Unit)? = null,
+    onSwipeAddToQueue: ((SongItem) -> Unit)? = null,
 ) {
     val currentSongIdState = rememberUpdatedState(currentSongId)
     val currentQueueItemIdState = rememberUpdatedState(currentQueueItemId)
@@ -579,6 +581,7 @@ fun PlaylistContent(
                                                         onReorderDragStarted = onReorderDragStarted,
                                                         onMove = moveAndCommit,
                                                         isSelected = isTrackSelected(song),
+                                                        onSwipeAddToQueue = onSwipeAddToQueue.takeUnless { selectionActive },
                                                     )
                                                 }
 
@@ -702,7 +705,8 @@ fun PlaylistContent(
                                 item(key = "order_controls") {
                                     Box(itemModifier.then(controlsModifier)) {
                                         InlineSearchRow(
-                                            onSearchToggle = toggleSearch.takeIf { searchEnabled && !reorderMode && searchOpen == null },
+                                            // WAV0: no song search in the action row.
+                                            onSearchToggle = null,
                                             isSearchOpen = isSearchOpen,
                                             query = effectiveQuery,
                                             onQueryChange = updateSearchQuery,
@@ -769,6 +773,7 @@ fun PlaylistContent(
                                         onReorderDragStarted = onReorderDragStarted,
                                         onMove = moveAndCommit,
                                         isSelected = isTrackSelected(song),
+                                        onSwipeAddToQueue = onSwipeAddToQueue.takeUnless { selectionActive },
                                     )
                                 }
                             }
@@ -984,6 +989,7 @@ private fun LazyItemScope.PlaylistSongItemRow(
     onReorderDragStarted: () -> Unit,
     onMove: (Int, Int) -> Unit,
     isSelected: Boolean,
+    onSwipeAddToQueue: ((SongItem) -> Unit)? = null,
 ) {
     val playback by
         rememberItemPlayback(
@@ -1007,8 +1013,15 @@ private fun LazyItemScope.PlaylistSongItemRow(
                     modifier = modifier,
                     isSelected = isSelected,
                     isCurrent = playback.isCurrent,
-                    content = content,
-                )
+                ) {
+                    SongSwipeActions(
+                        song = song,
+                        key = itemKey,
+                        onAddToQueue = onSwipeAddToQueue,
+                        enabled = reorderableState == null && !isSelected,
+                        content = content,
+                    )
+                }
             }
         },
         currentSongId = currentSongId,
@@ -1019,7 +1032,8 @@ private fun LazyItemScope.PlaylistSongItemRow(
         isDownloaded = isDownloaded,
         onClick = { onTrackClick(song, sourceIndex) },
         onShowMenu = { onTrackMenuClick(song, sourceIndex) },
-        onLongClick = onTrackLongClick?.let { { it(song) } },
+        // WAV0: a long press opens the song's options instead of selecting it.
+        onLongClick = { onTrackMenuClick(song, sourceIndex) },
         onArtistClick = onArtistClick,
         trailingContent = trackTrailingContent?.let { { it(song, sourceIndex) } },
         reorderableState = reorderableState,

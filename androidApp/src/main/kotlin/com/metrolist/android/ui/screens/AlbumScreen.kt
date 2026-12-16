@@ -373,6 +373,7 @@ fun AlbumScreen(
                         headerDownload?.confirmationDialog?.invoke {}
                         AlbumContent(
                             download = headerDownload?.let { CollectionDownload(it.isDownloaded, it.invoke) },
+                            onSwipeAddToQueue = { playerConnection?.addToQueue(it) },
                             album = info,
                             songs = songs,
                             text = albumContentText(),
@@ -462,7 +463,7 @@ fun AlbumScreen(
                                 SwipeGestureHandler(
                                     onSwipeLeft = { playerConnection?.addToQueue(song) },
                                     onSwipeRight = { playerConnection?.addToQueue(song, playNext = true) },
-                                    enabled = playerConnection != null && Settings.shared.swipeToSong,
+                                    enabled = playerConnection != null && false /* WAV0: rows use the built-in queue and star swipes */,
                                     content = content,
                                 )
                             },
@@ -487,6 +488,7 @@ fun AlbumScreen(
     albumInfo?.let { album ->
         PopupVisibility(visible = showMenu) {
             AlbumMenu(
+                insideCollection = true,
                 album = album,
                 isFavorite = isFavorite,
                 onFavorite = { viewModel.toggleFavorite(album, songs) },

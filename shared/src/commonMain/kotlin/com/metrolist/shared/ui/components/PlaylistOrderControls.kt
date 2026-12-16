@@ -2,6 +2,12 @@
 
 package com.metrolist.shared.ui.components
 
+import org.jetbrains.compose.resources.stringResource
+import com.metrolist.shared.generated.resources.edit_playlist
+import com.metrolist.shared.generated.resources.edit
+import com.metrolist.shared.generated.resources.Res
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -67,88 +73,105 @@ fun PlaylistOrderControls(
     onSortDirectionChange: (SortDirection) -> Unit,
     onReorderModeChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    onEditDetails: (() -> Unit)? = null,
 ) {
-    // WAV0: compact icon controls that share one row with the collection's download and play actions.
+    // WAV0: one pencil holds editing (title and cover), sorting and reordering.
+    var menuExpanded by remember { mutableStateOf(false) }
     var sortMenuExpanded by remember { mutableStateOf(false) }
     var sortMenuOffset by remember { mutableStateOf(IntOffset.Zero) }
     val focusManager = LocalFocusManager.current
-    val idleTint = MaterialTheme.colorScheme.onSurfaceVariant
-    Row(
-        modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(Modifier.trackPressPosition { sortMenuOffset = it.round() }) {
-            IconButton(
-                onClick = {
-                    focusManager.clearFocus()
-                    sortMenuExpanded = true
+    Box(modifier.trackPressPosition { sortMenuOffset = it.round() }) {
+        IconButton(
+            onClick = {
+                focusManager.clearFocus()
+                if (reorderMode) onReorderModeChange(false) else menuExpanded = true
+            },
+            modifier =
+                Modifier
+                    .tvFocusHighlight(CircleShape)
+                    .menuAnchorSemantics(menuExpanded)
+                    .semantics { selected = reorderMode },
+            shapes = IconButtonDefaults.shapes(),
+            colors =
+                if (reorderMode) {
+                    IconButtonDefaults.filledIconButtonColors(
+                        containerColor = MaterialTheme.colorScheme.onSurface,
+                        contentColor = MaterialTheme.colorScheme.surface,
+                    )
+                } else {
+                    IconButtonDefaults.iconButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
                 },
-                enabled = !reorderMode,
-                modifier =
-                    Modifier
-                        .tvFocusHighlight(CircleShape)
-                        .menuAnchorSemantics(sortMenuExpanded),
-                shapes = IconButtonDefaults.shapes(),
-            ) {
-                Icon(
-                    MetrolistIcons.Outlined.Sort,
-                    contentDescription = text.sortOptions + ": " + text.sortLabels.getValue(sort),
-                    tint = if (sort == PlaylistSongSort.ORIGINAL) idleTint else MaterialTheme.colorScheme.onSurface,
-                )
-            }
-            ExpressiveSelectionMenu(
-                expanded = sortMenuExpanded,
-                onDismissRequest = { sortMenuExpanded = false },
-                anchorOffset = sortMenuOffset,
-                options = text.sortLabels.keys.toList(),
-                selectedOption = sort,
-                optionLabel = { text.sortLabels.getValue(it) },
-                onOptionSelected = { option -> onSortChange(option) },
+        ) {
+            Icon(
+                if (reorderMode) MetrolistIcons.Filled.Check else MetrolistIcons.Default.Edit,
+                contentDescription = if (reorderMode) text.lock else stringResource(Res.string.edit),
             )
         }
-        if (sort != PlaylistSongSort.ORIGINAL && !reorderMode) {
-            IconButton(
-                onClick = {
-                    onSortDirectionChange(
-                        if (sortDirection == SortDirection.ASCENDING) SortDirection.DESCENDING else SortDirection.ASCENDING,
+        DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
+            if (onEditDetails != null) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(Res.string.edit_playlist)) },
+                    leadingIcon = { Icon(MetrolistIcons.Default.Edit, null) },
+                    onClick = {
+                        menuExpanded = false
+                        onEditDetails()
+                    },
+                )
+            }
+            DropdownMenuItem(
+                text = { Text(text.sortOptions) },
+                leadingIcon = { Icon(MetrolistIcons.Outlined.Sort, null) },
+                trailingIcon = {
+                    Text(
+                        text.sortLabels.getValue(sort),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 },
-                modifier = Modifier.tvFocusHighlight(CircleShape),
-                shapes = IconButtonDefaults.shapes(),
-            ) {
-                val rotation by animateFloatAsState(
-                    targetValue = if (sortDirection == SortDirection.ASCENDING) 180f else 0f,
-                    label = "Playlist sort direction icon rotation",
-                )
-                Icon(
-                    imageVector = MetrolistIcons.Outlined.KeyboardArrowDown,
-                    contentDescription = if (sortDirection == SortDirection.ASCENDING) text.descending else text.ascending,
-                    modifier = Modifier.graphicsLayer { rotationZ = rotation },
-                    tint = MaterialTheme.colorScheme.onSurface,
-                )
-            }
-        }
-        if (canReorder) {
-            IconButton(
-                onClick = { onReorderModeChange(!reorderMode) },
-                enabled = reorderMode || sort.allowsReordering(),
-                modifier = Modifier.tvFocusHighlight(CircleShape).semantics { selected = reorderMode },
-                shapes = IconButtonDefaults.shapes(),
-                colors =
-                    if (reorderMode) {
-                        IconButtonDefaults.filledIconButtonColors(
-                            containerColor = MaterialTheme.colorScheme.onSurface,
-                            contentColor = MaterialTheme.colorScheme.surface,
+                onClick = {
+                    menuExpanded = false
+                    sortMenuExpanded = true
+                },
+            )
+            if (sort != PlaylistSongSort.ORIGINAL) {
+                DropdownMenuItem(
+                    text = { Text(if (sortDirection == SortDirection.ASCENDING) text.descending else text.ascending) },
+                    leadingIcon = {
+                        Icon(
+                            MetrolistIcons.Outlined.KeyboardArrowDown,
+                            null,
+                            Modifier.graphicsLayer { rotationZ = if (sortDirection == SortDirection.ASCENDING) 0f else 180f },
                         )
-                    } else {
-                        IconButtonDefaults.iconButtonColors(contentColor = idleTint)
                     },
-            ) {
-                Icon(
-                    if (reorderMode) MetrolistIcons.Filled.Check else MetrolistIcons.Outlined.SwapVert,
-                    contentDescription = if (reorderMode) text.lock else text.reorder,
+                    onClick = {
+                        menuExpanded = false
+                        onSortDirectionChange(
+                            if (sortDirection == SortDirection.ASCENDING) SortDirection.DESCENDING else SortDirection.ASCENDING,
+                        )
+                    },
+                )
+            }
+            if (canReorder) {
+                DropdownMenuItem(
+                    text = { Text(text.reorder) },
+                    leadingIcon = { Icon(MetrolistIcons.Outlined.SwapVert, null) },
+                    enabled = sort.allowsReordering(),
+                    onClick = {
+                        menuExpanded = false
+                        onReorderModeChange(true)
+                    },
                 )
             }
         }
+        ExpressiveSelectionMenu(
+            expanded = sortMenuExpanded,
+            onDismissRequest = { sortMenuExpanded = false },
+            anchorOffset = sortMenuOffset,
+            options = text.sortLabels.keys.toList(),
+            selectedOption = sort,
+            optionLabel = { text.sortLabels.getValue(it) },
+            onOptionSelected = { option -> onSortChange(option) },
+        )
     }
 }

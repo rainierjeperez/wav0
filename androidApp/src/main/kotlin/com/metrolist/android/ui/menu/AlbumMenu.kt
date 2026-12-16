@@ -40,7 +40,11 @@ fun AlbumMenu(
     onHideFromLibrary: (() -> Unit)? = null,
     onExport: (() -> Unit)? = null,
     loadSongs: suspend () -> List<SongItem> = { loadMediaItemSongs(album) },
+    insideCollection: Boolean = false,
 ) {
+    // WAV0: inside the album, download, the star and the artist link are already on screen.
+    val onFavorite = onFavorite.takeUnless { insideCollection }
+    val onGoToArtist = onGoToArtist.takeUnless { insideCollection }
     var loadingPlaylistSongs by remember(album.id) { mutableStateOf(false) }
     val addToPlaylist = LocalPlaylistAdder.current
     val scope = rememberCoroutineScope()
@@ -91,7 +95,7 @@ fun AlbumMenu(
                     Unit
                 },
             onTogglePin = pin.toggle,
-            onDownload = download.invoke,
+            onDownload = download.invoke.takeUnless { insideCollection },
             onHideFromLibrary = onHideFromLibrary,
             onExport = onExport,
             onGoToArtist = onGoToArtist,

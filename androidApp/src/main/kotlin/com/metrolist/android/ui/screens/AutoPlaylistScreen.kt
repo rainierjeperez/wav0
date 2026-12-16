@@ -924,6 +924,7 @@ fun AutoPlaylistScreen(
                 headerDownload?.confirmationDialog?.invoke {}
                 PlaylistContent(
                     download = headerDownload?.let { CollectionDownload(it.isDownloaded, it.invoke) },
+                    onSwipeAddToQueue = { playerConnection?.addToQueue(it) },
                     selectionActive = selection.active,
                     onMoreOptions = { showCollectionMenu = true },
                     playlist =
@@ -1052,7 +1053,7 @@ fun AutoPlaylistScreen(
                         SwipeGestureHandler(
                             onSwipeLeft = { playerConnection?.addToQueue(song) },
                             onSwipeRight = { playerConnection?.addToQueue(song, playNext = true) },
-                            enabled = playerConnection != null && Settings.shared.swipeToSong && !reordering && !selection.active,
+                            enabled = playerConnection != null && false /* WAV0: rows use the built-in queue and star swipes */ && !reordering && !selection.active,
                             content = content,
                         )
                     },
@@ -1264,6 +1265,7 @@ fun AutoPlaylistScreen(
         }
 
         PlaylistMenu(
+            insideCollection = true,
             playlist =
                 BuiltinPlaylist.fromId("auto:$currentType")?.playlist(title)
                     ?: PlaylistItem(id = "auto:$currentType", title = title, thumbnail = null),
