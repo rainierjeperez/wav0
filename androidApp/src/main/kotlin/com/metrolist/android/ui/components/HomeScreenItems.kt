@@ -92,7 +92,7 @@ fun ExplicitBadge(modifier: Modifier = Modifier) {
     Icon(
         imageVector = SongStatusIcons.Explicit,
         contentDescription = stringResource(Res.string.explicit),
-        tint = Color.Unspecified,
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = modifier.offset(y = 1.dp).size(10.dp),
     )
 }
@@ -166,7 +166,7 @@ private fun SongStatusBadges(
             Icon(
                 imageVector = SongStatusIcons.Saved,
                 contentDescription = stringResource(Res.string.saved_to_library),
-                tint = Color.Unspecified,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.offset(y = 1.dp).size(10.dp),
             )
         }
@@ -174,7 +174,7 @@ private fun SongStatusBadges(
             Icon(
                 imageVector = SongStatusIcons.Downloaded,
                 contentDescription = stringResource(Res.string.filter_downloaded),
-                tint = Color.Unspecified,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.offset(y = 1.dp).size(11.dp),
             )
         }

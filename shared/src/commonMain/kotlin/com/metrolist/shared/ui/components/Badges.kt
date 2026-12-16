@@ -45,7 +45,7 @@ val LocalDownloadedSongIds = compositionLocalOf<Set<String>> { emptySet() }
 @Composable
 fun ExplicitBadge(
     modifier: Modifier = Modifier,
-    tint: Color = Color.Unspecified,
+    tint: Color = MaterialTheme.colorScheme.onSurfaceVariant,
 ) {
     Icon(
         imageVector = SongStatusIcons.Explicit,
@@ -181,7 +181,7 @@ fun SongStatusBadges(
             Icon(
                 imageVector = SongStatusIcons.Saved,
                 contentDescription = stringResource(Res.string.saved_to_library),
-                tint = Color.Unspecified,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.offset(y = 1.dp).size(10.dp),
             )
         }
@@ -189,7 +189,7 @@ fun SongStatusBadges(
             Icon(
                 imageVector = SongStatusIcons.Downloaded,
                 contentDescription = stringResource(Res.string.downloaded),
-                tint = Color.Unspecified,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.offset(y = 1.dp).size(11.dp),
             )
         }

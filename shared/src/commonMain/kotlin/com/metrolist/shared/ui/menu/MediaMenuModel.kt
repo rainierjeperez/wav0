@@ -212,7 +212,8 @@ fun songMediaMenuModel(
     leadingPrimaryActions: List<PlayerMenuAction> = emptyList(),
     trailingPrimaryActions: List<PlayerMenuAction> = emptyList(),
     deleteUploadAction: PlayerMenuAction? = null,
-    showLibraryAction: Boolean = !isGuest,
+    // WAV0: no "Add to library" in song menus; liked songs and playlists already cover saving music.
+    showLibraryAction: Boolean = false,
 ): MediaMenuModel {
     val unlikeLabel = stringResource(Res.string.unlike)
     val libraryAction =
