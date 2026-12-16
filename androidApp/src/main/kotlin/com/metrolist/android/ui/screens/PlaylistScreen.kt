@@ -775,6 +775,30 @@ fun PlaylistScreen(
                         }
                     },
                     actions = {
+                        // WAV0: the pencil beside the menu turns on edit mode for the owner's playlists.
+                        if (isEditablePlaylist) {
+                            IconButton(
+                                onClick = {
+                                    if (reorderMode) {
+                                        Settings.shared.playlistEditLock = true
+                                    } else {
+                                        searchQuery = ""
+                                        if (page?.hasMore == true) {
+                                            viewModel.withAllSongs { Settings.shared.playlistEditLock = false }
+                                        } else {
+                                            Settings.shared.playlistEditLock = false
+                                        }
+                                    }
+                                },
+                                modifier = Modifier.tvFocusHighlight(CircleShape),
+                                shapes = IconButtonDefaults.shapes(),
+                            ) {
+                                Icon(
+                                    if (reorderMode) MetrolistIcons.Filled.Check else MetrolistIcons.Outlined.Edit,
+                                    contentDescription = stringResource(Res.string.edit_playlist),
+                                )
+                            }
+                        }
                         IconButton(
                             modifier = Modifier.tvFocusHighlight(CircleShape).navigationPopupSource(),
                             onClick = { showMenu = true },
@@ -974,34 +998,6 @@ fun PlaylistScreen(
                             {
                                 TextButton(onClick = { openFullEdit() }, shapes = ButtonDefaults.shapes()) {
                                     Text(stringResource(Res.string.edit_playlist))
-                                }
-                            }
-                        } else {
-                            null
-                        },
-                    topBarActions =
-                        if (isEditablePlaylist) {
-                            {
-                                IconButton(
-                                    onClick = {
-                                        if (reorderMode) {
-                                            Settings.shared.playlistEditLock = true
-                                        } else {
-                                            searchQuery = ""
-                                            if (page?.hasMore == true) {
-                                                viewModel.withAllSongs { Settings.shared.playlistEditLock = false }
-                                            } else {
-                                                Settings.shared.playlistEditLock = false
-                                            }
-                                        }
-                                    },
-                                    modifier = Modifier.tvFocusHighlight(CircleShape),
-                                    shapes = IconButtonDefaults.shapes(),
-                                ) {
-                                    Icon(
-                                        if (reorderMode) MetrolistIcons.Filled.Check else MetrolistIcons.Outlined.Edit,
-                                        contentDescription = stringResource(Res.string.edit_playlist),
-                                    )
                                 }
                             }
                         } else {
