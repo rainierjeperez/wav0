@@ -293,8 +293,6 @@ import com.metrolist.shared.ui.theme.rememberArtworkSeedColor
 import com.metrolist.shared.ui.theme.resolveThemeSeedColor
 import com.metrolist.shared.ui.utils.rememberFileSizeFormatter
 import com.metrolist.shared.ui.utils.setText
-import com.metrolist.shared.ui.wrapped.WrappedHomeCard
-import com.metrolist.shared.ui.wrapped.WrappedScreen
 import com.metrolist.shared.utils.BlockScreenshots
 import com.metrolist.shared.utils.openUrl
 import com.metrolist.shared.utils.parseYouTubeUrl
@@ -524,7 +522,6 @@ fun MobileApp(
     val videoLookup =
         remember(scope) {
             MobileVideoLookup(scope, { latestVideoResolver.value(it) }) {
-                if (routeStack.lastOrNull()?.route == MobileRoute.Wrapped) routeStack.removeAt(routeStack.lastIndex)
                 showPlayer = true
             }
         }
@@ -732,7 +729,6 @@ fun MobileApp(
                     }
 
                     MobileDeepLink.Player -> {
-                        if (routeStack.lastOrNull()?.route == MobileRoute.Wrapped) back()
                         setPlayerVisible(true)
                     }
                 }
@@ -1051,7 +1047,7 @@ fun MobileApp(
                     },
                     bottomBar = {
                         // The floating bar's height sits under the mini player slot; lists scroll behind both.
-                        if (playbackState.currentSong == null || currentRoute == MobileRoute.Wrapped) {
+                        if (playbackState.currentSong == null) {
                             Spacer(Modifier.fillMaxWidth().height(floatingContentInset))
                         } else {
                             val isFloatingMiniPlayer =
@@ -1237,12 +1233,6 @@ fun MobileApp(
                                                             )
                                                         }
                                                     }
-                                                    item(key = "wrapped_card") {
-                                                        WrappedHomeCard(
-                                                            onClick = { open(MobileRoute.Wrapped) },
-                                                            onDismissed = { scope.launch { snackbarHostState.showSnackbar(it) } },
-                                                        )
-                                                    }
                                                 },
                                             )
                                         }
@@ -1396,18 +1386,6 @@ fun MobileApp(
                                 )
                             }
 
-                            MobileRoute.Wrapped -> {
-                                WrappedScreen(
-                                    database = database,
-                                    playbackController = playbackController,
-                                    onBack = ::back,
-                                    onExport = onExportStatistics,
-                                    exportLabel = stringResource(Res.string.share),
-                                    bottomContentPadding = playerContentPadding,
-                                    showBackButton = true,
-                                    onHomeCardRetired = { scope.launch { snackbarHostState.showSnackbar(it) } },
-                                )
-                            }
 
                             MobileRoute.Statistics -> {
                                 MobileStatisticsScreen(
@@ -1422,7 +1400,6 @@ fun MobileApp(
                                     onAlbumClick = { id, title -> open(MobileRoute.Album(id, title)) },
                                     onArtistClick = { id, name -> open(MobileRoute.Artist(id, name)) },
                                     modifier = Modifier.fillMaxSize().padding(routePadding),
-                                    onOpenWrapped = { open(MobileRoute.Wrapped) },
                                 )
                             }
 
@@ -2104,7 +2081,7 @@ fun MobileApp(
                 )
             }
 
-            if (playbackState.currentSong != null && miniPlayerBounds != null && currentRoute != MobileRoute.Wrapped) {
+            if (playbackState.currentSong != null && miniPlayerBounds != null) {
                 var playerRootOffset by remember { mutableStateOf(Offset.Zero) }
                 BoxWithConstraints(
                     Modifier.fillMaxSize().onGloballyPositioned { playerRootOffset = it.positionInRoot() },

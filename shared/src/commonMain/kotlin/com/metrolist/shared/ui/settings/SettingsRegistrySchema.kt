@@ -104,6 +104,7 @@ data class SharedSettingsHost(
     val onClose: () -> Unit,
     val onOpenArtist: (String) -> Unit = {},
     val title: String? = null,
+    val showSearch: Boolean = true,
     val bottomContentPadding: Dp = 0.dp,
     val storageSummary: String? = null,
     val updateSummary: String? = null,

@@ -563,7 +563,10 @@ class Settings(
     var lyricsTextPosition by preference("CENTER")
     var activeLyricsTextPosition by preference(ActiveLyricsTextPositionKey, "CENTER")
     var lyricsShareImageStyle by preference(LyricsShareImageStyleKey, "")
-    var lyricsAutoScroll by preference(true)
+    // WAV0: lyrics always follow playback; holding a finger on them pauses it (see LyricsView).
+    var lyricsAutoScroll: Boolean
+        get() = true
+        set(@Suppress("UNUSED_PARAMETER") value) {}
     var lyricsProviderOrder by preference(LyricsProvider.userConfigurable.joinToString(",") { it.name })
     var lyricsEnabledProviders by preference("")
     var lyricsYoutubeCaptionsEnabled by preference(LyricsYoutubeCaptionsEnabledKey, true)

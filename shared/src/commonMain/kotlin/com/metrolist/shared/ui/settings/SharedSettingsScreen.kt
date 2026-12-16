@@ -434,6 +434,7 @@ private fun CompactSettingsHome(
                 customPageIcons = host.customPageIcons,
                 onPageSelected = onPageSelected,
                 onSearchResultSelected = onSearchResultSelected,
+                showSearch = host.showSearch,
                 contentPadding =
                     PaddingValues(
                         top = padding.calculateTopPadding() + 12.dp,
@@ -610,6 +611,7 @@ private fun SettingsHomeList(
     onPageSelected: (SettingsPageId) -> Unit,
     onSearchResultSelected: (SettingsPageId, String?) -> Unit,
     contentPadding: PaddingValues,
+    showSearch: Boolean = true,
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     val searchResults = rememberSettingsSearchResults(registry, query)
@@ -619,12 +621,14 @@ private fun SettingsHomeList(
         contentPadding = contentPadding,
         verticalArrangement = Arrangement.spacedBy(if (query.isBlank()) 16.dp else 4.dp),
     ) {
-        item("search") {
-            SettingsSearchField(
-                query = query,
-                onQueryChange = { query = it },
-                modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = if (query.isBlank()) 0.dp else 12.dp),
-            )
+        if (showSearch) {
+            item("search") {
+                SettingsSearchField(
+                    query = query,
+                    onQueryChange = { query = it },
+                    modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = if (query.isBlank()) 0.dp else 12.dp),
+                )
+            }
         }
         if (query.isBlank()) {
             registry.rootGroups.filter { it.pages.isNotEmpty() }.forEach { group ->

@@ -615,9 +615,13 @@ fun LyricsView(
     val activeProgrammaticScrolls = remember(currentSongKey) { mutableIntStateOf(0) }
     val scrollInCode = remember(activeProgrammaticScrolls) { derivedStateOf { activeProgrammaticScrolls.intValue > 0 } }
     val isDragged = key(currentSongKey) { lazyListState.interactionSource.collectIsDraggedAsState() }
+    // WAV0: while a finger rests on the lyrics they stay where the user put them.
+    val isFingerDown = remember { mutableStateOf(false) }
     val isManualScrolling =
         remember(lazyListState, scrollInCode, isDragged) {
-            derivedStateOf { isDragged.value || (lazyListState.isScrollInProgress && !scrollInCode.value) }
+            derivedStateOf {
+                isFingerDown.value || isDragged.value || (lazyListState.isScrollInProgress && !scrollInCode.value)
+            }
         }
 
     val manualScrollConnection =
@@ -635,8 +639,8 @@ fun LyricsView(
                         abs(consumed.y) > 0.5f &&
                         (isDragged.value || isDesktop)
                     ) {
+                        // WAV0: a manual scroll no longer turns following off; it resumes on release.
                         pendingSeekLineIndex = null
-                        isAutoScrollEnabled = false
                     }
                     return Offset.Zero
                 }
@@ -1289,6 +1293,7 @@ fun LyricsView(
                                 modifier =
                                     Modifier
                                         .fillMaxSize()
+                                        .trackFingerDown(isFingerDown)
                                         .nestedScroll(manualScrollConnection)
                                         .layout { measurable, constraints ->
                                             val requestedHeight =
@@ -1773,6 +1778,21 @@ private fun formatWrittenByText(
         AnnotatedString(template)
     }
 }
+
+/** Keeps [state] true while any finger touches this element. */
+private fun Modifier.trackFingerDown(state: androidx.compose.runtime.MutableState<Boolean>): Modifier =
+    pointerInput(state) {
+        awaitPointerEventScope {
+            try {
+                while (true) {
+                    val event = awaitPointerEvent(PointerEventPass.Initial)
+                    state.value = event.changes.any { it.pressed }
+                }
+            } finally {
+                state.value = false
+            }
+        }
+    }
 
 private fun Modifier.lyricsTextSizePinch(enabled: Boolean): Modifier =
     pointerInput(enabled) {

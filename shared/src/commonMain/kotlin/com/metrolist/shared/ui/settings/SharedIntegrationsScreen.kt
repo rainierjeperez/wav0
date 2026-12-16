@@ -215,6 +215,8 @@ fun SharedIntegrationsScreen(
             platform = host.platform,
             onClose = host.onClose,
             title = stringResource(Res.string.integrations),
+            // WAV0: the integrations list is short enough to need no search.
+            showSearch = false,
             bottomContentPadding = host.bottomContentPadding,
             initialPage = host.initialPage?.takeUnless { it == SettingsPageId.LISTEN_TOGETHER },
             singlePane = true,
@@ -801,27 +803,7 @@ private fun buildIntegrationsRegistry(
                 ),
         )
     }
-    host.carLightsSettings?.let { carLightsGroups ->
-        builder.page(
-            SettingsPageId.CAR_LIGHTS,
-            stringResource(Res.string.car_lights_title),
-            stringResource(Res.string.settings_car_lights_overview),
-            MetrolistIcons.Outlined.DirectionsCar,
-            SettingsTone.ORANGE,
-            searchTerms =
-                listOf(
-                    stringResource(Res.string.car_lights_enable),
-                    stringResource(Res.string.car_lights_auto_connect),
-                    stringResource(Res.string.car_lights_search),
-                    stringResource(Res.string.car_lights_zone_central),
-                    stringResource(Res.string.car_lights_zone_doors),
-                    stringResource(Res.string.car_lights_zone_rear),
-                    stringResource(Res.string.car_lights_vivid),
-                ),
-        ) {
-            groups(carLightsGroups)
-        }
-    }
+    // WAV0: the car lights integration is not offered.
     builder.rootGroup(
         stringResource(Res.string.integrations),
         *listOfNotNull(
@@ -829,7 +811,6 @@ private fun buildIntegrationsRegistry(
             SettingsPageId.SCROBBLING,
             SettingsPageId.DEVICE_CONNECT.takeIf { host.deviceConnect != null },
             SettingsPageId.LISTEN_TOGETHER.takeIf { host.listenTogetherManager != null || host.onOpenListenTogether != null },
-            SettingsPageId.CAR_LIGHTS.takeIf { host.carLightsSettings != null },
         ).toTypedArray(),
     )
     return builder.build()

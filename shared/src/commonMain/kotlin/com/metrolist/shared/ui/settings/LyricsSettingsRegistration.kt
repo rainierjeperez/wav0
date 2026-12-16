@@ -121,12 +121,6 @@ internal fun SettingsUiRegistryBuilder.registerLyricsSettings(host: SharedSettin
                 checked = settings.lyricsClickToSeek,
             ) { settings.lyricsClickToSeek = it }
             switch(
-                id = "lyricsAutoScroll",
-                title = stringResource(Res.string.lyrics_auto_scroll),
-                description = stringResource(Res.string.lyrics_auto_scroll_desc),
-                checked = settings.lyricsAutoScroll,
-            ) { settings.lyricsAutoScroll = it }
-            switch(
                 id = "showLyricsOnPlayer",
                 title = stringResource(Res.string.lyrics_show_on_player),
                 description = stringResource(Res.string.lyrics_show_on_player_desc),
