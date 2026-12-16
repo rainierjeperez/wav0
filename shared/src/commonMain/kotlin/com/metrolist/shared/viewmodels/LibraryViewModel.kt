@@ -382,6 +382,7 @@ class LibraryViewModel(
     }
 
     init {
+        clearAutoFilledDescriptionsOnce()
         startInvalidationObservers()
         scope.launch {
             localActive.collectLatest { active ->
@@ -509,6 +510,32 @@ class LibraryViewModel(
     fun refresh(force: Boolean = true) = refresh(force, retryAttempt = 0)
 
     private var openSyncJob: Job? = null
+
+    /** WAV0: one-time wipe of the stored playlist descriptions, which were filled with "Playlist • author". */
+    private fun clearAutoFilledDescriptionsOnce() {
+        val db = database ?: return
+        if (Settings.shared.wav0PlaylistDescriptionsCleared) return
+        scope.launch(Dispatchers.Default) {
+            try {
+                val dao = db.dao()
+                dao.allPlaylists().first().forEach { playlist ->
+                    if (playlist.description != null || playlist.remoteHeader?.description != null) {
+                        dao.update(
+                            playlist.copy(
+                                description = null,
+                                remoteHeader = playlist.remoteHeader?.copy(description = null),
+                            ),
+                        )
+                    }
+                }
+                Settings.shared.wav0PlaylistDescriptionsCleared = true
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                // Tried again on the next launch.
+            }
+        }
+    }
 
     /**
      * WAV0: every visit to the Library refreshes it from YouTube Music and re-reads the songs of each

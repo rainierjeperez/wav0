@@ -56,7 +56,7 @@ internal object YouTubePlaylistParser {
         val description =
             headers.firstNotNullOfOrNull { it["description"].descriptionText() }
                 ?: editable?.get("description").descriptionText()
-                ?: microformat?.get("description").descriptionText()
+        // WAV0: no fallback to the page summary ("Playlist • author"); an empty description stays empty.
         val author = headers.firstNotNullOfOrNull { author(it, it in detailHeaders) }.takeUnless { playlistId.isMixPlaylistId() }
         val statistics = headers.map { statistics(it, author?.name) }.maxByOrNull { it.size }.orEmpty()
 
