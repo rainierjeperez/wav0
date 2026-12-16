@@ -128,11 +128,6 @@
     </plurals>
     <string name="undo">Deshacer</string>
     <string name="lyrics_not_found">No se ha encontrado la letra</string>
-    <string name="sleep_timer">Temporizador de apagado</string>
-    <string name="sleep_timer_end_current_song">Fin de la canción actual</string>
-    <string name="sleep_timer_fade_out_enabled">El audio se atenuará durante el último minuto.</string>
-    <string name="sleep_timer_remaining">Tiempo restante: %1$s</string>
-    <string name="sleep_timer_cancel">Cancelar temporizador</string>
     <string name="error_unknown">Error desconocido</string>
     <string name="action_like">Me gusta</string>
     <string name="repeat_mode_off">Repetición desactivada</string>
@@ -1392,7 +1387,6 @@
     <string name="menu_download">Descargar</string>
     <string name="menu_remove_download">Eliminar descarga</string>
     <string name="menu_history">Historial</string>
-    <string name="sleep_timer_end_of_song">Fin de la canción</string>
     <string name="sign_in_to_add_playlists">Inicia sesión para añadir a listas de reproducción</string>
     <string name="sign_in">Iniciar sesión</string>
     <string name="stats_for_nerds">Estadísticas para nerds</string>
@@ -2103,7 +2097,6 @@
     <string name="window_maximize">Maximizar</string>
     <string name="window_restore">Restaurar ventana</string>
     <string name="equalizer_stream_unavailable">El ecualizador y el preamplificador no están disponibles para esta transmisión. Los cambios se aplicarán al reproducir una canción compatible.</string>
-    <string name="sleep_timer_end_current_song_description">Temporizador de apagado: al final de la canción actual</string>
     <string name="repeat_mode_description">Repetir: %1$s</string>
     <string name="statistics_plays_label">Reproducciones</string>
     <plurals name="statistics_plays">
@@ -2242,9 +2235,6 @@
     <string name="lyrics_capability_line">Línea</string>
     <string name="lyrics_capability_unsynced">Sin sincronizar</string>
     <string name="lyrics_youtube_captions">Subtítulos de YouTube</string>
-    <string name="sleep_timer_hour">Hora</string>
-    <string name="sleep_timer_minute">Minuto</string>
-    <string name="sleep_timer_set_default">Establecer como predeterminado</string>
     <string name="player_canvas_desc">Reproduce vídeos Canvas de Spotify y YouTube detrás del reproductor expandido cuando estén disponibles. Consume más almacenamiento y datos móviles.</string>
     <string name="disable_animated_artwork_on_mobile_data">Desactivar las ilustraciones animadas cuando se utiliza datos móviles</string>
     <string name="disable_animated_artwork_on_mobile_data_desc">Mostrar imágenes estáticas cuando se utiliza datos móviles, incluso cuando las animaciones están almacenadas en la caché</string>
@@ -2871,21 +2861,6 @@
     <string name="device_connect_server_port_auto">Auto (aleatorio)</string>
     <string name="device_connect_server_port_auto_active">Auto (%1$d)</string>
     <string name="artist_about_title">Acerca de</string>
-    <string name="sleep_timer_stop_playback">Detener la reproducción</string>
-    <string name="sleep_timer_mode_in">en</string>
-    <string name="sleep_timer_mode_at">a las</string>
-    <string name="sleep_timer_end_of_playlist">Fin de la lista de reproducción</string>
-    <string name="sleep_timer_finish_song">Finalizar la canción actual</string>
-    <string name="sleep_timer_finish_song_description">Seguir reproduciendo hasta que termine la última canción</string>
-    <string name="sleep_timer_fade">Desvanecer</string>
-    <string name="sleep_timer_fade_description">Baja el volumen en el último minuto</string>
-    <string name="sleep_timer_stops_at">Se detiene a las %1$s</string>
-    <string name="sleep_timer_stops_in">En %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Mañana, en %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Se detiene cuando termina esta canción</string>
-    <string name="sleep_timer_stops_end_of_playlist">Se detiene después de la última canción de la lista de reproducción</string>
-    <string name="sleep_timer_pick_duration">Elige una duración</string>
-    <string name="sleep_timer_end_of_playlist_description">Temporizador de suspensión: fin de la lista de reproducción</string>
     <string name="stopping_at_end_of_playlist">La reproducción se detendrá al final de la lista</string>
     <string name="clearing_search_history_progress">Borrando el historial de búsqueda… Búsquedas enviadas a YouTube Music para su eliminación: %1$d</string>
     <string name="metro_easter_egg_enabled">🚇 ¡Te damos la bienvenida al Metro! Cuidado con el hueco entre el tren y el andén.</string>
@@ -2942,4 +2917,5 @@
     <string name="android_auto_play_single_song">Solo la canción seleccionada</string>
     <string name="android_auto_play_radio">Mezcla de radio basada en la canción seleccionada</string>
     <string name="history_sort_date_listened">Fecha de escucha</string>
+    <string name="swipe_for_more">Desliza para más</string>
 </resources>

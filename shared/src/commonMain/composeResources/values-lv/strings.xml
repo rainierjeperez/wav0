@@ -166,7 +166,6 @@
     <string name="window_maximize">Maksimizēt</string>
     <string name="window_restore">Atjaunot logu</string>
     <string name="equalizer_stream_unavailable">Ekvalaizers un priekšpastiprinātājs šai straumei nav pieejami. Izmaiņas tiks piemērotas, kad tiks atskaņota atbalstīta dziesma.</string>
-    <string name="sleep_timer_end_current_song_description">Miega taimeris: pašreizējās dziesmas beigas</string>
     <string name="repeat_mode_description">Atkārtošana: %1$s</string>
     <string name="statistics_plays_label">Atskaņošanas reizes</string>
     <plurals name="statistics_plays">
@@ -472,7 +471,6 @@
     <string name="statistics_custom_dates">Pielāgots periods</string>
     <string name="updates_install">Instalēt</string>
     <string name="login_successful_syncing">Pierakstīšanās izdevās. Sinhronizē…</string>
-    <string name="sleep_timer_minute">Minūte</string>
     <string name="settings_clear_search_history_confirm_message">Tiks noņemti visi saglabātie meklēšanas vaicājumi. Šo darbību nevar atsaukt.</string>
     <string name="import_provider_file">Fails vai teksts</string>
     <string name="video_stats_stream_source">Straumes avots</string>
@@ -647,7 +645,6 @@
     <string name="linear">Lineārs</string>
     <string name="queue_select_hint">Vairākatlase: nospied OK, lai atlasītu ierakstus. Nospied pogu pa labi vai turi nospiestu OK, lai atvērtu darbību izvēlni.</string>
     <string name="backup_restore_export_desc">Eksportēt iestatījumus, bibliotēkas datubāzi, atskaņošanas sarakstus, atzīmes “Patīk” un vēsturi ZIP failā</string>
-    <string name="sleep_timer_set_default">Iestatīt kā noklusējumu</string>
     <string name="saved">Saglabāts</string>
     <string name="playlist_url">Atskaņošanas saraksta URL vai ID</string>
     <string name="force_bottom_navbar">Vienmēr rādīt apakšējo navigācijas joslu</string>
@@ -1323,7 +1320,6 @@
     <string name="ai_model_same_as_translation">Tāds pats kā tulkošanas modelis</string>
     <string name="ui_enhancements">Saskarnes uzlabojumi</string>
     <string name="metroeq_preset_flat">Vienmērīgs</string>
-    <string name="sleep_timer_remaining">Atlicis: %1$s</string>
     <string name="listen_together_log_joined_room">Savienojums ar istabu izveidots</string>
     <string name="clear_search_history">Notīrīt meklēšanas vēsturi</string>
     <string name="spotify_login_title">Pierakstīties pakalpojumā Spotify</string>
@@ -1353,12 +1349,10 @@
     <string name="lyrics_provider_unknown_description">Papildu dziesmu vārdu avots</string>
     <string name="settings_hide_secret">Paslēpt slepeno vērtību</string>
     <string name="appearance_slim_bottom_nav_description">Noņemt uzrakstus no navigācijas joslas</string>
-    <string name="sleep_timer_cancel">Atcelt taimeri</string>
     <string name="sign_in_to_youtube_music">Pierakstīties pakalpojumā YouTube Music</string>
     <string name="technical_information">Tehniskā informācija</string>
     <string name="remove_from_saved_podcasts">Noņemt no saglabātajām aplādēm</string>
     <string name="spotify_login_open">Pierakstīšanās lapa atvērta</string>
-    <string name="sleep_timer">Miega taimeris</string>
     <string name="remove_from_device_desc">Noņemt no ierīces</string>
     <string name="account_sign_in">Pierakstīties</string>
     <string name="filter_channels">Kanāli</string>
@@ -1494,7 +1488,6 @@
     <string name="details">Informācija</string>
     <string name="app_font_choose">Izvēlēties fonta failu</string>
     <string name="exit_expanded_mode">Iziet no izvērstā režīma</string>
-    <string name="sleep_timer_end_current_song">Pašreizējās dziesmas beigas</string>
     <string name="statistics_top_albums">Klausītākie albumi</string>
     <string name="less_than_one_minute">Mazāk par minūti</string>
     <string name="settings_cast_title">Apraide</string>
@@ -1599,7 +1592,6 @@
     <string name="integration_off">Izslēgts</string>
     <string name="background">Fons</string>
     <string name="clear_song_cache">Notīrīt dziesmu kešatmiņu</string>
-    <string name="sleep_timer_end_of_song">Dziesmas beigas</string>
     <string name="queue_move_hint">Pārvietošana: nospied OK, lai paņemtu vai novietotu ierakstu, augšup vai lejup, lai to pārvietotu, un “Atpakaļ”, lai pabeigtu.</string>
     <string name="cast_unsupported_stream">Šai dziesmai nav ar apraidi saderīgas straumes.</string>
     <string name="download_notification_paused">Lejupielādes pauzētas</string>
@@ -2083,7 +2075,6 @@
     <string name="device_connect_pair_hint">Lai savienotu pārī jaunu ierīci, iestatījumos atver sadaļu “Integrācijas”.</string>
     <string name="show_on_home">Rādīt sākumlapā</string>
     <string name="lyrics_provider_kugou_description">Pa rindiņām sinhronizēts LRC ar atlasi pēc ilguma. Īpaši noderīgs Ķīnas un citu Āzijas valstu mūzikai</string>
-    <string name="sleep_timer_hour">Stunda</string>
     <string name="settings_mini_player_progress_summary">Rādīt atskaņošanas norisi ap mazā atskaņotāja vāka attēlu</string>
     <string name="listen_together_android_user">Android lietotājs</string>
     <string name="sign_in_on_tv">Pierakstīties televizorā</string>
@@ -2346,22 +2337,6 @@
     <string name="playlist_cover_local_description">Mainīt vāku šajā ierīcē, saglabājot esošo vāku pakalpojumā YouTube Music.</string>
     <string name="playlist_cover_youtube">Sinhronizēt ar YouTube Music</string>
     <string name="edit_playlist_cover_note">Lai sinhronizētu atskaņošanas saraksta vāku ar YouTube Music, vajadzīgs Google konts, kas verificēts ar tālruņa numuru.</string>
-    <string name="sleep_timer_fade_out_enabled">Pēdējā minūtē skaņa pakāpeniski noklusīs</string>
-    <string name="sleep_timer_stop_playback">Apturēt atskaņošanu</string>
-    <string name="sleep_timer_mode_in">pēc</string>
-    <string name="sleep_timer_mode_at">plkst.</string>
-    <string name="sleep_timer_end_of_playlist">Atskaņošanas saraksta beigas</string>
-    <string name="sleep_timer_finish_song">Pabeigt pašreizējo dziesmu</string>
-    <string name="sleep_timer_finish_song_description">Turpināt atskaņošanu līdz pēdējās dziesmas beigām</string>
-    <string name="sleep_timer_fade">Pakāpeniski noklusināt</string>
-    <string name="sleep_timer_fade_description">Pēdējā minūtē pakāpeniski samazināt skaļumu</string>
-    <string name="sleep_timer_stops_at">Apstāsies plkst. %1$s</string>
-    <string name="sleep_timer_stops_in">Pēc %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Rīt, pēc %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Apstāsies šīs dziesmas beigās</string>
-    <string name="sleep_timer_stops_end_of_playlist">Apstāsies pēc atskaņošanas saraksta pēdējās dziesmas</string>
-    <string name="sleep_timer_pick_duration">Izvēlēties ilgumu</string>
-    <string name="sleep_timer_end_of_playlist_description">Miega taimeris: atskaņošanas saraksta beigas</string>
     <string name="stopping_at_end_of_playlist">Atskaņošana apstāsies saraksta beigās</string>
     <string name="external_activity_unavailable">Neviena pieejamā lietotne nevar veikt šo darbību vai arī piekļuve ir liegta.</string>
     <string name="classic_recommendations">Klasiskie ieteikumi</string>

@@ -170,7 +170,6 @@
     <string name="window_maximize">Maksimér</string>
     <string name="window_restore">Gendan vindue</string>
     <string name="equalizer_stream_unavailable">Equalizer og forforstærker er ikke tilgængelige for denne stream. Ændringerne træder i kraft, når et understøttet nummer afspilles.</string>
-    <string name="sleep_timer_end_current_song_description">Søvntimer: slutningen af den aktuelle sang</string>
     <string name="repeat_mode_description">Gentag: %1$s</string>
     <string name="statistics_plays_label">Afspilninger</string>
     <plurals name="statistics_plays">
@@ -533,7 +532,6 @@
     <string name="statistics_custom_dates">Brugerdefineret periode</string>
     <string name="updates_install">Installér</string>
     <string name="login_successful_syncing">Logget ind. Synkroniserer…</string>
-    <string name="sleep_timer_minute">Minut</string>
     <string name="settings_clear_search_history_confirm_message">Dette fjerner alle gemte søgninger. Handlingen kan ikke fortrydes.</string>
     <string name="import_provider_file">Fil eller tekst</string>
     <string name="video_stats_stream_source">Streamingkilde</string>
@@ -702,7 +700,6 @@
     <string name="linear">Lineær</string>
     <string name="queue_select_hint">Vælg flere: Tryk på OK for at vælge numre. Tryk på Højre, eller hold OK nede for at åbne handlinger.</string>
     <string name="backup_restore_export_desc">Eksportér indstillinger, biblioteksdatabase, afspilningslister, sange, du synes om, og historik til en zip-fil</string>
-    <string name="sleep_timer_set_default">Angiv som standard</string>
     <string name="saved">Gemt</string>
     <string name="playlist_url">Afspilningslistens URL eller id</string>
     <string name="force_bottom_navbar">Gennemtving navigationslinje nederst</string>
@@ -1355,7 +1352,6 @@
     <string name="ai_model_same_as_translation">Samme som oversættelsesmodellen</string>
     <string name="ui_enhancements">Forbedringer af brugerfladen</string>
     <string name="metroeq_preset_flat">Flad</string>
-    <string name="sleep_timer_remaining">Tilbage: %1$s</string>
     <string name="listen_together_log_joined_room">Deltager nu i rummet</string>
     <string name="clear_search_history">Ryd søgehistorik</string>
     <string name="spotify_login_title">Log ind på Spotify</string>
@@ -1385,12 +1381,10 @@
     <string name="lyrics_provider_unknown_description">Ekstra kilde til sangtekster</string>
     <string name="settings_hide_secret">Skjul hemmelig værdi</string>
     <string name="appearance_slim_bottom_nav_description">Fjern etiketter fra navigationslinjen</string>
-    <string name="sleep_timer_cancel">Annuller timer</string>
     <string name="sign_in_to_youtube_music">Log ind på YouTube Music</string>
     <string name="technical_information">Tekniske oplysninger</string>
     <string name="remove_from_saved_podcasts">Fjern fra gemte podcasts</string>
     <string name="spotify_login_open">Login er åbent</string>
-    <string name="sleep_timer">Søvntimer</string>
     <string name="remove_from_device_desc">Fjern fra enheden</string>
     <string name="account_sign_in">Log ind</string>
     <string name="filter_channels">Kanaler</string>
@@ -1522,7 +1516,6 @@
     <string name="details">Detaljer</string>
     <string name="app_font_choose">Vælg skrifttypefil</string>
     <string name="exit_expanded_mode">Afslut udvidet tilstand</string>
-    <string name="sleep_timer_end_current_song">Slutningen af den aktuelle sang</string>
     <string name="statistics_top_albums">Mest populære album</string>
     <string name="less_than_one_minute">Under ét minut</string>
     <string name="settings_cast_title">Cast</string>
@@ -1624,7 +1617,6 @@
     <string name="integration_off">Fra</string>
     <string name="background">Baggrund</string>
     <string name="clear_song_cache">Ryd sangcache</string>
-    <string name="sleep_timer_end_of_song">Slutningen af sangen</string>
     <string name="queue_move_hint">Flyt: Tryk på OK for at tage fat i eller placere et nummer, på Op eller Ned for at flytte det og på Tilbage for at afslutte.</string>
     <string name="cast_unsupported_stream">Denne sang har ingen stream, der understøtter casting.</string>
     <string name="download_notification_paused">Downloads sat på pause</string>
@@ -2092,7 +2084,6 @@
     <string name="device_connect_pair_hint">Åbn Integrationer i Indstillinger for at parre en ny enhed.</string>
     <string name="show_on_home">Vis på Hjem</string>
     <string name="lyrics_provider_kugou_description">Linjesynkroniseret LRC med match på varighed, især nyttigt til kinesisk og anden asiatisk musik</string>
-    <string name="sleep_timer_hour">Time</string>
     <string name="listen_together_android_user">Android-bruger</string>
     <string name="sign_in_on_tv">Log ind på tv</string>
     <string name="video_stats_render_latency">Gengivelsesforsinkelse</string>
@@ -2382,22 +2373,6 @@
         <item quantity="one">%1$d år</item>
         <item quantity="other">%1$d år</item>
     </plurals>
-    <string name="sleep_timer_fade_out_enabled">Lyden dæmpes gradvist i det sidste minut</string>
-    <string name="sleep_timer_stop_playback">Stop afspilning</string>
-    <string name="sleep_timer_mode_in">om</string>
-    <string name="sleep_timer_mode_at">kl.</string>
-    <string name="sleep_timer_end_of_playlist">Slutningen af afspilningslisten</string>
-    <string name="sleep_timer_finish_song">Afspil den aktuelle sang færdig</string>
-    <string name="sleep_timer_finish_song_description">Fortsæt afspilningen, indtil den sidste sang slutter</string>
-    <string name="sleep_timer_fade">Ton ud</string>
-    <string name="sleep_timer_fade_description">Sænk lydstyrken i løbet af det sidste minut</string>
-    <string name="sleep_timer_stops_at">Stopper kl. %1$s</string>
-    <string name="sleep_timer_stops_in">Om %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">I morgen om %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Stopper, når denne sang slutter</string>
-    <string name="sleep_timer_stops_end_of_playlist">Stopper efter den sidste sang på afspilningslisten</string>
-    <string name="sleep_timer_pick_duration">Vælg varighed</string>
-    <string name="sleep_timer_end_of_playlist_description">Søvntimer: slutningen af afspilningslisten</string>
     <string name="stopping_at_end_of_playlist">Stopper ved slutningen af afspilningslisten</string>
     <string name="external_activity_unavailable">Ingen tilgængelig app kan udføre handlingen, eller der blev nægtet adgang.</string>
     <plurals name="queue_track_count_duration">

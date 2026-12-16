@@ -23,11 +23,6 @@ val DesktopWindowPlacementKey = "desktopWindowPlacement"
 
 val SponsorBlockEnabledKey = "sponsorBlockEnabled"
 
-val SleepTimerDefaultMinutesKey = "sleepTimerDefaultMinutes"
-val SleepTimerDefaultFinishCurrentSongKey = "sleepTimerDefaultFinishCurrentSong"
-val SleepTimerDefaultFadeOutKey = "sleepTimerDefaultFadeOut"
-val SleepTimerDefaultAtTimeOfDayKey = "sleepTimerDefaultAtTimeOfDay"
-val SleepTimerDefaultTimeOfDayMinutesKey = "sleepTimerDefaultTimeOfDayMinutes"
 
 val CastEnabledKey = "castEnabled"
 val CastVolumeStepKey = "castVolumeStep"

@@ -84,7 +84,6 @@ import com.metrolist.shared.playback.PlaybackRecoveryAction
 import com.metrolist.shared.playback.PlaybackRecoveryBudget
 import com.metrolist.shared.playback.PlaybackRecoveryPolicy
 import com.metrolist.shared.playback.QueuePlaybackRequest
-import com.metrolist.shared.playback.SleepTimerController
 import com.metrolist.shared.playback.findPlaybackHttpStatusCode
 import com.metrolist.shared.playback.isAutoMixQueueSource
 import com.metrolist.shared.playback.isRecommendationGeneratedQueueSource
@@ -214,12 +213,10 @@ internal fun shouldPreloadNextTrack(
     playbackPositionMs: Long,
     nextVideoId: String?,
     repeatMode: Int,
-    stopAfterCurrentSong: Boolean,
 ): Boolean =
     playbackPositionMs >= NEXT_TRACK_PRELOAD_DELAY_MS &&
         nextVideoId != null &&
-        repeatMode != Player.REPEAT_MODE_ONE &&
-        !stopAfterCurrentSong
+        repeatMode != Player.REPEAT_MODE_ONE
 
 internal fun shouldStartAndroidCrossfade(
     playbackPositionMs: Long,
@@ -230,9 +227,8 @@ internal fun shouldStartAndroidCrossfade(
     isCrossfading: Boolean,
     repeatMode: Int,
     isGapless: Boolean,
-    stopAfterCurrentSong: Boolean,
 ): Boolean {
-    if (!isPlaying || !crossfadeEnabled || isCrossfading || isGapless || stopAfterCurrentSong || durationMs <= 0L) return false
+    if (!isPlaying || !crossfadeEnabled || isCrossfading || isGapless || durationMs <= 0L) return false
     if (repeatMode == Player.REPEAT_MODE_ONE || playbackPositionMs <= 500L) return false
     val remainingMs = durationMs - playbackPositionMs
     return remainingMs in 1L..crossfadeDurationMs

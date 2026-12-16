@@ -108,7 +108,6 @@
     </plurals>
     <string name="undo">Скасувати</string>
     <string name="lyrics_not_found">Текст пісні не знайдено</string>
-    <string name="sleep_timer">Таймер сну</string>
     <string name="error_unknown">Невідома помилка</string>
     <string name="action_like">Поставити «Подобається»</string>
     <string name="repeat_mode_off">Вимкнути повторення</string>
@@ -357,7 +356,6 @@
     <string name="window_maximize">Розгорнути</string>
     <string name="window_restore">Відновити розмір вікна</string>
     <string name="equalizer_stream_unavailable">Еквалайзер і попередній підсилювач недоступні для цього потоку. Зміни застосуються під час відтворення підтримуваного треку.</string>
-    <string name="sleep_timer_end_current_song_description">Таймер сну: до кінця поточного треку</string>
     <string name="repeat_mode_description">Повторення: %1$s</string>
     <string name="statistics_plays_label">Прослуховування</string>
     <plurals name="statistics_plays">
@@ -723,7 +721,6 @@
     <string name="statistics_custom_dates">Власний період</string>
     <string name="updates_install">Установити</string>
     <string name="login_successful_syncing">Вхід виконано. Синхронізація…</string>
-    <string name="sleep_timer_minute">Хвилина</string>
     <string name="settings_clear_search_history_confirm_message">Усі збережені пошукові запити буде видалено. Цю дію не можна скасувати.</string>
     <string name="import_provider_file">Файл або текст</string>
     <string name="video_stats_stream_source">Джерело потоку</string>
@@ -866,7 +863,6 @@
     <string name="linear">Лінійний</string>
     <string name="queue_select_hint">Множинний вибір: натискайте OK, щоб вибирати треки. Натисніть «Праворуч» або утримуйте OK, щоб відкрити меню дій.</string>
     <string name="backup_restore_export_desc">Експортувати параметри, базу даних бібліотеки, плейлисти, уподобання й історію в ZIP-файл</string>
-    <string name="sleep_timer_set_default">Установити за замовчуванням</string>
     <string name="saved">Збережено</string>
     <string name="playlist_url">URL або ідентифікатор плейлиста</string>
     <string name="force_bottom_navbar">Завжди показувати нижню панель навігації</string>
@@ -1433,7 +1429,6 @@
     <string name="ai_model_same_as_translation">Та сама модель, що й для перекладу</string>
     <string name="ui_enhancements">Покращення інтерфейсу</string>
     <string name="metroeq_preset_flat">Рівна характеристика</string>
-    <string name="sleep_timer_remaining">Залишилося: %1$s</string>
     <string name="listen_together_log_joined_room">Ви приєдналися до кімнати</string>
     <string name="spotify_login_title">Увійти в Spotify</string>
     <string name="settings_default">Стандартний</string>
@@ -1460,7 +1455,6 @@
     <string name="lyrics_provider_unknown_description">Додаткове джерело текстів пісень</string>
     <string name="settings_hide_secret">Приховати секрет</string>
     <string name="appearance_slim_bottom_nav_description">Прибрати підписи з панелі навігації</string>
-    <string name="sleep_timer_cancel">Скасувати таймер</string>
     <string name="sign_in_to_youtube_music">Увійти в YouTube Music</string>
     <string name="technical_information">Технічні відомості</string>
     <string name="remove_from_saved_podcasts">Вилучити зі збережених подкастів</string>
@@ -1575,7 +1569,6 @@
     <string name="menu_show_artist_in_library">Показати виконавця в бібліотеці</string>
     <string name="app_font_choose">Вибрати файл шрифту</string>
     <string name="exit_expanded_mode">Вийти з розгорнутого режиму</string>
-    <string name="sleep_timer_end_current_song">Кінець поточної пісні</string>
     <string name="statistics_top_albums">Найпопулярніші альбоми</string>
     <string name="less_than_one_minute">Менше хвилини</string>
     <string name="settings_cast_title">Транслювати</string>
@@ -1658,7 +1651,6 @@
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="integration_off">Вимкнено</string>
     <string name="background">Тло</string>
-    <string name="sleep_timer_end_of_song">Кінець пісні</string>
     <string name="queue_move_hint">Переміщення: натисніть OK, щоб узяти або покласти трек, «Вгору» чи «Вниз», щоб перемістити його, і «Назад», щоб завершити.</string>
     <string name="cast_unsupported_stream">Для цієї пісні немає потоку, сумісного з трансляцією.</string>
     <string name="device_has_no_microphone">На цьому пристрої немає мікрофона.</string>
@@ -2046,7 +2038,6 @@
     <string name="device_connect_pair_hint">Щоб створити пару з новим пристроєм, відкрийте «Інтеграції» в параметрах.</string>
     <string name="show_on_home">Показувати на головній сторінці</string>
     <string name="lyrics_provider_kugou_description">LRC із синхронізацією за рядками й добором за тривалістю. Особливо корисно для китайської та іншої азійської музики</string>
-    <string name="sleep_timer_hour">Година</string>
     <string name="listen_together_android_user">Користувач Android</string>
     <string name="sign_in_on_tv">Увійти на телевізорі</string>
     <string name="video_stats_render_latency">Затримка візуалізації</string>
@@ -2360,16 +2351,6 @@
     <string name="playlist_cover_local_description">Змінити обкладинку на цьому пристрої, не змінюючи її в YouTube Music.</string>
     <string name="playlist_cover_youtube">Синхронізувати з YouTube Music</string>
     <string name="edit_playlist_cover_note">Для синхронізації обкладинки плейлиста з YouTube Music потрібен акаунт Google із підтвердженим номером телефону.</string>
-    <string name="sleep_timer_end_of_playlist">Кінець плейлиста</string>
-    <string name="sleep_timer_finish_song">Дограти поточну пісню</string>
-    <string name="sleep_timer_finish_song_description">Продовжувати відтворення, доки не закінчиться остання пісня</string>
-    <string name="sleep_timer_fade">Затухання</string>
-    <string name="sleep_timer_fade_description">Зменшувати звук протягом останньої хвилини</string>
-    <string name="sleep_timer_stops_at">Зупиниться о %1$s</string>
-    <string name="sleep_timer_stops_in">Через %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Завтра, через %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Відтворення зупиниться, коли закінчиться ця пісня</string>
-    <string name="sleep_timer_pick_duration">Виберіть тривалість</string>
     <string name="classic_recommendations">Класичні рекомендації</string>
     <string name="classic_recommendations_desc">Формуйте «Швидкий вибір» із власної історії прослуховувань і відтворюйте персональну чергу «Далі» з YouTube по порядку, як у Metrolist 13</string>
     <string name="classic_recommendations_desc_desktop">Відтворюйте персональну чергу «Далі» з YouTube по порядку, як у Metrolist 13</string>
@@ -2419,12 +2400,6 @@
     </plurals>
     <string name="view_artists">Переглянути виконавців</string>
     <string name="lyrics_search_online_query">%1$s %2$s текст пісні</string>
-    <string name="sleep_timer_fade_out_enabled">Протягом останньої хвилини звук поступово стихатиме</string>
-    <string name="sleep_timer_stop_playback">Зупинити відтворення</string>
-    <string name="sleep_timer_mode_in">через</string>
-    <string name="sleep_timer_mode_at">о</string>
-    <string name="sleep_timer_stops_end_of_playlist">Відтворення зупиниться після останньої пісні в плейлисті</string>
-    <string name="sleep_timer_end_of_playlist_description">Таймер сну: до кінця плейлиста</string>
     <string name="stopping_at_end_of_playlist">Відтворення зупиниться в кінці плейлиста</string>
     <string name="external_activity_unavailable">Немає застосунку для виконання цієї дії або доступ заборонено.</string>
     <plurals name="queue_track_count_duration">

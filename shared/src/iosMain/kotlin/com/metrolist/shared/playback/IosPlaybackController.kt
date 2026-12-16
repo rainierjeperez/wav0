@@ -291,7 +291,6 @@ internal class IosPlaybackController(
                     preResolveKey = null
                     player.cancelCrossfadeTransition()
                     revokePromotedSuggestion()
-                    sleepTimerController.cancel()
                 } else if (pendingPlayback.value == null && player.loadError.value == null) {
                     playbackError.value = null
                 }
@@ -617,7 +616,6 @@ internal class IosPlaybackController(
         preResolveJob?.cancel()
         preResolveKey = null
         radioJob?.cancel()
-        sleepTimerController.cancel()
         videoModeRequestId++
         videoModeJob?.cancel()
         clearVideoMode()
@@ -839,55 +837,15 @@ internal class IosPlaybackController(
                 )
             }
 
-    private val sleepTimerPlayer =
-        object : SleepTimerPlayer {
-            override val isAvailable: Boolean
-                get() = player.currentSong.value != null
-            override val currentPositionMs: Long
-                get() = currentPositionMs()
-            override val durationMs: Long
-                get() = if (castOwnsPlayback) castManager.state.value.durationMs else player.duration.value
-            override val playbackProgress =
-                combine(player.sleepTimerProgress, castManager.state) { local, cast ->
-                    if (cast.isConnected) cast.positionMs to cast.durationMs else local
-                }
-            override val queueState = player.queueState
-            override var pauseAtEndOfMediaItems: Boolean = false
-
-            override fun pause() {
-                if (castOwnsPlayback) {
-                    pendingPlayback.value = pendingPlayback.value?.copy(startPlaying = false)
-                    scope.launch { castManager.pause() }
-                } else {
-                    player.pause()
-                }
-            }
-
-            override fun cancelCrossfadeTransition() {
-                preResolveJob?.cancel()
-                preResolveKey = null
-                player.cancelCrossfadeTransition()
-                revokePromotedSuggestion()
-            }
-
-            override fun setSleepTimerGain(gain: Float) {
-                player.setSleepTimerGain(gain)
-            }
-        }
-
-    private val sleepTimerController = SleepTimerController(scope, sleepTimerPlayer)
-
     override val presentationState: StateFlow<PlaybackUiState> =
         combine(
             extendedState,
             isShuffled,
             repeatMode,
-            sleepTimerController.state,
-        ) { base, shuffled, repeat, sleepState ->
+        ) { base, shuffled, repeat ->
             base.copy(
                 isShuffled = shuffled,
                 repeatMode = repeat,
-                sleepTimerState = sleepState,
             )
         }.combine(controllerPlayback) { local, remote ->
             if (remote == null) {
@@ -1091,7 +1049,6 @@ internal class IosPlaybackController(
             var handledEnd: CastState? = null
             var hadReceiver = false
             castManager.state.collect { cast ->
-                sleepTimerController.setFadeOutAvailable(cast.status == CastConnectionStatus.DISCONNECTED)
                 player.updateCastPlayback(cast)
                 if (cast.status == CastConnectionStatus.DISCONNECTED && hadReceiver) {
                     updateCastPodcastProgress(cast)
@@ -1106,9 +1063,7 @@ internal class IosPlaybackController(
                 ) {
                     handledEnd = cast
                     savePlaybackState()
-                    if (sleepTimerController.isStopAfterCurrentSong) {
-                        sleepTimerController.onEndOfMediaItem()
-                    } else if (repeatMode.value ==
+                    if (repeatMode.value ==
                         RepeatMode.ONE
                     ) {
                         activeSong?.let { requestPlayback(it, activeQueue, activeIndex, startPlaying = true) }
@@ -1141,11 +1096,7 @@ internal class IosPlaybackController(
                                     }
                                 }
                                 if (!completionIsCurrent()) return@launch
-                                if (sleepTimerController.isStopAfterCurrentSong) {
-                                    sleepTimerController.onEndOfMediaItem()
-                                } else {
-                                    skipToNextFromListenTogether(startPlaying = true)
-                                }
+                                skipToNextFromListenTogether(startPlaying = true)
                             }
                             return@collect
                         }
@@ -1192,11 +1143,6 @@ internal class IosPlaybackController(
                     videoModeJob?.cancel()
                     clearVideoMode()
                 }
-            }
-        }
-        scope.launch {
-            sleepTimerController.state.collect { timer ->
-                player.setStopAfterSongFade(timer.stopAfterCurrentSong && timer.fadeOut)
             }
         }
         scope.launch {
@@ -1535,7 +1481,6 @@ internal class IosPlaybackController(
                     preResolveInstance = instance
                 }
                 if (deviceConnectRemote?.isActive != true && deviceAudioOutputEnabled && !inListenTogether &&
-                    !sleepTimerController.isStopAfterCurrentSong &&
                     dur > 0L &&
                     (pos >= 15_000L || pos >= dur - 30_000L)
                 ) {
@@ -1584,7 +1529,6 @@ internal class IosPlaybackController(
                                         resource = resolveAudioResource(nextSong)
                                         currentCoroutineContext().ensureActive()
                                         if (guestLocked || pendingPlayback.value != null || inListenTogether ||
-                                            sleepTimerController.isStopAfterCurrentSong ||
                                             !Settings.shared.crossfadeEnabled ||
                                             repeatMode.value != RepeatMode.OFF ||
                                             (isFiniteQueue && !canAutoLoadMore) ||
@@ -1750,13 +1694,6 @@ internal class IosPlaybackController(
                 if (!player.consumePendingEof(endedPlaybackInstanceId)) return@collect
                 savePlaybackState()
                 if (guestLocked || !deviceAudioOutputEnabled) return@collect
-                if (sleepTimerController.isStopAfterCurrentSong) {
-                    if (deviceConnectRemote?.isActive == true) {
-                        interceptDeviceCommand(DcPlaybackCommand(DcPlaybackAction.PAUSE))
-                    }
-                    sleepTimerController.onEndOfMediaItem()
-                    return@collect
-                }
                 if (deviceConnectRemote?.isActive == true) {
                     deviceConnectRemote?.playbackEnded()
                     return@collect
@@ -2701,32 +2638,6 @@ internal class IosPlaybackController(
         repeatMode.value = newMode
     }
 
-    override fun startSleepTimer(
-        durationMs: Long,
-        fadeOut: Boolean,
-        finishCurrentSong: Boolean,
-    ) {
-        if (guestLocked || controllerPlayback.value != null) return
-        sleepTimerController.setFadeOutAvailable(!castOwnsPlayback)
-        sleepTimerController.start(durationMs, fadeOut, finishCurrentSong)
-    }
-
-    override fun stopSleepTimerAfterCurrentSong(fadeOut: Boolean) {
-        if (guestLocked || controllerPlayback.value != null) return
-        sleepTimerController.setFadeOutAvailable(!castOwnsPlayback)
-        sleepTimerController.stopAfterCurrentSong(fadeOut)
-    }
-
-    override fun stopSleepTimerAtEndOfPlaylist(fadeOut: Boolean) {
-        if (guestLocked || controllerPlayback.value != null) return
-        sleepTimerController.setFadeOutAvailable(!castOwnsPlayback)
-        sleepTimerController.stopAtEndOfPlaylist(fadeOut)
-    }
-
-    override fun cancelSleepTimer() {
-        sleepTimerController.cancel()
-    }
-
     private fun clearRadioState() {
         radioJob?.cancel()
         radioJob = null
@@ -3348,7 +3259,6 @@ internal class IosPlaybackController(
         val progress = flushPodcastProgress()
         val storedResource = player.currentPlaybackResource.value?.takeIf { it.videoId == song.id }
         val reservation = castManager.reserve(device)
-        sleepTimerController.setFadeOutAvailable(false)
         Settings.shared.pendingContinuePlayback = false
         queuedContinuePlayback?.cancel()
         queuedContinuePlayback = null

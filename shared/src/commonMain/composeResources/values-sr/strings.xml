@@ -128,11 +128,6 @@
     </plurals>
     <string name="undo">Vrati</string>
     <string name="lyrics_not_found">Tekst nije pronađen</string>
-    <string name="sleep_timer">Tajmer za spavanje</string>
-    <string name="sleep_timer_end_current_song">Kraj trenutne pesme</string>
-    <string name="sleep_timer_fade_out_enabled">Zvuk će se postepeno utišavati tokom poslednjeg minuta</string>
-    <string name="sleep_timer_remaining">Ostalo još: %1$s</string>
-    <string name="sleep_timer_cancel">Otkaži tajmer</string>
     <string name="error_unknown">Nepoznata greška</string>
     <string name="action_like">Sviđa mi se</string>
     <string name="repeat_mode_off">Režim ponavljanja je isključen</string>
@@ -960,7 +955,6 @@
     <string name="window_maximize">Maksimizuj</string>
     <string name="window_restore">Vrati prozor</string>
     <string name="equalizer_stream_unavailable">Ekvilajzer i pretpojačalo nisu dostupni za ovaj tok. Promene će se primeniti pri reprodukciji podržane pesme.</string>
-    <string name="sleep_timer_end_current_song_description">Tajmer za spavanje: kraj trenutne pesme</string>
     <string name="repeat_mode_description">Ponavljanje: %1$s</string>
     <string name="statistics_plays_label">Reprodukcije</string>
     <plurals name="statistics_plays">
@@ -1132,9 +1126,6 @@
     <string name="edit_playlist_cover_note_wait">Nakon izbora slike, sačekajte trenutak da se nova slika pojavi na vašoj plejlisti</string>
     <string name="choose_from_library">Izaberi iz biblioteke</string>
     <string name="remove_custom_image">Ukloni prilagođenu sliku</string>
-    <string name="sleep_timer_hour">Sat</string>
-    <string name="sleep_timer_minute">Minut</string>
-    <string name="sleep_timer_set_default">Postavi kao podrazumevano</string>
     <string name="lyrics_curated_by">(dodao/la: %1$s)</string>
     <string name="show_again">Prikaži ponovo</string>
     <string name="restore_hidden_item_title">Prikazati ponovo?</string>
@@ -1956,7 +1947,6 @@
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="persistent_shuffle_desc">Zadrži mešanje uključeno pri puštanju novih pesama ili plejlista</string>
     <string name="integration_off">Isključeno</string>
-    <string name="sleep_timer_end_of_song">Kraj pesme</string>
     <string name="queue_move_hint">Premeštanje: pritisni OK da podigneš ili spustiš pesmu, gore/dole da je pomeriš i Nazad da završiš.</string>
     <string name="cast_unsupported_stream">Za ovu pesmu nema toka koji podržava emitovanje.</string>
     <string name="device_has_no_microphone">Ovaj uređaj nema mikrofon.</string>
@@ -2405,21 +2395,6 @@
     <string name="playlist_cover_local_description">Promeni omot na ovom uređaju bez izmene na servisu YouTube Music.</string>
     <string name="playlist_cover_youtube">Sinhronizuj sa servisom YouTube Music</string>
     <string name="edit_playlist_cover_note">Za sinhronizaciju omota plejliste sa servisom YouTube Music potreban je Google nalog potvrđen brojem telefona.</string>
-    <string name="sleep_timer_stop_playback">Zaustavi reprodukciju</string>
-    <string name="sleep_timer_mode_in">za</string>
-    <string name="sleep_timer_mode_at">u</string>
-    <string name="sleep_timer_end_of_playlist">Kraj plejliste</string>
-    <string name="sleep_timer_finish_song">Pusti trenutnu pesmu do kraja</string>
-    <string name="sleep_timer_finish_song_description">Nastavi reprodukciju do kraja poslednje pesme</string>
-    <string name="sleep_timer_fade">Postepeno utišavanje</string>
-    <string name="sleep_timer_fade_description">Smanji jačinu zvuka tokom poslednjeg minuta</string>
-    <string name="sleep_timer_stops_at">Zaustavljanje u %1$s</string>
-    <string name="sleep_timer_stops_in">Za %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Sutra, za %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Reprodukcija se zaustavlja na kraju ove pesme</string>
-    <string name="sleep_timer_stops_end_of_playlist">Reprodukcija se zaustavlja posle poslednje pesme na plejlisti</string>
-    <string name="sleep_timer_pick_duration">Izaberi trajanje</string>
-    <string name="sleep_timer_end_of_playlist_description">Tajmer za spavanje: kraj plejliste</string>
     <string name="stopping_at_end_of_playlist">Zaustavljanje na kraju plejliste</string>
     <string name="external_activity_unavailable">Nijedna dostupna aplikacija ne može da izvrši ovu radnju ili je pristup odbijen.</string>
     <string name="classic_recommendations">Klasične preporuke</string>

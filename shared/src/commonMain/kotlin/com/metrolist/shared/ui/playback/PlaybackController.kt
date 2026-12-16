@@ -10,7 +10,6 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.playback.MusicQueueEntry
 import com.metrolist.shared.playback.PlaybackSeekSource
 import com.metrolist.shared.playback.QueueRemoval
-import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.youtube.playback.PlaybackResource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
@@ -38,7 +37,6 @@ data class PlaybackUiState(
     val queueChips: List<RadioQueueChip> = emptyList(),
     val isQueueLoading: Boolean = false,
     val suggestedTracks: List<SongItem> = emptyList(),
-    val sleepTimerState: SleepTimerState = SleepTimerState(),
     val isVideoModeActive: Boolean = false,
     val retimeLyricsOnVideoMode: Boolean = true,
     val isVideoAvailable: Boolean = false,
@@ -227,17 +225,6 @@ interface PlaybackController {
 
     fun toggleRepeat() = Unit
 
-    fun startSleepTimer(
-        durationMs: Long,
-        fadeOut: Boolean,
-        finishCurrentSong: Boolean = false,
-    ) = Unit
-
-    fun stopSleepTimerAfterCurrentSong(fadeOut: Boolean) = Unit
-
-    fun stopSleepTimerAtEndOfPlaylist(fadeOut: Boolean) = Unit
-
-    fun cancelSleepTimer() = Unit
 
     fun toggleVideoMode() = Unit
 

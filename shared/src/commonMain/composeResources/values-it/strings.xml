@@ -128,11 +128,6 @@
     </plurals>
     <string name="undo">Annulla</string>
     <string name="lyrics_not_found">Testo non trovato</string>
-    <string name="sleep_timer">Timer di spegnimento</string>
-    <string name="sleep_timer_end_current_song">Fine del brano attuale</string>
-    <string name="sleep_timer_fade_out_enabled">L'audio si attenuerà nell'ultimo minuto</string>
-    <string name="sleep_timer_remaining">Rimanente: %1$s</string>
-    <string name="sleep_timer_cancel">Annulla timer</string>
     <string name="error_unknown">Errore sconosciuto</string>
     <string name="action_like">Mi piace</string>
     <string name="repeat_mode_off">Ripetizione disattivata</string>
@@ -1442,7 +1437,6 @@
     <string name="menu_unlove_song">Rimuovi dai brani piaciuti</string>
     <string name="menu_download">Scarica</string>
     <string name="menu_remove_download">Rimuovi download</string>
-    <string name="sleep_timer_end_of_song">Fine del brano</string>
     <string name="sign_in_to_add_playlists">Accedi per aggiungere alle playlist</string>
     <string name="sign_in">Accedi</string>
     <string name="stats_for_nerds">Statistiche per nerd</string>
@@ -2169,7 +2163,6 @@
     <string name="window_maximize">Massimizza</string>
     <string name="window_restore">Ripristina finestra</string>
     <string name="equalizer_stream_unavailable">Equalizzatore e preamplificatore non disponibili per questo flusso. Le modifiche verranno applicate alla riproduzione di un brano supportato.</string>
-    <string name="sleep_timer_end_current_song_description">Timer di spegnimento: fine del brano attuale</string>
     <string name="repeat_mode_description">Ripetizione: %1$s</string>
     <string name="statistics_plays_label">Riproduzioni</string>
     <plurals name="statistics_plays">
@@ -2370,9 +2363,6 @@
     <string name="lyrics_capability_line">Riga</string>
     <string name="lyrics_capability_unsynced">Non sincronizzato</string>
     <string name="lyrics_youtube_captions">Sottotitoli YouTube</string>
-    <string name="sleep_timer_hour">Ore</string>
-    <string name="sleep_timer_minute">Minuti</string>
-    <string name="sleep_timer_set_default">Imposta come predefinito</string>
     <string name="edit_in_metroeq">Modifica in MetroEQ</string>
     <string name="album_order_original">Ordine album</string>
     <string name="android_auto_quick_add_playlist">Aggiunta rapida playlist</string>
@@ -2905,21 +2895,6 @@
     <string name="artist_metadata_pair">%1$s • %2$s</string>
     <string name="pin_miniplayer_on_hyprland">Mantieni visibile il mini lettore in tutti gli spazi di lavoro</string>
     <string name="pin_miniplayer_on_hyprland_description">Fissa la finestra mobile su Hyprland alla prossima apertura del mini lettore</string>
-    <string name="sleep_timer_stop_playback">Interrompi la riproduzione</string>
-    <string name="sleep_timer_mode_in">tra</string>
-    <string name="sleep_timer_mode_at">alle</string>
-    <string name="sleep_timer_end_of_playlist">Fine della playlist</string>
-    <string name="sleep_timer_finish_song">Termina il brano in corso</string>
-    <string name="sleep_timer_finish_song_description">Continua la riproduzione fino alla fine dell'ultimo brano</string>
-    <string name="sleep_timer_fade">Dissolvenza in uscita</string>
-    <string name="sleep_timer_fade_description">Abbassa il volume durante l'ultimo minuto</string>
-    <string name="sleep_timer_stops_at">La riproduzione si interromperà alle %1$s</string>
-    <string name="sleep_timer_stops_in">Tra %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Domani, tra %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">La riproduzione si interromperà alla fine di questo brano</string>
-    <string name="sleep_timer_stops_end_of_playlist">La riproduzione si interromperà dopo l'ultimo brano della playlist</string>
-    <string name="sleep_timer_pick_duration">Scegli una durata</string>
-    <string name="sleep_timer_end_of_playlist_description">Timer di spegnimento: fine della playlist</string>
     <string name="stopping_at_end_of_playlist">La riproduzione si interromperà alla fine della playlist</string>
     <string name="login_webview2_unavailable">Su questo computer Microsoft Edge WebView2 è assente o bloccato, quindi non è possibile aprire la finestra di accesso. Scegli invece Accesso con token.</string>
     <string name="display_settings">Schermo</string>

@@ -128,11 +128,6 @@
     </plurals>
     <string name="undo">Poništi</string>
     <string name="lyrics_not_found">Tekst pjesme nije pronađen</string>
-    <string name="sleep_timer">Odbrojavanje do spavanja</string>
-    <string name="sleep_timer_end_current_song">Kraj trenutačne pjesme</string>
-    <string name="sleep_timer_fade_out_enabled">Zvuk će se postupno stišavati tijekom posljednje minute</string>
-    <string name="sleep_timer_remaining">Preostalo: %1$s</string>
-    <string name="sleep_timer_cancel">Otkaži odbrojavanje</string>
     <string name="error_unknown">Nepoznata greška</string>
     <string name="action_like">Sviđa mi se</string>
     <string name="repeat_mode_off">Ponavljanje je isključeno</string>
@@ -489,7 +484,6 @@
     <string name="window_maximize">Maksimiziraj</string>
     <string name="window_restore">Vrati prozor</string>
     <string name="equalizer_stream_unavailable">Ekvilizator i pretpojačalo nisu dostupni za ovaj prijenos. Promjene će se primijeniti pri reprodukciji podržane pjesme.</string>
-    <string name="sleep_timer_end_current_song_description">Odbrojavanje do spavanja: kraj trenutačne pjesme</string>
     <string name="repeat_mode_description">Ponavljanje: %1$s</string>
     <string name="statistics_plays_label">Reprodukcije</string>
     <plurals name="statistics_plays">
@@ -759,7 +753,6 @@
     <string name="statistics_custom_dates">Prilagođeno razdoblje</string>
     <string name="updates_install">Instaliraj</string>
     <string name="login_successful_syncing">Prijavljeni ste. Sinkronizacija…</string>
-    <string name="sleep_timer_minute">Minuta</string>
     <string name="import_provider_file">Datoteka ili tekst</string>
     <string name="video_stats_stream_source">Izvor prijenosa</string>
     <string name="user">Korisnik</string>
@@ -904,7 +897,6 @@
     <string name="linear">Linearno</string>
     <string name="queue_select_hint">Višestruki odabir: pritisnite OK za odabir pjesama. Pritisnite Desno ili držite OK za otvaranje radnji.</string>
     <string name="backup_restore_export_desc">Izvezi postavke, bazu podataka zbirke, playliste, oznake sviđanja i povijest u ZIP datoteku</string>
-    <string name="sleep_timer_set_default">Postavi kao zadano</string>
     <string name="saved">Spremljeno</string>
     <string name="playlist_url">URL ili ID playliste</string>
     <string name="force_bottom_navbar">Uvijek koristi donju navigacijsku traku</string>
@@ -1719,7 +1711,6 @@
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="persistent_shuffle_desc">Zadrži miješanje uključenim pri pokretanju novih pjesama ili playlista</string>
     <string name="integration_off">Isključeno</string>
-    <string name="sleep_timer_end_of_song">Kraj pjesme</string>
     <string name="queue_move_hint">Premještanje: pritisnite OK za odabir ili postavljanje pjesme, Gore/Dolje za pomicanje i Natrag za završetak.</string>
     <string name="cast_unsupported_stream">Za ovu pjesmu nema prijenosa koji podržava emitiranje.</string>
     <string name="device_has_no_microphone">Ovaj uređaj nema mikrofon.</string>
@@ -2122,7 +2113,6 @@
     <string name="device_connect_pair_hint">Za uparivanje novog uređaja otvorite Integracije u Postavkama.</string>
     <string name="show_on_home">Prikaži na početnoj stranici</string>
     <string name="lyrics_provider_kugou_description">LRC sinkroniziran po stihovima uz provjeru trajanja, posebno koristan za kinesku i drugu azijsku glazbu</string>
-    <string name="sleep_timer_hour">Sat</string>
     <string name="settings_mini_player_progress_summary">Prikaži napredak reprodukcije oko naslovnice malog playera</string>
     <string name="listen_together_android_user">Korisnik Androida</string>
     <string name="sign_in_on_tv">Prijavi se na televizoru</string>
@@ -2402,21 +2392,6 @@
     <string name="playlist_cover_local_description">Promijenite naslovnicu na ovom uređaju bez promjene na YouTube Musicu.</string>
     <string name="playlist_cover_youtube">Sinkroniziraj s YouTube Musicom</string>
     <string name="edit_playlist_cover_note">Za sinkronizaciju naslovnice playliste s YouTube Musicom potreban je Google račun potvrđen telefonskim brojem.</string>
-    <string name="sleep_timer_stop_playback">Zaustavi reprodukciju</string>
-    <string name="sleep_timer_mode_in">za</string>
-    <string name="sleep_timer_mode_at">u</string>
-    <string name="sleep_timer_end_of_playlist">Kraj playliste</string>
-    <string name="sleep_timer_finish_song">Dovrši trenutačnu pjesmu</string>
-    <string name="sleep_timer_finish_song_description">Nastavi reprodukciju do kraja posljednje pjesme</string>
-    <string name="sleep_timer_fade">Postupno stišavanje</string>
-    <string name="sleep_timer_fade_description">Stišaj zvuk tijekom posljednje minute</string>
-    <string name="sleep_timer_stops_at">Zaustavljanje u %1$s</string>
-    <string name="sleep_timer_stops_in">Za %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Sutra za %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Reprodukcija prestaje na kraju ove pjesme</string>
-    <string name="sleep_timer_stops_end_of_playlist">Reprodukcija prestaje na kraju posljednje pjesme na playlisti</string>
-    <string name="sleep_timer_pick_duration">Odaberi trajanje</string>
-    <string name="sleep_timer_end_of_playlist_description">Odbrojavanje do spavanja: kraj playliste</string>
     <string name="stopping_at_end_of_playlist">Zaustavljanje na kraju playliste</string>
     <string name="external_activity_unavailable">Nijedna dostupna aplikacija ne može izvršiti ovu radnju ili je pristup odbijen.</string>
     <string name="classic_recommendations">Klasične preporuke</string>

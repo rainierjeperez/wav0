@@ -85,7 +85,6 @@ import com.metrolist.shared.generated.resources.queued_song
 import com.metrolist.shared.generated.resources.remove_download
 import com.metrolist.shared.generated.resources.removed_dislike
 import com.metrolist.shared.generated.resources.removed_download
-import com.metrolist.shared.generated.resources.sleep_timer
 import com.metrolist.shared.generated.resources.song_details
 import com.metrolist.shared.generated.resources.suggested_to_host
 import com.metrolist.shared.generated.resources.system_equalizer_unavailable
@@ -107,7 +106,6 @@ import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.PlayerMenuActionGroup
 import com.metrolist.shared.ui.components.PlayerMenuPrimaryActions
 import com.metrolist.shared.ui.components.PopupVisibility
-import com.metrolist.shared.ui.components.SleepTimerDialog
 import com.metrolist.shared.ui.components.TempoPitchControls
 import com.metrolist.shared.ui.components.isDislikedAsState
 import com.metrolist.shared.ui.components.rememberModalSheetState
@@ -194,23 +192,6 @@ fun PlayerMenu(
     var showPlaybackSpeed by remember { mutableStateOf(false) }
     var showEqualizer by remember { mutableStateOf(false) }
     val playerSession = LocalPlayerSession.current
-    var showSleepTimer by remember { mutableStateOf(false) }
-    if (playerSession != null) {
-        PopupVisibility(visible = showSleepTimer) {
-            val timerState by playerSession.sleepTimerState.collectAsState()
-            SleepTimerDialog(
-                state = timerState,
-                onDismiss = {
-                    showSleepTimer = false
-                    onDismiss()
-                },
-                onStart = playerSession::startSleepTimer,
-                onStopAfterCurrentSong = playerSession::stopAfterCurrentSong,
-                onStopAtEndOfPlaylist = playerSession::stopAtEndOfPlaylist,
-                onCancelTimer = playerSession::cancelSleepTimer,
-            )
-        }
-    }
     if (showEqualizer) {
         EqualizerDialog(
             onDismiss = { if (isTv) showEqualizer = false else onDismiss() },
@@ -400,7 +381,6 @@ fun PlayerMenu(
                                         songPrimaryActions(
                                             onDismiss = onDismiss,
                                             isGuest = isGuest,
-                                            onStartRadio = currentSong?.let { song -> { playerViewModel.startRadio(song.toSongItem()) } },
                                             onAddToPlaylist = {
                                                 currentSong?.toSongItem()?.let { song ->
                                                     addToPlaylist(listOf(song))
@@ -591,13 +571,6 @@ fun PlayerMenu(
                                                 }
                                             }),
                                             tempoPitchMenuAction(Settings.shared.varispeed) { showPlaybackSpeed = true },
-                                            playerSession?.takeUnless { isGuest }?.let {
-                                                PlayerMenuAction(
-                                                    icon = MetrolistIcons.Outlined.Bedtime,
-                                                    title = stringResource(Res.string.sleep_timer),
-                                                    onClick = { showSleepTimer = true },
-                                                )
-                                            },
                                         ),
                                 )
                             }

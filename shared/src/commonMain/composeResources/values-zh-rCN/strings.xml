@@ -114,11 +114,6 @@
     </plurals>
     <string name="undo">撤销</string>
     <string name="lyrics_not_found">未找到歌词</string>
-    <string name="sleep_timer">睡眠定时器</string>
-    <string name="sleep_timer_end_current_song">当前歌曲结束</string>
-    <string name="sleep_timer_fade_out_enabled">音频将在最后一分钟淡出。</string>
-    <string name="sleep_timer_remaining">剩余：%1$s</string>
-    <string name="sleep_timer_cancel">取消定时</string>
     <string name="error_unknown">未知错误</string>
     <string name="action_like">喜欢</string>
     <string name="repeat_mode_off">循环播放关闭</string>
@@ -595,7 +590,6 @@
     <string name="window_maximize">最大化</string>
     <string name="window_restore">还原窗口</string>
     <string name="equalizer_stream_unavailable">均衡器和前置放大器不适用于此媒体流。播放支持的歌曲时，更改将生效。</string>
-    <string name="sleep_timer_end_current_song_description">睡眠定时器：当前歌曲结束时</string>
     <string name="repeat_mode_description">重复播放：%1$s</string>
     <string name="statistics_plays_label">播放次数</string>
     <plurals name="statistics_plays">
@@ -754,9 +748,7 @@
     <string name="settings_filter_q_summary">Q 控制所选滤波器的带宽或共振</string>
     <string name="discord_enable_rich_presence">Discord Rich Presence</string>
     <string name="discord_rich_presence">Rich Presence</string>
-    <string name="sleep_timer_minute">分钟</string>
     <string name="credits_android_developer">Android 开发者</string>
-    <string name="sleep_timer_set_default">设为默认</string>
     <string name="restore_hidden_item_title">再次显示？</string>
     <string name="downloads_empty">没有正在进行的下载</string>
     <string name="unblock_artist_message">允许“%1$s”再次出现在队列、推荐和统计中吗？</string>
@@ -778,7 +770,6 @@
     <string name="downloads_empty_hint">您保存以供离线收听的歌曲在下载过程中将显示在此处。</string>
     <string name="remove_all_downloads">移除所有下载</string>
     <string name="restore_hidden_item_message">再次显示“%1$s”？</string>
-    <string name="sleep_timer_hour">小时</string>
     <string name="unblock_artist_title">取消屏蔽艺人？</string>
     <string name="choose_from_library">从图库中选择</string>
     <string name="remove_custom_image">移除自定义图片</string>
@@ -2431,7 +2422,6 @@
     </plurals>
     <string name="settings_home_library_description">首页版块和自动播放列表快捷方式</string>
     <string name="spotify_import_error_import_failed">Spotify播放列表导入失败。</string>
-    <string name="sleep_timer_end_of_song">歌曲结束时</string>
     <string name="queue_move_hint">移动：按确定键拿起或放下曲目，按上、下键移动，按返回键完成。</string>
     <string name="spotify_import_create_new_local_playlist">创建新的本地播放列表</string>
     <plurals name="import_playlists_notice">
@@ -2686,21 +2676,6 @@
     <string name="devtools_playback_log_cleared">应用日志已清空</string>
     <string name="devtools_playback_log_export_failed">应用日志导出失败</string>
     <string name="devtools_playback_log_share_title">导出应用日志</string>
-    <string name="sleep_timer_stop_playback">停止播放</string>
-    <string name="sleep_timer_mode_in">倒计时</string>
-    <string name="sleep_timer_mode_at">指定时间</string>
-    <string name="sleep_timer_end_of_playlist">播放列表结束时</string>
-    <string name="sleep_timer_finish_song">播完当前歌曲</string>
-    <string name="sleep_timer_finish_song_description">持续播放，直到最后一首歌结束</string>
-    <string name="sleep_timer_fade">淡出</string>
-    <string name="sleep_timer_fade_description">在最后一分钟逐渐降低音量</string>
-    <string name="sleep_timer_stops_at">将于 %1$s 停止播放</string>
-    <string name="sleep_timer_stops_in">%1$s 后</string>
-    <string name="sleep_timer_stops_tomorrow_in">明天，%1$s 后</string>
-    <string name="sleep_timer_stops_end_of_song">本曲结束时停止播放</string>
-    <string name="sleep_timer_stops_end_of_playlist">播放列表中的最后一首歌结束后停止播放</string>
-    <string name="sleep_timer_pick_duration">选择时长</string>
-    <string name="sleep_timer_end_of_playlist_description">睡眠定时器：播放列表结束时</string>
     <string name="stopping_at_end_of_playlist">播放列表结束时停止播放</string>
     <string name="clearing_search_history_progress">正在清除搜索记录… 已向 YouTube Music 提交 %1$d 条删除请求</string>
     <string name="discord_activity_sharing_hint">如果别人看不到您正在听的音乐，请检查此账号的 Discord 设置中的“分享我的活动”选项。</string>

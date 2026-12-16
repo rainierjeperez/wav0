@@ -135,11 +135,6 @@
     </plurals>
     <string name="undo">Razveljavi</string>
     <string name="lyrics_not_found">Besedilo ni bilo najdeno</string>
-    <string name="sleep_timer">Časovnik za spanje</string>
-    <string name="sleep_timer_end_current_song">Konec trenutne skladbe</string>
-    <string name="sleep_timer_fade_out_enabled">Zvok bo v zadnji minuti pojenjal.</string>
-    <string name="sleep_timer_remaining">Preostanek: %1$s</string>
-    <string name="sleep_timer_cancel">Prekliči časovnik</string>
     <string name="error_unknown">Neznana napaka</string>
     <string name="action_like">Všečkaj</string>
     <string name="repeat_mode_off">Način ponavljanja izklopljen</string>
@@ -452,7 +447,6 @@
     <string name="window_maximize">Povečaj</string>
     <string name="window_restore">Obnovi okno</string>
     <string name="equalizer_stream_unavailable">Izenačevalnik in predojačevalnik za ta tok nista na voljo. Spremembe bodo veljale ob predvajanju podprte skladbe.</string>
-    <string name="sleep_timer_end_current_song_description">Časovnik spanja: konec trenutne skladbe</string>
     <string name="repeat_mode_description">Ponavljanje: %1$s</string>
     <string name="statistics_plays_label">Predvajanja</string>
     <plurals name="statistics_plays">
@@ -737,7 +731,6 @@
     <string name="statistics_custom_dates">Obdobje po meri</string>
     <string name="updates_install">Namesti</string>
     <string name="login_successful_syncing">Prijava je uspela. Sinhronizacija…</string>
-    <string name="sleep_timer_minute">Minuta</string>
     <string name="import_provider_file">Datoteka ali besedilo</string>
     <string name="video_stats_stream_source">Vir toka</string>
     <string name="material_you_description">Uporabi ustvarjeno barvno shemo Material</string>
@@ -883,7 +876,6 @@
     <string name="linear">Linearno</string>
     <string name="queue_select_hint">Izbira več skladb: za izbiro skladb pritisnite OK. Za prikaz dejanj pritisnite desno ali pridržite OK.</string>
     <string name="backup_restore_export_desc">Izvozi nastavitve, zbirko podatkov knjižnice, sezname predvajanja, všečke in zgodovino v datoteko ZIP</string>
-    <string name="sleep_timer_set_default">Nastavi kot privzeto</string>
     <string name="saved">Shranjeno</string>
     <string name="playlist_url">URL ali ID seznama predvajanja</string>
     <string name="force_bottom_navbar">Vedno uporabi spodnjo vrstico za krmarjenje</string>
@@ -1707,7 +1699,6 @@
     <string name="persistent_shuffle_desc">Ob začetku predvajanja novih skladb ali seznamov ohrani vklopljeno naključno predvajanje</string>
     <string name="integration_off">Izklopljeno</string>
     <string name="background">Ozadje</string>
-    <string name="sleep_timer_end_of_song">Konec skladbe</string>
     <string name="queue_move_hint">Premikanje: pritisnite OK, da primete ali odložite skladbo, gor ali dol, da jo premaknete, in Nazaj, da končate.</string>
     <string name="cast_unsupported_stream">Za to skladbo ni na voljo toka, združljivega s predvajanjem v drugi napravi.</string>
     <string name="device_has_no_microphone">Ta naprava nima mikrofona.</string>
@@ -2114,7 +2105,6 @@
     <string name="device_connect_pair_hint">Za seznanjanje nove naprave v nastavitvah odprite »Povezave s storitvami«.</string>
     <string name="show_on_home">Prikaži na domači strani</string>
     <string name="lyrics_provider_kugou_description">LRC s sinhronizacijo po vrsticah in ujemanjem po trajanju, posebej uporaben za kitajsko in drugo azijsko glasbo</string>
-    <string name="sleep_timer_hour">Ura</string>
     <string name="settings_mini_player_progress_summary">Prikaži napredek predvajanja okoli slike v malem predvajalniku</string>
     <string name="listen_together_android_user">Uporabnik Androida</string>
     <string name="sign_in_on_tv">Prijavi se na televizorju</string>
@@ -2411,21 +2401,6 @@
     <string name="playlist_cover_local_description">Spremenite naslovnico v tej napravi, ne da bi jo spremenili v storitvi YouTube Music.</string>
     <string name="playlist_cover_youtube">Sinhroniziraj s storitvijo YouTube Music</string>
     <string name="edit_playlist_cover_note">Za sinhronizacijo naslovnice seznama predvajanja s storitvijo YouTube Music potrebujete Google Račun, potrjen s telefonsko številko.</string>
-    <string name="sleep_timer_stop_playback">Ustavi predvajanje</string>
-    <string name="sleep_timer_mode_in">čez</string>
-    <string name="sleep_timer_mode_at">ob</string>
-    <string name="sleep_timer_end_of_playlist">Konec seznama predvajanja</string>
-    <string name="sleep_timer_finish_song">Predvajaj trenutno skladbo do konca</string>
-    <string name="sleep_timer_finish_song_description">Predvajaj do konca zadnje skladbe</string>
-    <string name="sleep_timer_fade">Postopno utišanje</string>
-    <string name="sleep_timer_fade_description">V zadnji minuti postopoma zmanjšuj glasnost</string>
-    <string name="sleep_timer_stops_at">Predvajanje se ustavi ob %1$s</string>
-    <string name="sleep_timer_stops_in">Čez %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Jutri, čez %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Predvajanje se ustavi ob koncu te skladbe</string>
-    <string name="sleep_timer_stops_end_of_playlist">Predvajanje se ustavi po zadnji skladbi na seznamu predvajanja</string>
-    <string name="sleep_timer_pick_duration">Izberite trajanje</string>
-    <string name="sleep_timer_end_of_playlist_description">Časovnik za spanje: konec seznama predvajanja</string>
     <string name="stopping_at_end_of_playlist">Ustavitev ob koncu seznama predvajanja</string>
     <string name="external_activity_unavailable">Za to dejanje ni ustrezne aplikacije ali pa je bil dostop zavrnjen.</string>
     <string name="classic_recommendations">Klasična priporočila</string>

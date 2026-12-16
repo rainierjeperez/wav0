@@ -101,7 +101,6 @@
     </plurals>
     <string name="undo">Αναίρεση</string>
     <string name="lyrics_not_found">Δεν βρέθηκαν στίχοι</string>
-    <string name="sleep_timer">Χρονοδιακόπτης ύπνου</string>
     <string name="error_unknown">Άγνωστο σφάλμα</string>
     <string name="action_like">Αγαπημένο</string>
     <string name="repeat_mode_off">Απενεργοποιημένη επανάληψη</string>
@@ -339,7 +338,6 @@
     <string name="window_maximize">Μεγιστοποίηση</string>
     <string name="window_restore">Επαναφορά παραθύρου</string>
     <string name="equalizer_stream_unavailable">Ο ισοσταθμιστής και ο προενισχυτής δεν είναι διαθέσιμοι για αυτή τη ροή. Οι αλλαγές εφαρμόζονται όταν αναπαράγεται ένα υποστηριζόμενο κομμάτι.</string>
-    <string name="sleep_timer_end_current_song_description">Χρονοδιακόπτης ύπνου: τέλος τρέχοντος τραγουδιού</string>
     <string name="repeat_mode_description">Επανάληψη: %1$s</string>
     <string name="statistics_plays_label">Αναπαραγωγές</string>
     <plurals name="statistics_plays">
@@ -671,7 +669,6 @@
     <string name="statistics_custom_dates">Προσαρμοσμένο διάστημα</string>
     <string name="updates_install">Εγκατάσταση</string>
     <string name="login_successful_syncing">Συνδεθήκατε. Συγχρονισμός…</string>
-    <string name="sleep_timer_minute">Λεπτό</string>
     <string name="settings_clear_search_history_confirm_message">Θα διαγραφούν όλες οι αποθηκευμένες αναζητήσεις. Η ενέργεια αυτή δεν μπορεί να αναιρεθεί.</string>
     <string name="import_provider_file">Αρχείο ή κείμενο</string>
     <string name="video_stats_stream_source">Πηγή ροής</string>
@@ -813,7 +810,6 @@
     <string name="linear">Γραμμικό</string>
     <string name="queue_select_hint">Πολλαπλή επιλογή: πατήστε OK για να επιλέξετε κομμάτια. Πατήστε δεξιά ή παρατεταμένα το OK για να ανοίξετε τις ενέργειες.</string>
     <string name="backup_restore_export_desc">Εξαγωγή ρυθμίσεων, βάσης δεδομένων βιβλιοθήκης, λιστών, αγαπημένων και ιστορικού σε αρχείο zip</string>
-    <string name="sleep_timer_set_default">Ορισμός ως προεπιλογής</string>
     <string name="saved">Αποθηκεύτηκε</string>
     <string name="playlist_url">URL ή αναγνωριστικό λίστας</string>
     <string name="force_bottom_navbar">Υποχρεωτική εμφάνιση κάτω γραμμής πλοήγησης</string>
@@ -1397,7 +1393,6 @@
     <string name="ai_model_same_as_translation">Ίδιο με το μοντέλο μετάφρασης</string>
     <string name="ui_enhancements">Βελτιώσεις διεπαφής</string>
     <string name="metroeq_preset_flat">Επίπεδη απόκριση</string>
-    <string name="sleep_timer_remaining">Απομένουν: %1$s</string>
     <string name="listen_together_log_joined_room">Μπήκατε στο δωμάτιο</string>
     <string name="spotify_login_title">Σύνδεση στο Spotify</string>
     <string name="settings_default">Προεπιλογή</string>
@@ -1425,7 +1420,6 @@
     <string name="lyrics_provider_unknown_description">Πρόσθετη πηγή στίχων</string>
     <string name="settings_hide_secret">Απόκρυψη μυστικού</string>
     <string name="appearance_slim_bottom_nav_description">Κατάργηση ετικετών από τη γραμμή πλοήγησης</string>
-    <string name="sleep_timer_cancel">Ακύρωση χρονοδιακόπτη</string>
     <string name="sign_in_to_youtube_music">Σύνδεση στο YouTube Music</string>
     <string name="technical_information">Τεχνικές πληροφορίες</string>
     <string name="remove_from_saved_podcasts">Αφαίρεση από τα αποθηκευμένα podcast</string>
@@ -1543,7 +1537,6 @@
     <string name="menu_show_artist_in_library">Εμφάνιση καλλιτέχνη στη βιβλιοθήκη</string>
     <string name="app_font_choose">Επιλογή αρχείου γραμματοσειράς</string>
     <string name="exit_expanded_mode">Έξοδος από την αναπτυγμένη προβολή</string>
-    <string name="sleep_timer_end_current_song">Στο τέλος του τρέχοντος τραγουδιού</string>
     <string name="statistics_top_albums">Κορυφαία άλμπουμ</string>
     <string name="less_than_one_minute">Λιγότερο από ένα λεπτό</string>
     <string name="settings_cast_title">Μετάδοση</string>
@@ -1635,7 +1628,6 @@
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="integration_off">Ανενεργό</string>
     <string name="background">Φόντο</string>
-    <string name="sleep_timer_end_of_song">Τέλος τραγουδιού</string>
     <string name="queue_move_hint">Μετακίνηση: πατήστε OK για να επιλέξετε ή να τοποθετήσετε ένα κομμάτι, πάνω/κάτω για να το μετακινήσετε και πίσω για να ολοκληρώσετε.</string>
     <string name="cast_unsupported_stream">Αυτό το τραγούδι δεν διαθέτει ροή συμβατή με μετάδοση.</string>
     <string name="download_notification_paused">Λήψεις σε παύση</string>
@@ -2045,7 +2037,6 @@
     <string name="device_connect_pair_hint">Για σύζευξη με νέα συσκευή, ανοίξτε τις Ενσωματώσεις στις Ρυθμίσεις.</string>
     <string name="show_on_home">Εμφάνιση στην αρχική</string>
     <string name="lyrics_provider_kugou_description">LRC με συγχρονισμό ανά γραμμή και αντιστοίχιση βάσει διάρκειας, ιδιαίτερα χρήσιμο για την κινεζική και γενικότερα την ασιατική μουσική</string>
-    <string name="sleep_timer_hour">Ώρα</string>
     <string name="listen_together_android_user">Χρήστης Android</string>
     <string name="sign_in_on_tv">Σύνδεση στην τηλεόραση</string>
     <string name="video_stats_render_latency">Καθυστέρηση απόδοσης</string>
@@ -2382,22 +2373,6 @@
     <string name="playlist_cover_local_description">Αλλάξτε το εξώφυλλο σε αυτή τη συσκευή χωρίς να το αλλάξετε στο YouTube Music.</string>
     <string name="playlist_cover_youtube">Συγχρονισμός με το YouTube Music</string>
     <string name="edit_playlist_cover_note">Για τον συγχρονισμό εξωφύλλου λίστας με το YouTube Music απαιτείται λογαριασμός Google επαληθευμένος με αριθμό τηλεφώνου.</string>
-    <string name="sleep_timer_fade_out_enabled">Η ένταση του ήχου θα μειωθεί σταδιακά το τελευταίο λεπτό</string>
-    <string name="sleep_timer_stop_playback">Διακοπή αναπαραγωγής</string>
-    <string name="sleep_timer_mode_in">σε</string>
-    <string name="sleep_timer_mode_at">στις</string>
-    <string name="sleep_timer_end_of_playlist">Στο τέλος της λίστας</string>
-    <string name="sleep_timer_finish_song">Ολοκλήρωση τρέχοντος τραγουδιού</string>
-    <string name="sleep_timer_finish_song_description">Συνέχιση της αναπαραγωγής μέχρι να τελειώσει το τελευταίο τραγούδι</string>
-    <string name="sleep_timer_fade">Σταδιακή μείωση έντασης</string>
-    <string name="sleep_timer_fade_description">Μείωση της έντασης το τελευταίο λεπτό</string>
-    <string name="sleep_timer_stops_at">Διακοπή στις %1$s</string>
-    <string name="sleep_timer_stops_in">Σε %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Αύριο, σε %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Διακοπή στο τέλος αυτού του τραγουδιού</string>
-    <string name="sleep_timer_stops_end_of_playlist">Διακοπή μετά το τελευταίο τραγούδι της λίστας</string>
-    <string name="sleep_timer_pick_duration">Επιλέξτε διάρκεια</string>
-    <string name="sleep_timer_end_of_playlist_description">Χρονοδιακόπτης ύπνου: τέλος λίστας</string>
     <string name="stopping_at_end_of_playlist">Διακοπή στο τέλος της λίστας</string>
     <string name="external_activity_unavailable">Δεν υπάρχει διαθέσιμη εφαρμογή για αυτή την ενέργεια ή δεν επιτράπηκε η πρόσβαση.</string>
     <plurals name="queue_track_count_duration">

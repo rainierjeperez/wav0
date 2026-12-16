@@ -149,29 +149,6 @@
     </plurals>
     <string name="undo">Urungaké</string>
     <string name="lyrics_not_found">Lirik ora ketemu</string>
-    <string name="sleep_timer">Timer turu</string>
-    <string name="sleep_timer_end_current_song">Nalika lagu iki rampung</string>
-    <string name="sleep_timer_fade_out_enabled">Swara bakal saya lirih sajroné semenit pungkasan</string>
-    <string name="sleep_timer_remaining">Turahan wektu: %1$s</string>
-    <string name="sleep_timer_cancel">Batalaké timer</string>
-    <string name="sleep_timer_hour">Jam</string>
-    <string name="sleep_timer_minute">Menit</string>
-    <string name="sleep_timer_set_default">Dadiaké baku</string>
-    <string name="sleep_timer_stop_playback">Mandhegaké puteran</string>
-    <string name="sleep_timer_mode_in">sawisé</string>
-    <string name="sleep_timer_mode_at">jam</string>
-    <string name="sleep_timer_end_of_playlist">Pungkasan dhaptar lagu</string>
-    <string name="sleep_timer_finish_song">Rampungaké lagu iki</string>
-    <string name="sleep_timer_finish_song_description">Terus puter nganti lagu pungkasan rampung</string>
-    <string name="sleep_timer_fade">Swara saya lirih</string>
-    <string name="sleep_timer_fade_description">Lirihaké swara sithik mbaka sithik sajroné semenit pungkasan</string>
-    <string name="sleep_timer_stops_at">Mandheg jam %1$s</string>
-    <string name="sleep_timer_stops_in">%1$s manèh</string>
-    <string name="sleep_timer_stops_tomorrow_in">Sésuk, %1$s manèh</string>
-    <string name="sleep_timer_stops_end_of_song">Mandheg nalika lagu iki rampung</string>
-    <string name="sleep_timer_stops_end_of_playlist">Mandheg sawisé lagu pungkasan ing dhaptar lagu</string>
-    <string name="sleep_timer_pick_duration">Pilih suwéné wektu</string>
-    <string name="sleep_timer_end_of_playlist_description">Timer turu: pungkasan dhaptar lagu</string>
     <string name="stopping_at_end_of_playlist">Bakal mandheg ing pungkasan dhaptar lagu</string>
     <string name="error_unknown">Ana masalah sing ora dingertèni</string>
     <string name="external_activity_unavailable">Ora ana aplikasi sing bisa mbukak tumindak iki, utawa aksès ditolak.</string>
@@ -1778,7 +1755,6 @@
     <string name="menu_download">Undhuh</string>
     <string name="menu_remove_download">Busak undhuhan</string>
     <string name="menu_history">Riwayat</string>
-    <string name="sleep_timer_end_of_song">Pungkasan lagu</string>
     <string name="sign_in_to_add_playlists">Mlebu kanggo nambahaké menyang dhaptar lagu</string>
     <string name="sign_in">Mlebu</string>
     <string name="stats_for_nerds">Statistik tèknis</string>
@@ -2483,7 +2459,6 @@
     <string name="window_maximize">Gedhèkaké nganti kebak</string>
     <string name="window_restore">Pulihaké jendhéla</string>
     <string name="equalizer_stream_unavailable">Ékualiser lan preamp ora kasedhiya kanggo stream iki. Owah-owahan ditrapaké nalika trek sing didhukung diputer.</string>
-    <string name="sleep_timer_end_current_song_description">Timer turu: nalika lagu iki rampung</string>
     <string name="repeat_mode_description">Balèni: %1$s</string>
     <string name="statistics_plays_label">Puteran</string>
     <plurals name="statistics_plays">

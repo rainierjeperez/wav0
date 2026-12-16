@@ -191,8 +191,9 @@ import com.metrolist.shared.generated.resources.queue
 import com.metrolist.shared.generated.resources.repeat
 import com.metrolist.shared.generated.resources.seek_feedback_description
 import com.metrolist.shared.generated.resources.seek_feedback_seconds
+import com.metrolist.shared.generated.resources.shuffle
+import com.metrolist.shared.generated.resources.more
 import com.metrolist.shared.generated.resources.share
-import com.metrolist.shared.generated.resources.sleep_timer
 import com.metrolist.shared.generated.resources.small_album_art
 import com.metrolist.shared.generated.resources.song
 import com.metrolist.shared.generated.resources.switch_to_audio
@@ -201,13 +202,13 @@ import com.metrolist.shared.generated.resources.unknown
 import com.metrolist.shared.generated.resources.unlike
 import com.metrolist.shared.generated.resources.video
 import com.metrolist.shared.playback.LocalPlayerSession
-import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.PlayerThumbnailStyle
 import com.metrolist.shared.settings.PlayerType
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.LocalPlayerImmersiveMode
+import com.metrolist.shared.ui.components.WavCapsuleControls
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
 import com.metrolist.shared.ui.components.BottomSheet
 import com.metrolist.shared.ui.components.BottomSheetState
@@ -226,7 +227,6 @@ import com.metrolist.shared.ui.components.PlayerControlColors
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.PlayerPrimaryControls
 import com.metrolist.shared.ui.components.PopupVisibility
-import com.metrolist.shared.ui.components.SleepTimerDialog
 import com.metrolist.shared.ui.components.TopRoundedSurfaceShape
 import com.metrolist.shared.ui.components.VintageAudioVideoModeSwitcher
 import com.metrolist.shared.ui.components.VintageClassicActionButtons
@@ -240,7 +240,6 @@ import com.metrolist.shared.ui.components.adjacentArtworkUrls
 import com.metrolist.shared.ui.components.classicPlayerControlContainerColor
 import com.metrolist.shared.ui.components.classicPlayerControlContentColor
 import com.metrolist.shared.ui.components.focusOutline
-import com.metrolist.shared.ui.components.formatSleepTimerRemaining
 import com.metrolist.shared.ui.components.hasPreviousTrack
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.components.isLightPlayerAppTheme
@@ -882,8 +881,6 @@ fun PlayerScreen(
     val wantsPlayback by viewModel.wantsPlaybackState.collectWhilePlayerActive(isPlayerContentVisible && isScreenVisible)
     val volume by playerConnection?.volume?.collectWhilePlayerActive(isPlayerContentVisible && isScreenVisible)
         ?: remember { mutableFloatStateOf(1f) }
-    val sleepTimerState by playerConnection?.sleepTimerState?.collectWhilePlayerActive(isPlayerContentVisible && isScreenVisible)
-        ?: remember { mutableStateOf(SleepTimerState()) }
     val isPlayerConnected by playerConnection?.isConnected?.collectWhilePlayerActive(isPlayerContentVisible && isScreenVisible)
         ?: remember { mutableStateOf(false) }
     val playbackResource by playerConnection?.currentPlaybackResource?.collectWhilePlayerActive(isPlayerContentVisible && isScreenVisible)
@@ -946,7 +943,6 @@ fun PlayerScreen(
 
     var showPlayerMenu by remember { mutableStateOf(false) }
     var showSongDetails by remember { mutableStateOf(false) }
-    var showSleepTimerDialog by remember { mutableStateOf(false) }
     var showLyricsMenu by remember { mutableStateOf(false) }
     var showLyricsOffsetEditor by rememberSaveable(currentSong?.id) { mutableStateOf(false) }
     val hapticManager = rememberMetrolistHaptics()
@@ -1775,7 +1771,6 @@ fun PlayerScreen(
                                 onAltShareSong = copyDisplayedSongLink,
                                 onToggleFullscreen = viewModel::toggleFullscreen,
                                 onShowPlayerMenu = { showPlayerMenu = true },
-                                onShowSleepTimer = { showSleepTimerDialog = true },
                                 onOpenCast = openCastDialog,
                                 isCasting = castState.isConnected,
                                 isBuffering = castState.isBuffering,
@@ -1802,8 +1797,6 @@ fun PlayerScreen(
                                     sideButtonContentColor = sideButtonContentColor,
                                     onNavigateToArtist = onNavigateToArtist,
                                     onNavigateToAlbum = onNavigateToAlbum,
-                                    sleepTimerState = sleepTimerState,
-                                    onShowSleepTimer = { showSleepTimerDialog = true },
                                     onShowLyricsMenu = { showLyricsMenu = true },
                                     onOpenQueue = ::openQueueSheet,
                                     onShowPlayerMenu = { showPlayerMenu = true },
@@ -1853,8 +1846,6 @@ fun PlayerScreen(
                                     sideButtonContentColor = sideButtonContentColor,
                                     onNavigateToArtist = onNavigateToArtist,
                                     onNavigateToAlbum = onNavigateToAlbum,
-                                    sleepTimerState = sleepTimerState,
-                                    onShowSleepTimer = { showSleepTimerDialog = true },
                                     onShowLyricsMenu = { showLyricsMenu = true },
                                     onOpenQueue = ::openQueueSheet,
                                     onShowPlayerMenu = { showPlayerMenu = true },
@@ -2972,36 +2963,24 @@ fun PlayerScreen(
                                                 }
 
                                                 PlayerType.MODERN -> {
-                                                    PlayerPrimaryControls(
+                                                    WavCapsuleControls(
                                                         isPlaying = isPlaying,
-                                                        isLoading = isPlayerLoading && contentActive,
-                                                        showLoadingIndicator = !hasVisibleVideoTransitionIndicator,
+                                                        isLoading = isPlayerLoading && contentActive && !hasVisibleVideoTransitionIndicator,
                                                         playText = stringResource(Res.string.play),
                                                         pauseText = stringResource(Res.string.pause),
+                                                        previousText = stringResource(Res.string.previous),
+                                                        nextText = stringResource(Res.string.next),
                                                         onSkipPrevious = {
-                                                            Logger.d("Haptics", "Trigger PlayerScreen previous click")
                                                             hapticManager.perform(HapticEvent.PRESS)
                                                             viewModel.previous()
                                                         },
-                                                        onTogglePlay = {
-                                                            Logger.d(
-                                                                "Haptics",
-                                                                "Trigger PlayerScreen play pause click isPlaying=$isPlaying",
-                                                            )
-                                                            viewModel.togglePlayPause()
-                                                        },
+                                                        onTogglePlay = { viewModel.togglePlayPause() },
                                                         onSkipNext = {
-                                                            Logger.d("Haptics", "Trigger PlayerScreen next click")
                                                             hapticManager.perform(HapticEvent.PRESS)
                                                             viewModel.next()
                                                         },
-                                                        showLabels = true,
-                                                        sideButtonContainerColor = sideButtonContainerColor,
-                                                        sideButtonContentColor = sideButtonContentColor,
-                                                        useRoundedRect = Settings.shared.useRoundedRectPlayButton,
-                                                        modifier = Modifier.fillMaxWidth(),
-                                                        buttonHeight = primaryControlSize,
                                                         playPauseFocusRequester = playPauseFocusRequester,
+                                                        modifier = Modifier.fillMaxWidth(),
                                                     )
                                                 }
                                             }
@@ -3077,22 +3056,6 @@ fun PlayerScreen(
                                         if (playerType == PlayerType.CLASSIC) {
                                             VintageClassicBottomBar(
                                                 queueText = stringResource(Res.string.queue),
-                                                sleepTimerText = stringResource(Res.string.sleep_timer),
-                                                sleepTimerRemaining =
-                                                    sleepTimerState.remainingMs
-                                                        ?.takeIf { sleepTimerState.isActive }
-                                                        ?.let(::formatSleepTimerRemaining),
-                                                isSleepTimerEnabled = sleepTimerState.isActive,
-                                                sleepTimerDescription = sleepTimerContentDescription(sleepTimerState),
-                                                onSleepTimerClick =
-                                                    if (!isListenTogetherGuest) {
-                                                        {
-                                                            hapticManager.perform(HapticEvent.PRESS)
-                                                            showSleepTimerDialog = true
-                                                        }
-                                                    } else {
-                                                        null
-                                                    },
                                                 lyricsText = stringResource(Res.string.lyrics),
                                                 onQueueClick = {
                                                     hapticManager.perform(HapticEvent.PRESS)
@@ -3108,8 +3071,6 @@ fun PlayerScreen(
                                             )
                                         } else {
                                             PlayerBottomControls(
-                                                sleepTimerState = sleepTimerState,
-                                                onShowSleepTimer = { showSleepTimerDialog = true },
                                                 isShuffleOn = isShuffleOn,
                                                 onToggleShuffle = viewModel::toggleShuffle,
                                                 repeatMode = repeatMode,
@@ -3151,9 +3112,8 @@ fun PlayerScreen(
                                                 isVideoActive = isVideoModeActive,
                                                 isVideoEnabled = !isVideoModeResolving,
                                                 onCollapse = onClose.takeIf { playerActionsAtBottom },
-                                                // The player menu also opens the sleep timer.
-                                                showSleepTimerButton = !playerActionsAtBottom,
                                                 compactHandleSpace = usesCompactQueuePeek,
+                                                swipeHintOnly = !isTv,
                                             )
                                         }
                                     }
@@ -3176,6 +3136,93 @@ fun PlayerScreen(
                                                                 alpha = ((queueSheetState.progress - 0.4f) * 2.5f).coerceIn(0f, 1f)
                                                             },
                                                 )
+                                                if (!isTv) {
+                                                    val wavActions =
+                                                        buildList {
+                                                            add(
+                                                                WavPlayerAction(
+                                                                    icon = MetrolistIcons.Outlined.Lyrics,
+                                                                    label = stringResource(Res.string.lyrics),
+                                                                    active = uiState.isLyricsVisible,
+                                                                    onClick = {
+                                                                        hapticManager.toggle(!uiState.isLyricsVisible)
+                                                                        viewModel.setLyricsVisible(!uiState.isLyricsVisible)
+                                                                        queueSheetState.collapseSoft()
+                                                                    },
+                                                                ),
+                                                            )
+                                                            add(
+                                                                WavPlayerAction(
+                                                                    icon = MetrolistIcons.Rounded.Shuffle,
+                                                                    label = stringResource(Res.string.shuffle),
+                                                                    active = isShuffleOn,
+                                                                    enabled = !isListenTogetherGuest,
+                                                                    onClick = {
+                                                                        hapticManager.toggle(!isShuffleOn)
+                                                                        viewModel.toggleShuffle()
+                                                                    },
+                                                                ),
+                                                            )
+                                                            add(
+                                                                WavPlayerAction(
+                                                                    icon = if (repeatMode == 1) MetrolistIcons.Rounded.RepeatOne else MetrolistIcons.Rounded.Repeat,
+                                                                    label = stringResource(Res.string.repeat),
+                                                                    active = repeatMode != 0,
+                                                                    enabled = !isListenTogetherGuest,
+                                                                    onClick = {
+                                                                        hapticManager.perform(HapticEvent.PRESS)
+                                                                        viewModel.toggleRepeat()
+                                                                    },
+                                                                ),
+                                                            )
+                                                            add(
+                                                                WavPlayerAction(
+                                                                    icon = MetrolistIcons.Outlined.Share,
+                                                                    label = stringResource(Res.string.share),
+                                                                    onClick = { shareDisplayedSong() },
+                                                                ),
+                                                            )
+                                                            if (showVideoButton) {
+                                                                add(
+                                                                    WavPlayerAction(
+                                                                        icon = MetrolistIcons.Outlined.SmartDisplay,
+                                                                        label = stringResource(Res.string.video),
+                                                                        active = isVideoModeActive,
+                                                                        enabled = !isVideoModeResolving,
+                                                                        onClick = {
+                                                                            hapticManager.perform(HapticEvent.PRESS)
+                                                                            playerConnection?.setVideoMode(!isVideoModeActive)
+                                                                            queueSheetState.collapseSoft()
+                                                                        },
+                                                                    ),
+                                                                )
+                                                            }
+                                                            if (!isListenTogetherGuest && platform.supportsCasting && Settings.shared.isPlayerCastButtonVisible) {
+                                                                add(
+                                                                    WavPlayerAction(
+                                                                        icon = MetrolistIcons.Outlined.Cast,
+                                                                        label = stringResource(Res.string.cast),
+                                                                        active = castState.isConnected,
+                                                                        onClick = {
+                                                                            hapticManager.perform(HapticEvent.PRESS)
+                                                                            openCastDialog()
+                                                                        },
+                                                                    ),
+                                                                )
+                                                            }
+                                                            add(
+                                                                WavPlayerAction(
+                                                                    icon = MetrolistIcons.Filled.MoreHoriz,
+                                                                    label = stringResource(Res.string.more),
+                                                                    onClick = {
+                                                                        hapticManager.perform(HapticEvent.PRESS)
+                                                                        showPlayerMenu = true
+                                                                    },
+                                                                ),
+                                                            )
+                                                        }
+                                                    WavPlayerActionGrid(actions = wavActions)
+                                                }
                                                 if (playerContentState.isVisible) {
                                                     CompositionLocalProvider(
                                                         LocalPlayerContentActive provides playerContentState.isActive,
@@ -3185,7 +3232,6 @@ fun PlayerScreen(
                                                             session = queueSession,
                                                             viewModel = viewModel,
                                                             onClose = { queueSheetState.collapseSoft() },
-                                                            onShowSleepTimer = { showSleepTimerDialog = true },
                                                             onNavigateToAlbum = { albumId ->
                                                                 queueSheetState.collapseSoft()
                                                                 onNavigateToAlbum(albumId)
@@ -3278,7 +3324,6 @@ fun PlayerScreen(
                                                     session = queueSession,
                                                     viewModel = viewModel,
                                                     onClose = { queueSheetState.collapseSoft() },
-                                                    onShowSleepTimer = { showSleepTimerDialog = true },
                                                     onNavigateToAlbum = { albumId ->
                                                         queueSheetState.collapseSoft()
                                                         onNavigateToAlbum(albumId)
@@ -3325,18 +3370,6 @@ fun PlayerScreen(
                                 platform.SongDetailsSheet(viewModel = viewModel, onDismiss = { showSongDetails = false })
                             }
 
-                            PopupVisibility(visible = showSleepTimerDialog) {
-                                SleepTimerDialog(
-                                    state = sleepTimerState,
-                                    onDismiss = { showSleepTimerDialog = false },
-                                    onStart = { durationMs, fadeOut, finishCurrentSong ->
-                                        playerConnection?.startSleepTimer(durationMs, fadeOut, finishCurrentSong)
-                                    },
-                                    onStopAfterCurrentSong = { fadeOut -> playerConnection?.stopAfterCurrentSong(fadeOut) },
-                                    onStopAtEndOfPlaylist = { fadeOut -> playerConnection?.stopAtEndOfPlaylist(fadeOut) },
-                                    onCancelTimer = { playerConnection?.cancelSleepTimer() },
-                                )
-                            }
 
                             PopupVisibility(visible = showLyricsMenu) {
                                 platform.LyricsMenu(

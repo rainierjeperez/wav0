@@ -132,7 +132,6 @@ import com.metrolist.shared.generated.resources.loading
 import com.metrolist.shared.generated.resources.monthly_audience_short
 import com.metrolist.shared.generated.resources.more_options
 import com.metrolist.shared.generated.resources.play
-import com.metrolist.shared.generated.resources.radio
 import com.metrolist.shared.generated.resources.retry
 import com.metrolist.shared.generated.resources.saved_to_library
 import com.metrolist.shared.generated.resources.see_all
@@ -1096,7 +1095,6 @@ private fun ArtistHeader(
                     val subscribeLabel = stringResource(if (isSubscribed) Res.string.subscribed else Res.string.subscribe)
                     val playLabel = stringResource(Res.string.play)
                     val shuffleLabel = stringResource(Res.string.shuffle)
-                    val radioLabel = stringResource(Res.string.radio)
                     val playShapes = if (showSubscribe) middleShapes else leadingShapes
 
                     ButtonGroup(
@@ -1198,138 +1196,39 @@ private fun ArtistHeader(
                             },
                         )
 
-                        if (useCompactControls) {
-                            customItem(
-                                buttonGroupContent = {
-                                    SplitButtonLayout(
-                                        spacing = ButtonGroupDefaults.ConnectedSpaceBetween,
-                                        leadingButton = {
-                                            val interactionSource = remember { MutableInteractionSource() }
-                                            FilledTonalButton(
-                                                onClick = onShuffleClick,
-                                                enabled = actionsEnabled,
-                                                interactionSource = interactionSource,
-                                                modifier = Modifier.animateWidth(interactionSource).height(pillHeight),
-                                                contentPadding = pillPadding,
-                                                shapes = middleShapes,
-                                                colors =
-                                                    ButtonDefaults.filledTonalButtonColors(
-                                                        containerColor = pillContainer,
-                                                        contentColor = pillContent,
-                                                    ),
-                                            ) {
-                                                Icon(
-                                                    imageVector = MetrolistIcons.Rounded.Shuffle,
-                                                    contentDescription = null,
-                                                    modifier = Modifier.size(20.dp),
-                                                )
-                                                Spacer(Modifier.width(6.dp))
-                                                Text(shuffleLabel, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                                            }
-                                        },
-                                        trailingButton = {
-                                            SplitButtonDefaults.TrailingButton(
-                                                onClick = onMixClick,
-                                                enabled = actionsEnabled,
-                                                modifier = Modifier.height(pillHeight),
-                                                shapes = SplitButtonDefaults.trailingButtonShapesFor(pillHeight),
-                                                colors =
-                                                    ButtonDefaults.filledTonalButtonColors(
-                                                        containerColor = pillContainer,
-                                                        contentColor = pillContent,
-                                                    ),
-                                            ) {
-                                                Icon(
-                                                    imageVector = MetrolistIcons.Outlined.Radio,
-                                                    contentDescription = radioLabel,
-                                                    modifier = Modifier.size(24.dp),
-                                                )
-                                            }
-                                        },
+                        customItem(
+                            buttonGroupContent = {
+                                val interactionSource = remember { MutableInteractionSource() }
+                                FilledTonalButton(
+                                    onClick = onShuffleClick,
+                                    enabled = actionsEnabled,
+                                    interactionSource = interactionSource,
+                                    modifier = Modifier.animateWidth(interactionSource).height(pillHeight),
+                                    contentPadding = pillPadding,
+                                    shapes = trailingShapes,
+                                    colors =
+                                        ButtonDefaults.filledTonalButtonColors(
+                                            containerColor = pillContainer,
+                                            contentColor = pillContent,
+                                        ),
+                                ) {
+                                    Icon(
+                                        imageVector = MetrolistIcons.Rounded.Shuffle,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(20.dp),
                                     )
-                                },
-                                menuContent = {
-                                    DropdownMenuItem(
-                                        text = { Text(shuffleLabel) },
-                                        onClick = onShuffleClick,
-                                        enabled = actionsEnabled,
-                                    )
-                                    DropdownMenuItem(
-                                        text = { Text(radioLabel) },
-                                        onClick = onMixClick,
-                                        enabled = actionsEnabled,
-                                    )
-                                },
-                            )
-                        } else {
-                            customItem(
-                                buttonGroupContent = {
-                                    val interactionSource = remember { MutableInteractionSource() }
-                                    FilledTonalButton(
-                                        onClick = onShuffleClick,
-                                        enabled = actionsEnabled,
-                                        interactionSource = interactionSource,
-                                        modifier = Modifier.animateWidth(interactionSource).height(pillHeight),
-                                        contentPadding = pillPadding,
-                                        shapes = middleShapes,
-                                        colors =
-                                            ButtonDefaults.filledTonalButtonColors(
-                                                containerColor = pillContainer,
-                                                contentColor = pillContent,
-                                            ),
-                                    ) {
-                                        Icon(
-                                            imageVector = MetrolistIcons.Rounded.Shuffle,
-                                            contentDescription = null,
-                                            modifier = Modifier.size(20.dp),
-                                        )
-                                        Spacer(Modifier.width(6.dp))
-                                        Text(shuffleLabel, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                                    }
-                                },
-                                menuContent = {
-                                    DropdownMenuItem(
-                                        text = { Text(shuffleLabel) },
-                                        onClick = onShuffleClick,
-                                        enabled = actionsEnabled,
-                                    )
-                                },
-                            )
-
-                            customItem(
-                                buttonGroupContent = {
-                                    val interactionSource = remember { MutableInteractionSource() }
-                                    FilledTonalButton(
-                                        onClick = onMixClick,
-                                        enabled = actionsEnabled,
-                                        interactionSource = interactionSource,
-                                        modifier = Modifier.animateWidth(interactionSource).height(pillHeight),
-                                        contentPadding = pillPadding,
-                                        shapes = trailingShapes,
-                                        colors =
-                                            ButtonDefaults.filledTonalButtonColors(
-                                                containerColor = pillContainer,
-                                                contentColor = pillContent,
-                                            ),
-                                    ) {
-                                        Icon(
-                                            imageVector = MetrolistIcons.Outlined.Radio,
-                                            contentDescription = null,
-                                            modifier = Modifier.size(20.dp),
-                                        )
-                                        Spacer(Modifier.width(6.dp))
-                                        Text(radioLabel, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                                    }
-                                },
-                                menuContent = {
-                                    DropdownMenuItem(
-                                        text = { Text(radioLabel) },
-                                        onClick = onMixClick,
-                                        enabled = actionsEnabled,
-                                    )
-                                },
-                            )
-                        }
+                                    Spacer(Modifier.width(6.dp))
+                                    Text(shuffleLabel, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                                }
+                            },
+                            menuContent = {
+                                DropdownMenuItem(
+                                    text = { Text(shuffleLabel) },
+                                    onClick = onShuffleClick,
+                                    enabled = actionsEnabled,
+                                )
+                            },
+                        )
                     }
                 }
 

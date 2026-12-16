@@ -119,11 +119,6 @@
     </plurals>
     <string name="undo">Ipawalang-bisa</string>
     <string name="lyrics_not_found">Hindi mahanap ang liriko</string>
-    <string name="sleep_timer">Timer sa pagtulog</string>
-    <string name="sleep_timer_end_current_song">Sa pagtatapos ng kasalukuyang kanta</string>
-    <string name="sleep_timer_fade_out_enabled">Unti-unting hihina ang audio sa huling minuto.</string>
-    <string name="sleep_timer_remaining">Natitira: %1$s</string>
-    <string name="sleep_timer_cancel">Kanselahin ang timer</string>
     <string name="error_unknown">Hindi kilalang error</string>
     <string name="action_like">I-like</string>
     <string name="repeat_mode_off">Naka-off ang pag-ulit</string>
@@ -1351,7 +1346,6 @@
     <string name="menu_download">I-download</string>
     <string name="menu_remove_download">Tanggalin ang download</string>
     <string name="menu_history">Kasaysayan</string>
-    <string name="sleep_timer_end_of_song">Sa katapusan ng kanta</string>
     <string name="sign_in_to_add_playlists">Mag-sign in para magdagdag sa mga playlist</string>
     <string name="stats_for_nerds">Mga istatistika para sa mga nerd</string>
     <string name="copy_debug_info">Kopyahin ang impormasyon sa pag-debug</string>
@@ -1831,7 +1825,6 @@
     <string name="window_maximize">Lakihan</string>
     <string name="window_restore">Ibalik ang laki ng window</string>
     <string name="equalizer_stream_unavailable">Hindi magagamit ang equalizer at preamp para sa stream na ito. Ilalapat ang mga pagbabago kapag may tumugtog na suportadong kanta.</string>
-    <string name="sleep_timer_end_current_song_description">Timer sa pagtulog: pagtatapos ng kasalukuyang kanta</string>
     <string name="repeat_mode_description">Ulitin: %1$s</string>
     <string name="statistics_plays_label">Mga pagpapatugtog</string>
     <plurals name="statistics_plays">
@@ -2010,7 +2003,6 @@
     <string name="player_canvas_desc">I-play ang mga video ng Spotify at YouTube Canvas sa likod ng pinalaking player kapag available. Mas malaki ang magagamit na storage at mobile data.</string>
     <string name="lyrics_editor_revert">Ibalik ang liriko ng provider</string>
     <string name="statistics_custom_dates">Custom na saklaw</string>
-    <string name="sleep_timer_minute">Minuto</string>
     <string name="listenbrainz_user_token">Token ng user</string>
     <string name="ai_default_json_array_prompt">Default na prompt para sa eksaktong JSON array</string>
     <string name="artist_lastfm_scrobbles">Mga scrobble sa Last.fm</string>
@@ -2051,7 +2043,6 @@
     <string name="listen_together_room">Kuwarto</string>
     <string name="linear">Linear</string>
     <string name="queue_select_hint">Pagpili ng marami: pindutin ang OK para pumili ng mga track. Pindutin ang Kanan o pindutin nang matagal ang OK para buksan ang mga aksyon.</string>
-    <string name="sleep_timer_set_default">I-set bilang default</string>
     <string name="force_bottom_navbar">Pilitin ang paggamit ng navigation bar sa ibaba</string>
     <string name="blocked_songs">Mga naka-block na kanta</string>
     <string name="stands_with_palestine">Nakikiisa sa Palestine ang proyektong ito</string>
@@ -2422,7 +2413,6 @@
     <string name="ai_test_connection_running">Sinusubukan…</string>
     <string name="device_connect_pair_hint">Para magpares ng bagong device, buksan ang Mga integrasyon sa Mga setting.</string>
     <string name="show_on_home">Ipakita sa Home</string>
-    <string name="sleep_timer_hour">Oras</string>
     <string name="listen_together_android_user">User ng Android</string>
     <string name="tray_by">ni %1$s</string>
     <string name="ai_model_search">Maghanap ng mga modelo</string>
@@ -2522,21 +2512,6 @@
     </plurals>
     <string name="download_cancel_all_confirmation">Kanselahin ang lahat ng nakapilang download? Mananatili ang mga natapos nang download.</string>
     <string name="playlist_cover_local">Sa WAV0 lang</string>
-    <string name="sleep_timer_stop_playback">Ihinto ang pagpapatugtog</string>
-    <string name="sleep_timer_mode_in">pagkalipas ng</string>
-    <string name="sleep_timer_mode_at">sa ganap na</string>
-    <string name="sleep_timer_end_of_playlist">Dulo ng playlist</string>
-    <string name="sleep_timer_finish_song">Tapusin ang kasalukuyang kanta</string>
-    <string name="sleep_timer_finish_song_description">Patuloy na magpatugtog hanggang matapos ang huling kanta</string>
-    <string name="sleep_timer_fade">Unti-unting hinaan</string>
-    <string name="sleep_timer_fade_description">Unti-unting hinaan ang volume sa huling minuto</string>
-    <string name="sleep_timer_stops_at">Hihinto sa ganap na %1$s</string>
-    <string name="sleep_timer_stops_in">Pagkalipas ng %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Bukas, pagkalipas ng %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Hihinto kapag natapos ang kantang ito</string>
-    <string name="sleep_timer_stops_end_of_playlist">Hihinto pagkatapos ng huling kanta sa playlist</string>
-    <string name="sleep_timer_pick_duration">Pumili ng tagal</string>
-    <string name="sleep_timer_end_of_playlist_description">Timer sa pagtulog: dulo ng playlist</string>
     <string name="stopping_at_end_of_playlist">Hihinto sa dulo ng playlist</string>
     <string name="classic_recommendations">Mga klasikong rekomendasyon</string>
     <string name="clearing_search_history">Inaalis ang history ng paghahanap…</string>

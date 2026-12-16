@@ -102,7 +102,6 @@
     </plurals>
     <string name="undo">בטל</string>
     <string name="lyrics_not_found">מילות השיר לא נמצאו</string>
-    <string name="sleep_timer">טיימר שינה</string>
     <string name="error_unknown">שגיאה לא ידועה</string>
     <string name="action_like">לייק</string>
     <string name="repeat_mode_off">מצב חזרה כבוי</string>
@@ -350,7 +349,6 @@
     <string name="window_maximize">הגדל</string>
     <string name="window_restore">שחזר גודל חלון</string>
     <string name="equalizer_stream_unavailable">האקולייזר וקדם-המגבר אינם זמינים לזרם הזה. השינויים יחולו כשיתנגן שיר נתמך.</string>
-    <string name="sleep_timer_end_current_song_description">טיימר שינה: סוף השיר הנוכחי</string>
     <string name="repeat_mode_description">חזרה: %1$s</string>
     <string name="statistics_plays_label">השמעות</string>
     <plurals name="statistics_plays">
@@ -679,7 +677,6 @@
     <string name="statistics_custom_dates">טווח מותאם אישית</string>
     <string name="updates_install">התקנה</string>
     <string name="login_successful_syncing">התחברת. מסנכרן…</string>
-    <string name="sleep_timer_minute">דקה</string>
     <string name="settings_clear_search_history_confirm_message">כל שאילתות החיפוש השמורות יוסרו. לא ניתן לבטל פעולה זו.</string>
     <string name="import_provider_file">קובץ או טקסט</string>
     <string name="video_stats_stream_source">מקור הזרם</string>
@@ -821,7 +818,6 @@
     <string name="linear">ליניארי</string>
     <string name="queue_select_hint">בחירה מרובה: לחץ על אישור לבחירת רצועות. לחץ ימינה או לחיצה ארוכה על אישור כדי לפתוח את תפריט הפעולות.</string>
     <string name="backup_restore_export_desc">ייצוא ההגדרות, מסד הנתונים של הספרייה, הפלייליסטים, הלייקים וההיסטוריה לקובץ ZIP</string>
-    <string name="sleep_timer_set_default">הגדר כברירת מחדל</string>
     <string name="saved">נשמר</string>
     <string name="playlist_url">כתובת URL או מזהה של פלייליסט</string>
     <string name="blocked_songs">שירים חסומים</string>
@@ -1397,7 +1393,6 @@
     <string name="ai_model_same_as_translation">כמו מודל התרגום</string>
     <string name="ui_enhancements">שיפורים בממשק המשתמש</string>
     <string name="metroeq_preset_flat">שטוח</string>
-    <string name="sleep_timer_remaining">זמן שנותר: %1$s</string>
     <string name="listen_together_log_joined_room">הצטרפת לחדר</string>
     <string name="spotify_login_title">התחברות ל־Spotify</string>
     <string name="settings_default">ברירת מחדל</string>
@@ -1425,7 +1420,6 @@
     <string name="lyrics_provider_unknown_description">מקור נוסף למילות שירים</string>
     <string name="settings_hide_secret">הסתר ערך סודי</string>
     <string name="appearance_slim_bottom_nav_description">הסרת תוויות מסרגל הניווט</string>
-    <string name="sleep_timer_cancel">ביטול הטיימר</string>
     <string name="sign_in_to_youtube_music">התחברות ל־YouTube Music</string>
     <string name="technical_information">מידע טכני</string>
     <string name="remove_from_saved_podcasts">הסר מהפודקאסטים השמורים</string>
@@ -1541,7 +1535,6 @@
     <string name="menu_show_artist_in_library">הצג אמן בספרייה</string>
     <string name="app_font_choose">בחר קובץ גופן</string>
     <string name="exit_expanded_mode">יציאה ממצב מורחב</string>
-    <string name="sleep_timer_end_current_song">סוף השיר הנוכחי</string>
     <string name="statistics_top_albums">האלבומים המובילים</string>
     <string name="less_than_one_minute">פחות מדקה</string>
     <string name="settings_cast_title">שידור</string>
@@ -1627,7 +1620,6 @@
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="integration_off">כבוי</string>
     <string name="background">רקע</string>
-    <string name="sleep_timer_end_of_song">סוף השיר</string>
     <string name="queue_move_hint">העברה: לחץ על אישור כדי להרים רצועה או להניח אותה, על החצים למעלה ולמטה כדי להזיז אותה ועל חזרה לסיום.</string>
     <string name="cast_unsupported_stream">אין לשיר הזה זרם שמע שתואם לשידור.</string>
     <string name="download_notification_paused">ההורדות הושהו</string>
@@ -2027,7 +2019,6 @@
     <string name="device_connect_pair_hint">כדי לשייך מכשיר חדש, פתח את “שילובים” בהגדרות.</string>
     <string name="show_on_home">הצג בדף הבית</string>
     <string name="lyrics_provider_kugou_description">קובצי LRC מסונכרנים לפי שורה עם התאמה לפי משך השיר, שימושיים במיוחד למוזיקה מסין ומשאר אסיה</string>
-    <string name="sleep_timer_hour">שעה</string>
     <string name="listen_together_android_user">משתמש Android</string>
     <string name="sign_in_on_tv">התחברות בטלוויזיה</string>
     <string name="video_stats_render_latency">השהיית רינדור</string>
@@ -2393,22 +2384,6 @@
     <string name="playlist_cover_local_description">שינוי העטיפה במכשיר הזה בלבד, ללא שינוי ב־YouTube Music.</string>
     <string name="playlist_cover_youtube">סנכרון עם YouTube Music</string>
     <string name="edit_playlist_cover_note">כדי לסנכרן עטיפת פלייליסט עם YouTube Music נדרש חשבון Google שאומת באמצעות מספר טלפון.</string>
-    <string name="sleep_timer_fade_out_enabled">עוצמת השמע תרד בהדרגה בדקה האחרונה</string>
-    <string name="sleep_timer_stop_playback">עצור את ההשמעה</string>
-    <string name="sleep_timer_mode_in">בעוד</string>
-    <string name="sleep_timer_mode_at">בשעה</string>
-    <string name="sleep_timer_end_of_playlist">סוף הפלייליסט</string>
-    <string name="sleep_timer_finish_song">סיום השיר הנוכחי</string>
-    <string name="sleep_timer_finish_song_description">המשך לנגן עד סוף השיר האחרון</string>
-    <string name="sleep_timer_fade">דעיכה הדרגתית</string>
-    <string name="sleep_timer_fade_description">הנמכת עוצמת השמע במהלך הדקה האחרונה</string>
-    <string name="sleep_timer_stops_at">ההשמעה תיעצר בשעה %1$s</string>
-    <string name="sleep_timer_stops_in">בעוד %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">מחר, בעוד %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">ההשמעה תיעצר בסוף השיר הזה</string>
-    <string name="sleep_timer_stops_end_of_playlist">ההשמעה תיעצר אחרי השיר האחרון בפלייליסט</string>
-    <string name="sleep_timer_pick_duration">בחר משך זמן</string>
-    <string name="sleep_timer_end_of_playlist_description">טיימר שינה: סוף הפלייליסט</string>
     <string name="stopping_at_end_of_playlist">ההשמעה תיעצר בסוף הפלייליסט</string>
     <string name="external_activity_unavailable">אין אפליקציה זמינה לביצוע הפעולה או שהגישה נדחתה.</string>
     <plurals name="queue_track_count_duration">

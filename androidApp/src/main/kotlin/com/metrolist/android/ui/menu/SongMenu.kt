@@ -66,7 +66,6 @@ fun SongMenu(
     isLiked: Boolean,
     onDismiss: () -> Unit,
     onPlay: (() -> Unit)? = null,
-    onStartRadio: (() -> Unit)? = null,
     onPlayNext: (() -> Unit)? = null,
     onAddToQueue: (() -> Unit)? = null,
     onAddToPlaylist: (() -> Unit)? = null,
@@ -148,7 +147,6 @@ fun SongMenu(
                         Toast.LENGTH_SHORT,
                     ).show()
             },
-            onStartRadio = onStartRadio?.takeUnless { song.isPodcast || song.isLocal || song.id.startsWith("local_") },
             onAddToPlaylist = {
                 if (onAddToPlaylist != null) {
                     onAddToPlaylist()

@@ -205,7 +205,6 @@ internal fun MobileItemMenu(
                                 },
                             onLike = { SongLikeState.toggleLike(song) },
                             onDislike = { playerSession.toggleDislike(song) },
-                            onStartRadio = { playbackController.startRadio(song) },
                             onShare = {
                                 (onShareText ?: onCopyText).invoke(ShareUrls.song(song.id))
                             },

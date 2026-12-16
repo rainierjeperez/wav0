@@ -90,7 +90,6 @@
     </plurals>
     <string name="undo">เลิกทำ</string>
     <string name="lyrics_not_found">ไม่พบเนื้อเพลง</string>
-    <string name="sleep_timer">ตั้งเวลาปิดเพลง</string>
     <string name="error_unknown">เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ</string>
     <string name="action_like">ถูกใจ</string>
     <string name="repeat_mode_off">ปิดการเล่นซ้ำ</string>
@@ -336,7 +335,6 @@
     <string name="window_maximize">ขยายใหญ่สุด</string>
     <string name="window_restore">คืนขนาดหน้าต่าง</string>
     <string name="equalizer_stream_unavailable">สตรีมนี้ใช้อีควอไลเซอร์และปรีแอมป์ไม่ได้ การเปลี่ยนแปลงจะมีผลเมื่อเล่นเพลงที่รองรับ</string>
-    <string name="sleep_timer_end_current_song_description">ตั้งเวลาปิดเพลง: เมื่อเพลงปัจจุบันจบ</string>
     <string name="repeat_mode_description">เล่นซ้ำ: %1$s</string>
     <string name="statistics_plays_label">จำนวนครั้งที่เล่น</string>
     <plurals name="statistics_plays">
@@ -1588,7 +1586,6 @@
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="integration_off">ปิด</string>
     <string name="background">พื้นหลัง</string>
-    <string name="sleep_timer_end_of_song">เมื่อเพลงจบ</string>
     <string name="queue_move_hint">ย้าย: กด OK เพื่อหยิบหรือวางเพลง กดขึ้น/ลงเพื่อย้าย และกดย้อนกลับเพื่อเสร็จสิ้น</string>
     <string name="cast_unsupported_stream">เพลงนี้ไม่มีสตรีมที่รองรับการแคสต์</string>
     <string name="device_has_no_microphone">อุปกรณ์นี้ไม่มีไมโครโฟน</string>
@@ -2446,28 +2443,6 @@
     <string name="playlist_cover_local_description">เปลี่ยนปกในอุปกรณ์นี้โดยไม่เปลี่ยนปกใน YouTube Music</string>
     <string name="playlist_cover_youtube">ซิงค์กับ YouTube Music</string>
     <string name="edit_playlist_cover_note">หากต้องการซิงค์ปกเพลย์ลิสต์กับ YouTube Music ต้องใช้บัญชี Google ที่ยืนยันด้วยหมายเลขโทรศัพท์แล้ว</string>
-    <string name="sleep_timer_end_current_song">เมื่อเพลงนี้จบ</string>
-    <string name="sleep_timer_fade_out_enabled">เสียงจะค่อย ๆ เบาลงในนาทีสุดท้าย</string>
-    <string name="sleep_timer_remaining">เหลือเวลา %1$s</string>
-    <string name="sleep_timer_cancel">ยกเลิกตัวจับเวลา</string>
-    <string name="sleep_timer_hour">ชั่วโมง</string>
-    <string name="sleep_timer_minute">นาที</string>
-    <string name="sleep_timer_set_default">ตั้งเป็นค่าเริ่มต้น</string>
-    <string name="sleep_timer_stop_playback">หยุดเล่น</string>
-    <string name="sleep_timer_mode_in">ในอีก</string>
-    <string name="sleep_timer_mode_at">เวลา</string>
-    <string name="sleep_timer_end_of_playlist">เมื่อจบเพลย์ลิสต์</string>
-    <string name="sleep_timer_finish_song">เล่นเพลงนี้ให้จบ</string>
-    <string name="sleep_timer_finish_song_description">เล่นต่อจนจบเพลงสุดท้าย</string>
-    <string name="sleep_timer_fade">ค่อย ๆ ลดเสียง</string>
-    <string name="sleep_timer_fade_description">ลดระดับเสียงลงเรื่อย ๆ ในนาทีสุดท้าย</string>
-    <string name="sleep_timer_stops_at">หยุดเวลา %1$s</string>
-    <string name="sleep_timer_stops_in">ในอีก %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">พรุ่งนี้ ในอีก %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">หยุดเมื่อเพลงนี้จบ</string>
-    <string name="sleep_timer_stops_end_of_playlist">หยุดเมื่อเพลงสุดท้ายในเพลย์ลิสต์จบ</string>
-    <string name="sleep_timer_pick_duration">เลือกระยะเวลา</string>
-    <string name="sleep_timer_end_of_playlist_description">ตั้งเวลาปิดเพลงเมื่อจบเพลย์ลิสต์</string>
     <string name="stopping_at_end_of_playlist">จะหยุดเมื่อจบเพลย์ลิสต์</string>
     <string name="external_activity_unavailable">ไม่มีแอปที่ดำเนินการนี้ได้ หรือระบบปฏิเสธการเข้าถึง</string>
     <string name="up_next">เล่นถัดไป</string>

@@ -668,7 +668,6 @@ fun LibraryScreen(
                     isLiked = SongLikeState.isLikedAsState(item.id),
                     onDismiss = { menuItem = null },
                     onPlay = { playSong(item, playerConnection, scope) },
-                    onStartRadio = { playerConnection?.startRadio(item) },
                     onPlayNext = { playerConnection?.addToQueue(item, playNext = true) },
                     onAddToQueue = { playerConnection?.addToQueue(item) },
                     onLike = { SongLikeState.toggleLike(item) },

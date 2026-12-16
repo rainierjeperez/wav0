@@ -286,8 +286,6 @@ class MusicPlayer internal constructor(
     private var sponsorBlockSegmentStarts = emptyList<Long>()
     private var isPositionSeekPending = false
     private var volumeObservation: IosKeyValueObservation? = null
-    private var stopAfterSongFade = false
-    internal val sleepTimerProgress = MutableSharedFlow<Pair<Long, Long>>(replay = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
 
     internal fun setUiObserving(observing: Boolean) {
         uiObserving = observing
@@ -303,11 +301,6 @@ class MusicPlayer internal constructor(
         sampleChanges.trySend(Unit)
     }
 
-    internal fun setStopAfterSongFade(enabled: Boolean) {
-        if (stopAfterSongFade == enabled) return
-        stopAfterSongFade = enabled
-        sampleChanges.trySend(Unit)
-    }
 
     internal fun currentPositionMs(): Long =
         castPlaybackState?.positionMs
@@ -457,12 +450,6 @@ class MusicPlayer internal constructor(
 
     private val _volume = MutableStateFlow(1f)
     val volume: StateFlow<Float> = _volume.asStateFlow()
-    private var sleepTimerGain: Float = 1f
-
-    fun setSleepTimerGain(gain: Float) {
-        sleepTimerGain = gain.coerceIn(0f, 1f)
-        applyPlaybackVolume()
-    }
 
     private val _playbackSpeed = MutableStateFlow(normalizePlaybackTempo(Settings.shared.playbackSpeed) ?: 1f)
     val playbackSpeed: StateFlow<Float> = _playbackSpeed.asStateFlow()
@@ -739,7 +726,6 @@ class MusicPlayer internal constructor(
                     )
                     fadingOut?.let(::sampleFadeOut)
                 }
-                sleepTimerProgress.tryEmit(_currentPosition.value to _duration.value)
                 updatePlaybackObservation()
             }
         }
@@ -1538,7 +1524,6 @@ class MusicPlayer internal constructor(
         player.volume =
             playbackOutputGain(
                 _volume.value,
-                sleepTimerGain,
                 if (fading != null) incomingGain else outgoingGain,
                 if (audioTapInstalled) currentNormalizationGain.coerceAtMost(1f) else currentNormalizationGain,
             )
@@ -1549,7 +1534,6 @@ class MusicPlayer internal constructor(
             fading.player.volume =
                 playbackOutputGain(
                     _volume.value,
-                    sleepTimerGain,
                     outgoingGain,
                     if (fading.audioTapInstalled) tailNormalizationGain.coerceAtMost(1f) else tailNormalizationGain,
                 )
@@ -1565,7 +1549,6 @@ class MusicPlayer internal constructor(
         preparedPlayback?.player?.volume =
             playbackOutputGain(
                 _volume.value,
-                sleepTimerGain,
                 incomingGain,
                 incomingNormalizationGain,
             )
@@ -1819,7 +1802,6 @@ class MusicPlayer internal constructor(
             } else {
                 null
             }
-        val sleepFadeStart = (_duration.value - 60_000L).coerceAtLeast(1L).takeIf { stopAfterSongFade && _duration.value > 0L }
         val sponsorBlockStart =
             if (wantsPlayback && sponsorBlockSongId == _currentSong.value?.id) {
                 // Sample inside the segment so millisecond rounding does not miss its start.
@@ -1830,7 +1812,6 @@ class MusicPlayer internal constructor(
         val nextBoundary =
             listOfNotNull(
                 boundary,
-                sleepFadeStart?.takeIf { wantsPlayback && it > positionMs },
                 sponsorBlockStart,
             ).minOrNull()
         playbackObservation?.update(
@@ -1840,7 +1821,6 @@ class MusicPlayer internal constructor(
                 when {
                     !wantsPlayback || isPositionSeekPending || isResourceReloadSeekPending -> null
                     crossfadeStartMs != null || fadingOut != null -> 20L
-                    sleepFadeStart != null && positionMs >= sleepFadeStart -> 500L
                     else -> null
                 },
         )
@@ -1853,9 +1833,6 @@ class MusicPlayer internal constructor(
         val wasCrossfading = crossfadeStartMs != null
         if (wasCrossfading) updatePreparedPlayback(positionMs, playbackEndMs())
         updateFadeOut()
-        if (stopAfterSongFade) {
-            sleepTimerProgress.tryEmit(positionMs to _duration.value)
-        }
         if (previousPlayer != player || (wasCrossfading && crossfadeStartMs == null)) sampleChanges.trySend(Unit)
     }
 

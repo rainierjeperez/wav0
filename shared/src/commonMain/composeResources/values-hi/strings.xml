@@ -121,11 +121,6 @@
     </plurals>
     <string name="undo">पहले जैसा करें</string>
     <string name="lyrics_not_found">लिरिक्स नहीं मिले</string>
-    <string name="sleep_timer">स्लीप टाइमर</string>
-    <string name="sleep_timer_end_current_song">अभी चल रहे गाने के अंत में</string>
-    <string name="sleep_timer_fade_out_enabled">आखिरी मिनट में आवाज़ धीरे-धीरे कम होगी</string>
-    <string name="sleep_timer_remaining">बचा हुआ: %1$s</string>
-    <string name="sleep_timer_cancel">टाइमर रद्द करें</string>
     <string name="error_unknown">अनजान गलती</string>
     <string name="action_like">पसंद</string>
     <string name="repeat_mode_off">दोहराने का मोड बंद है</string>
@@ -1003,7 +998,6 @@
     <string name="window_maximize">अधिकतम बड़ा करें</string>
     <string name="window_restore">विंडो का पिछला आकार बहाल करें</string>
     <string name="equalizer_stream_unavailable">इस स्ट्रीम के लिए इक्वलाइज़र और प्रीऐम्प उपलब्ध नहीं हैं। समर्थित गाना चलने पर बदलाव लागू होंगे।</string>
-    <string name="sleep_timer_end_current_song_description">स्लीप टाइमर: मौजूदा गाने के अंत में</string>
     <string name="repeat_mode_description">दोहराएँ: %1$s</string>
     <string name="statistics_plays_label">चलाने की संख्या</string>
     <plurals name="statistics_plays">
@@ -1356,7 +1350,6 @@
     <string name="import_paste_tidal_prompt">Tidal का लिंक पेस्ट करें</string>
     <string name="statistics_custom_dates">अपनी अवधि चुनें</string>
     <string name="login_successful_syncing">साइन इन हो गया। सिंक हो रहा है…</string>
-    <string name="sleep_timer_minute">मिनट</string>
     <string name="import_provider_file">फ़ाइल या टेक्स्ट</string>
     <string name="video_stats_stream_source">स्ट्रीम का स्रोत</string>
     <string name="user">उपयोगकर्ता</string>
@@ -1447,7 +1440,6 @@
     <string name="create_backup">बैकअप बनाएँ</string>
     <string name="linear">रेखीय</string>
     <string name="queue_select_hint">एक साथ कई चुनें: ट्रैक चुनने के लिए OK दबाएँ। विकल्प खोलने के लिए दायाँ बटन दबाएँ या OK दबाए रखें।</string>
-    <string name="sleep_timer_set_default">डिफ़ॉल्ट बनाएँ</string>
     <string name="saved">सेव किया गया</string>
     <string name="force_bottom_navbar">नेविगेशन बार हमेशा नीचे दिखाएँ</string>
     <string name="blocked_songs">ब्लॉक किए गए गाने</string>
@@ -1986,7 +1978,6 @@
     <string name="favorites">पसंदीदा</string>
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="integration_off">बंद</string>
-    <string name="sleep_timer_end_of_song">गाने के अंत में</string>
     <string name="queue_move_hint">जगह बदलें: ट्रैक उठाने या रखने के लिए OK, उसे खिसकाने के लिए ऊपर/नीचे और पूरा करने के लिए वापस जाने का बटन दबाएँ।</string>
     <string name="cast_unsupported_stream">इस गाने के लिए कास्टिंग के साथ काम करने वाली स्ट्रीम उपलब्ध नहीं है।</string>
     <string name="history_refresh">इतिहास रीफ़्रेश करें</string>
@@ -2252,7 +2243,6 @@
     <string name="replace">बदलें</string>
     <string name="device_connect_pair_hint">नया डिवाइस पेयर करने के लिए सेटिंग में इंटिग्रेशन खोलें।</string>
     <string name="show_on_home">मुख्य पेज पर दिखाएँ</string>
-    <string name="sleep_timer_hour">घंटा</string>
     <string name="listen_together_android_user">Android उपयोगकर्ता</string>
     <string name="sign_in_on_tv">टीवी पर साइन इन करें</string>
     <string name="video_stats_render_latency">रेंडरिंग में देरी</string>
@@ -2446,21 +2436,6 @@
     <string name="playlist_cover_local">सिर्फ़ WAV0 में</string>
     <string name="playlist_cover_local_description">YouTube Music पर कवर बदले बिना इस डिवाइस पर कवर बदलें।</string>
     <string name="playlist_cover_youtube">YouTube Music के साथ सिंक करें</string>
-    <string name="sleep_timer_stop_playback">प्लेबैक रोकें</string>
-    <string name="sleep_timer_mode_in">बाद</string>
-    <string name="sleep_timer_mode_at">बजे</string>
-    <string name="sleep_timer_end_of_playlist">प्लेलिस्ट के अंत में</string>
-    <string name="sleep_timer_finish_song">मौजूदा गाना पूरा होने दें</string>
-    <string name="sleep_timer_finish_song_description">आखिरी गाना खत्म होने तक बजाते रहें</string>
-    <string name="sleep_timer_fade">आवाज़ धीरे-धीरे कम करें</string>
-    <string name="sleep_timer_fade_description">आखिरी मिनट में आवाज़ धीरे-धीरे कम करें</string>
-    <string name="sleep_timer_stops_at">%1$s बजे रुकेगा</string>
-    <string name="sleep_timer_stops_in">%1$s बाद</string>
-    <string name="sleep_timer_stops_tomorrow_in">कल, %1$s बाद</string>
-    <string name="sleep_timer_stops_end_of_song">यह गाना खत्म होने पर रुकेगा</string>
-    <string name="sleep_timer_stops_end_of_playlist">प्लेलिस्ट के आखिरी गाने के बाद रुकेगा</string>
-    <string name="sleep_timer_pick_duration">अवधि चुनें</string>
-    <string name="sleep_timer_end_of_playlist_description">स्लीप टाइमर: प्लेलिस्ट के अंत में</string>
     <string name="stopping_at_end_of_playlist">प्लेलिस्ट के अंत में रुकेगा</string>
     <string name="external_activity_unavailable">इस कार्रवाई के लिए कोई ऐप उपलब्ध नहीं है या ऐक्सेस की अनुमति नहीं मिली।</string>
     <string name="classic_recommendations">पुराने तरीके से सुझाव</string>

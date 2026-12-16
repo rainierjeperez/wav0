@@ -773,7 +773,6 @@ class ExoPlaybackPlayer(
     private var liveSessionStartElapsedRealtimeMs = 0L
     private var liveSessionAccumulatedMs = 0L
 
-    private var sleepTimerGain = 1f
     private var transitionGain = 1f
     private var nextTransitionGain = 0f
 
@@ -1405,10 +1404,6 @@ class ExoPlaybackPlayer(
         applyPlaybackGains()
     }
 
-    override fun setSleepTimerGain(gain: Float) {
-        sleepTimerGain = gain.coerceIn(0f, 1f)
-        applyPlaybackGains()
-    }
 
     override fun applyAudioPreferences() {
         normalizationProcessors.values.forEach { it.refreshGain() }
@@ -2363,7 +2358,6 @@ class ExoPlaybackPlayer(
         exo.volume =
             playbackOutputGain(
                 effectivePlaybackVolume(_volume.value, audioOutputEnabled),
-                sleepTimerGain,
                 transitionGain,
                 currentResource.normalizationGain().coerceAtMost(1f),
             )
@@ -2371,7 +2365,6 @@ class ExoPlaybackPlayer(
             player.volume =
                 playbackOutputGain(
                     effectivePlaybackVolume(_volume.value, audioOutputEnabled),
-                    sleepTimerGain,
                     nextTransitionGain,
                     nextResource.normalizationGain().coerceAtMost(1f),
                 )
@@ -2381,7 +2374,6 @@ class ExoPlaybackPlayer(
             tail.player.volume =
                 playbackOutputGain(
                     effectivePlaybackVolume(_volume.value, audioOutputEnabled),
-                    sleepTimerGain,
                     tail.gain,
                     tail.resource.normalizationGain().coerceAtMost(1f),
                 )
@@ -3993,7 +3985,6 @@ class ExoPlaybackPlayer(
             "userVolume" to _volume.value.toString(),
             "audioOutputEnabled" to audioOutputEnabled.toString(),
             "transitionGain" to transitionGain.toString(),
-            "sleepTimerGain" to sleepTimerGain.toString(),
             "preferredAudioDevice" to preferredAudioDevice.diagnosticId(),
             "playerState" to playbackStateName(exo.playbackState),
             "playWhenReady" to exo.playWhenReady.toString(),

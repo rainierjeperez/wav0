@@ -121,11 +121,6 @@
     </plurals>
     <string name="undo">Ongedaan maken</string>
     <string name="lyrics_not_found">Songtekst niet gevonden</string>
-    <string name="sleep_timer">Slaaptimer</string>
-    <string name="sleep_timer_end_current_song">Einde van het huidige nummer</string>
-    <string name="sleep_timer_fade_out_enabled">Het geluid wordt tijdens de laatste minuut geleidelijk zachter.</string>
-    <string name="sleep_timer_remaining">Resterend: %1$s</string>
-    <string name="sleep_timer_cancel">Timer annuleren</string>
     <string name="error_unknown">Onbekende fout</string>
     <string name="action_like">Leuk vinden</string>
     <string name="repeat_mode_off">Herhaalmodus uit</string>
@@ -1187,7 +1182,6 @@
     <string name="window_maximize">Maximaliseren</string>
     <string name="window_restore">Venster herstellen</string>
     <string name="equalizer_stream_unavailable">Equalizer en voorversterker zijn niet beschikbaar voor deze stream. Wijzigingen worden toegepast zodra een ondersteund nummer wordt afgespeeld.</string>
-    <string name="sleep_timer_end_current_song_description">Slaaptimer: einde van het huidige nummer</string>
     <string name="repeat_mode_description">Herhalen: %1$s</string>
     <string name="statistics_plays_label">Luisterbeurten</string>
     <plurals name="statistics_plays">
@@ -1963,7 +1957,6 @@
     <string name="discord_logged_in">Aangemeld</string>
     <string name="hide_non_musical_videos">Video's zonder muziek verbergen</string>
     <string name="downloading_count">Downloaden (%1$d)</string>
-    <string name="sleep_timer_end_of_song">Einde van nummer</string>
     <string name="queue_move_hint">Verplaatsen: druk op OK om een nummer op te pakken of neer te zetten, op Omhoog of Omlaag om het te verplaatsen en op Terug om af te ronden.</string>
     <string name="lyrics_share_text_size">Tekstgrootte: %1$d%</string>
     <string name="spotify_import_create_new_local_playlist">Nieuwe lokale afspeellijst maken</string>
@@ -2358,9 +2351,6 @@
     <string name="choose_from_library">Kies uit bibliotheek</string>
     <string name="remove_custom_image">Aangepaste afbeelding verwijderen</string>
     <string name="playlist_cover_update_failed">Kan de hoes van de afspeellijst niet bijwerken</string>
-    <string name="sleep_timer_hour">Uur</string>
-    <string name="sleep_timer_minute">Minuut</string>
-    <string name="sleep_timer_set_default">Als standaard instellen</string>
     <string name="recently_played">Recent afgespeeld</string>
     <string name="search_online_short">Online</string>
     <string name="lyrics_capability_line_syllable">Regel en lettergreep</string>
@@ -2443,21 +2433,6 @@
     </plurals>
     <string name="download_cancel_all_confirmation">Alle downloads in de wachtrij annuleren? Voltooide downloads blijven behouden.</string>
     <string name="lyrics_search_online_query">%1$s %2$s songtekst</string>
-    <string name="sleep_timer_stop_playback">Afspelen stoppen</string>
-    <string name="sleep_timer_mode_in">over</string>
-    <string name="sleep_timer_mode_at">om</string>
-    <string name="sleep_timer_end_of_playlist">Einde van de afspeellijst</string>
-    <string name="sleep_timer_finish_song">Huidig nummer afmaken</string>
-    <string name="sleep_timer_finish_song_description">Doorgaan tot het laatste nummer is afgelopen</string>
-    <string name="sleep_timer_fade">Uitfaden</string>
-    <string name="sleep_timer_fade_description">Het volume in de laatste minuut geleidelijk verlagen</string>
-    <string name="sleep_timer_stops_at">Stopt om %1$s</string>
-    <string name="sleep_timer_stops_in">Over %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Morgen, over %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Stopt aan het einde van dit nummer</string>
-    <string name="sleep_timer_stops_end_of_playlist">Stopt na het laatste nummer van de afspeellijst</string>
-    <string name="sleep_timer_pick_duration">Kies een tijdsduur</string>
-    <string name="sleep_timer_end_of_playlist_description">Slaaptimer: einde van de afspeellijst</string>
     <string name="stopping_at_end_of_playlist">Stopt aan het einde van de afspeellijst</string>
     <string name="clearing_search_history_progress">Zoekgeschiedenis wissen… Verwijderverzoeken ingediend bij YouTube Music: %1$d</string>
     <string name="discord_activity_sharing_hint">Als anderen je muziek niet zien, controleer dan 'Mijn activiteit delen' in de Discord-instellingen van dit account.</string>

@@ -49,13 +49,11 @@ class AndroidPlaybackController(
         combine(
             baseState,
             connection.currentMediaItemIndex,
-            connection.sleepTimerState,
             connection.isVideoModeActive,
             connection.isVideoModeResolving,
-        ) { state, index, sleepState, videoActive, videoResolving ->
+        ) { state, index, videoActive, videoResolving ->
             state.copy(
                 currentQueueIndex = index,
-                sleepTimerState = sleepState,
                 isVideoModeActive = videoActive,
                 isVideoResolving = videoResolving,
             )
@@ -120,25 +118,9 @@ class AndroidPlaybackController(
         connection.addToQueue(songs)
     }
 
-    override fun startSleepTimer(
-        durationMs: Long,
-        fadeOut: Boolean,
-        finishCurrentSong: Boolean,
-    ) {
-        connection.startSleepTimer(durationMs, fadeOut, finishCurrentSong)
-    }
 
-    override fun stopSleepTimerAfterCurrentSong(fadeOut: Boolean) {
-        connection.stopAfterCurrentSong(fadeOut)
-    }
 
-    override fun stopSleepTimerAtEndOfPlaylist(fadeOut: Boolean) {
-        connection.stopAtEndOfPlaylist(fadeOut)
-    }
 
-    override fun cancelSleepTimer() {
-        connection.cancelSleepTimer()
-    }
 
     override fun toggleVideoMode() {
         connection.toggleVideoMode()

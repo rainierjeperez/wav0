@@ -111,13 +111,6 @@
     <string name="add_anyway">Yenə də əlavə et</string>
     <string name="undo">Geri qaytar</string>
     <string name="lyrics_not_found">Mahnı sözləri tapılmadı</string>
-    <string name="sleep_timer">Yuxu taymeri</string>
-    <string name="sleep_timer_end_current_song">Cari mahnının sonu</string>
-    <string name="sleep_timer_remaining">Qalan vaxt: %1$s</string>
-    <string name="sleep_timer_cancel">Taymeri ləğv et</string>
-    <string name="sleep_timer_hour">Saat</string>
-    <string name="sleep_timer_minute">Dəqiqə</string>
-    <string name="sleep_timer_set_default">Standart olaraq təyin et</string>
     <string name="error_unknown">Naməlum xəta</string>
     <string name="action_like">Bəyən</string>
     <string name="repeat_mode_off">Təkrarlama rejimi bağlıdır</string>
@@ -232,22 +225,6 @@
         <item quantity="one">%1$d il</item>
         <item quantity="other">%1$d il</item>
     </plurals>
-    <string name="sleep_timer_fade_out_enabled">Son dəqiqədə səs tədricən azalacaq</string>
-    <string name="sleep_timer_stop_playback">Oxutmanı dayandır</string>
-    <string name="sleep_timer_mode_in">müddət bitəndə</string>
-    <string name="sleep_timer_mode_at">təyin olunan vaxtda</string>
-    <string name="sleep_timer_end_of_playlist">Pleylistin sonu</string>
-    <string name="sleep_timer_finish_song">Cari mahnını sona qədər oxut</string>
-    <string name="sleep_timer_finish_song_description">Son mahnı bitənədək oxutmağa davam et</string>
-    <string name="sleep_timer_fade">Səsi tədricən azalt</string>
-    <string name="sleep_timer_fade_description">Son dəqiqə ərzində səsi azalt</string>
-    <string name="sleep_timer_stops_at">Dayanma vaxtı: %1$s</string>
-    <string name="sleep_timer_stops_in">%1$s sonra</string>
-    <string name="sleep_timer_stops_tomorrow_in">Sabah, %1$s sonra</string>
-    <string name="sleep_timer_stops_end_of_song">Bu mahnı bitəndə dayanacaq</string>
-    <string name="sleep_timer_stops_end_of_playlist">Pleylistdəki son mahnıdan sonra dayanacaq</string>
-    <string name="sleep_timer_pick_duration">Müddət seçin</string>
-    <string name="sleep_timer_end_of_playlist_description">Yuxu taymeri: pleylistin sonu</string>
     <string name="stopping_at_end_of_playlist">Oxutma pleylistin sonunda dayanacaq</string>
     <string name="external_activity_unavailable">Bu əməliyyatı yerinə yetirə bilən tətbiq yoxdur və ya girişə icazə verilmədi.</string>
     <plurals name="queue_track_count_duration">
@@ -1818,7 +1795,6 @@
     <string name="menu_download">Endir</string>
     <string name="menu_remove_download">Endirməni sil</string>
     <string name="menu_history">Tarixçə</string>
-    <string name="sleep_timer_end_of_song">Mahnının sonu</string>
     <string name="sign_in_to_add_playlists">Pleylistlərə əlavə etmək üçün daxil olun</string>
     <string name="sign_in">Daxil ol</string>
     <string name="stats_for_nerds">Texniki statistika</string>
@@ -2531,7 +2507,6 @@
     <string name="window_maximize">Maksimum böyüt</string>
     <string name="window_restore">Pəncərəni bərpa et</string>
     <string name="equalizer_stream_unavailable">Bu axın üçün ekvalayzer və ilkin gücləndirici əlçatan deyil. Dəyişikliklər dəstəklənən trek oxudulanda tətbiq ediləcək.</string>
-    <string name="sleep_timer_end_current_song_description">Yuxu taymeri: cari mahnının sonu</string>
     <string name="repeat_mode_description">Təkrarla: %1$s</string>
     <string name="statistics_plays_label">Oxutmalar</string>
     <plurals name="statistics_plays">

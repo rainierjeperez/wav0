@@ -149,11 +149,6 @@
     </plurals>
     <string name="undo">تراجع</string>
     <string name="lyrics_not_found">لم يتم العثور على كلمات</string>
-    <string name="sleep_timer">مؤقت النوم</string>
-    <string name="sleep_timer_end_current_song">نهاية الأغنية الحالية</string>
-    <string name="sleep_timer_fade_out_enabled">سيتم تخفيت الصوت في الدقيقة الأخيرة</string>
-    <string name="sleep_timer_remaining">تبقى: %1$s</string>
-    <string name="sleep_timer_cancel">إلغاء مؤقِت النوم</string>
     <string name="error_unknown">خطأ غير معروف</string>
     <string name="action_like">أعجبتني</string>
     <string name="repeat_mode_off">وضع التكرار متوقف</string>
@@ -449,7 +444,6 @@
     <string name="window_maximize">تكبير</string>
     <string name="window_restore">استعادة حجم النافذة</string>
     <string name="equalizer_stream_unavailable">لا يتوفّر معادل الصوت ولا المضخّم الأولي لهذا البث. تُطبّق التغييرات عند تشغيل مقطع مدعوم.</string>
-    <string name="sleep_timer_end_current_song_description">مؤقت النوم: نهاية الأغنية الحالية</string>
     <string name="repeat_mode_description">التكرار: %1$s</string>
     <string name="statistics_plays_label">مرات التشغيل</string>
     <plurals name="statistics_plays">
@@ -811,7 +805,6 @@
     <string name="statistics_custom_dates">نطاق مخصص</string>
     <string name="updates_install">تثبيت</string>
     <string name="login_successful_syncing">تم تسجيل الدخول. جارٍ المزامنة…</string>
-    <string name="sleep_timer_minute">دقيقة</string>
     <string name="import_provider_file">ملف أو نص</string>
     <string name="video_stats_stream_source">مصدر البث</string>
     <string name="material_you_description">استخدام نظام ألوان Material مُولَّد تلقائيًا</string>
@@ -944,7 +937,6 @@
     <string name="linear">خطي</string>
     <string name="queue_select_hint">التحديد المتعدد: اضغط OK لتحديد المقاطع. اضغط لليمين أو استمر في الضغط على OK لفتح الإجراءات.</string>
     <string name="backup_restore_export_desc">تصدير الإعدادات وقاعدة بيانات المكتبة وقوائم التشغيل والإعجابات والسجل إلى ملف ZIP</string>
-    <string name="sleep_timer_set_default">تعيين كمؤقت افتراضي</string>
     <string name="saved">محفوظ</string>
     <string name="playlist_url">رابط أو مُعرّف قائمة التشغيل</string>
     <string name="force_bottom_navbar">فرض شريط التنقل السفلي</string>
@@ -1699,7 +1691,6 @@
     <string name="listen_together_server_label">%2$s · %1$s</string>
     <string name="integration_off">معطلة</string>
     <string name="background">الخلفية</string>
-    <string name="sleep_timer_end_of_song">نهاية الأغنية</string>
     <string name="queue_move_hint">النقل: اضغط OK لالتقاط مقطع أو وضعه، والأعلى/الأسفل لتحريكه، والرجوع للإنهاء.</string>
     <string name="cast_unsupported_stream">لا يتوفّر لهذه الأغنية بث متوافق مع أجهزة البث.</string>
     <string name="device_has_no_microphone">لا يحتوي هذا الجهاز على ميكروفون.</string>
@@ -2075,7 +2066,6 @@
     <string name="device_connect_pair_hint">لإقران جهاز جديد، افتح قسم التكاملات في الإعدادات.</string>
     <string name="show_on_home">إظهار على الشاشة الرئيسية</string>
     <string name="lyrics_provider_kugou_description">كلمات بتنسيق LRC متزامنة سطرًا بسطر مع مطابقة المدة، مفيدة بشكل خاص للموسيقى الصينية والآسيوية</string>
-    <string name="sleep_timer_hour">ساعة</string>
     <string name="listen_together_android_user">مستخدم Android</string>
     <string name="sign_in_on_tv">تسجيل الدخول على التلفاز</string>
     <string name="video_stats_render_latency">زمن تأخير العرض</string>
@@ -2647,21 +2637,6 @@
     <string name="wrapped_artist_mix">مزيج فنّانيك</string>
     <string name="linux_audio_legacy_fallback">يستخدم WAV0 PipeWire للصوت على Linux. PipeWire غير متاح، لذا يستخدم التشغيل مخرج الصوت القديم. يمكن لمستخدمي PulseAudio متابعة الاستماع أو التبديل إلى PipeWire.</string>
     <string name="download_cancel_all_confirmation">هل تريد إلغاء جميع التنزيلات في قائمة الانتظار؟ ستبقى التنزيلات المكتملة.</string>
-    <string name="sleep_timer_stop_playback">إيقاف التشغيل</string>
-    <string name="sleep_timer_mode_in">بعد</string>
-    <string name="sleep_timer_mode_at">عند الساعة</string>
-    <string name="sleep_timer_end_of_playlist">نهاية قائمة التشغيل</string>
-    <string name="sleep_timer_finish_song">إكمال الأغنية الحالية</string>
-    <string name="sleep_timer_finish_song_description">مواصلة التشغيل حتى تنتهي الأغنية الأخيرة</string>
-    <string name="sleep_timer_fade">خفض الصوت تدريجيًا</string>
-    <string name="sleep_timer_fade_description">خفض مستوى الصوت خلال الدقيقة الأخيرة</string>
-    <string name="sleep_timer_stops_at">يتوقف التشغيل عند الساعة %1$s</string>
-    <string name="sleep_timer_stops_in">بعد %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">غدًا، بعد %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">يتوقف التشغيل عند انتهاء هذه الأغنية</string>
-    <string name="sleep_timer_stops_end_of_playlist">يتوقف التشغيل بعد آخر أغنية في قائمة التشغيل</string>
-    <string name="sleep_timer_pick_duration">اختيار مدة</string>
-    <string name="sleep_timer_end_of_playlist_description">مؤقت النوم: نهاية قائمة التشغيل</string>
     <string name="stopping_at_end_of_playlist">سيتوقف التشغيل في نهاية قائمة التشغيل</string>
     <plurals name="queue_track_count_duration">
         <item quantity="zero">%1$d مقطع · %2$s</item>

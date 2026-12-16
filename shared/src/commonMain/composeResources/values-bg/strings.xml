@@ -96,7 +96,6 @@
     </plurals>
     <string name="undo">Отмяна</string>
     <string name="lyrics_not_found">Текстът не е намерен</string>
-    <string name="sleep_timer">Таймер за заспиване</string>
     <string name="error_unknown">Неизвестна грешка</string>
     <string name="action_like">Харесай</string>
     <string name="repeat_mode_off">Повторението е изключено</string>
@@ -343,7 +342,6 @@
     <string name="window_maximize">Максимизирай</string>
     <string name="window_restore">Възстановяване на прозореца</string>
     <string name="equalizer_stream_unavailable">Еквалайзерът и предусилвателят не са достъпни за този поток. Промените ще се приложат при възпроизвеждане на поддържана песен.</string>
-    <string name="sleep_timer_end_current_song_description">Таймер за заспиване: край на текущата песен</string>
     <string name="repeat_mode_description">Повторение: %1$s</string>
     <string name="statistics_plays_label">Слушания</string>
     <plurals name="statistics_plays">
@@ -668,7 +666,6 @@
     <string name="statistics_custom_dates">Персонализиран период</string>
     <string name="updates_install">Инсталирай</string>
     <string name="login_successful_syncing">Успешен вход. Синхронизиране…</string>
-    <string name="sleep_timer_minute">Минута</string>
     <string name="settings_clear_search_history_confirm_message">Това ще премахне всички запазени заявки за търсене. Това действие е необратимо.</string>
     <string name="import_provider_file">Файл или текст</string>
     <string name="video_stats_stream_source">Източник на потока</string>
@@ -806,7 +803,6 @@
     <string name="linear">Линеен</string>
     <string name="queue_select_hint">Множествен избор: натиснете OK, за да изберете записи. Натиснете „Надясно“ или задръжте OK, за да отворите менюто с действия.</string>
     <string name="backup_restore_export_desc">Експортирай настройките, базата данни на библиотеката, плейлистите, харесванията и историята в ZIP файл</string>
-    <string name="sleep_timer_set_default">Задаване по подразбиране</string>
     <string name="saved">Запазено</string>
     <string name="playlist_url">URL адрес или идентификатор на плейлиста</string>
     <string name="force_bottom_navbar">Принудително показване на долната навигационна лента</string>
@@ -1361,7 +1357,6 @@
     <string name="ai_model_same_as_translation">Същият като модела за превод</string>
     <string name="ui_enhancements">Подобрения на интерфейса</string>
     <string name="metroeq_preset_flat">Равна характеристика</string>
-    <string name="sleep_timer_remaining">Остават: %1$s</string>
     <string name="listen_together_log_joined_room">Влязохте в стаята</string>
     <string name="spotify_login_title">Вход в Spotify</string>
     <string name="settings_default">По подразбиране</string>
@@ -1389,7 +1384,6 @@
     <string name="lyrics_provider_unknown_description">Допълнителен източник на текстове</string>
     <string name="settings_hide_secret">Скрий тайната</string>
     <string name="appearance_slim_bottom_nav_description">Премахни надписите от лентата за навигация</string>
-    <string name="sleep_timer_cancel">Отмени таймер</string>
     <string name="sign_in_to_youtube_music">Вход в YouTube Music</string>
     <string name="technical_information">Техническа информация</string>
     <string name="remove_from_saved_podcasts">Премахни от запазените подкасти</string>
@@ -1501,7 +1495,6 @@
     <string name="menu_show_artist_in_library">Покажи изпълнителя в библиотеката</string>
     <string name="app_font_choose">Избери файл с шрифт</string>
     <string name="exit_expanded_mode">Излез от разгънат режим</string>
-    <string name="sleep_timer_end_current_song">В края на текущата песен</string>
     <string name="statistics_top_albums">Най-слушани албуми</string>
     <string name="less_than_one_minute">По-малко от минута</string>
     <string name="settings_cast_title">Предаване</string>
@@ -1585,7 +1578,6 @@
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="integration_off">Изключено</string>
     <string name="background">Фон</string>
-    <string name="sleep_timer_end_of_song">В края на песента</string>
     <string name="queue_move_hint">Преместване: натиснете OK, за да вземете или поставите запис, „Нагоре“ или „Надолу“, за да го преместите, и „Назад“, за да завършите.</string>
     <string name="cast_unsupported_stream">За тази песен няма поток, съвместим с предаването към устройство.</string>
     <string name="download_notification_paused">Изтеглянията са спрени на пауза</string>
@@ -1972,7 +1964,6 @@
     <string name="device_connect_pair_hint">За да сдвоите ново устройство, отворете „Интеграции“ в „Настройки“.</string>
     <string name="show_on_home">Покажи в „Начало“</string>
     <string name="lyrics_provider_kugou_description">LRC със синхронизация по редове и търсене по продължителност, особено полезен за китайска и друга азиатска музика</string>
-    <string name="sleep_timer_hour">Час</string>
     <string name="listen_together_android_user">Потребител на Android</string>
     <string name="sign_in_on_tv">Вход на телевизор</string>
     <string name="video_stats_render_latency">Закъснение при изобразяване</string>
@@ -2368,7 +2359,6 @@
     <string name="playlist_cover_local_description">Промени корицата само на това устройство, без да я променяш в YouTube Music.</string>
     <string name="playlist_cover_youtube">Синхронизирай с YouTube Music</string>
     <string name="edit_playlist_cover_note">Синхронизирането на корица на плейлист с YouTube Music изисква Google акаунт с потвърден телефонен номер.</string>
-    <string name="sleep_timer_fade_out_enabled">Аудиото постепенно ще затихва в последната минута</string>
     <string name="external_activity_unavailable">Няма налично приложение, което може да извърши това действие, или достъпът е забранен.</string>
     <string name="skip_silence_instant_desc">След 2 секунди тишина прескочи до 15 секунди напред. Възможно е да се пропуснат тихи звуци.</string>
     <string name="update_available_title">Налична е актуализация</string>
@@ -2394,21 +2384,6 @@
         <item quantity="one">%1$d песен в опашката за изтегляне</item>
         <item quantity="other">%1$d песни в опашката за изтегляне</item>
     </plurals>
-    <string name="sleep_timer_stop_playback">Спиране на възпроизвеждането</string>
-    <string name="sleep_timer_mode_in">след</string>
-    <string name="sleep_timer_mode_at">в</string>
-    <string name="sleep_timer_end_of_playlist">В края на плейлиста</string>
-    <string name="sleep_timer_finish_song">Довърши текущата песен</string>
-    <string name="sleep_timer_finish_song_description">Продължи възпроизвеждането до края на последната песен</string>
-    <string name="sleep_timer_fade">Постепенно затихване</string>
-    <string name="sleep_timer_fade_description">Намали постепенно звука през последната минута</string>
-    <string name="sleep_timer_stops_at">Спира в %1$s</string>
-    <string name="sleep_timer_stops_in">След %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Утре, след %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Спира в края на тази песен</string>
-    <string name="sleep_timer_stops_end_of_playlist">Спира след последната песен в плейлиста</string>
-    <string name="sleep_timer_pick_duration">Избери продължителност</string>
-    <string name="sleep_timer_end_of_playlist_description">Таймер за заспиване: в края на плейлиста</string>
     <string name="stopping_at_end_of_playlist">Спиране в края на плейлиста</string>
     <plurals name="queue_track_count_duration">
         <item quantity="one">%1$d запис · %2$s</item>

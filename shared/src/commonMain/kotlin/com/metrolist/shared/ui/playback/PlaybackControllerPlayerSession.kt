@@ -12,7 +12,6 @@ import com.metrolist.shared.playback.PlaybackSeekSource
 import com.metrolist.shared.playback.PlayerSession
 import com.metrolist.shared.playback.QUEUE_SOURCE_RECOMMENDED
 import com.metrolist.shared.playback.QueueRemoval
-import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.settings.MusicVideoQuality
 import com.metrolist.shared.ui.sound.MetroEasterEggState
 import kotlinx.coroutines.CoroutineScope
@@ -150,7 +149,6 @@ class PlaybackControllerPlayerSession(
     override val isVideoViewerVisible: StateFlow<Boolean> = MutableStateFlow(true).asStateFlow()
     override val currentPlaybackResource = derive { it.currentPlaybackResource }
     override val videoPlaybackResource = derive { it.videoPlaybackResource }
-    override val sleepTimerState: StateFlow<SleepTimerState> = derive { it.sleepTimerState }
     override val castDevices: StateFlow<List<CastDevice>> = derive { it.castDevices }
     override val castState: StateFlow<CastState> = derive { it.castState }
 
@@ -335,18 +333,6 @@ class PlaybackControllerPlayerSession(
     override fun setVideoMode(wantVideo: Boolean) = controller.setVideoMode(wantVideo)
 
     override fun changeMusicVideoResolution(quality: MusicVideoQuality) = Unit
-
-    override fun startSleepTimer(
-        durationMs: Long,
-        fadeOut: Boolean,
-        finishCurrentSong: Boolean,
-    ) = controller.startSleepTimer(durationMs, fadeOut, finishCurrentSong)
-
-    override fun stopAfterCurrentSong(fadeOut: Boolean) = controller.stopSleepTimerAfterCurrentSong(fadeOut)
-
-    override fun stopAtEndOfPlaylist(fadeOut: Boolean) = controller.stopSleepTimerAtEndOfPlaylist(fadeOut)
-
-    override fun cancelSleepTimer() = controller.cancelSleepTimer()
 
     override val addManualCastDevice: ((String) -> Unit)? get() = controller.addManualCastDevice
 

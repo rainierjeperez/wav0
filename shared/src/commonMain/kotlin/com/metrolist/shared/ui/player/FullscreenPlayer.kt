@@ -106,7 +106,6 @@ import com.metrolist.shared.generated.resources.reset
 import com.metrolist.shared.generated.resources.unknown
 import com.metrolist.shared.model.RepeatMode
 import com.metrolist.shared.playback.LocalPlayerSession
-import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
@@ -115,7 +114,6 @@ import com.metrolist.shared.ui.components.PlayerLikeShareButtons
 import com.metrolist.shared.ui.components.PlayerPrimaryControls
 import com.metrolist.shared.ui.components.applySheetBackContentTransform
 import com.metrolist.shared.ui.components.applySheetBackTransform
-import com.metrolist.shared.ui.components.formatSleepTimerRemaining
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.components.lyrics.ActiveLyricsLineContent
 import com.metrolist.shared.ui.components.lyrics.rememberCaptionLyricsPositionState
@@ -152,7 +150,6 @@ fun FullscreenPlayerContent(
     onAltShareSong: ((onCopied: () -> Unit) -> Unit)? = null,
     onToggleFullscreen: () -> Unit,
     onShowPlayerMenu: () -> Unit,
-    onShowSleepTimer: () -> Unit,
     onOpenCast: () -> Unit,
     isCasting: Boolean,
     isBuffering: Boolean = false,
@@ -267,7 +264,6 @@ fun FullscreenPlayerContent(
                     onToggleQueue = { viewModel.setQueueVisible(!uiState.isQueueVisible) },
                     onToggleShuffle = viewModel::toggleShuffle,
                     onToggleRepeat = viewModel::toggleRepeat,
-                    onShowSleepTimer = onShowSleepTimer,
                     onShowPlayerMenu = onShowPlayerMenu,
                     onToggleSubtitle = { viewModel.setSubtitleActive(!uiState.isSubtitleActive) },
                     onOpenCast = onOpenCast,
@@ -324,7 +320,6 @@ fun FullscreenPlayerContent(
                         } else if (uiState.isQueueVisible || queueClosing) {
                             QueueScreen(
                                 onClose = { viewModel.setQueueVisible(false) },
-                                onShowSleepTimer = onShowSleepTimer,
                                 onNavigateToArtist = onNavigateToArtist,
                                 modifier = Modifier.fillMaxSize().blockInput(!uiState.isQueueVisible),
                                 viewModel = viewModel,
@@ -359,7 +354,6 @@ private fun FullscreenControlsOverlay(
     onToggleQueue: () -> Unit,
     onToggleShuffle: () -> Unit,
     onToggleRepeat: () -> Unit,
-    onShowSleepTimer: () -> Unit,
     onShowPlayerMenu: () -> Unit,
     onToggleSubtitle: () -> Unit,
     onOpenCast: () -> Unit,
@@ -370,8 +364,6 @@ private fun FullscreenControlsOverlay(
     onVisibilityChange: (Boolean) -> Unit,
     viewModel: PlayerViewModel,
 ) {
-    val sleepTimerState by LocalPlayerSession.current?.sleepTimerState?.collectWhilePlayerActive()
-        ?: remember { mutableStateOf(SleepTimerState()) }
     val isTv = LocalIsTv.current
     val videoFocusRequester = remember { FocusRequester() }
     val playPauseFocusRequester = remember { FocusRequester() }
@@ -597,13 +589,6 @@ private fun FullscreenControlsOverlay(
                                         2 -> RepeatMode.ALL
                                         else -> RepeatMode.OFF
                                     },
-                                onSleepTimerClick = onShowSleepTimer.takeIf { canControlPlayback },
-                                isSleepTimerActive = sleepTimerState.isActive,
-                                sleepTimerDisplay =
-                                    sleepTimerState.remainingMs
-                                        ?.takeIf { sleepTimerState.isActive }
-                                        ?.let(::formatSleepTimerRemaining),
-                                sleepTimerContentDescription = sleepTimerContentDescription(sleepTimerState),
                                 onSubtitleClick = onToggleSubtitle,
                                 isSubtitleActive = uiState.isSubtitleActive,
                                 onCastClick = onOpenCast.takeIf { canControlPlayback },

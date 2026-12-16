@@ -165,7 +165,6 @@
     <string name="window_maximize">زیادہ سے زیادہ بڑا کریں</string>
     <string name="window_restore">ونڈو کا پچھلا سائز بحال کریں</string>
     <string name="equalizer_stream_unavailable">اس اسٹریم کے لیے ایکولائزر اور پری ایمپ دستیاب نہیں ہیں۔ تبدیلیاں کسی مطابقت رکھنے والے گانے کے چلنے پر لاگو ہوں گی۔</string>
-    <string name="sleep_timer_end_current_song_description">سلیپ ٹائمر: موجودہ گانے کے اختتام پر</string>
     <string name="repeat_mode_description">دہرائیں: %1$s</string>
     <string name="statistics_plays_label">چلانے کی تعداد</string>
     <plurals name="statistics_plays">
@@ -528,7 +527,6 @@
     <string name="statistics_custom_dates">حسب ضرورت مدت</string>
     <string name="updates_install">انسٹال کریں</string>
     <string name="login_successful_syncing">سائن ان ہو گیا۔ مطابقت پذیری جاری ہے…</string>
-    <string name="sleep_timer_minute">منٹ</string>
     <string name="settings_clear_search_history_confirm_message">اس سے تمام محفوظ شدہ تلاشیں ہٹ جائیں گی۔ یہ عمل کالعدم نہیں کیا جا سکتا۔</string>
     <string name="import_provider_file">فائل یا متن</string>
     <string name="video_stats_stream_source">اسٹریم کا ذریعہ</string>
@@ -697,7 +695,6 @@
     <string name="linear">خطی</string>
     <string name="queue_select_hint">متعدد انتخاب: ٹریک منتخب کرنے کے لیے OK دبائیں۔ اختیارات کھولنے کے لیے دائیں طرف کا بٹن دبائیں یا OK دبا کر رکھیں۔</string>
     <string name="backup_restore_export_desc">ترتیبات، لائبریری کا ڈیٹا بیس، پلے لسٹس، پسندیدگیاں اور سرگزشت ایک زپ فائل میں برآمد کریں</string>
-    <string name="sleep_timer_set_default">ڈیفالٹ مقرر کریں</string>
     <string name="saved">محفوظ شدہ</string>
     <string name="playlist_url">پلے لسٹ کا URL یا آئی ڈی</string>
     <string name="force_bottom_navbar">نیویگیشن پٹی ہمیشہ نیچے رکھیں</string>
@@ -1353,7 +1350,6 @@
     <string name="ai_model_same_as_translation">ترجمے والا ہی ماڈل</string>
     <string name="ui_enhancements">انٹرفیس میں بہتری</string>
     <string name="metroeq_preset_flat">ہموار</string>
-    <string name="sleep_timer_remaining">باقی وقت: %1$s</string>
     <string name="listen_together_log_joined_room">کمرے میں شامل ہو گئے</string>
     <string name="clear_search_history">تلاش کی سرگزشت صاف کریں</string>
     <string name="spotify_login_title">Spotify میں سائن ان کریں</string>
@@ -1383,12 +1379,10 @@
     <string name="lyrics_provider_unknown_description">بول کا اضافی ذریعہ</string>
     <string name="settings_hide_secret">خفیہ قدر چھپائیں</string>
     <string name="appearance_slim_bottom_nav_description">نیویگیشن پٹی سے لیبل ہٹائیں</string>
-    <string name="sleep_timer_cancel">ٹائمر منسوخ کریں</string>
     <string name="sign_in_to_youtube_music">YouTube Music میں سائن ان کریں</string>
     <string name="technical_information">تکنیکی معلومات</string>
     <string name="remove_from_saved_podcasts">محفوظ شدہ پوڈکاسٹس سے ہٹائیں</string>
     <string name="spotify_login_open">سائن ان صفحہ کھلا ہے</string>
-    <string name="sleep_timer">سلیپ ٹائمر</string>
     <string name="remove_from_device_desc">ڈیوائس سے ہٹائیں</string>
     <string name="account_sign_in">سائن ان کریں</string>
     <string name="filter_channels">چینلز</string>
@@ -1520,7 +1514,6 @@
     <string name="details">تفصیلات</string>
     <string name="app_font_choose">فونٹ فائل منتخب کریں</string>
     <string name="exit_expanded_mode">پھیلے ہوئے موڈ سے نکلیں</string>
-    <string name="sleep_timer_end_current_song">موجودہ گانے کے اختتام پر</string>
     <string name="statistics_top_albums">سرفہرست البمز</string>
     <string name="less_than_one_minute">ایک منٹ سے کم</string>
     <string name="settings_cast_title">کاسٹ</string>
@@ -1622,7 +1615,6 @@
     <string name="integration_off">آف</string>
     <string name="background">پس منظر</string>
     <string name="clear_song_cache">گانوں کا کیش صاف کریں</string>
-    <string name="sleep_timer_end_of_song">گانے کے اختتام پر</string>
     <string name="queue_move_hint">منتقل کریں: ٹریک اٹھانے یا رکھنے کے لیے OK، اسے منتقل کرنے کے لیے اوپر یا نیچے اور ختم کرنے کے لیے واپس کا بٹن دبائیں۔</string>
     <string name="cast_unsupported_stream">اس گانے کی کوئی اسٹریم کاسٹنگ سے ہم آہنگ نہیں۔</string>
     <string name="download_notification_paused">ڈاؤن لوڈ عارضی طور پر روک دیے گئے</string>
@@ -2092,7 +2084,6 @@
     <string name="device_connect_pair_hint">نئی ڈیوائس کا جوڑا بنانے کے لیے ترتیبات میں “منسلک سروسز” کھولیں۔</string>
     <string name="show_on_home">ہوم پر دکھائیں</string>
     <string name="lyrics_provider_kugou_description">ہر مصرعے کے وقت اور گانے کے دورانیے سے مطابقت رکھنے والی LRC، خاص طور پر چینی اور ایشیائی موسیقی کے لیے مفید</string>
-    <string name="sleep_timer_hour">گھنٹہ</string>
     <string name="listen_together_android_user">Android صارف</string>
     <string name="sign_in_on_tv">ٹی وی پر سائن ان کریں</string>
     <string name="video_stats_render_latency">رینڈرنگ میں تاخیر</string>
@@ -2382,22 +2373,6 @@
         <item quantity="one">%1$d سال</item>
         <item quantity="other">%1$d سال</item>
     </plurals>
-    <string name="sleep_timer_fade_out_enabled">آخری منٹ میں آواز بتدریج کم ہو گی</string>
-    <string name="sleep_timer_stop_playback">پلے بیک روکیں</string>
-    <string name="sleep_timer_mode_in">اتنی دیر بعد</string>
-    <string name="sleep_timer_mode_at">اس وقت پر</string>
-    <string name="sleep_timer_end_of_playlist">پلے لسٹ کے اختتام پر</string>
-    <string name="sleep_timer_finish_song">موجودہ گانا مکمل کریں</string>
-    <string name="sleep_timer_finish_song_description">آخری گانا ختم ہونے تک چلاتے رہیں</string>
-    <string name="sleep_timer_fade">آواز بتدریج کم کریں</string>
-    <string name="sleep_timer_fade_description">آخری منٹ میں والیوم کم کرتے جائیں</string>
-    <string name="sleep_timer_stops_at">%1$s پر رک جائے گا</string>
-    <string name="sleep_timer_stops_in">%1$s بعد</string>
-    <string name="sleep_timer_stops_tomorrow_in">کل، %1$s بعد</string>
-    <string name="sleep_timer_stops_end_of_song">یہ گانا ختم ہوتے ہی رک جائے گا</string>
-    <string name="sleep_timer_stops_end_of_playlist">پلے لسٹ کے آخری گانے کے بعد رک جائے گا</string>
-    <string name="sleep_timer_pick_duration">دورانیہ منتخب کریں</string>
-    <string name="sleep_timer_end_of_playlist_description">سلیپ ٹائمر: پلے لسٹ کے اختتام پر</string>
     <string name="stopping_at_end_of_playlist">پلے لسٹ کے اختتام پر رک جائے گا</string>
     <string name="external_activity_unavailable">کوئی دستیاب ایپ یہ کارروائی نہیں کر سکتی یا رسائی مسترد کر دی گئی ہے۔</string>
     <plurals name="queue_track_count_duration">

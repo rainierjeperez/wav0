@@ -135,11 +135,6 @@
     </plurals>
     <string name="undo">Cofnij</string>
     <string name="lyrics_not_found">Nie znaleziono tekstu</string>
-    <string name="sleep_timer">Wyłącznik czasowy</string>
-    <string name="sleep_timer_end_current_song">Koniec bieżącego utworu</string>
-    <string name="sleep_timer_fade_out_enabled">Dźwięk będzie stopniowo wyciszany w ciągu ostatniej minuty.</string>
-    <string name="sleep_timer_remaining">Pozostało: %1$s</string>
-    <string name="sleep_timer_cancel">Anuluj wyłącznik czasowy</string>
     <string name="error_unknown">Nieznany błąd</string>
     <string name="action_like">Polub</string>
     <string name="repeat_mode_off">Powtarzanie wyłączone</string>
@@ -1427,7 +1422,6 @@
     <string name="menu_download">Pobierz</string>
     <string name="menu_remove_download">Usuń pobrany utwór</string>
     <string name="menu_history">Historia</string>
-    <string name="sleep_timer_end_of_song">Po zakończeniu utworu</string>
     <string name="sign_in_to_add_playlists">Zaloguj się, aby dodać do playlist</string>
     <string name="sign_in">Zaloguj się</string>
     <string name="stats_for_nerds">Statystyki dla nerdów</string>
@@ -2144,7 +2138,6 @@
     <string name="window_maximize">Maksymalizuj</string>
     <string name="window_restore">Przywróć okno</string>
     <string name="equalizer_stream_unavailable">Korektor i przedwzmacniacz są niedostępne dla tego strumienia. Zmiany zostaną zastosowane podczas odtwarzania obsługiwanego utworu.</string>
-    <string name="sleep_timer_end_current_song_description">Wyłącznik czasowy: koniec bieżącego utworu</string>
     <string name="repeat_mode_description">Powtarzanie: %1$s</string>
     <string name="statistics_plays_label">Odtworzenia</string>
     <plurals name="statistics_plays">
@@ -2476,9 +2469,6 @@
     <string name="settings_player_layout_summary">Zmień rozmieszczenie grafik i elementów sterowania odtwarzaniem</string>
     <string name="settings_filter_q_summary">Q określa szerokość lub rezonans wybranego filtra</string>
     <string name="lyrics_song_artist">Wykonawca utworu</string>
-    <string name="sleep_timer_hour">Godzina</string>
-    <string name="sleep_timer_minute">Minuta</string>
-    <string name="sleep_timer_set_default">Ustaw jako domyślne</string>
     <string name="lyrics_capability_line_syllable">Wersy i sylaby</string>
     <string name="lyrics_capability_line_syllable_unsynced">Wersy, sylaby i tekst niesynchronizowany</string>
     <string name="lyrics_capability_line_unsynced">Wersy i tekst niesynchronizowany</string>
@@ -2851,21 +2841,6 @@
     <string name="listen_together_insecure_server_title">Użyć nieszyfrowanego połączenia?</string>
     <string name="lyrics_share_story_style">Dostosuj obraz</string>
     <string name="multiline_song_titles">Wielowierszowe tytuły utworów</string>
-    <string name="sleep_timer_stop_playback">Zatrzymaj odtwarzanie</string>
-    <string name="sleep_timer_mode_in">za</string>
-    <string name="sleep_timer_mode_at">o</string>
-    <string name="sleep_timer_end_of_playlist">Koniec playlisty</string>
-    <string name="sleep_timer_finish_song">Dokończ bieżący utwór</string>
-    <string name="sleep_timer_finish_song_description">Odtwarzaj do końca ostatniego utworu</string>
-    <string name="sleep_timer_fade">Stopniowe wyciszanie</string>
-    <string name="sleep_timer_fade_description">Stopniowo zmniejszaj głośność przez ostatnią minutę</string>
-    <string name="sleep_timer_stops_at">Koniec odtwarzania o %1$s</string>
-    <string name="sleep_timer_stops_in">Za %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Jutro, za %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Odtwarzanie zakończy się po tym utworze</string>
-    <string name="sleep_timer_stops_end_of_playlist">Odtwarzanie zakończy się po ostatnim utworze na playliście</string>
-    <string name="sleep_timer_pick_duration">Wybierz czas trwania</string>
-    <string name="sleep_timer_end_of_playlist_description">Wyłącznik czasowy: koniec playlisty</string>
     <string name="stopping_at_end_of_playlist">Odtwarzanie zakończy się na końcu playlisty</string>
     <string name="clearing_search_history_progress">Czyszczenie historii wyszukiwania… Liczba zapytań zgłoszonych do usunięcia w YouTube Music: %1$d</string>
     <string name="discord_activity_sharing_hint">Jeśli inni nie widzą, czego słuchasz, sprawdź opcję „Udostępniaj moją aktywność” w ustawieniach tego konta na Discordzie.</string>

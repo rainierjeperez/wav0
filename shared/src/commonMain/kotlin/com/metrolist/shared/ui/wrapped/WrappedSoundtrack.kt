@@ -85,7 +85,7 @@ class WrappedSoundtrack internal constructor(
         get() =
             allowed && controller.playbackVolume != null && (if (enabled) sessionSongs else songs()).isNotEmpty() &&
                 !playback.isLoading && !playback.isReconnecting &&
-                !playback.isVideoResolving && !playback.sleepTimerState.isActive && !playback.sleepTimerState.stopAfterCurrentSong
+                !playback.isVideoResolving
 
     private var normalPlayback: PlaybackUiState? = null
     private var normalGeneration = 0L

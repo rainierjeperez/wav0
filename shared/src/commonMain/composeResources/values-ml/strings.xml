@@ -96,7 +96,6 @@
     </plurals>
     <string name="undo">പഴയപടിയാക്കുക</string>
     <string name="lyrics_not_found">വരികൾ കണ്ടുപിടിക്കാനായില്ല</string>
-    <string name="sleep_timer">സ്ലീപ്പ് ടൈമർ</string>
     <string name="error_unknown">അറിയാത്ത പിശക്</string>
     <string name="action_like">ലൈക്ക്</string>
     <string name="repeat_mode_off">റിപീറ്റ് മോഡ് ഓഫ്</string>
@@ -331,7 +330,6 @@
     <string name="window_maximize">വലുതാക്കുക</string>
     <string name="window_restore">വിൻഡോ പഴയ വലുപ്പത്തിലാക്കുക</string>
     <string name="equalizer_stream_unavailable">ഈ സ്ട്രീമിന് ഇക്വലൈസറും പ്രീആംപും ലഭ്യമല്ല. പിന്തുണയ്ക്കുന്ന പാട്ട് പ്ലേ ചെയ്യുമ്പോൾ മാറ്റങ്ങൾ ബാധകമാകും.</string>
-    <string name="sleep_timer_end_current_song_description">സ്ലീപ്പ് ടൈമർ: നിലവിലെ പാട്ടിന്റെ അവസാനം</string>
     <string name="repeat_mode_description">ആവർത്തനം: %1$s</string>
     <string name="statistics_plays_label">പ്ലേ ചെയ്ത തവണകൾ</string>
     <plurals name="statistics_plays">
@@ -615,7 +613,6 @@
     <string name="statistics_custom_dates">ഇഷ്ടാനുസൃത കാലയളവ്</string>
     <string name="updates_install">ഇൻസ്റ്റാൾ ചെയ്യുക</string>
     <string name="login_successful_syncing">സൈൻ ഇൻ ചെയ്തു. സമന്വയിപ്പിക്കുന്നു…</string>
-    <string name="sleep_timer_minute">മിനിറ്റ്</string>
     <string name="settings_clear_search_history_confirm_message">സേവ് ചെയ്ത എല്ലാ തിരയലുകളും നീക്കം ചെയ്യും. ഇത് പഴയപടിയാക്കാനാവില്ല.</string>
     <string name="import_provider_file">ഫയൽ അല്ലെങ്കിൽ വാചകം</string>
     <string name="video_stats_stream_source">സ്ട്രീം ഉറവിടം</string>
@@ -777,7 +774,6 @@
     <string name="linear">രേഖീയം</string>
     <string name="queue_select_hint">ഒന്നിലധികം തിരഞ്ഞെടുക്കാൻ: ട്രാക്കുകൾ തിരഞ്ഞെടുക്കാൻ OK അമർത്തുക. പ്രവർത്തനങ്ങൾ തുറക്കാൻ വലത്തോട്ട് അമർത്തുകയോ OK അമർത്തിപ്പിടിക്കുകയോ ചെയ്യുക.</string>
     <string name="backup_restore_export_desc">ക്രമീകരണങ്ങൾ, ലൈബ്രറി ഡാറ്റാബേസ്, പ്ലേലിസ്റ്റുകൾ, ലൈക്കുകൾ, ചരിത്രം എന്നിവ ഒരു zip ഫയലിലേക്ക് കയറ്റുമതി ചെയ്യുക</string>
-    <string name="sleep_timer_set_default">ഡിഫോൾട്ടാക്കുക</string>
     <string name="saved">സേവ് ചെയ്തു</string>
     <string name="playlist_url">പ്ലേലിസ്റ്റിന്റെ URL അല്ലെങ്കിൽ ഐഡി</string>
     <string name="force_bottom_navbar">നാവിഗേഷൻ ബാർ നിർബന്ധമായും താഴെ കാണിക്കുക</string>
@@ -1414,7 +1410,6 @@
     <string name="ai_model_same_as_translation">വിവർത്തന മോഡൽ തന്നെ</string>
     <string name="ui_enhancements">ഇന്റർഫേസ് മെച്ചപ്പെടുത്തലുകൾ</string>
     <string name="metroeq_preset_flat">ഫ്ലാറ്റ്</string>
-    <string name="sleep_timer_remaining">ശേഷിക്കുന്നത്: %1$s</string>
     <string name="listen_together_log_joined_room">റൂമിൽ ചേർന്നു</string>
     <string name="spotify_login_title">Spotify-യിൽ സൈൻ ഇൻ ചെയ്യുക</string>
     <string name="settings_default">സ്ഥിരസ്ഥിതി</string>
@@ -1443,7 +1438,6 @@
     <string name="lyrics_provider_unknown_description">പാട്ടുവരികൾക്കുള്ള മറ്റൊരു ഉറവിടം</string>
     <string name="settings_hide_secret">രഹസ്യ വിവരം മറയ്ക്കുക</string>
     <string name="appearance_slim_bottom_nav_description">നാവിഗേഷൻ ബാറിലെ ലേബലുകൾ നീക്കുക</string>
-    <string name="sleep_timer_cancel">ടൈമർ റദ്ദാക്കുക</string>
     <string name="sign_in_to_youtube_music">YouTube Music-ൽ സൈൻ ഇൻ ചെയ്യുക</string>
     <string name="technical_information">സാങ്കേതിക വിവരങ്ങൾ</string>
     <string name="remove_from_saved_podcasts">സേവ് ചെയ്ത പോഡ്‌കാസ്റ്റുകളിൽ നിന്ന് നീക്കുക</string>
@@ -1572,7 +1566,6 @@
     <string name="menu_show_artist_in_library">കലാകാരനെ ലൈബ്രറിയിൽ കാണിക്കുക</string>
     <string name="app_font_choose">ഫോണ്ട് ഫയൽ തിരഞ്ഞെടുക്കുക</string>
     <string name="exit_expanded_mode">വികസിപ്പിച്ച മോഡിൽ നിന്ന് പുറത്തുകടക്കുക</string>
-    <string name="sleep_timer_end_current_song">നിലവിലെ പാട്ടിന്റെ അവസാനം</string>
     <string name="statistics_top_albums">മുൻനിര ആൽബങ്ങൾ</string>
     <string name="less_than_one_minute">ഒരു മിനിറ്റിൽ താഴെ</string>
     <string name="settings_cast_title">കാസ്റ്റ് ചെയ്യുക</string>
@@ -1673,7 +1666,6 @@
     <string name="persistent_shuffle_desc">പുതിയ പാട്ടുകളോ പ്ലേലിസ്റ്റുകളോ തുടങ്ങുമ്പോൾ ഷഫിൾ ഓണാക്കി നിലനിർത്തുക</string>
     <string name="integration_off">ഓഫ്</string>
     <string name="background">പശ്ചാത്തലം</string>
-    <string name="sleep_timer_end_of_song">പാട്ടിന്റെ അവസാനം</string>
     <string name="queue_move_hint">നീക്കാൻ: ട്രാക്ക് എടുക്കാനോ വയ്ക്കാനോ OK അമർത്തുക. നീക്കാൻ മുകളിലേക്കോ താഴേക്കോ അമർത്തുക. പൂർത്തിയാക്കാൻ ബാക്ക് അമർത്തുക.</string>
     <string name="cast_unsupported_stream">ഈ പാട്ടിന് കാസ്റ്റ് ചെയ്യാനാകുന്ന സ്ട്രീം ഇല്ല.</string>
     <string name="download_notification_paused">ഡൗൺലോഡുകൾ താൽക്കാലികമായി നിർത്തിവെച്ചിരിക്കുന്നു</string>
@@ -2120,7 +2112,6 @@
     <string name="device_connect_pair_hint">പുതിയ ഉപകരണം ജോടിയാക്കാൻ ക്രമീകരണങ്ങളിൽ സംയോജനങ്ങൾ തുറക്കുക.</string>
     <string name="show_on_home">ഹോമിൽ കാണിക്കുക</string>
     <string name="lyrics_provider_kugou_description">ദൈർഘ്യം പരിശോധിച്ച് പൊരുത്തപ്പെടുത്തുന്ന, വരി തിരിച്ച് സമയം ക്രമീകരിച്ച LRC. ചൈനീസ് സംഗീതത്തിനും മറ്റ് ഏഷ്യൻ സംഗീതത്തിനും പ്രത്യേകിച്ചും ഉപകാരപ്പെടും</string>
-    <string name="sleep_timer_hour">മണിക്കൂർ</string>
     <string name="settings_mini_player_progress_summary">മിനി പ്ലെയറിലെ ചിത്രത്തിന് ചുറ്റും പ്ലേബാക്ക് പുരോഗതി കാണിക്കുക</string>
     <string name="listen_together_android_user">Android ഉപയോക്താവ്</string>
     <string name="sign_in_on_tv">ടിവിയിൽ സൈൻ ഇൻ ചെയ്യുക</string>
@@ -2380,22 +2371,6 @@
     <string name="playlist_cover_local_description">YouTube Music-ൽ മാറ്റം വരുത്താതെ ഈ ഉപകരണത്തിലെ കവർ മാറ്റുക.</string>
     <string name="playlist_cover_youtube">YouTube Music-മായി സമന്വയിപ്പിക്കുക</string>
     <string name="edit_playlist_cover_note">പ്ലേലിസ്റ്റിന്റെ കവർ YouTube Music-മായി സമന്വയിപ്പിക്കാൻ ഫോൺ നമ്പർ ഉപയോഗിച്ച് സ്ഥിരീകരിച്ച Google അക്കൗണ്ട് വേണം.</string>
-    <string name="sleep_timer_fade_out_enabled">അവസാന മിനിറ്റിൽ ശബ്ദം ക്രമേണ കുറയും</string>
-    <string name="sleep_timer_stop_playback">പ്ലേബാക്ക് നിർത്തുക</string>
-    <string name="sleep_timer_mode_in">നിശ്ചിത സമയം കഴിഞ്ഞ്</string>
-    <string name="sleep_timer_mode_at">നിശ്ചിത സമയത്ത്</string>
-    <string name="sleep_timer_end_of_playlist">പ്ലേലിസ്റ്റിന്റെ അവസാനം</string>
-    <string name="sleep_timer_finish_song">നിലവിലെ പാട്ട് മുഴുവൻ പ്ലേ ചെയ്യുക</string>
-    <string name="sleep_timer_finish_song_description">അവസാന പാട്ട് തീരുന്നതുവരെ പ്ലേ ചെയ്യുക</string>
-    <string name="sleep_timer_fade">ശബ്ദം ക്രമേണ കുറയ്ക്കുക</string>
-    <string name="sleep_timer_fade_description">അവസാന മിനിറ്റിൽ ശബ്ദം ക്രമേണ കുറയ്ക്കുക</string>
-    <string name="sleep_timer_stops_at">%1$s-ന് നിർത്തും</string>
-    <string name="sleep_timer_stops_in">%1$s കഴിഞ്ഞ്</string>
-    <string name="sleep_timer_stops_tomorrow_in">നാളെ, %1$s കഴിഞ്ഞ്</string>
-    <string name="sleep_timer_stops_end_of_song">ഈ പാട്ട് തീരുമ്പോൾ നിർത്തും</string>
-    <string name="sleep_timer_stops_end_of_playlist">പ്ലേലിസ്റ്റിലെ അവസാന പാട്ട് തീരുമ്പോൾ നിർത്തും</string>
-    <string name="sleep_timer_pick_duration">ദൈർഘ്യം തിരഞ്ഞെടുക്കുക</string>
-    <string name="sleep_timer_end_of_playlist_description">സ്ലീപ്പ് ടൈമർ: പ്ലേലിസ്റ്റിന്റെ അവസാനം</string>
     <string name="stopping_at_end_of_playlist">പ്ലേലിസ്റ്റ് തീരുമ്പോൾ നിർത്തും</string>
     <string name="external_activity_unavailable">ഈ പ്രവർത്തനം നടത്താൻ ആപ്പുകളൊന്നും ലഭ്യമല്ല അല്ലെങ്കിൽ അനുമതി നിഷേധിച്ചു.</string>
     <plurals name="queue_track_count_duration">

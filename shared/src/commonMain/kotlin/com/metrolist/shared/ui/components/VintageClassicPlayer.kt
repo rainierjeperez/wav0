@@ -325,13 +325,8 @@ private val VintageBottomBarIconSize = 20.dp
 @Composable
 fun VintageClassicBottomBar(
     queueText: String,
-    sleepTimerText: String,
     lyricsText: String,
-    sleepTimerRemaining: String?,
-    isSleepTimerEnabled: Boolean,
     onQueueClick: () -> Unit,
-    onSleepTimerClick: (() -> Unit)?,
-    sleepTimerDescription: String,
     onLyricsClick: () -> Unit,
     iconColor: Color,
     labelColor: Color,
@@ -342,11 +337,9 @@ fun VintageClassicBottomBar(
     val textStyle = MaterialTheme.typography.labelLarge
     val textMeasurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val sleepTimerActive = isSleepTimerEnabled && sleepTimerRemaining != null
-    val sleepLabel = if (sleepTimerActive) sleepTimerRemaining.orEmpty() else sleepTimerText
 
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
-        val labels = listOfNotNull(queueText, sleepLabel.takeIf { onSleepTimerClick != null }, lyricsText)
+        val labels = listOf(queueText, lyricsText)
         val textWidths =
             remember(labels, textStyle, density, textMeasurer) {
                 labels.map { label ->
@@ -394,18 +387,6 @@ fun VintageClassicBottomBar(
                 labelColor = labelColor,
                 onClick = onQueueClick,
             )
-            if (onSleepTimerClick != null) {
-                VintageBottomBarItem(
-                    icon = MetrolistIcons.Default.Bedtime,
-                    label = sleepLabel,
-                    showLabel = spec.showLabels || sleepTimerActive,
-                    spec = spec,
-                    iconColor = iconColor,
-                    labelColor = labelColor,
-                    onClick = onSleepTimerClick,
-                    modifier = Modifier.weight(1f, fill = false).semantics { contentDescription = sleepTimerDescription },
-                )
-            }
             VintageBottomBarItem(
                 icon = MetrolistIcons.Default.Lyrics,
                 label = lyricsText,

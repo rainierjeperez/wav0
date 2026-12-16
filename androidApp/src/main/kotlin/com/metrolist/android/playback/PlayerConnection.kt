@@ -37,7 +37,6 @@ import com.metrolist.shared.playback.PlaybackSeekSource
 import com.metrolist.shared.playback.PlayerSession
 import com.metrolist.shared.playback.QUEUE_SOURCE_ADDED_MANUALLY
 import com.metrolist.shared.playback.QueueRemoval
-import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.playback.ffmpeg.DirectPlaybackCache
 import com.metrolist.shared.playback.fromPlaylist
 import com.metrolist.shared.playback.isRecommendationGeneratedQueueSource
@@ -331,9 +330,6 @@ class PlayerConnection(
 
     private val _isVideoViewerVisible = MutableStateFlow(Settings.shared.videoViewerVisible)
     override val isVideoViewerVisible: StateFlow<Boolean> = _isVideoViewerVisible.asStateFlow()
-
-    private val _sleepTimerState = MutableStateFlow(SleepTimerState())
-    override val sleepTimerState: StateFlow<SleepTimerState> = _sleepTimerState.asStateFlow()
 
     private val _castDevices = MutableStateFlow<List<CastDevice>>(emptyList())
     override val castDevices: StateFlow<List<CastDevice>> = _castDevices.asStateFlow()
@@ -774,9 +770,6 @@ class PlayerConnection(
                 _isVideoViewerVisible.value = it
                 updateProgress()
             }
-        }
-        scope.launch {
-            service.sleepTimerController.state.collect { _sleepTimerState.value = it }
         }
     }
 
@@ -1421,29 +1414,9 @@ class PlayerConnection(
             }
     }
 
-    override fun startSleepTimer(
-        durationMs: Long,
-        fadeOut: Boolean,
-        finishCurrentSong: Boolean,
-    ) {
-        if (deferUntilConnected { startSleepTimer(durationMs, fadeOut, finishCurrentSong) }) return
-        musicService?.sleepTimerController?.start(durationMs, fadeOut, finishCurrentSong)
-    }
 
-    override fun stopAfterCurrentSong(fadeOut: Boolean) {
-        if (deferUntilConnected { stopAfterCurrentSong(fadeOut) }) return
-        musicService?.sleepTimerController?.stopAfterCurrentSong(fadeOut)
-    }
 
-    override fun stopAtEndOfPlaylist(fadeOut: Boolean) {
-        if (deferUntilConnected { stopAtEndOfPlaylist(fadeOut) }) return
-        musicService?.sleepTimerController?.stopAtEndOfPlaylist(fadeOut)
-    }
 
-    override fun cancelSleepTimer() {
-        if (bindingRequested && deferUntilConnected { cancelSleepTimer() }) return
-        musicService?.sleepTimerController?.cancel()
-    }
 
     override fun startRadio(song: SongItem) {
         if (song.isUnavailable) return

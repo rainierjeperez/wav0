@@ -90,7 +90,6 @@
     </plurals>
     <string name="undo">되돌리기</string>
     <string name="lyrics_not_found">가사를 찾을 수 없음</string>
-    <string name="sleep_timer">수면 타이머</string>
     <string name="error_unknown">알 수 없는 오류</string>
     <string name="action_like">좋아요</string>
     <string name="repeat_mode_off">반복 해제</string>
@@ -336,7 +335,6 @@
     <string name="window_maximize">최대화</string>
     <string name="window_restore">창 복원</string>
     <string name="equalizer_stream_unavailable">이 스트림에서는 이퀄라이저와 프리앰프를 사용할 수 없습니다. 지원되는 곡이 재생되면 변경 사항이 적용됩니다.</string>
-    <string name="sleep_timer_end_current_song_description">수면 타이머: 현재 노래가 끝날 때</string>
     <string name="repeat_mode_description">반복: %1$s</string>
     <string name="statistics_plays_label">재생 횟수</string>
     <plurals name="statistics_plays">
@@ -672,7 +670,6 @@
     <string name="statistics_custom_dates">사용자 지정 기간</string>
     <string name="updates_install">설치</string>
     <string name="login_successful_syncing">로그인했습니다. 동기화 중…</string>
-    <string name="sleep_timer_minute">분</string>
     <string name="settings_clear_search_history_confirm_message">저장된 검색어를 모두 삭제합니다. 이 작업은 되돌릴 수 없습니다.</string>
     <string name="import_provider_file">파일 또는 텍스트</string>
     <string name="video_stats_stream_source">스트림 소스</string>
@@ -815,7 +812,6 @@
     <string name="queue_select_hint">여러 개 선택: OK를 눌러 곡을 선택하세요. 오른쪽을 누르거나 OK를 길게 누르면 작업 메뉴가 열립니다.</string>
     <string name="lyrics_share_text">%1$s\n\n%2$s - %3$s\n%4$s</string>
     <string name="backup_restore_export_desc">설정, 보관함 데이터베이스, 재생목록, 좋아요, 기록을 zip 파일로 내보냅니다</string>
-    <string name="sleep_timer_set_default">기본값으로 설정</string>
     <string name="saved">저장됨</string>
     <string name="playlist_url">재생목록 URL 또는 ID</string>
     <string name="force_bottom_navbar">하단 탐색 바 항상 사용</string>
@@ -1415,7 +1411,6 @@
     <string name="ai_model_same_as_translation">번역 모델과 동일</string>
     <string name="ui_enhancements">UI 개선</string>
     <string name="metroeq_preset_flat">플랫</string>
-    <string name="sleep_timer_remaining">남은 시간: %1$s</string>
     <string name="listen_together_log_joined_room">방에 참여함</string>
     <string name="spotify_login_title">Spotify에 로그인</string>
     <string name="settings_default">기본값</string>
@@ -1443,7 +1438,6 @@
     <string name="lyrics_provider_unknown_description">추가 가사 소스</string>
     <string name="settings_hide_secret">비밀 값 숨기기</string>
     <string name="appearance_slim_bottom_nav_description">탐색 바에서 텍스트 라벨 제거</string>
-    <string name="sleep_timer_cancel">타이머 취소</string>
     <string name="sign_in_to_youtube_music">YouTube Music에 로그인</string>
     <string name="technical_information">기술 정보</string>
     <string name="remove_from_saved_podcasts">저장한 팟캐스트에서 삭제</string>
@@ -1567,7 +1561,6 @@
     <string name="menu_show_artist_in_library">보관함에서 아티스트 보기</string>
     <string name="app_font_choose">글꼴 파일 선택</string>
     <string name="exit_expanded_mode">확장 모드 종료</string>
-    <string name="sleep_timer_end_current_song">현재 노래가 끝날 때</string>
     <string name="statistics_top_albums">많이 들은 앨범</string>
     <string name="less_than_one_minute">1분 미만</string>
     <string name="settings_cast_title">전송</string>
@@ -1658,7 +1651,6 @@
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="integration_off">꺼짐</string>
     <string name="background">배경</string>
-    <string name="sleep_timer_end_of_song">노래가 끝날 때</string>
     <string name="queue_move_hint">이동: OK를 눌러 곡을 집거나 놓고, 위/아래 버튼으로 옮긴 뒤 뒤로 버튼을 눌러 마치세요.</string>
     <string name="cast_unsupported_stream">이 노래에는 전송과 호환되는 스트림이 없습니다.</string>
     <string name="download_notification_paused">다운로드 일시중지됨</string>
@@ -2096,7 +2088,6 @@
     <string name="device_connect_pair_hint">새 기기를 페어링하려면 설정에서 연동 메뉴를 여세요.</string>
     <string name="show_on_home">홈에 표시</string>
     <string name="lyrics_provider_kugou_description">재생 시간 매칭을 지원하는 줄 단위 동기화 LRC로, 특히 중국어 및 아시아 음악에 유용합니다</string>
-    <string name="sleep_timer_hour">시간</string>
     <string name="shortcut_seek_backward_forward">5초 뒤로 / 앞으로 이동</string>
     <string name="listen_together_android_user">Android 사용자</string>
     <string name="sign_in_on_tv">TV에서 로그인</string>
@@ -2527,7 +2518,6 @@
     <string name="playlist_cover_local_description">YouTube Music은 그대로 두고 이 기기에서만 커버를 변경합니다.</string>
     <string name="playlist_cover_youtube">YouTube Music과 동기화</string>
     <string name="edit_playlist_cover_note">재생목록 커버를 YouTube Music과 동기화하려면 전화번호로 인증된 Google 계정이 필요합니다.</string>
-    <string name="sleep_timer_fade_out_enabled">마지막 1분 동안 소리가 점점 작아집니다</string>
     <string name="external_activity_unavailable">이 작업을 열 수 있는 앱이 없거나 접근이 거부되었습니다.</string>
     <string name="classic_recommendations">이전 방식 추천</string>
     <string name="classic_recommendations_desc">내 청취 기록으로 빠른 선곡을 만들고, 내 YouTube 다음 곡을 Metrolist 13처럼 순서대로 재생합니다</string>
@@ -2759,21 +2749,6 @@
     <string name="android_auto_templates">운전자 중심 차량 화면</string>
     <string name="android_auto_templates_desc">Android Auto에 홈 섹션과 전체 재생 화면을 표시합니다. 끄면 기본 미디어 브라우저를 사용합니다. 적용하려면 휴대전화를 다시 연결하세요.</string>
     <string name="download_cancel_all_confirmation">대기열에 있는 다운로드를 모두 취소할까요? 이미 다운로드한 파일은 유지됩니다.</string>
-    <string name="sleep_timer_stop_playback">재생 중지</string>
-    <string name="sleep_timer_mode_in">지정한 시간 후</string>
-    <string name="sleep_timer_mode_at">지정한 시각에</string>
-    <string name="sleep_timer_end_of_playlist">재생목록이 끝날 때</string>
-    <string name="sleep_timer_finish_song">현재 노래 끝까지 재생</string>
-    <string name="sleep_timer_finish_song_description">마지막 노래가 끝날 때까지 계속 재생합니다</string>
-    <string name="sleep_timer_fade">페이드 아웃</string>
-    <string name="sleep_timer_fade_description">마지막 1분 동안 음량을 서서히 줄입니다</string>
-    <string name="sleep_timer_stops_at">%1$s에 재생 중지</string>
-    <string name="sleep_timer_stops_in">%1$s 후</string>
-    <string name="sleep_timer_stops_tomorrow_in">내일, %1$s 후</string>
-    <string name="sleep_timer_stops_end_of_song">이 노래가 끝나면 재생 중지</string>
-    <string name="sleep_timer_stops_end_of_playlist">재생목록의 마지막 노래가 끝나면 재생 중지</string>
-    <string name="sleep_timer_pick_duration">시간 간격 선택</string>
-    <string name="sleep_timer_end_of_playlist_description">수면 타이머: 재생목록이 끝날 때</string>
     <string name="stopping_at_end_of_playlist">재생목록이 끝나면 재생 중지</string>
     <string name="clearing_search_history_progress">검색 기록 삭제 중… YouTube Music에 %1$d건 삭제 요청</string>
     <string name="discord_activity_sharing_hint">다른 사람에게 내 음악이 보이지 않으면 이 계정의 Discord 설정에서 내 활동 공유 옵션을 확인하세요.</string>

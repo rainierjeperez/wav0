@@ -121,11 +121,6 @@
     </plurals>
     <string name="undo">Pehle jaisa karein</string>
     <string name="lyrics_not_found">Lyrics nahi mile</string>
-    <string name="sleep_timer">Sleep timer</string>
-    <string name="sleep_timer_end_current_song">Yeh gaana khatm hone par</string>
-    <string name="sleep_timer_fade_out_enabled">Aakhri minute mein awaaz dheere-dheere kam hogi</string>
-    <string name="sleep_timer_remaining">Baaki samay: %1$s</string>
-    <string name="sleep_timer_cancel">Timer cancel karein</string>
     <string name="error_unknown">Anjaan error</string>
     <string name="action_like">Pasand karein</string>
     <string name="repeat_mode_off">Repeat mode band hai</string>
@@ -758,7 +753,6 @@
     <string name="window_maximize">Sabse bada karein</string>
     <string name="window_restore">Window ka purana size wapas laayein</string>
     <string name="equalizer_stream_unavailable">Is stream ke liye equalizer aur preamp uplabdh nahi hain. Koi supported gaana chalne par badlaav lagu honge.</string>
-    <string name="sleep_timer_end_current_song_description">Sleep timer: yeh gaana khatm hone par</string>
     <string name="repeat_mode_description">Dohrana: %1$s</string>
     <string name="statistics_plays_label">Kitni baar suna</string>
     <plurals name="statistics_plays">
@@ -1061,7 +1055,6 @@
     <string name="sign_in_to_add_playlists">Playlists mein jodne ke liye sign in karein</string>
     <string name="statistics_custom_dates">Apni pasand ki avadhi</string>
     <string name="login_successful_syncing">Sign in ho gaya. Sync ho raha hai…</string>
-    <string name="sleep_timer_minute">Minute</string>
     <string name="import_provider_file">File ya text</string>
     <string name="video_stats_stream_source">Stream ka srot</string>
     <string name="user">User</string>
@@ -1181,7 +1174,6 @@
     <string name="see_all">Sab dekhein</string>
     <string name="linear">Seedha</string>
     <string name="queue_select_hint">Ek se zyada chunein: gaane chunne ke liye OK dabayein. Vikalp kholne ke liye Right dabayein ya OK dabaye rakhein.</string>
-    <string name="sleep_timer_set_default">Default banayein</string>
     <string name="saved">Save ho gaya</string>
     <string name="force_bottom_navbar">Navigation bar hamesha neeche rakhein</string>
     <string name="blocked_songs">Block kiye gaye gaane</string>
@@ -1868,7 +1860,6 @@
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="persistent_shuffle_desc">Naye gaane ya playlists shuru karte waqt shuffle chalu rakhein</string>
     <string name="integration_off">Band</string>
-    <string name="sleep_timer_end_of_song">Gaana khatm hone par</string>
     <string name="queue_move_hint">Jagah badlein: gaana uthane ya rakhne ke liye OK, upar-neeche le jaane ke liye Up/Down aur kaam poora karne ke liye Back dabayein.</string>
     <string name="cast_unsupported_stream">Is gaane ki koi aisi stream nahi hai jise cast kar sakein.</string>
     <string name="device_has_no_microphone">Is device mein microphone nahi hai.</string>
@@ -2207,7 +2198,6 @@
     <string name="reject">Thukrayein</string>
     <string name="device_connect_pair_hint">Naya device pair karne ke liye Settings mein “Judi hui services” kholein.</string>
     <string name="show_on_home">Home par dikhayein</string>
-    <string name="sleep_timer_hour">Ghanta</string>
     <string name="listen_together_android_user">Android user</string>
     <string name="sign_in_on_tv">TV par sign in karein</string>
     <string name="video_stats_render_latency">Render hone mein deri</string>
@@ -2416,21 +2406,6 @@
     <string name="playlist_cover_local_description">YouTube Music ka cover badle bina is device par cover badlein.</string>
     <string name="playlist_cover_youtube">YouTube Music ke saath sync karein</string>
     <string name="edit_playlist_cover_note">Playlist ka cover YouTube Music se sync karne ke liye aisa Google account chahiye jo phone number se verify hua ho.</string>
-    <string name="sleep_timer_stop_playback">Playback rokein</string>
-    <string name="sleep_timer_mode_in">Itni der baad</string>
-    <string name="sleep_timer_mode_at">Is waqt</string>
-    <string name="sleep_timer_end_of_playlist">Playlist khatm hone par</string>
-    <string name="sleep_timer_finish_song">Yeh gaana poora chalayein</string>
-    <string name="sleep_timer_finish_song_description">Aakhri gaana khatm hone tak chalate rahein</string>
-    <string name="sleep_timer_fade">Awaaz dheere-dheere kam karein</string>
-    <string name="sleep_timer_fade_description">Aakhri minute mein awaaz dheere-dheere kam karein</string>
-    <string name="sleep_timer_stops_at">%1$s par rukega</string>
-    <string name="sleep_timer_stops_in">%1$s baad</string>
-    <string name="sleep_timer_stops_tomorrow_in">Kal, %1$s baad</string>
-    <string name="sleep_timer_stops_end_of_song">Yeh gaana khatm hone par rukega</string>
-    <string name="sleep_timer_stops_end_of_playlist">Playlist ke aakhri gaane ke baad rukega</string>
-    <string name="sleep_timer_pick_duration">Avadhi chunein</string>
-    <string name="sleep_timer_end_of_playlist_description">Sleep timer: playlist khatm hone par</string>
     <string name="stopping_at_end_of_playlist">Playlist khatm hone par rukega</string>
     <string name="external_activity_unavailable">Is kaam ke liye koi app uplabdh nahi hai ya access nahi mila.</string>
     <string name="classic_recommendations">Pehle jaise sujhaav</string>

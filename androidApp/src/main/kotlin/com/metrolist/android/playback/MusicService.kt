@@ -135,7 +135,6 @@ import com.metrolist.shared.playback.PlaybackRecoveryPolicy
 import com.metrolist.shared.playback.PlaybackSeekSource
 import com.metrolist.shared.playback.PlaybackSnackbarEvents
 import com.metrolist.shared.playback.QueuePlaybackRequest
-import com.metrolist.shared.playback.SleepTimerController
 import com.metrolist.shared.playback.TokenlessStreamRenewal
 import com.metrolist.shared.playback.asManuallyAddedQueueItem
 import com.metrolist.shared.playback.enqueueOrStartQueue
@@ -224,7 +223,6 @@ import kotlin.time.Clock
 import kotlin.time.Duration.Companion.milliseconds
 import android.provider.Settings as AndroidSettings
 import com.metrolist.shared.generated.resources.Res as SharedRes
-import com.metrolist.shared.generated.resources.start_radio as sharedStartRadio
 
 private const val QUEUE_RESOLVE_RETRY_DELAY_MS = 350L
 private const val CONTENT_METADATA_TIMEOUT_MS = 2_000L
@@ -486,8 +484,6 @@ class MusicService :
     }
     private lateinit var listeningHistory: AndroidListeningHistory
     private val externalReportingEnabled: Boolean get() = listeningHistory.enabled
-    lateinit var sleepTimerController: SleepTimerController
-        private set
 
     private lateinit var queueCoordinator: AndroidQueueCoordinator
     private lateinit var transitions: AndroidQueueTransitions
@@ -801,27 +797,8 @@ class MusicService :
                 onQueueCleared = ::clearPersistedPlaybackState,
                 onDiscordUpdate = ::syncDiscordState,
             )
-        sleepTimerController =
-            SleepTimerController(
-                scope = serviceScope,
-                player =
-                    MusicSleepTimerPlayer(
-                        player,
-                        queueState =
-                            combine(player.queueState, queueCoordinator.playlistPageState) { queue, page ->
-                                queue.copy(hasQueueContinuation = page?.hasMore == true)
-                            },
-                        pausePlayback = { media3Player?.pause() },
-                        hasRemotePlaybackRoute = { castManager.state.value.isConnected || AndroidDeviceConnect.manager.remote.isFollowing },
-                        isFadeOutEnabled = { sleepTimerController.state.value.fadeOut },
-                    ) {
-                        transitions.cancelAndroidCrossfade()
-                        transitions.cancelNextTrackPreload()
-                    },
-                elapsedRealtimeMs = SystemClock::elapsedRealtime,
-            )
         player.startPreloadedNextAtEof = { completedInstance ->
-            if (!sleepTimerController.isStopAfterCurrentSong) queueCoordinator.tryStartPreloadedNextAtEof(completedInstance)
+            queueCoordinator.tryStartPreloadedNextAtEof(completedInstance)
         }
 
         ScrobbleSessions
@@ -1581,7 +1558,6 @@ class MusicService :
         }
         serviceScope.launch {
             (application as App).startup.await()
-            val startRadioLabel = getString(SharedRes.string.sharedStartRadio)
             combine(
                 player.currentSong,
                 SongLikeState.likedSongsFlow,
@@ -1595,7 +1571,7 @@ class MusicService :
             }.distinctUntilChanged()
                 .collect { (_, likeFirst) ->
                     mediaSession?.setMediaButtonPreferences(
-                        createMediaButtonPreferences(likeFirst, createRadioButton(startRadioLabel), createAddToPlaylistButton()),
+                        createMediaButtonPreferences(likeFirst, createAddToPlaylistButton()),
                     )
                 }
         }
@@ -1799,17 +1775,16 @@ class MusicService :
                 }
             }
         }
-        transitions.observe(sleepTimerController)
+        transitions.observe()
         serviceScope.launch {
             combine(
                 _repeatMode,
-                sleepTimerController.state.map { it.stopAfterCurrentSong }.distinctUntilChanged(),
                 AndroidListenTogetherManager.isGuestPlaybackLockedFlow,
                 AndroidDeviceConnect.manager.remote.state
                     .map { it.sessionId != null }
                     .distinctUntilChanged(),
-            ) { mode, stopAfterCurrent, guestLocked, deviceConnectActive ->
-                mode == Player.REPEAT_MODE_ONE && !stopAfterCurrent && !guestLocked && !deviceConnectActive
+            ) { mode, guestLocked, deviceConnectActive ->
+                mode == Player.REPEAT_MODE_ONE && !guestLocked && !deviceConnectActive
             }.distinctUntilChanged().collect { repeatOne ->
                 player.setRepeatOne(repeatOne)
             }
@@ -2922,15 +2897,6 @@ class MusicService :
             .setEnabled(player.currentSong.value != null)
             .build()
 
-    private fun createRadioButton(label: String): CommandButton =
-        CommandButton
-            .Builder(CommandButton.ICON_RADIO)
-            .setCustomIconResId(R.drawable.ic_notification_radio)
-            .setDisplayName(label)
-            .setSessionCommand(MediaSessionConstants.CommandToggleStartRadio)
-            .setEnabled(player.currentSong.value != null)
-            .build()
-
     @UnstableApi
     override fun onUpdateNotificationAsync(
         session: MediaSession,
@@ -3425,11 +3391,7 @@ class MusicService :
         }
         flushPodcastProgress()
         savePlaybackState()
-        if (sleepTimerController.isStopAfterCurrentSong) {
-            sleepTimerController.onEndOfMediaItem()
-        } else {
-            advanceQueueAfterCurrent(completedPlaybackInstanceId)
-        }
+        advanceQueueAfterCurrent(completedPlaybackInstanceId)
     }
 
     private fun resetQueueSession(
@@ -3907,7 +3869,6 @@ class MusicService :
                     commands.add(MediaSessionConstants.CommandToggleLike)
                     commands.add(MediaSessionConstants.CommandToggleShuffle)
                     commands.add(MediaSessionConstants.CommandToggleRepeat)
-                    commands.add(MediaSessionConstants.CommandToggleStartRadio)
                     MediaArtworkProvider.allowedPackages += controller.packageName
                 }
                 return MediaSession.ConnectionResult.accept(
@@ -3925,7 +3886,6 @@ class MusicService :
                     .add(MediaSessionConstants.CommandToggleLike)
                     .add(MediaSessionConstants.CommandToggleRepeat)
                     .add(MediaSessionConstants.CommandToggleShuffle)
-                    .add(MediaSessionConstants.CommandToggleStartRadio)
                     .add(MediaSessionConstants.CommandAddToQueue)
                     .add(MediaSessionConstants.CommandAddToTargetPlaylist)
                     .build()
@@ -4061,13 +4021,6 @@ class MusicService :
                         return Futures.immediateFuture(SessionResult(SessionError.ERROR_PERMISSION_DENIED))
                     }
                     media3Player?.shuffleModeEnabled = !player.isShuffleEnabled
-                }
-
-                MediaSessionConstants.ACTION_TOGGLE_START_RADIO -> {
-                    if (AndroidListenTogetherManager.isGuestPlaybackLocked) {
-                        return Futures.immediateFuture(SessionResult(SessionError.ERROR_PERMISSION_DENIED))
-                    }
-                    player.currentSong.value?.let { playMix(it, startPlaying = true) }
                 }
 
                 else -> {

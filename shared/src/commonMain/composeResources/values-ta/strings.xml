@@ -96,7 +96,6 @@
     </plurals>
     <string name="undo">செயல்தவிர்</string>
     <string name="lyrics_not_found">வரிகள் காணப்படவில்லை</string>
-    <string name="sleep_timer">தூக்க நேரக்கருவி</string>
     <string name="error_unknown">தெரியாத பிழை</string>
     <string name="action_like">விரும்பு</string>
     <string name="repeat_mode_off">மீண்டும் இயக்கும் பயன்முறை முடக்கப்பட்டுள்ளது</string>
@@ -331,7 +330,6 @@
     <string name="window_maximize">பெரிதாக்கு</string>
     <string name="window_restore">சாளர அளவை மீட்டமை</string>
     <string name="equalizer_stream_unavailable">இந்த ஓடைக்குச் சமநிலைப்படுத்தியும் முன்பெருக்கியும் கிடைக்கவில்லை. ஆதரிக்கப்படும் பாடல் இயங்கும்போது மாற்றங்கள் செயல்படும்.</string>
-    <string name="sleep_timer_end_current_song_description">தூக்க நேரக்கருவி: தற்போதைய பாடலின் முடிவில்</string>
     <string name="repeat_mode_description">மீண்டும் இயக்கு: %1$s</string>
     <string name="statistics_plays_label">இயக்கிய முறைகள்</string>
     <plurals name="statistics_plays">
@@ -615,7 +613,6 @@
     <string name="statistics_custom_dates">தனிப்பயன் கால வரம்பு</string>
     <string name="updates_install">நிறுவு</string>
     <string name="login_successful_syncing">உள்நுழைந்துள்ளீர்கள். ஒத்திசைக்கப்படுகிறது…</string>
-    <string name="sleep_timer_minute">நிமிடம்</string>
     <string name="settings_clear_search_history_confirm_message">சேமித்த எல்லாத் தேடல்களையும் இது அகற்றும். இதைச் செயல்தவிர்க்க முடியாது.</string>
     <string name="import_provider_file">கோப்பு அல்லது உரை</string>
     <string name="video_stats_stream_source">ஸ்ட்ரீம் மூலம்</string>
@@ -776,7 +773,6 @@
     <string name="linear">நேரியல்</string>
     <string name="queue_select_hint">பலவற்றைத் தேர்ந்தெடுக்க: பாடல்களைத் தேர்ந்தெடுக்க OK அழுத்தவும். செயல்களைத் திறக்க வலது பொத்தானை அழுத்தவும் அல்லது OK ஐ அழுத்திப் பிடிக்கவும்.</string>
     <string name="backup_restore_export_desc">அமைப்புகள், நூலகத் தரவுத்தளம், பாடல் பட்டியல்கள், விருப்பங்கள் மற்றும் வரலாற்றை zip கோப்பாக ஏற்றுமதி செய்</string>
-    <string name="sleep_timer_set_default">இயல்புநிலையாக அமை</string>
     <string name="saved">சேமிக்கப்பட்டது</string>
     <string name="playlist_url">பாடல் பட்டியல் URL அல்லது ஐடி</string>
     <string name="force_bottom_navbar">கீழ் வழிசெலுத்தல் பட்டியை எப்போதும் காட்டு</string>
@@ -1412,7 +1408,6 @@
     <string name="ai_model_same_as_translation">மொழிபெயர்ப்பு மாதிரியே</string>
     <string name="ui_enhancements">இடைமுக மேம்பாடுகள்</string>
     <string name="metroeq_preset_flat">சமமானது</string>
-    <string name="sleep_timer_remaining">மீதம்: %1$s</string>
     <string name="listen_together_log_joined_room">அறையில் சேர்ந்தீர்கள்</string>
     <string name="spotify_login_title">Spotify இல் உள்நுழை</string>
     <string name="settings_default">இயல்புநிலை</string>
@@ -1441,7 +1436,6 @@
     <string name="lyrics_provider_unknown_description">கூடுதல் பாடல் வரி மூலம்</string>
     <string name="settings_hide_secret">ரகசியத்தை மறை</string>
     <string name="appearance_slim_bottom_nav_description">வழிசெலுத்தல் பட்டியிலிருந்து பெயர்களை அகற்று</string>
-    <string name="sleep_timer_cancel">நேரக்கருவியை ரத்துசெய்</string>
     <string name="sign_in_to_youtube_music">YouTube Music இல் உள்நுழை</string>
     <string name="technical_information">தொழில்நுட்பத் தகவல்</string>
     <string name="remove_from_saved_podcasts">சேமித்த பாட்காஸ்ட்களிலிருந்து அகற்று</string>
@@ -1570,7 +1564,6 @@
     <string name="menu_show_artist_in_library">கலைஞரை நூலகத்தில் காட்டு</string>
     <string name="app_font_choose">எழுத்துருக் கோப்பைத் தேர்ந்தெடு</string>
     <string name="exit_expanded_mode">விரிவாக்கிய முறையிலிருந்து வெளியேறு</string>
-    <string name="sleep_timer_end_current_song">தற்போதைய பாடலின் முடிவில்</string>
     <string name="statistics_top_albums">முன்னணி ஆல்பங்கள்</string>
     <string name="less_than_one_minute">ஒரு நிமிடத்துக்கும் குறைவு</string>
     <string name="settings_cast_title">திரையிடு</string>
@@ -1671,7 +1664,6 @@
     <string name="persistent_shuffle_desc">புதிய பாடல்களையோ பாடல் பட்டியல்களையோ தொடங்கும்போதும் கலக்குவதைத் தொடர்க</string>
     <string name="integration_off">முடக்கத்தில்</string>
     <string name="background">பின்னணி</string>
-    <string name="sleep_timer_end_of_song">பாடலின் முடிவில்</string>
     <string name="queue_move_hint">நகர்த்த: பாடலை எடுக்க அல்லது வைக்க OK, நகர்த்த மேல்/கீழ், முடிக்க பின்செல் பொத்தானை அழுத்தவும்.</string>
     <string name="cast_unsupported_stream">இந்தப் பாடலுக்குத் திரையிட ஏற்ற ஒளிபரப்பு இல்லை.</string>
     <string name="download_notification_paused">பதிவிறக்கங்கள் இடைநிறுத்தப்பட்டன</string>
@@ -2115,7 +2107,6 @@
     <string name="device_connect_pair_hint">புதிய சாதனத்தை இணைசேர்க்க அமைப்புகளில் ஒருங்கிணைப்புகளைத் திறக்கவும்.</string>
     <string name="show_on_home">முகப்பில் காட்டு</string>
     <string name="lyrics_provider_kugou_description">நீளம் பொருந்தும், வரி வாரியாக ஒத்திசைத்த LRC. குறிப்பாகச் சீன மற்றும் ஆசிய இசைக்கு உதவும்</string>
-    <string name="sleep_timer_hour">மணி</string>
     <string name="settings_mini_player_progress_summary">சிறு இசைப்பானின் அட்டைப்படத்தைச் சுற்றி இயக்க முன்னேற்றத்தைக் காட்டு</string>
     <string name="listen_together_android_user">Android பயனர்</string>
     <string name="sign_in_on_tv">டிவியில் உள்நுழை</string>
@@ -2380,22 +2371,6 @@
     <string name="playlist_cover_local_description">YouTube Music இல் மாற்றாமல் இந்தச் சாதனத்தில் மட்டும் அட்டையை மாற்றவும்.</string>
     <string name="playlist_cover_youtube">YouTube Music உடன் ஒத்திசை</string>
     <string name="edit_playlist_cover_note">பாடல் பட்டியலின் அட்டையை YouTube Music உடன் ஒத்திசைக்கத் தொலைபேசி எண் மூலம் சரிபார்த்த Google கணக்கு தேவை.</string>
-    <string name="sleep_timer_fade_out_enabled">கடைசி நிமிடத்தில் ஒலி படிப்படியாகக் குறையும்</string>
-    <string name="sleep_timer_stop_playback">இயக்கத்தை நிறுத்து</string>
-    <string name="sleep_timer_mode_in">கால அளவு</string>
-    <string name="sleep_timer_mode_at">குறிப்பிட்ட நேரம்</string>
-    <string name="sleep_timer_end_of_playlist">பாடல் பட்டியலின் முடிவில்</string>
-    <string name="sleep_timer_finish_song">தற்போதைய பாடலை முடி</string>
-    <string name="sleep_timer_finish_song_description">கடைசிப் பாடல் முடியும் வரை இயக்கு</string>
-    <string name="sleep_timer_fade">ஒலியை மெதுவாகக் குறை</string>
-    <string name="sleep_timer_fade_description">கடைசி நிமிடத்தில் ஒலி அளவைப் படிப்படியாகக் குறை</string>
-    <string name="sleep_timer_stops_at">%1$s மணிக்கு நிற்கும்</string>
-    <string name="sleep_timer_stops_in">%1$s கழித்து</string>
-    <string name="sleep_timer_stops_tomorrow_in">நாளை, %1$s கழித்து</string>
-    <string name="sleep_timer_stops_end_of_song">இந்தப் பாடல் முடிந்ததும் நிற்கும்</string>
-    <string name="sleep_timer_stops_end_of_playlist">பட்டியலின் கடைசிப் பாடல் முடிந்ததும் நிற்கும்</string>
-    <string name="sleep_timer_pick_duration">கால அளவைத் தேர்ந்தெடு</string>
-    <string name="sleep_timer_end_of_playlist_description">தூக்க நேரக்கருவி: பாடல் பட்டியலின் முடிவில்</string>
     <string name="stopping_at_end_of_playlist">பாடல் பட்டியலின் முடிவில் நிற்கும்</string>
     <string name="external_activity_unavailable">இந்தச் செயலைத் திறக்கச் செயலி இல்லை அல்லது அணுகல் மறுக்கப்பட்டது.</string>
     <plurals name="queue_track_count_duration">

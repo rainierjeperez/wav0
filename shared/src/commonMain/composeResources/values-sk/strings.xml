@@ -129,11 +129,6 @@
     </plurals>
     <string name="undo">Vrátiť späť</string>
     <string name="lyrics_not_found">Text piesne sa nenašiel</string>
-    <string name="sleep_timer">Časovač vypnutia</string>
-    <string name="sleep_timer_end_current_song">Koniec aktuálnej skladby</string>
-    <string name="sleep_timer_fade_out_enabled">Zvuk počas poslednej minúty postupne zoslabne</string>
-    <string name="sleep_timer_remaining">Zostáva: %1$s</string>
-    <string name="sleep_timer_cancel">Zrušiť časovač</string>
     <string name="error_unknown">Neznáma chyba</string>
     <string name="action_like">Páči sa mi</string>
     <string name="repeat_mode_off">Režim opakovania vypnutý</string>
@@ -822,7 +817,6 @@
     <string name="window_maximize">Maximalizovať</string>
     <string name="window_restore">Obnoviť okno</string>
     <string name="equalizer_stream_unavailable">Ekvalizér a predzosilňovač nie sú pre tento stream dostupné. Zmeny sa prejavia pri prehrávaní podporovanej skladby.</string>
-    <string name="sleep_timer_end_current_song_description">Časovač vypnutia: koniec aktuálnej skladby</string>
     <string name="repeat_mode_description">Opakovanie: %1$s</string>
     <string name="statistics_plays_label">Prehratia</string>
     <plurals name="statistics_plays">
@@ -1294,7 +1288,6 @@
     <string name="import_paste_tidal_prompt">Vložiť odkaz z Tidalu</string>
     <string name="sign_in_to_add_playlists">Ak chcete pridávať do playlistov, prihláste sa</string>
     <string name="login_successful_syncing">Prihlásenie bolo úspešné. Prebieha synchronizácia…</string>
-    <string name="sleep_timer_minute">Minúta</string>
     <string name="import_provider_file">Súbor alebo text</string>
     <string name="video_stats_stream_source">Zdroj streamu</string>
     <string name="user">Používateľ</string>
@@ -1385,7 +1378,6 @@
     <string name="create_backup">Vytvoriť zálohu</string>
     <string name="see_all">Zobraziť všetko</string>
     <string name="queue_select_hint">Viacnásobný výber: Tlačidlom OK vyberiete skladby. Šípkou doprava alebo podržaním tlačidla OK otvoríte ponuku akcií.</string>
-    <string name="sleep_timer_set_default">Nastaviť ako predvolené</string>
     <string name="force_bottom_navbar">Vynútiť spodný navigačný panel</string>
     <string name="blocked_songs">Blokované skladby</string>
     <string name="stands_with_palestine">Tento projekt podporuje Palestínu</string>
@@ -1925,7 +1917,6 @@
     <string name="widget_turntable">Gramofón</string>
     <string name="favorites">Obľúbené</string>
     <string name="listen_together_server_label">%1$s · %2$s</string>
-    <string name="sleep_timer_end_of_song">Koniec skladby</string>
     <string name="queue_move_hint">Presúvanie: Tlačidlom OK skladbu uchopíte alebo umiestnite, šípkami nahor a nadol ju presuniete a tlačidlom Späť presúvanie ukončíte.</string>
     <string name="cast_unsupported_stream">Pre túto skladbu nie je dostupný stream kompatibilný s prenosom.</string>
     <string name="history_refresh">Obnoviť históriu</string>
@@ -2196,7 +2187,6 @@
     <string name="device_connect_pair_hint">Ak chcete spárovať nové zariadenie, v nastaveniach otvorte Integrácie.</string>
     <string name="show_on_home">Zobraziť na domovskej stránke</string>
     <string name="lyrics_provider_kugou_description">Texty LRC synchronizované po riadkoch s porovnaním dĺžky skladby, vhodné najmä pre čínsku a inú ázijskú hudbu</string>
-    <string name="sleep_timer_hour">Hodina</string>
     <string name="listen_together_android_user">Používateľ systému Android</string>
     <string name="sign_in_on_tv">Prihlásiť sa v televízore</string>
     <string name="video_stats_render_latency">Oneskorenie vykresľovania</string>
@@ -2412,21 +2402,6 @@
     <string name="playlist_cover_local_description">Zmeniť obal v tomto zariadení bez zmeny v službe YouTube Music.</string>
     <string name="playlist_cover_youtube">Synchronizovať s YouTube Music</string>
     <string name="edit_playlist_cover_note">Na synchronizáciu obalu playlistu so službou YouTube Music potrebujete účet Google overený telefónnym číslom.</string>
-    <string name="sleep_timer_stop_playback">Zastaviť prehrávanie</string>
-    <string name="sleep_timer_mode_in">o</string>
-    <string name="sleep_timer_mode_at">v čase</string>
-    <string name="sleep_timer_end_of_playlist">Koniec playlistu</string>
-    <string name="sleep_timer_finish_song">Dohrať aktuálnu skladbu</string>
-    <string name="sleep_timer_finish_song_description">Pokračovať v prehrávaní až do konca poslednej skladby</string>
-    <string name="sleep_timer_fade">Postupné stíšenie</string>
-    <string name="sleep_timer_fade_description">Počas poslednej minúty postupne znižovať hlasitosť</string>
-    <string name="sleep_timer_stops_at">Prehrávanie sa zastaví o %1$s</string>
-    <string name="sleep_timer_stops_in">O %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Zajtra, o %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Prehrávanie sa zastaví po skončení tejto skladby</string>
-    <string name="sleep_timer_stops_end_of_playlist">Prehrávanie sa zastaví po poslednej skladbe v playliste</string>
-    <string name="sleep_timer_pick_duration">Vyberte trvanie</string>
-    <string name="sleep_timer_end_of_playlist_description">Časovač vypnutia: koniec playlistu</string>
     <string name="stopping_at_end_of_playlist">Prehrávanie sa zastaví na konci playlistu</string>
     <string name="external_activity_unavailable">Túto akciu nemôže vykonať žiadna dostupná aplikácia alebo bol prístup zamietnutý.</string>
     <plurals name="queue_track_count_duration">

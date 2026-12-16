@@ -16,7 +16,6 @@ import com.metrolist.shared.playback.PLAYBACK_FORWARD_PRE_CACHE_COUNT
 import com.metrolist.shared.playback.PLAYBACK_PRE_CACHE_DELAY_MS
 import com.metrolist.shared.playback.PlaybackCrossfadeController
 import com.metrolist.shared.playback.PlaybackCrossfadeSkip
-import com.metrolist.shared.playback.SleepTimerController
 import com.metrolist.shared.playback.ffmpeg.DirectPlaybackCache
 import com.metrolist.shared.playback.playbackCrossfadeDurationMs
 import com.metrolist.shared.playback.playbackCrossfadeGains
@@ -106,7 +105,7 @@ internal class AndroidQueueTransitions(
     private var cacheQueueSessionId: Long? = null
     private var preCacheJob: Job? = null
 
-    fun observe(sleepTimer: SleepTimerController) {
+    fun observe() {
         player.consumePreloadedNext = { consumePreloadedNext(player.currentPlaybackInstanceId) }
         player.skipDuringCrossfade = ::finishCrossfadeForSkip
 
@@ -119,7 +118,6 @@ internal class AndroidQueueTransitions(
                 invalidation = nextTrackPreloadInvalidation,
                 currentPlaybackInstanceId = { player.currentPlaybackInstanceId },
                 hasMore = { queue.playlistPage?.hasMore == true },
-                stopAfterCurrentSong = { sleepTimer.isStopAfterCurrentSong },
                 isPreloadedTargetActive = { instanceId, nextVideoId ->
                     val token = nextTrackPreloadToken
                     token != null && token.queueSongId == nextVideoId &&
@@ -180,7 +178,6 @@ internal class AndroidQueueTransitions(
                         isCrossfading = isCrossfading || player.fadingOutSongId.value != null,
                         repeatMode = queue.repeatMode.value,
                         isGapless = isGapless,
-                        stopAfterCurrentSong = sleepTimer.isStopAfterCurrentSong,
                     )
                 ) {
                     startAndroidCrossfade()

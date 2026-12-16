@@ -170,7 +170,6 @@
     <string name="window_maximize">Išdidinti</string>
     <string name="window_restore">Atkurti lango dydį</string>
     <string name="equalizer_stream_unavailable">Ekvalaizeris ir pirminis stiprintuvas šiam srautui negalimi. Pakeitimai bus pritaikyti atkuriant palaikomą kūrinį.</string>
-    <string name="sleep_timer_end_current_song_description">Miego laikmatis: dabartinės dainos pabaigoje</string>
     <string name="repeat_mode_description">Kartojimas: %1$s</string>
     <string name="statistics_plays_label">Perklausos</string>
     <plurals name="statistics_plays">
@@ -469,7 +468,6 @@
     <string name="statistics_custom_dates">Pasirinktinis laikotarpis</string>
     <string name="updates_install">Diegti</string>
     <string name="login_successful_syncing">Prisijungta. Sinchronizuojama…</string>
-    <string name="sleep_timer_minute">Minutė</string>
     <string name="settings_clear_search_history_confirm_message">Bus pašalintos visos išsaugotos paieškos užklausos. Šio veiksmo anuliuoti negalima.</string>
     <string name="import_provider_file">Failas arba tekstas</string>
     <string name="video_stats_stream_source">Srauto šaltinis</string>
@@ -636,7 +634,6 @@
     <string name="linear">Tiesinis</string>
     <string name="queue_select_hint">Kelių elementų pasirinkimas: spauskite OK, kad pasirinktumėte kūrinius. Norėdami atverti veiksmus, spauskite mygtuką į dešinę arba palaikykite nuspaudę OK.</string>
     <string name="backup_restore_export_desc">Eksportuoti nustatymus, bibliotekos duomenų bazę, grojaraščius, patiktukus ir istoriją į ZIP failą</string>
-    <string name="sleep_timer_set_default">Nustatyti kaip numatytąjį</string>
     <string name="saved">Išsaugota</string>
     <string name="playlist_url">Grojaraščio URL arba ID</string>
     <string name="force_bottom_navbar">Visada naudoti apatinę naršymo juostą</string>
@@ -1293,7 +1290,6 @@
     <string name="ai_model_same_as_translation">Toks pat kaip vertimo modelis</string>
     <string name="ui_enhancements">Sąsajos patobulinimai</string>
     <string name="metroeq_preset_flat">Lygi kreivė</string>
-    <string name="sleep_timer_remaining">Liko: %1$s</string>
     <string name="listen_together_log_joined_room">Prisijungta prie kambario</string>
     <string name="clear_search_history">Išvalyti paieškos istoriją</string>
     <string name="spotify_login_title">Prisijungti prie „Spotify“</string>
@@ -1323,12 +1319,10 @@
     <string name="lyrics_provider_unknown_description">Papildomas dainų žodžių šaltinis</string>
     <string name="settings_hide_secret">Slėpti slaptą reikšmę</string>
     <string name="appearance_slim_bottom_nav_description">Pašalinti užrašus iš naršymo juostos</string>
-    <string name="sleep_timer_cancel">Atšaukti laikmatį</string>
     <string name="sign_in_to_youtube_music">Prisijungti prie „YouTube Music“</string>
     <string name="technical_information">Techninė informacija</string>
     <string name="remove_from_saved_podcasts">Pašalinti iš išsaugotų tinklalaidžių</string>
     <string name="spotify_login_open">Prisijungimo langas atvertas</string>
-    <string name="sleep_timer">Miego laikmatis</string>
     <string name="remove_from_device_desc">Pašalinti iš įrenginio</string>
     <string name="account_sign_in">Prisijungti</string>
     <string name="filter_channels">Kanalai</string>
@@ -1458,7 +1452,6 @@
     <string name="details">Išsami informacija</string>
     <string name="app_font_choose">Pasirinkti šrifto failą</string>
     <string name="exit_expanded_mode">Išeiti iš išskleisto rodinio</string>
-    <string name="sleep_timer_end_current_song">Dabartinės dainos pabaiga</string>
     <string name="statistics_top_albums">Klausomiausi albumai</string>
     <string name="less_than_one_minute">Mažiau nei minutė</string>
     <string name="settings_cast_title">Perdavimas</string>
@@ -1558,7 +1551,6 @@
     <string name="integration_off">Išjungta</string>
     <string name="background">Fonas</string>
     <string name="clear_song_cache">Išvalyti dainų podėlį</string>
-    <string name="sleep_timer_end_of_song">Dainos pabaiga</string>
     <string name="queue_move_hint">Perkėlimas: spauskite OK, kad paimtumėte arba padėtumėte kūrinį, krypties mygtukais aukštyn ir žemyn jį perkelkite, o grįžimo mygtuku užbaikite.</string>
     <string name="cast_unsupported_stream">Šiai dainai nėra perduoti tinkamo srauto.</string>
     <string name="download_notification_paused">Atsisiuntimai pristabdyti</string>
@@ -2026,7 +2018,6 @@
     <string name="device_connect_pair_hint">Norėdami susieti naują įrenginį, nustatymuose atverkite skiltį „Integracijos“.</string>
     <string name="show_on_home">Rodyti pradžios puslapyje</string>
     <string name="lyrics_provider_kugou_description">Pagal eilutes sinchronizuotas LRC su trukmės patikra, ypač naudingas Kinijos ir kitų Azijos šalių muzikai</string>
-    <string name="sleep_timer_hour">Valanda</string>
     <string name="settings_mini_player_progress_summary">Rodyti atkūrimo eigą aplink mažojo grotuvo viršelį</string>
     <string name="listen_together_android_user">„Android“ naudotojas</string>
     <string name="sign_in_on_tv">Prisijungti televizoriuje</string>
@@ -2402,22 +2393,6 @@
         <item quantity="many">%1$d metų</item>
         <item quantity="other">%1$d metų</item>
     </plurals>
-    <string name="sleep_timer_fade_out_enabled">Paskutinę minutę garsas palaipsniui silpnės</string>
-    <string name="sleep_timer_stop_playback">Sustabdyti atkūrimą</string>
-    <string name="sleep_timer_mode_in">po</string>
-    <string name="sleep_timer_mode_at">Nurodytu laiku</string>
-    <string name="sleep_timer_end_of_playlist">Grojaraščio pabaiga</string>
-    <string name="sleep_timer_finish_song">Baigti groti dabartinę dainą</string>
-    <string name="sleep_timer_finish_song_description">Groti, kol baigsis paskutinė daina</string>
-    <string name="sleep_timer_fade">Palaipsniui nutildyti</string>
-    <string name="sleep_timer_fade_description">Paskutinę minutę palaipsniui mažinti garsą</string>
-    <string name="sleep_timer_stops_at">Atkūrimas bus sustabdytas %1$s</string>
-    <string name="sleep_timer_stops_in">Po %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Rytoj, po %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Atkūrimas bus sustabdytas pasibaigus šiai dainai</string>
-    <string name="sleep_timer_stops_end_of_playlist">Atkūrimas bus sustabdytas pasibaigus paskutinei grojaraščio dainai</string>
-    <string name="sleep_timer_pick_duration">Pasirinkite trukmę</string>
-    <string name="sleep_timer_end_of_playlist_description">Miego laikmatis: grojaraščio pabaiga</string>
     <string name="stopping_at_end_of_playlist">Atkūrimas bus sustabdytas grojaraščio pabaigoje</string>
     <string name="external_activity_unavailable">Jokia pasiekiama programa negali atlikti šio veiksmo arba prieiga uždrausta.</string>
     <plurals name="queue_track_count_duration">

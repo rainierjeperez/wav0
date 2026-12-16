@@ -13,7 +13,6 @@ import com.metrolist.shared.generated.resources.listen_together
 import com.metrolist.shared.generated.resources.playback_speed
 import com.metrolist.shared.generated.resources.remove_dislike
 import com.metrolist.shared.generated.resources.share
-import com.metrolist.shared.generated.resources.start_radio
 import com.metrolist.shared.generated.resources.suggest_to_host
 import com.metrolist.shared.generated.resources.tempo_and_pitch
 import com.metrolist.shared.generated.resources.view_album
@@ -28,16 +27,12 @@ import org.jetbrains.compose.resources.stringResource
 fun songPrimaryActions(
     onDismiss: () -> Unit,
     isGuest: Boolean = false,
-    onStartRadio: (() -> Unit)? = null,
     onAddToPlaylist: (() -> Unit)? = null,
     onShare: (() -> Unit)? = null,
     onAltShare: (() -> Unit)? = null,
     playbackEnabled: Boolean = true,
 ): List<PlayerMenuAction> =
     listOfNotNull(
-        onStartRadio?.takeUnless { isGuest }?.let {
-            action(MetrolistIcons.Outlined.Sensors, stringResource(Res.string.start_radio), onDismiss, it).copy(enabled = playbackEnabled)
-        },
         onAddToPlaylist?.let {
             PlayerMenuAction(MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd, stringResource(Res.string.add_to_playlist), onClick = it)
         },

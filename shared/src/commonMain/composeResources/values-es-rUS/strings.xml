@@ -128,11 +128,6 @@
     </plurals>
     <string name="undo">Deshacer</string>
     <string name="lyrics_not_found">No se han encontrado letras</string>
-    <string name="sleep_timer">Temporizador de apagado</string>
-    <string name="sleep_timer_end_current_song">Fin de la canción actual</string>
-    <string name="sleep_timer_fade_out_enabled">El audio se atenuará durante el último minuto.</string>
-    <string name="sleep_timer_remaining">Tiempo restante: %1$s</string>
-    <string name="sleep_timer_cancel">Cancelar temporizador</string>
     <string name="error_unknown">Error desconocido</string>
     <string name="action_like">Me gusta</string>
     <string name="repeat_mode_off">Repetición desactivada</string>
@@ -1391,7 +1386,6 @@
     <string name="menu_download">Descargar</string>
     <string name="menu_remove_download">Eliminar descarga</string>
     <string name="menu_history">Historial</string>
-    <string name="sleep_timer_end_of_song">Fin de la canción actual</string>
     <string name="sign_in_to_add_playlists">Inicia sesión para agregar a listas de reproducción</string>
     <string name="sign_in">Iniciar sesión</string>
     <string name="stats_for_nerds">Estadísticas para nerds</string>
@@ -2010,7 +2004,6 @@
     <string name="window_maximize">Maximizar</string>
     <string name="window_restore">Restaurar ventana</string>
     <string name="equalizer_stream_unavailable">El ecualizador y el preamplificador no están disponibles para esta transmisión. Los cambios se aplicarán al reproducir una canción compatible.</string>
-    <string name="sleep_timer_end_current_song_description">Temporizador de apagado: final de la canción actual</string>
     <string name="repeat_mode_description">Repetición: %1$s</string>
     <string name="statistics_plays_label">Reproducciones</string>
     <plurals name="statistics_plays">
@@ -2202,7 +2195,6 @@
     <string name="player_canvas_desc">Reproduce videos Canvas de Spotify y YouTube detrás del reproductor expandido cuando estén disponibles. Consume más almacenamiento y datos móviles.</string>
     <string name="lyrics_editor_revert">Volver a la letra del proveedor</string>
     <string name="statistics_custom_dates">Rango personalizado</string>
-    <string name="sleep_timer_minute">Minuto</string>
     <string name="artist_lastfm_scrobbles">Reproducciones registradas en Last.fm</string>
     <string name="ai_setup_model_hint">Elige otro modelo gratuito o vuelve a intentarlo cuando este esté disponible.</string>
     <string name="legacy_shuffle">Modo aleatorio clásico</string>
@@ -2230,7 +2222,6 @@
     <string name="listen_together_room">Sala</string>
     <string name="linear">Lineal</string>
     <string name="queue_select_hint">Selección múltiple: presiona OK para seleccionar canciones. Presiona la flecha derecha o mantén presionado OK para ver las acciones.</string>
-    <string name="sleep_timer_set_default">Establecer como predeterminado</string>
     <string name="blocked_songs">Canciones bloqueadas</string>
     <string name="restore_hidden_item_title">¿Volver a mostrar?</string>
     <string name="blocked_songs_desc">Restaura canciones que no te hayan gustado o que hayas bloqueado</string>
@@ -2509,7 +2500,6 @@
     <string name="ai_test_connection_running">Probando…</string>
     <string name="device_connect_pair_hint">Para emparejar un dispositivo nuevo, abre Integraciones en Configuración.</string>
     <string name="show_on_home">Mostrar en Inicio</string>
-    <string name="sleep_timer_hour">Hora</string>
     <string name="ai_model_search">Buscar modelos</string>
     <string name="ai_setup_step">Paso %1$d de %2$d</string>
     <string name="lyrics_share_auto_fit">Restablecer al ajuste automático</string>
@@ -2607,21 +2597,6 @@
     <string name="playlist_cover_local">Solo en WAV0</string>
     <string name="playlist_cover_local_description">Cambia la carátula solo en este dispositivo sin modificarla en YouTube Music.</string>
     <string name="playlist_cover_youtube">Sincronizar con YouTube Music</string>
-    <string name="sleep_timer_stop_playback">Detener la reproducción</string>
-    <string name="sleep_timer_mode_in">en</string>
-    <string name="sleep_timer_mode_at">a las</string>
-    <string name="sleep_timer_end_of_playlist">Fin de la lista de reproducción</string>
-    <string name="sleep_timer_finish_song">Finalizar la canción actual</string>
-    <string name="sleep_timer_finish_song_description">Seguir reproduciendo hasta que termine la última canción</string>
-    <string name="sleep_timer_fade">Desvanecer</string>
-    <string name="sleep_timer_fade_description">Baja el volumen en el último minuto</string>
-    <string name="sleep_timer_stops_at">Se detiene a las %1$s</string>
-    <string name="sleep_timer_stops_in">En %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Mañana, en %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Se detiene cuando termina esta canción</string>
-    <string name="sleep_timer_stops_end_of_playlist">Se detiene después de la última canción de la lista de reproducción</string>
-    <string name="sleep_timer_pick_duration">Elige una duración</string>
-    <string name="sleep_timer_end_of_playlist_description">Temporizador de suspensión: fin de la lista de reproducción</string>
     <string name="stopping_at_end_of_playlist">La reproducción se detendrá al final de la lista</string>
     <string name="external_activity_unavailable">Ninguna aplicación disponible puede abrir esta acción, o se denegó el acceso.</string>
     <string name="classic_recommendations">Recomendaciones clásicas</string>
@@ -2955,4 +2930,5 @@
     <string name="car_lights_send_now">Enviar colores ahora</string>
     <string name="car_lights_send_now_description">Enviar los colores del tema actual de nuevo</string>
     <string name="linux_audio_legacy_fallback">WAV0 utiliza PipeWire para el audio en Linux. PipeWire no está disponible, por lo que la reproducción se realiza a través de la salida de audio tradicional. Los usuarios de PulseAudio pueden seguir escuchando o cambiar a PipeWire.</string>
+    <string name="swipe_for_more">Desliza para más</string>
 </resources>

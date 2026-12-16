@@ -121,11 +121,6 @@
     </plurals>
     <string name="undo">Kumoa</string>
     <string name="lyrics_not_found">Sanoitusta ei löytynyt</string>
-    <string name="sleep_timer">Uniajastin</string>
-    <string name="sleep_timer_end_current_song">Nykyisen kappaleen loppu</string>
-    <string name="sleep_timer_fade_out_enabled">Ääni vaimenee viimeisen minuutin aikana</string>
-    <string name="sleep_timer_remaining">Jäljellä: %1$s</string>
-    <string name="sleep_timer_cancel">Peru ajastin</string>
     <string name="error_unknown">Tuntematon virhe</string>
     <string name="action_like">Tykkää</string>
     <string name="repeat_mode_off">Toistotila pois päältä</string>
@@ -1405,7 +1400,6 @@
     <string name="menu_download">Lataa</string>
     <string name="menu_remove_download">Poista lataus</string>
     <string name="menu_history">Historia</string>
-    <string name="sleep_timer_end_of_song">Kappaleen loppu</string>
     <string name="sign_in_to_add_playlists">Kirjaudu sisään lisätäksesi tämän soittolistaan</string>
     <string name="sign_in">Kirjaudu sisään</string>
     <string name="stats_for_nerds">Tietoja nörteille</string>
@@ -2035,7 +2029,6 @@
     <string name="window_maximize">Suurenna</string>
     <string name="window_restore">Palauta ikkuna</string>
     <string name="equalizer_stream_unavailable">Taajuuskorjain ja esivahvistin eivät ole käytettävissä tälle suoratoistolle. Muutokset tulevat voimaan, kun tuettua kappaletta toistetaan.</string>
-    <string name="sleep_timer_end_current_song_description">Uniajastin: nykyisen kappaleen loppu</string>
     <string name="repeat_mode_description">Uudelleentoisto: %1$s</string>
     <string name="statistics_plays_label">Toistokerrat</string>
     <plurals name="statistics_plays">
@@ -2189,9 +2182,6 @@
     <string name="lyrics_capability_line">Rivikohtainen</string>
     <string name="lyrics_capability_unsynced">Synkronoimattomat sanoitukset</string>
     <string name="lyrics_youtube_captions">YouTube-tekstitykset</string>
-    <string name="sleep_timer_hour">Tunti</string>
-    <string name="sleep_timer_minute">Minuutti</string>
-    <string name="sleep_timer_set_default">Aseta oletukseksi</string>
     <string name="lyrics_curated_by">(Lisännyt %1$s)</string>
     <string name="player_canvas_desc">Toista Spotifyn ja YouTuben Canvas-videoita laajennetun soittimen taustalla, kun niitä on saatavilla. Tämä lisää tallennustilan ja mobiilidatan käyttöä.</string>
     <string name="disable_animated_artwork_on_mobile_data">Älä näytä animoituja kansikuvia mobiilidataa käytettäessä</string>
@@ -2634,21 +2624,6 @@
     <string name="external_activity_unavailable">Mikään sovellus ei pysty avaamaan tätä toimintoa tai pääsy on evätty.</string>
     <string name="download_cancel_all_confirmation">Perutaanko kaikki jonossa olevat lataukset? Valmiit lataukset säilyvät.</string>
     <string name="view_artists">Näytä artistit</string>
-    <string name="sleep_timer_stop_playback">Pysäytä toisto</string>
-    <string name="sleep_timer_mode_in">ajastimella</string>
-    <string name="sleep_timer_mode_at">klo</string>
-    <string name="sleep_timer_end_of_playlist">Soittolistan loppu</string>
-    <string name="sleep_timer_finish_song">Soita nykyinen kappale loppuun</string>
-    <string name="sleep_timer_finish_song_description">Jatka toistoa viimeisen kappaleen loppuun asti</string>
-    <string name="sleep_timer_fade">Häivytys</string>
-    <string name="sleep_timer_fade_description">Pienennä äänenvoimakkuutta viimeisen minuutin aikana</string>
-    <string name="sleep_timer_stops_at">Toisto pysähtyy klo %1$s</string>
-    <string name="sleep_timer_stops_in">Aikaa jäljellä: %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Huomenna, aikaa jäljellä: %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Toisto pysähtyy tämän kappaleen lopussa</string>
-    <string name="sleep_timer_stops_end_of_playlist">Toisto pysähtyy soittolistan viimeisen kappaleen jälkeen</string>
-    <string name="sleep_timer_pick_duration">Valitse kesto</string>
-    <string name="sleep_timer_end_of_playlist_description">Uniajastin: soittolistan loppu</string>
     <string name="stopping_at_end_of_playlist">Toisto pysähtyy soittolistan lopussa</string>
     <string name="clearing_search_history_progress">Tyhjennetään hakuhistoriaa… YouTube Musicille lähetettyjen poistopyyntöjen määrä: %1$d</string>
     <string name="discord_activity_sharing_hint">Jos muut eivät näe kuuntelemaasi musiikkia, tarkista tämän tilin Discord-asetuksista, onko toiminnan jakaminen käytössä.</string>

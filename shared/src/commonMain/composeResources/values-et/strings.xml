@@ -121,11 +121,6 @@
     </plurals>
     <string name="undo">Võta tagasi</string>
     <string name="lyrics_not_found">Laulusõnu ei leidu</string>
-    <string name="sleep_timer">Unetaimer</string>
-    <string name="sleep_timer_end_current_song">Praeguse laulu lõpp</string>
-    <string name="sleep_timer_fade_out_enabled">Viimase minuti jooksul vaibub heli järk-järgult</string>
-    <string name="sleep_timer_remaining">Jäänud: %1$s</string>
-    <string name="sleep_timer_cancel">Katkesta taimer</string>
     <string name="error_unknown">Tundmatu viga</string>
     <string name="action_like">Meeldib</string>
     <string name="repeat_mode_off">Kordus pole kasutusel</string>
@@ -468,7 +463,6 @@
     <string name="window_maximize">Maksimeeri</string>
     <string name="window_restore">Taasta akna suurus</string>
     <string name="equalizer_stream_unavailable">Ekvalaiser ja eelvõimendi pole selle voo jaoks saadaval. Muudatused rakenduvad toetatud loo esitamisel.</string>
-    <string name="sleep_timer_end_current_song_description">Unetaimer: praeguse loo lõpp</string>
     <string name="repeat_mode_description">Kordus: %1$s</string>
     <string name="statistics_plays_label">Esituskorrad</string>
     <plurals name="statistics_plays">
@@ -586,9 +580,6 @@
     <string name="choose_from_library">Vali kogust</string>
     <string name="remove_custom_image">Eemalda kohandatud kaas</string>
     <string name="playlist_cover_update_failed">Ei saanud kaanepilti uuendada</string>
-    <string name="sleep_timer_hour">Tund</string>
-    <string name="sleep_timer_minute">Minut</string>
-    <string name="sleep_timer_set_default">Vali vaikeseadeks</string>
     <string name="player_canvas_desc">Esita laiendatud mängija taustal Spotify ja YouTube'i Canvas-videoid, kui need on saadaval. See kulutab rohkem salvestusruumi ja mobiilset andmemahtu.</string>
     <string name="disable_animated_artwork_on_mobile_data">Keela mobiilse andmeside kasutamisel animeeritud kaanepildid</string>
     <string name="disable_animated_artwork_on_mobile_data_desc">Kuva mobiilse andmeside kasutamisel liikumatuid kaanepilte ka siis, kui animatsioonid on vahemälus</string>
@@ -1694,7 +1685,6 @@
     <string name="favorites">Lemmikud</string>
     <string name="settings_listenbrainz_overview">Kuulamisaruanded ja praegu esitatava loo olek</string>
     <string name="background">Taust</string>
-    <string name="sleep_timer_end_of_song">Loo lõpp</string>
     <string name="queue_move_hint">Teisaldamine: loo haaramiseks või paigutamiseks vajuta OK, liigutamiseks üles- või allanuppu ja lõpetamiseks tagasinuppu.</string>
     <string name="cast_unsupported_stream">Sellel lool pole ülekandeks sobivat voogu.</string>
     <string name="device_has_no_microphone">Sellel seadmel pole mikrofoni.</string>
@@ -2338,21 +2328,6 @@
     <string name="playlist_cover_local">Ainult WAV0is</string>
     <string name="playlist_cover_local_description">Muuda kaanepilti selles seadmes. YouTube Musicus jääb see samaks.</string>
     <string name="playlist_cover_youtube">Sünkrooni YouTube Musicuga</string>
-    <string name="sleep_timer_stop_playback">Peata esitus</string>
-    <string name="sleep_timer_mode_in">aja möödudes</string>
-    <string name="sleep_timer_mode_at">kell</string>
-    <string name="sleep_timer_end_of_playlist">Esitusloendi lõpp</string>
-    <string name="sleep_timer_finish_song">Esita praegune lugu lõpuni</string>
-    <string name="sleep_timer_finish_song_description">Jätka esitamist viimase loo lõpuni</string>
-    <string name="sleep_timer_fade">Heli vaibumine</string>
-    <string name="sleep_timer_fade_description">Vähenda viimase minuti jooksul helitugevust</string>
-    <string name="sleep_timer_stops_at">Esitus peatub kell %1$s</string>
-    <string name="sleep_timer_stops_in">%1$s pärast</string>
-    <string name="sleep_timer_stops_tomorrow_in">Homme, %1$s pärast</string>
-    <string name="sleep_timer_stops_end_of_song">Esitus peatub selle loo lõpus</string>
-    <string name="sleep_timer_stops_end_of_playlist">Esitus peatub esitusloendi viimase loo lõpus</string>
-    <string name="sleep_timer_pick_duration">Vali kestus</string>
-    <string name="sleep_timer_end_of_playlist_description">Unetaimer: esitusloendi lõpp</string>
     <string name="stopping_at_end_of_playlist">Esitus peatub esitusloendi lõpus</string>
     <string name="external_activity_unavailable">Ükski rakendus ei saa seda toimingut avada või juurdepääs on keelatud.</string>
     <string name="lyrics_curated_by">(lisas %1$s)</string>

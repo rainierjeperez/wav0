@@ -32,7 +32,6 @@ import com.metrolist.shared.generated.resources.listen_together
 import com.metrolist.shared.generated.resources.playback_pitch
 import com.metrolist.shared.generated.resources.playback_speed
 import com.metrolist.shared.generated.resources.remove_from_queue
-import com.metrolist.shared.generated.resources.sleep_timer
 import com.metrolist.shared.generated.resources.tempo_and_pitch
 import com.metrolist.shared.generated.resources.unavailable
 import com.metrolist.shared.listentogether.ListenTogetherManager
@@ -48,7 +47,6 @@ import com.metrolist.shared.ui.components.ModalBottomSheet
 import com.metrolist.shared.ui.components.ModalSheetState
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.PopupVisibility
-import com.metrolist.shared.ui.components.SleepTimerDialog
 import com.metrolist.shared.ui.components.TempoPitchControls
 import com.metrolist.shared.ui.components.isDislikedAsState
 import com.metrolist.shared.ui.components.rememberModalSheetState
@@ -243,33 +241,6 @@ internal class MobilePlayerPlatform(
                 confirmButton = {},
             )
         }
-        var showSleepTimer by remember { mutableStateOf(false) }
-        val devicePlayback =
-            deviceConnect
-                ?.remote
-                ?.state
-                ?.collectAsState()
-                ?.value ?: DcSyncState()
-        val canUseSleepTimer = !isGuest && !(devicePlayback.sessionId != null && deviceConnect?.remote?.isFollowing == true)
-        LaunchedEffect(canUseSleepTimer) {
-            if (!canUseSleepTimer) showSleepTimer = false
-        }
-        if (playerSession != null && canUseSleepTimer) {
-            PopupVisibility(visible = showSleepTimer) {
-                val timerState by playerSession.sleepTimerState.collectAsState()
-                SleepTimerDialog(
-                    state = timerState,
-                    onDismiss = {
-                        showSleepTimer = false
-                        onDismiss()
-                    },
-                    onStart = playerSession::startSleepTimer,
-                    onStopAfterCurrentSong = playerSession::stopAfterCurrentSong,
-                    onStopAtEndOfPlaylist = playerSession::stopAtEndOfPlaylist,
-                    onCancelTimer = playerSession::cancelSleepTimer,
-                )
-            }
-        }
         MenuSheet(onDismiss, sheetState = menuSheetState) {
             MediaMenuSheetContent(
                 songMediaMenuModel(
@@ -286,7 +257,6 @@ internal class MobilePlayerPlatform(
                         song.artists.firstOrNull { it.id != null }?.let { artist ->
                             { BlockedContent.blockArtist(artist) }
                         },
-                    onStartRadio = { viewModel.startRadio(song) },
                     onAddToPlaylist = { onAddToPlaylist(listOf(song)) },
                     downloadState = downloadState(isDownloaded),
                     onDownload = { if (isDownloaded) onRemoveDownloads(listOf(song.id)) else onDownloadSongs(listOf(song)) },
@@ -308,13 +278,6 @@ internal class MobilePlayerPlatform(
                                     showDescription = false,
                                 ),
                                 tempoPitchMenuAction(varispeed = Settings.shared.varispeed) { showTempoPitch = true },
-                                playerSession?.takeIf { canUseSleepTimer }?.let {
-                                    PlayerMenuAction(
-                                        icon = MetrolistIcons.Outlined.Bedtime,
-                                        title = stringResource(Res.string.sleep_timer),
-                                        onClick = { showSleepTimer = true },
-                                    )
-                                },
                                 PlayerMenuAction(
                                     icon = MetrolistIcons.Outlined.Group,
                                     title = stringResource(Res.string.listen_together),
@@ -485,7 +448,6 @@ internal class MobilePlayerPlatform(
         onDismiss: () -> Unit,
         onRemoveFromQueue: (() -> Unit)?,
         onPlayNext: () -> Unit,
-        onStartRadio: () -> Unit,
         onAddToQueue: () -> Unit,
         onLike: () -> Unit,
         onGoToAlbum: (() -> Unit)?,
@@ -517,7 +479,6 @@ internal class MobilePlayerPlatform(
                     isDisliked = SongLikeState.isDislikedAsState(song.id),
                     onLike = onLike,
                     onDislike = playerSession?.let { { it.toggleDislike(song) } },
-                    onStartRadio = onStartRadio,
                     onShare = onShare,
                     onAltShare = onAltShare,
                     onPlayNext = onPlayNext,

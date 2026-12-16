@@ -36,7 +36,6 @@ import com.metrolist.shared.generated.resources.fullscreen
 import com.metrolist.shared.generated.resources.lyrics
 import com.metrolist.shared.generated.resources.queue
 import com.metrolist.shared.generated.resources.shuffle
-import com.metrolist.shared.generated.resources.sleep_timer
 import com.metrolist.shared.generated.resources.subtitles
 import com.metrolist.shared.generated.resources.video_viewer
 import com.metrolist.shared.model.RepeatMode
@@ -65,10 +64,6 @@ fun PlayerConnectedButtonGroup(
     isShuffled: Boolean = false,
     onRepeatClick: (() -> Unit)? = null,
     repeatMode: RepeatMode = RepeatMode.OFF,
-    onSleepTimerClick: (() -> Unit)? = null,
-    isSleepTimerActive: Boolean = false,
-    sleepTimerDisplay: String? = null,
-    sleepTimerContentDescription: String? = null,
     onVideoClick: (() -> Unit)? = null,
     isVideoActive: Boolean = false,
     isVideoEnabled: Boolean = true,
@@ -92,15 +87,6 @@ fun PlayerConnectedButtonGroup(
                 onClick = onQueueClick,
                 checked = isQueueActive,
             ),
-            onSleepTimerClick?.let {
-                PlayerControlAction(
-                    icon = MetrolistIcons.Default.Bedtime,
-                    contentDescription = sleepTimerContentDescription ?: stringResource(Res.string.sleep_timer),
-                    onClick = it,
-                    checked = isSleepTimerActive,
-                    text = sleepTimerDisplay,
-                )
-            },
             onShuffleClick?.let {
                 PlayerControlAction(
                     icon = MetrolistIcons.Rounded.Shuffle,

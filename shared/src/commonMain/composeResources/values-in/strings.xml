@@ -114,11 +114,6 @@
     </plurals>
     <string name="undo">Urungkan</string>
     <string name="lyrics_not_found">Lirik tidak ditemukan</string>
-    <string name="sleep_timer">Timer tidur</string>
-    <string name="sleep_timer_end_current_song">Akhir lagu saat ini</string>
-    <string name="sleep_timer_fade_out_enabled">Volume audio akan berkurang secara bertahap selama menit terakhir</string>
-    <string name="sleep_timer_remaining">Tersisa: %1$s</string>
-    <string name="sleep_timer_cancel">Batalkan timer</string>
     <string name="error_unknown">Terjadi kesalahan yang tidak diketahui</string>
     <string name="action_like">Suka</string>
     <string name="repeat_mode_off">Mode ulangi nonaktif</string>
@@ -1601,7 +1596,6 @@
     <string name="window_maximize">Maksimalkan</string>
     <string name="window_restore">Pulihkan ukuran jendela</string>
     <string name="equalizer_stream_unavailable">Equalizer dan preamp tidak tersedia untuk aliran ini. Perubahan diterapkan saat lagu yang didukung diputar.</string>
-    <string name="sleep_timer_end_current_song_description">Timer tidur: akhir lagu saat ini</string>
     <string name="repeat_mode_description">Ulang: %1$s</string>
     <string name="statistics_plays_label">Pemutaran</string>
     <plurals name="statistics_plays">
@@ -2129,9 +2123,6 @@
     <string name="errors">Error</string>
     <string name="done_editing">Selesai mengedit</string>
     <string name="linear">Linier</string>
-    <string name="sleep_timer_hour">Jam</string>
-    <string name="sleep_timer_minute">Menit</string>
-    <string name="sleep_timer_set_default">Atur sebagai default</string>
     <string name="genre">Genre</string>
     <string name="recognize">Kenali</string>
     <string name="select">Pilih</string>
@@ -2280,7 +2271,6 @@
     <string name="menu_forward">Maju</string>
     <string name="menu_create_station">Buat stasiun radio</string>
     <string name="menu_play_next">Putar berikutnya</string>
-    <string name="sleep_timer_end_of_song">Di akhir lagu</string>
     <string name="stats_for_nerds">Statistik untuk nerd</string>
     <string name="retry_cleanup">Ulangi pembersihan</string>
     <string name="windows_login_helper">Pembantu login Windows</string>
@@ -2757,21 +2747,6 @@
     <string name="car_lights_vivid_description">Meningkatkan saturasi untuk warna tema pucat di LED</string>
     <string name="car_lights_send_now_description">Kirim warna tema saat ini lagi</string>
     <string name="settings_car_lights_overview">Warna tema Magic CarLight melalui Bluetooth</string>
-    <string name="sleep_timer_stop_playback">Hentikan pemutaran</string>
-    <string name="sleep_timer_mode_in">dalam</string>
-    <string name="sleep_timer_mode_at">pukul</string>
-    <string name="sleep_timer_end_of_playlist">Akhir playlist</string>
-    <string name="sleep_timer_finish_song">Putar lagu saat ini hingga selesai</string>
-    <string name="sleep_timer_finish_song_description">Lanjutkan pemutaran hingga lagu terakhir selesai</string>
-    <string name="sleep_timer_fade">Kecilkan volume secara bertahap</string>
-    <string name="sleep_timer_fade_description">Turunkan volume selama satu menit terakhir</string>
-    <string name="sleep_timer_stops_at">Berhenti pukul %1$s</string>
-    <string name="sleep_timer_stops_in">Dalam %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Besok, dalam %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Berhenti saat lagu ini selesai</string>
-    <string name="sleep_timer_stops_end_of_playlist">Berhenti setelah lagu terakhir dalam playlist selesai</string>
-    <string name="sleep_timer_pick_duration">Pilih durasi</string>
-    <string name="sleep_timer_end_of_playlist_description">Timer tidur: akhir playlist</string>
     <string name="stopping_at_end_of_playlist">Akan berhenti di akhir playlist</string>
     <string name="clearing_search_history_progress">Menghapus riwayat pencarian… %1$d permintaan penghapusan telah dikirim ke YouTube Music</string>
     <string name="discord_activity_sharing_hint">Jika orang lain tidak dapat melihat musik Anda, periksa opsi Bagikan aktivitas saya di pengaturan Discord untuk akun ini.</string>

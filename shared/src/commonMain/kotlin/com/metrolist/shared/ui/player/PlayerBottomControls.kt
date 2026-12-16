@@ -53,19 +53,13 @@ import com.metrolist.shared.generated.resources.less_than_one_minute
 import com.metrolist.shared.generated.resources.minutes
 import com.metrolist.shared.generated.resources.more_options
 import com.metrolist.shared.generated.resources.mute
-import com.metrolist.shared.generated.resources.sleep_timer
-import com.metrolist.shared.generated.resources.sleep_timer_end_current_song_description
-import com.metrolist.shared.generated.resources.sleep_timer_end_of_playlist_description
-import com.metrolist.shared.generated.resources.sleep_timer_remaining
 import com.metrolist.shared.generated.resources.unmute
 import com.metrolist.shared.generated.resources.volume
 import com.metrolist.shared.model.RepeatMode
 import com.metrolist.shared.playback.LocalPlayerSession
-import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.PlayerConnectedButtonGroup
 import com.metrolist.shared.ui.components.focusOutline
-import com.metrolist.shared.ui.components.formatSleepTimerRemaining
 import com.metrolist.shared.ui.components.playerControlBlend
 import com.metrolist.shared.ui.components.playerControlContentColor
 import com.metrolist.shared.ui.components.playerInactiveControlContainerColor
@@ -87,8 +81,6 @@ internal fun Modifier.focusedPlayerBorder(
 @Composable
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 internal fun PlayerBottomControls(
-    sleepTimerState: SleepTimerState,
-    onShowSleepTimer: () -> Unit,
     isShuffleOn: Boolean,
     onToggleShuffle: (() -> Unit)?,
     repeatMode: Int,
@@ -109,7 +101,6 @@ internal fun PlayerBottomControls(
     isVideoActive: Boolean = false,
     isVideoEnabled: Boolean = true,
     onCollapse: (() -> Unit)? = null,
-    showSleepTimerButton: Boolean = true,
     // Drops the space kept for a drag handle that only TV draws.
     compactHandleSpace: Boolean = false,
     modifier: Modifier = Modifier,
@@ -117,6 +108,8 @@ internal fun PlayerBottomControls(
     controlHeight: Dp = QueuePeekHeight,
     touchTarget: Dp = 40.dp,
     showQueueHandle: Boolean = true,
+    // WAV0: show only the swipe hint; the actions live in the swipe-up panel.
+    swipeHintOnly: Boolean = false,
 ) {
     val hapticManager = rememberMetrolistHaptics()
     val playerConnection = LocalPlayerSession.current
@@ -143,6 +136,10 @@ internal fun PlayerBottomControls(
                 ).padding(bottom = navigationBarBottomPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        if (swipeHintOnly) {
+            WavSwipeHint(modifier = Modifier.padding(top = 4.dp, bottom = 8.dp))
+            return@Column
+        }
         if (showQueueHandle) {
             Spacer(modifier = Modifier.height(8.dp))
             if (LocalIsTv.current) {
@@ -236,21 +233,6 @@ internal fun PlayerBottomControls(
                             2 -> RepeatMode.ALL
                             else -> RepeatMode.OFF
                         },
-                    onSleepTimerClick =
-                        if (showSleepTimerButton && !isListenTogetherGuest) {
-                            {
-                                hapticManager.perform(HapticEvent.PRESS)
-                                onShowSleepTimer()
-                            }
-                        } else {
-                            null
-                        },
-                    isSleepTimerActive = sleepTimerState.isActive,
-                    sleepTimerDisplay =
-                        sleepTimerState.remainingMs
-                            ?.takeIf { sleepTimerState.isActive }
-                            ?.let(::formatSleepTimerRemaining),
-                    sleepTimerContentDescription = sleepTimerContentDescription(sleepTimerState),
                     onDeviceConnectClick = onDeviceConnectClick,
                     isDeviceConnectActive = isDeviceConnectActive,
                     onCastClick = onCastClick,
@@ -338,35 +320,3 @@ internal fun shouldShowVideoButton(
     return true
 }
 
-@Composable
-internal fun sleepTimerContentDescription(state: SleepTimerState): String {
-    if (state.isActive && state.stopAtEndOfPlaylist) return stringResource(Res.string.sleep_timer_end_of_playlist_description)
-    if (state.isActive && state.stopAfterCurrentSong) return stringResource(Res.string.sleep_timer_end_current_song_description)
-    val remainingMs = state.remainingMs?.takeIf { state.isActive } ?: return stringResource(Res.string.sleep_timer)
-    val totalMinutes = (remainingMs / 60_000L).coerceAtLeast(0L)
-    val hours = totalMinutes / 60L
-    val minutes = totalMinutes % 60L
-    val duration =
-        when {
-            hours > 0L && minutes > 0L -> {
-                stringResource(
-                    Res.string.hours_and_minutes,
-                    pluralStringResource(Res.plurals.hours, hours.toInt(), hours),
-                    pluralStringResource(Res.plurals.minutes, minutes.toInt(), minutes),
-                )
-            }
-
-            hours > 0L -> {
-                pluralStringResource(Res.plurals.hours, hours.toInt(), hours)
-            }
-
-            totalMinutes > 0L -> {
-                pluralStringResource(Res.plurals.minutes, totalMinutes.toInt(), totalMinutes)
-            }
-
-            else -> {
-                stringResource(Res.string.less_than_one_minute)
-            }
-        }
-    return stringResource(Res.string.sleep_timer_remaining, duration)
-}

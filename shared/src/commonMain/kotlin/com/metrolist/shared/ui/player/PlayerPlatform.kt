@@ -137,7 +137,6 @@ interface PlayerPlatform {
         onDismiss: () -> Unit,
         onRemoveFromQueue: (() -> Unit)?,
         onPlayNext: () -> Unit,
-        onStartRadio: () -> Unit,
         onAddToQueue: () -> Unit,
         onLike: () -> Unit,
         onGoToAlbum: (() -> Unit)?,

@@ -138,7 +138,6 @@ import com.metrolist.shared.generated.resources.previous
 import com.metrolist.shared.generated.resources.queue
 import com.metrolist.shared.generated.resources.repeat
 import com.metrolist.shared.generated.resources.share
-import com.metrolist.shared.generated.resources.sleep_timer
 import com.metrolist.shared.generated.resources.small_album_art
 import com.metrolist.shared.generated.resources.song
 import com.metrolist.shared.generated.resources.unknown
@@ -151,7 +150,6 @@ import com.metrolist.shared.model.lyricsCuratorUrl
 import com.metrolist.shared.model.lyricsProviderUrl
 import com.metrolist.shared.playback.LocalPlayerSession
 import com.metrolist.shared.playback.PlaybackSeekSource
-import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.repository.isLocalLyricsProvider
 import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.PlayerType
@@ -171,7 +169,6 @@ import com.metrolist.shared.ui.components.VintagePlayerControls
 import com.metrolist.shared.ui.components.VintagePlayerControlsText
 import com.metrolist.shared.ui.components.classicPlayerControlContainerColor
 import com.metrolist.shared.ui.components.classicPlayerControlContentColor
-import com.metrolist.shared.ui.components.formatSleepTimerRemaining
 import com.metrolist.shared.ui.components.hasPreviousTrack
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.components.isLightPlayerAppTheme
@@ -232,8 +229,6 @@ internal fun TabletPlayerContent(
     sideButtonContentColor: Color,
     onNavigateToArtist: (String) -> Unit,
     onNavigateToAlbum: (String) -> Unit,
-    sleepTimerState: SleepTimerState,
-    onShowSleepTimer: () -> Unit,
     onShowLyricsMenu: () -> Unit,
     onOpenQueue: () -> Unit,
     onShowPlayerMenu: () -> Unit,
@@ -652,8 +647,6 @@ internal fun TabletPlayerContent(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     PlayerBottomControls(
-                        sleepTimerState = sleepTimerState,
-                        onShowSleepTimer = onShowSleepTimer,
                         isShuffleOn = isShuffleOn,
                         onToggleShuffle = viewModel::toggleShuffle.takeUnless { playerType == PlayerType.CLASSIC },
                         repeatMode = repeatMode,
@@ -931,8 +924,6 @@ internal fun LandscapePlayerContent(
     sideButtonContentColor: Color,
     onNavigateToArtist: (String) -> Unit,
     onNavigateToAlbum: (String) -> Unit,
-    sleepTimerState: SleepTimerState,
-    onShowSleepTimer: () -> Unit,
     onShowLyricsMenu: () -> Unit,
     onOpenQueue: () -> Unit,
     onShowPlayerMenu: () -> Unit,
@@ -1135,21 +1126,6 @@ internal fun LandscapePlayerContent(
                         2 -> RepeatMode.ALL
                         else -> RepeatMode.OFF
                     },
-                onSleepTimerClick =
-                    if (!isListenTogetherGuest) {
-                        {
-                            hapticManager.perform(HapticEvent.PRESS)
-                            onShowSleepTimer()
-                        }
-                    } else {
-                        null
-                    },
-                isSleepTimerActive = sleepTimerState.isActive,
-                sleepTimerDisplay =
-                    sleepTimerState.remainingMs
-                        ?.takeIf { sleepTimerState.isActive }
-                        ?.let(::formatSleepTimerRemaining),
-                sleepTimerContentDescription = sleepTimerContentDescription(sleepTimerState),
                 touchTarget = if (compactHeight) 36.dp else 40.dp,
             )
         }
@@ -1217,22 +1193,6 @@ internal fun LandscapePlayerContent(
                 if (isClassic) {
                     VintageClassicBottomBar(
                         queueText = stringResource(Res.string.queue),
-                        sleepTimerText = stringResource(Res.string.sleep_timer),
-                        sleepTimerRemaining =
-                            sleepTimerState.remainingMs
-                                ?.takeIf { sleepTimerState.isActive }
-                                ?.let(::formatSleepTimerRemaining),
-                        isSleepTimerEnabled = sleepTimerState.isActive,
-                        sleepTimerDescription = sleepTimerContentDescription(sleepTimerState),
-                        onSleepTimerClick =
-                            if (!isListenTogetherGuest) {
-                                {
-                                    hapticManager.perform(HapticEvent.PRESS)
-                                    onShowSleepTimer()
-                                }
-                            } else {
-                                null
-                            },
                         lyricsText = stringResource(Res.string.lyrics),
                         onQueueClick = {
                             hapticManager.perform(HapticEvent.PRESS)

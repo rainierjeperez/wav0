@@ -170,7 +170,6 @@
     <string name="window_maximize">Maximize</string>
     <string name="window_restore">Restore window</string>
     <string name="equalizer_stream_unavailable">Equalizer and preamp are unavailable for this stream. Changes apply when a supported track plays.</string>
-    <string name="sleep_timer_end_current_song_description">Sleep timer: end of current song</string>
     <string name="repeat_mode_description">Repeat: %1$s</string>
     <string name="statistics_plays_label">Plays</string>
     <plurals name="statistics_plays">
@@ -524,7 +523,6 @@
     <string name="statistics_custom_dates">Custom range</string>
     <string name="updates_install">Install</string>
     <string name="login_successful_syncing">Signed in. Syncing…</string>
-    <string name="sleep_timer_minute">Minute</string>
     <string name="settings_clear_search_history_confirm_message">This removes all saved search queries. This action cannot be undone.</string>
     <string name="import_provider_file">File or text</string>
     <string name="video_stats_stream_source">Stream source</string>
@@ -693,7 +691,6 @@
     <string name="linear">Linear</string>
     <string name="queue_select_hint">Multi-select: press OK to select tracks. Press Right or hold OK to open actions.</string>
     <string name="backup_restore_export_desc">Export settings, library database, playlists, likes, and history to a ZIP file</string>
-    <string name="sleep_timer_set_default">Set as default</string>
     <string name="saved">Saved</string>
     <string name="playlist_url">Playlist URL or ID</string>
     <string name="force_bottom_navbar">Force bottom navigation bar</string>
@@ -1346,7 +1343,6 @@
     <string name="uploaded_songs_title">Uploaded songs</string>
     <string name="ai_model_same_as_translation">Same as translation model</string>
     <string name="ui_enhancements">UI enhancements</string>
-    <string name="sleep_timer_remaining">Remaining: %1$s</string>
     <string name="listen_together_log_joined_room">Joined room</string>
     <string name="clear_search_history">Clear search history</string>
     <string name="spotify_login_title">Sign in to Spotify</string>
@@ -1376,12 +1372,10 @@
     <string name="lyrics_provider_unknown_description">Additional lyric source</string>
     <string name="settings_hide_secret">Hide secret</string>
     <string name="appearance_slim_bottom_nav_description">Remove labels from the navigation bar</string>
-    <string name="sleep_timer_cancel">Cancel timer</string>
     <string name="sign_in_to_youtube_music">Sign in to YouTube Music</string>
     <string name="technical_information">Technical information</string>
     <string name="remove_from_saved_podcasts">Remove from saved podcasts</string>
     <string name="spotify_login_open">Sign-in open</string>
-    <string name="sleep_timer">Sleep timer</string>
     <string name="remove_from_device_desc">Remove from device</string>
     <string name="account_sign_in">Sign in</string>
     <string name="filter_channels">Channels</string>
@@ -1513,7 +1507,6 @@
     <string name="details">Details</string>
     <string name="app_font_choose">Choose font file</string>
     <string name="exit_expanded_mode">Exit expanded mode</string>
-    <string name="sleep_timer_end_current_song">End of current song</string>
     <string name="statistics_top_albums">Top albums</string>
     <string name="less_than_one_minute">Less than one minute</string>
     <string name="settings_cast_title">Cast</string>
@@ -1615,7 +1608,6 @@
     <string name="integration_off">Off</string>
     <string name="background">Background</string>
     <string name="clear_song_cache">Clear song cache</string>
-    <string name="sleep_timer_end_of_song">End of song</string>
     <string name="queue_move_hint">Move: press OK to pick up or place a track, Up/Down to move it, and Back to finish.</string>
     <string name="cast_unsupported_stream">This song does not have a cast-compatible stream.</string>
     <string name="download_notification_paused">Downloads paused</string>
@@ -2087,7 +2079,6 @@
     <string name="device_connect_pair_hint">To pair a new device, open Integrations in Settings.</string>
     <string name="show_on_home">Show on Home</string>
     <string name="lyrics_provider_kugou_description">Line-synced LRC with duration matching, especially useful for Chinese and other Asian music</string>
-    <string name="sleep_timer_hour">Hour</string>
     <string name="listen_together_android_user">Android user</string>
     <string name="sign_in_on_tv">Sign in on TV</string>
     <string name="video_stats_render_latency">Render latency</string>
@@ -2377,22 +2368,6 @@
         <item quantity="one">%1$d year</item>
         <item quantity="other">%1$d years</item>
     </plurals>
-    <string name="sleep_timer_fade_out_enabled">Audio will fade during the final minute</string>
-    <string name="sleep_timer_stop_playback">Stop playback</string>
-    <string name="sleep_timer_mode_in">in</string>
-    <string name="sleep_timer_mode_at">at</string>
-    <string name="sleep_timer_end_of_playlist">End of playlist</string>
-    <string name="sleep_timer_finish_song">Finish current song</string>
-    <string name="sleep_timer_finish_song_description">Keep playing until the final song ends</string>
-    <string name="sleep_timer_fade">Fade out</string>
-    <string name="sleep_timer_fade_description">Lower the volume over the last minute</string>
-    <string name="sleep_timer_stops_at">Stops at %1$s</string>
-    <string name="sleep_timer_stops_in">In %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Tomorrow, in %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Stops when this song ends</string>
-    <string name="sleep_timer_stops_end_of_playlist">Stops after the last song in the playlist</string>
-    <string name="sleep_timer_pick_duration">Pick a duration</string>
-    <string name="sleep_timer_end_of_playlist_description">Sleep timer: end of playlist</string>
     <string name="stopping_at_end_of_playlist">Stopping at end of playlist</string>
     <string name="external_activity_unavailable">No app is available to perform this action, or access was denied.</string>
     <plurals name="queue_track_count_duration">

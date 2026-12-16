@@ -111,11 +111,6 @@
     </plurals>
     <string name="undo">Buat asal</string>
     <string name="lyrics_not_found">Lirik tidak ditemui</string>
-    <string name="sleep_timer">Pemasa tidur</string>
-    <string name="sleep_timer_end_current_song">Tamat lagu semasa</string>
-    <string name="sleep_timer_fade_out_enabled">Audio akan menjadi semakin perlahan pada minit terakhir</string>
-    <string name="sleep_timer_remaining">Baki: %1$s</string>
-    <string name="sleep_timer_cancel">Batalkan pemasa</string>
     <string name="error_unknown">Ralat tidak diketahui</string>
     <string name="action_like">Suka</string>
     <string name="repeat_mode_off">Mod ulangan dimatikan</string>
@@ -1011,7 +1006,6 @@
     <string name="window_maximize">Maksimumkan</string>
     <string name="window_restore">Pulihkan tetingkap</string>
     <string name="equalizer_stream_unavailable">Penyama dan prapenguat tidak tersedia untuk strim ini. Perubahan digunakan apabila lagu yang disokong dimainkan.</string>
-    <string name="sleep_timer_end_current_song_description">Pemasa tidur: penghujung lagu semasa</string>
     <string name="repeat_mode_description">Ulang: %1$s</string>
     <string name="statistics_plays_label">Bilangan kali dimainkan</string>
     <plurals name="statistics_plays">
@@ -1342,7 +1336,6 @@
     <string name="sign_in_to_add_playlists">Log masuk untuk menambah pada senarai main</string>
     <string name="statistics_custom_dates">Julat tersuai</string>
     <string name="login_successful_syncing">Telah log masuk. Menyegerakkan…</string>
-    <string name="sleep_timer_minute">Minit</string>
     <string name="import_provider_file">Fail atau teks</string>
     <string name="video_stats_stream_source">Sumber strim</string>
     <string name="user">Pengguna</string>
@@ -1440,7 +1433,6 @@
     <string name="create_backup">Cipta sandaran</string>
     <string name="linear">Linear</string>
     <string name="queue_select_hint">Pilih berbilang: tekan OK untuk memilih trek. Tekan Kanan atau tekan lama OK untuk membuka menu tindakan.</string>
-    <string name="sleep_timer_set_default">Tetapkan sebagai lalai</string>
     <string name="force_bottom_navbar">Paksa penggunaan bar navigasi bawah</string>
     <string name="blocked_songs">Lagu yang disekat</string>
     <string name="stands_with_palestine">Projek ini menyokong Palestin</string>
@@ -2006,7 +1998,6 @@
     <string name="favorites">Kegemaran</string>
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="integration_off">Mati</string>
-    <string name="sleep_timer_end_of_song">Akhir lagu</string>
     <string name="queue_move_hint">Alih: tekan OK untuk mengambil atau meletakkan trek, Atas/Bawah untuk mengalihkannya dan Kembali untuk menamatkan tindakan.</string>
     <string name="cast_unsupported_stream">Lagu ini tiada strim yang serasi untuk penghantaran.</string>
     <string name="lyrics_share_text_size">Saiz teks: %1$d%</string>
@@ -2269,7 +2260,6 @@
     <string name="reject">Tolak</string>
     <string name="device_connect_pair_hint">Untuk menggandingkan peranti baharu, buka Integrasi dalam Tetapan.</string>
     <string name="show_on_home">Papar di Utama</string>
-    <string name="sleep_timer_hour">Jam</string>
     <string name="video_stats_render_latency">Kependaman pemaparan</string>
     <plurals name="stored_remove_selected_title">
         <item quantity="other">Alih keluar %1$d lagu daripada peranti ini?</item>
@@ -2490,21 +2480,6 @@
     <string name="lyrics_romanize_as_main">Gunakan lirik Rumi sebagai lirik utama</string>
     <string name="ai_deepl_formality_more">Lebih formal</string>
     <string name="download_cancel_all_confirmation">Batalkan semua muat turun dalam giliran? Muat turun yang selesai akan disimpan.</string>
-    <string name="sleep_timer_stop_playback">Hentikan main balik</string>
-    <string name="sleep_timer_mode_in">dalam</string>
-    <string name="sleep_timer_mode_at">pada</string>
-    <string name="sleep_timer_end_of_playlist">Akhir senarai main</string>
-    <string name="sleep_timer_finish_song">Habiskan lagu semasa</string>
-    <string name="sleep_timer_finish_song_description">Teruskan main balik sehingga lagu terakhir tamat</string>
-    <string name="sleep_timer_fade">Perlahankan bunyi</string>
-    <string name="sleep_timer_fade_description">Kurangkan kelantangan secara beransur-ansur pada minit terakhir</string>
-    <string name="sleep_timer_stops_at">Berhenti pada %1$s</string>
-    <string name="sleep_timer_stops_in">Dalam %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Esok, dalam %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Berhenti apabila lagu ini tamat</string>
-    <string name="sleep_timer_stops_end_of_playlist">Berhenti selepas lagu terakhir dalam senarai main</string>
-    <string name="sleep_timer_pick_duration">Pilih tempoh</string>
-    <string name="sleep_timer_end_of_playlist_description">Pemasa tidur: akhir senarai main</string>
     <string name="stopping_at_end_of_playlist">Akan berhenti pada akhir senarai main</string>
     <string name="clearing_search_history_progress">Mengosongkan sejarah carian… %1$d permintaan pemadaman dihantar ke YouTube Music</string>
     <string name="support_prompt_title">Suka aplikasi ini?</string>

@@ -128,11 +128,6 @@
     </plurals>
     <string name="undo">Anular</string>
     <string name="lyrics_not_found">Letra não encontrada</string>
-    <string name="sleep_timer">Temporizador</string>
-    <string name="sleep_timer_end_current_song">Fim da música atual</string>
-    <string name="sleep_timer_fade_out_enabled">O áudio irá diminuir gradualmente durante o último minuto</string>
-    <string name="sleep_timer_remaining">Restante: %1$s</string>
-    <string name="sleep_timer_cancel">Cancelar temporizador</string>
     <string name="error_unknown">Erro desconhecido</string>
     <string name="action_like">Gosto</string>
     <string name="repeat_mode_off">Modo de repetição desativado</string>
@@ -742,7 +737,6 @@
     <string name="window_maximize">Maximizar</string>
     <string name="window_restore">Restaurar janela</string>
     <string name="equalizer_stream_unavailable">O equalizador e o pré-amplificador não estão disponíveis para este fluxo. As alterações serão aplicadas ao reproduzir uma música compatível.</string>
-    <string name="sleep_timer_end_current_song_description">Temporizador: fim da música atual</string>
     <string name="repeat_mode_description">Repetição: %1$s</string>
     <string name="statistics_plays_label">Reproduções</string>
     <plurals name="statistics_plays">
@@ -903,9 +897,6 @@
     <string name="settings_filter_q_summary">Q controla a largura ou a ressonância do filtro selecionado</string>
     <string name="remove_custom_image">Remover imagem personalizada</string>
     <string name="playlist_cover_update_failed">Não foi possível atualizar a capa da lista de reprodução</string>
-    <string name="sleep_timer_hour">Hora</string>
-    <string name="sleep_timer_minute">Minuto</string>
-    <string name="sleep_timer_set_default">Definir como padrão</string>
     <string name="density_extra_large">Extragrande (150%)</string>
     <string name="density_large">Grande (125%)</string>
     <string name="density_slightly_large">Ligeiramente maior (115%)</string>
@@ -1757,7 +1748,6 @@
     <string name="delete_playlist_question">Eliminar lista de reprodução?</string>
     <string name="downloading_count">A transferir (%1$d)</string>
     <string name="favorites">Favoritos</string>
-    <string name="sleep_timer_end_of_song">Fim da música atual</string>
     <string name="queue_move_hint">Mover: prime OK para pegar numa faixa ou a colocar, Cima/Baixo para a mover e Voltar para terminar.</string>
     <string name="cast_unsupported_stream">Esta música não tem um fluxo de áudio compatível com a transmissão.</string>
     <string name="device_has_no_microphone">Este dispositivo não possui um microfone.</string>
@@ -2481,21 +2471,6 @@
     <string name="crossfade_duration">Duração do crossfade</string>
     <string name="prevent_duplicate_tracks_in_queue">Prevenir duplicações de faixas na fila</string>
     <string name="crossfade">Transição suave</string>
-    <string name="sleep_timer_stop_playback">Parar a reprodução</string>
-    <string name="sleep_timer_mode_in">daqui a</string>
-    <string name="sleep_timer_mode_at">às</string>
-    <string name="sleep_timer_end_of_playlist">Fim da lista de reprodução</string>
-    <string name="sleep_timer_finish_song">Terminar a música atual</string>
-    <string name="sleep_timer_finish_song_description">Continuar a reproduzir até a última música terminar</string>
-    <string name="sleep_timer_fade">Reduzir o volume gradualmente</string>
-    <string name="sleep_timer_fade_description">Diminuir o volume durante o último minuto</string>
-    <string name="sleep_timer_stops_at">Para às %1$s</string>
-    <string name="sleep_timer_stops_in">Daqui a %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Amanhã, daqui a %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">Para quando esta música terminar</string>
-    <string name="sleep_timer_stops_end_of_playlist">Para depois da última música da lista de reprodução</string>
-    <string name="sleep_timer_pick_duration">Escolher duração</string>
-    <string name="sleep_timer_end_of_playlist_description">Temporizador: fim da lista de reprodução</string>
     <string name="stopping_at_end_of_playlist">A reprodução vai parar no fim da lista de reprodução</string>
     <string name="clearing_search_history_progress">A limpar o histórico de pesquisa… Pesquisas enviadas ao YouTube Music para remoção: %1$d</string>
     <string name="discord_activity_sharing_hint">Se os outros não conseguirem ver a tua música, verifica a opção Partilhar a minha atividade nas definições do Discord desta conta.</string>

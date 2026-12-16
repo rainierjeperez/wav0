@@ -21,7 +21,6 @@ internal fun nextTrackPreloadTriggers(
     invalidation: Flow<Long>,
     currentPlaybackInstanceId: () -> Long,
     hasMore: () -> Boolean,
-    stopAfterCurrentSong: () -> Boolean,
     isPreloadedTargetActive: (Long, String?) -> Boolean,
 ): Flow<NextTrackPreloadTrigger> =
     combine(
@@ -36,7 +35,7 @@ internal fun nextTrackPreloadTriggers(
         NextTrackPreloadTrigger(
             currentPlaybackInstanceId = instanceId,
             nextVideoId = nextVideoId,
-            shouldPreload = shouldPreloadNextTrack(position, nextVideoId, mode, stopAfterCurrentSong()),
+            shouldPreload = shouldPreloadNextTrack(position, nextVideoId, mode),
             hasValidPreload = isPreloadedTargetActive(instanceId, nextVideoId),
             invalidationGeneration = generation,
         )

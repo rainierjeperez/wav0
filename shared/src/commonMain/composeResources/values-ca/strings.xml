@@ -128,11 +128,6 @@
     </plurals>
     <string name="undo">Desfés</string>
     <string name="lyrics_not_found">No s’ha trobat la lletra</string>
-    <string name="sleep_timer">Temporitzador d’aturada</string>
-    <string name="sleep_timer_end_current_song">Fi de la cançó actual</string>
-    <string name="sleep_timer_fade_out_enabled">L’àudio s’atenuarà durant l’últim minut</string>
-    <string name="sleep_timer_remaining">Temps restant: %1$s</string>
-    <string name="sleep_timer_cancel">Cancel·la el temporitzador</string>
     <string name="error_unknown">Error desconegut</string>
     <string name="action_like">M’agrada</string>
     <string name="repeat_mode_off">Mode de repetició desactivat</string>
@@ -1377,7 +1372,6 @@
     <string name="menu_download">Descarrega</string>
     <string name="menu_remove_download">Elimina la descàrrega</string>
     <string name="menu_history">Historial</string>
-    <string name="sleep_timer_end_of_song">Fi de la cançó actual</string>
     <string name="sign_in_to_add_playlists">Inicia sessió per afegir a les llistes de reproducció</string>
     <string name="sign_in">Inicia sessió</string>
     <string name="stats_for_nerds">Estadístiques per als experts</string>
@@ -2080,7 +2074,6 @@
     <string name="window_maximize">Maximitza</string>
     <string name="window_restore">Restaura la finestra</string>
     <string name="equalizer_stream_unavailable">L’equalitzador i el preamplificador no estan disponibles per a aquest flux. Els canvis s’aplicaran quan es reprodueixi una cançó compatible.</string>
-    <string name="sleep_timer_end_current_song_description">Temporitzador d’aturada: final de la cançó actual</string>
     <string name="repeat_mode_description">Repetició: %1$s</string>
     <string name="statistics_plays_label">Reproduccions</string>
     <plurals name="statistics_plays">
@@ -2224,9 +2217,6 @@
     <string name="lyrics_capability_line">Línia</string>
     <string name="lyrics_capability_unsynced">Sense sincronitzar</string>
     <string name="lyrics_youtube_captions">Subtítols de YouTube</string>
-    <string name="sleep_timer_hour">Hora</string>
-    <string name="sleep_timer_minute">Minut</string>
-    <string name="sleep_timer_set_default">Estableix com a predeterminat</string>
     <plurals name="queue_track_count_duration">
         <item quantity="one">%1$d cançó · %2$s</item>
         <item quantity="many">%1$d de cançons · %2$s</item>
@@ -2631,21 +2621,6 @@
     <string name="playlist_cover_local">Només a WAV0</string>
     <string name="playlist_cover_local_description">Canvia la portada en aquest dispositiu sense modificar-la a YouTube Music.</string>
     <string name="playlist_cover_youtube">Sincronitza amb YouTube Music</string>
-    <string name="sleep_timer_stop_playback">Atura la reproducció</string>
-    <string name="sleep_timer_mode_in">d’aquí a</string>
-    <string name="sleep_timer_mode_at">a les</string>
-    <string name="sleep_timer_end_of_playlist">Fi de la llista de reproducció</string>
-    <string name="sleep_timer_finish_song">Acaba la cançó actual</string>
-    <string name="sleep_timer_finish_song_description">Continua la reproducció fins que s’acabi l’última cançó</string>
-    <string name="sleep_timer_fade">Atenuació progressiva</string>
-    <string name="sleep_timer_fade_description">Abaixa gradualment el volum durant l’últim minut</string>
-    <string name="sleep_timer_stops_at">S’aturarà a les %1$s</string>
-    <string name="sleep_timer_stops_in">D’aquí a %1$s</string>
-    <string name="sleep_timer_stops_tomorrow_in">Demà, d’aquí a %1$s</string>
-    <string name="sleep_timer_stops_end_of_song">S’aturarà quan s’acabi aquesta cançó</string>
-    <string name="sleep_timer_stops_end_of_playlist">S’aturarà després de l’última cançó de la llista</string>
-    <string name="sleep_timer_pick_duration">Tria una durada</string>
-    <string name="sleep_timer_end_of_playlist_description">Temporitzador d’aturada: fi de la llista de reproducció</string>
     <string name="stopping_at_end_of_playlist">La reproducció s’aturarà al final de la llista</string>
     <string name="external_activity_unavailable">No hi ha cap aplicació disponible que pugui executar aquesta acció o s’ha denegat l’accés.</string>
     <string name="classic_recommendations">Recomanacions clàssiques</string>

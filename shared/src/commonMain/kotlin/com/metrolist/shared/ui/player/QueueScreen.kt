@@ -153,7 +153,6 @@ import com.metrolist.shared.model.RadioQueueChip
 import com.metrolist.shared.model.moveSelection
 import com.metrolist.shared.playback.LocalPlayerSession
 import com.metrolist.shared.playback.QueueRemoval
-import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.settings.AiSongLabels
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
@@ -256,8 +255,6 @@ sealed class QueueEvent {
     data object ToggleShuffle : QueueEvent()
 
     data object CycleRepeat : QueueEvent()
-
-    data object ToggleSleepTimer : QueueEvent()
 
     data object TogglePlayPause : QueueEvent()
 
@@ -989,8 +986,6 @@ private fun QueueBottomToolbar(
     onEvent: (QueueEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val sleepTimerState by LocalPlayerSession.current?.sleepTimerState?.collectWhilePlayerActive()
-        ?: remember { mutableStateOf(SleepTimerState()) }
     val hapticManager = rememberMetrolistHaptics()
     Row(
         modifier = modifier.width(240.dp).height(72.dp),
@@ -1021,20 +1016,6 @@ private fun QueueBottomToolbar(
                         }
                     }
                 } else {
-                    IconButton(
-                        onClick = {
-                            hapticManager.perform(HapticEvent.PRESS)
-                            onEvent(QueueEvent.ToggleSleepTimer)
-                        },
-                        modifier = Modifier.size(48.dp).tvFocusHighlight(CircleShape, scale = 1f),
-                        shapes = IconButtonDefaults.shapes(),
-                    ) {
-                        Icon(
-                            imageVector = MetrolistIcons.Outlined.Bedtime,
-                            contentDescription = sleepTimerContentDescription(sleepTimerState),
-                            tint = MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
                     IconButton(
                         onClick = {
                             hapticManager.perform(HapticEvent.PRESS)
@@ -1689,7 +1670,6 @@ fun rememberQueueSession(viewModel: PlayerViewModel): QueueSession {
 @Composable
 fun QueueScreen(
     onClose: () -> Unit,
-    onShowSleepTimer: () -> Unit = {},
     onNavigateToAlbum: (String) -> Unit = {},
     onNavigateToArtist: (String) -> Unit = {},
     onNavigateToListenTogether: () -> Unit = {},
@@ -1958,10 +1938,6 @@ fun QueueScreen(
                     viewModel.toggleRepeat()
                 }
 
-                QueueEvent.ToggleSleepTimer -> {
-                    onShowSleepTimer()
-                }
-
                 QueueEvent.TogglePlayPause -> {
                     viewModel.togglePlayPause()
                 }
@@ -2009,9 +1985,6 @@ fun QueueScreen(
                         },
                     onPlayNext = {
                         viewModel.playNextQueueEntry(menuEntryKey)
-                    },
-                    onStartRadio = {
-                        viewModel.startRadio(song)
                     },
                     onAddToQueue = {
                         viewModel.addQueueEntry(menuEntryKey)

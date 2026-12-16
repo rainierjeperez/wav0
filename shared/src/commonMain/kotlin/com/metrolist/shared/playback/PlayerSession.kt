@@ -41,7 +41,6 @@ interface PlayerSession {
     val isVideoViewerVisible: StateFlow<Boolean>
     val currentPlaybackResource: StateFlow<PlaybackResource?>
     val videoPlaybackResource: StateFlow<PlaybackResource?>
-    val sleepTimerState: StateFlow<SleepTimerState>
     val castDevices: StateFlow<List<CastDevice>>
     val castState: StateFlow<CastState>
 
@@ -127,17 +126,6 @@ interface PlayerSession {
 
     fun changeMusicVideoResolution(quality: MusicVideoQuality)
 
-    fun startSleepTimer(
-        durationMs: Long,
-        fadeOut: Boolean,
-        finishCurrentSong: Boolean = false,
-    )
-
-    fun stopAfterCurrentSong(fadeOut: Boolean)
-
-    fun stopAtEndOfPlaylist(fadeOut: Boolean)
-
-    fun cancelSleepTimer()
 
     val addManualCastDevice: ((String) -> Unit)? get() = null
 

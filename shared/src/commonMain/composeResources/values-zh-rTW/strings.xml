@@ -113,11 +113,6 @@
     </plurals>
     <string name="undo">復原</string>
     <string name="lyrics_not_found">沒有歌詞</string>
-    <string name="sleep_timer">睡眠定時器</string>
-    <string name="sleep_timer_end_current_song">當前歌曲結束</string>
-    <string name="sleep_timer_fade_out_enabled">最後一分鐘內聲音將逐漸淡出。</string>
-    <string name="sleep_timer_remaining">剩下：%1$s</string>
-    <string name="sleep_timer_cancel">取消定時</string>
     <string name="error_unknown">未知的錯誤</string>
     <string name="action_like">按讚</string>
     <string name="repeat_mode_off">重複播放已關閉</string>
@@ -498,7 +493,6 @@
     <string name="window_maximize">最大化</string>
     <string name="window_restore">還原視窗</string>
     <string name="equalizer_stream_unavailable">這個串流無法使用等化器及前置放大器。播放支援的曲目時，變更才會生效。</string>
-    <string name="sleep_timer_end_current_song_description">睡眠定時器：目前歌曲結束時</string>
     <string name="repeat_mode_description">重複播放：%1$s</string>
     <string name="statistics_plays_label">播放次數</string>
     <plurals name="statistics_plays">
@@ -673,9 +667,6 @@
     <string name="choose_from_library">從圖庫選取</string>
     <string name="remove_custom_image">移除自訂封面圖片</string>
     <string name="playlist_cover_update_failed">無法更新播放清單封面</string>
-    <string name="sleep_timer_hour">小時</string>
-    <string name="sleep_timer_minute">分鐘</string>
-    <string name="sleep_timer_set_default">設為預設</string>
     <string name="player_canvas_desc">可用時，在擴大播放器背後播放 Spotify 與 YouTube Canvas 影片。會使用更多儲存空間及行動數據。</string>
     <string name="disable_animated_artwork_on_mobile_data">使用行動數據時，停用動態封面</string>
     <string name="disable_animated_artwork_on_mobile_data_desc">使用行動數據時，即使已快取動畫也只顯示靜態封面</string>
@@ -1749,7 +1740,6 @@
     <string name="add_to_library">加入媒體庫</string>
     <string name="downloading_count">正在下載（%1$d）</string>
     <string name="favorites">收藏</string>
-    <string name="sleep_timer_end_of_song">歌曲結束時</string>
     <string name="queue_move_hint">移動：按確定鍵拿起或放下曲目，按上、下鍵移動，按返回鍵完成。</string>
     <string name="cast_unsupported_stream">這首歌沒有可供投放的串流。</string>
     <string name="device_has_no_microphone">此裝置沒有麥克風。</string>
@@ -2504,21 +2494,6 @@
     <string name="subscribed">已訂閱</string>
     <string name="disable">停用</string>
     <string name="charts">排行榜</string>
-    <string name="sleep_timer_stop_playback">停止播放</string>
-    <string name="sleep_timer_mode_in">倒數計時</string>
-    <string name="sleep_timer_mode_at">指定時間</string>
-    <string name="sleep_timer_end_of_playlist">播放清單結束時</string>
-    <string name="sleep_timer_finish_song">播完目前歌曲</string>
-    <string name="sleep_timer_finish_song_description">持續播放，直到最後一首歌結束</string>
-    <string name="sleep_timer_fade">淡出</string>
-    <string name="sleep_timer_fade_description">在最後一分鐘逐漸降低音量</string>
-    <string name="sleep_timer_stops_at">將於 %1$s 停止播放</string>
-    <string name="sleep_timer_stops_in">%1$s 後</string>
-    <string name="sleep_timer_stops_tomorrow_in">明天，%1$s 後</string>
-    <string name="sleep_timer_stops_end_of_song">本曲結束時停止播放</string>
-    <string name="sleep_timer_stops_end_of_playlist">播放清單中的最後一首歌結束後停止播放</string>
-    <string name="sleep_timer_pick_duration">選擇時間長度</string>
-    <string name="sleep_timer_end_of_playlist_description">睡眠定時器：播放清單結束時</string>
     <string name="stopping_at_end_of_playlist">播放清單結束時停止播放</string>
     <string name="discord_activity_sharing_hint">如果別人看不到您正在聽的音樂，請檢查此帳戶的 Discord 設定中的「分享我的活動」選項。</string>
     <string name="metro_easter_egg_enabled">🚇 歡迎搭乘捷運！請小心月台間隙。</string>
