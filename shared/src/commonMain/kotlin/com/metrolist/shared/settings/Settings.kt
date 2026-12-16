@@ -14,7 +14,6 @@ import com.metrolist.shared.BuildConfig
 import com.metrolist.shared.api.lyrics.AiProviderPresets
 import com.metrolist.shared.auth.hasSupportedYouTubeAuthCookie
 import com.metrolist.shared.backup.AutoBackupFrequency
-import com.metrolist.shared.constants.ActiveLyricsAboveArtworkKey
 import com.metrolist.shared.constants.ActiveLyricsTextPositionKey
 import com.metrolist.shared.constants.AiSlopBlocklistCacheKey
 import com.metrolist.shared.constants.AiSlopBlocklistUpdatedAtKey
@@ -554,7 +553,10 @@ class Settings(
     var subtitleTextSize by preference(16f)
     var lyricsClickToSeek by preference(true)
     var showLyricsOnPlayer by preference(ShowLyricsOnPlayerKey, false)
-    var activeLyricsAboveArtwork by preference(ActiveLyricsAboveArtworkKey, false)
+    // WAV0: the active lyrics line always sits above the artwork.
+    var activeLyricsAboveArtwork: Boolean
+        get() = true
+        set(@Suppress("UNUSED_PARAMETER") value) {}
     var lyricsActiveByRealTiming by preference(LyricsActiveByRealTimingKey, false)
     var lyricsProgressiveBlur by preference(LyricsProgressiveBlurKey, false)
 

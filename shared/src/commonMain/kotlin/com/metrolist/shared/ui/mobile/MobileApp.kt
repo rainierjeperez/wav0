@@ -824,7 +824,7 @@ fun MobileApp(
     val adaptiveLayout =
         currentAdaptiveLayout(
             AdaptiveFormFactor.TOUCH,
-            forceBottomNavBar = Settings.shared.forceBottomNavBar,
+            forceBottomNavBar = true,
             slimNavBar = Settings.shared.slimNavBar,
         )
     val navigationItems: List<AdaptiveNavigationItem<MobileRoute>> =
@@ -907,7 +907,8 @@ fun MobileApp(
                 items = navigationItems,
                 selectedKey = selectedTab,
                 onSelect = ::selectTab,
-                navigationVisible = routeStack.isEmpty(),
+                // WAV0: the tab bar stays on every screen.
+                navigationVisible = true,
                 floatingNavigation = useFloatingNavBar,
                 floatingSeparateKey = MobileRoute.Search.takeIf { it in visibleTabRoutes },
                 onFloatingNavigationHeightChanged = { floatingNavBarHeight = it },

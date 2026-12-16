@@ -39,7 +39,7 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
+import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.horizontalDrag
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -172,6 +172,7 @@ import com.metrolist.shared.api.artwork.CanvasContentSource
 import com.metrolist.shared.api.lyrics.LyricsUtils
 import com.metrolist.shared.cast.CastState
 import com.metrolist.shared.constants.QueuePeekHeight
+import com.metrolist.shared.generated.resources.add_to_playlist
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_like
 import com.metrolist.shared.generated.resources.album_art
@@ -296,7 +297,8 @@ import kotlin.time.TimeSource
 
 private const val ARTWORK_TRACK_CHANGE_TIMEOUT_MS = 5_000L
 private const val ARTWORK_RESTART_POSITION_DELTA_MS = 1_000L
-private const val ARTWORK_FLING_VELOCITY_THRESHOLD_PX_PER_SECOND = 500f
+private const val ARTWORK_FLING_VELOCITY_THRESHOLD_PX_PER_SECOND = 1200f
+private const val ARTWORK_FLING_MIN_TRAVEL_FRACTION = 0.15f
 
 /** Gap between adjacent artwork panes during a swipe. */
 private val ARTWORK_SWIPE_PANE_SPACING = 32.dp
@@ -491,13 +493,19 @@ internal fun ArtworkSwipeBox(
                             velocityTracker.resetTracking()
                             velocityTracker.addPointerInputChange(down)
                             var overSlop = 0f
+                            // WAV0: only a clearly sideways drag changes song, so pulling the player
+                            // down at a slight angle never skips.
+                            var isSideways = false
                             val drag =
-                                awaitHorizontalTouchSlopOrCancellation(down.id) { change, amount ->
-                                    overSlop = amount
-                                    velocityTracker.addPointerInputChange(change)
-                                    change.consume()
+                                awaitTouchSlopOrCancellation(down.id) { change, amount ->
+                                    if (abs(amount.x) > abs(amount.y) * 2f) {
+                                        isSideways = true
+                                        overSlop = amount.x
+                                        velocityTracker.addPointerInputChange(change)
+                                        change.consume()
+                                    }
                                 }
-                            if (drag == null) {
+                            if (drag == null || !isSideways) {
                                 velocityTracker.resetTracking()
                                 return@awaitEachGesture
                             }
@@ -552,9 +560,13 @@ internal fun ArtworkSwipeBox(
                             velocityTracker.resetTracking()
                             val paneWidth = (size.width.toFloat() - 2 * edgePaddingPx).coerceAtLeast(0f)
                             val threshold = artworkSwipeThresholdPx(paneWidth + paneSpacingPx, sensitivity)
+                            // A fling also has to travel a little, so a short flick does not skip.
                             val isFling =
-                                velocityX >= ARTWORK_FLING_VELOCITY_THRESHOLD_PX_PER_SECOND ||
-                                    velocityX <= -ARTWORK_FLING_VELOCITY_THRESHOLD_PX_PER_SECOND
+                                abs(gestureOffsetPx) >= paneWidth * ARTWORK_FLING_MIN_TRAVEL_FRACTION &&
+                                    (
+                                        velocityX >= ARTWORK_FLING_VELOCITY_THRESHOLD_PX_PER_SECOND ||
+                                            velocityX <= -ARTWORK_FLING_VELOCITY_THRESHOLD_PX_PER_SECOND
+                                    )
                             val canLeftAtRelease = currentCanSettleFromLeft
                             val canRightAtRelease = currentCanSettleFromRight
                             val settleFromLeft =
@@ -3172,6 +3184,7 @@ fun PlayerScreen(
                                                 if (!isTv) {
                                                     val wavDownloadedIds = platform.downloadedSongIds()
                                                     val wavDownloadSongs = platform.rememberSongDownloader()
+                                                    val wavAddToPlaylist = platform.rememberPlaylistAdder()
                                                     val wavSong = uiState.currentSong
                                                     val wavIsDownloaded = wavSong?.id?.let { it in wavDownloadedIds } == true
                                                     val wavActions =
@@ -3233,30 +3246,15 @@ fun PlayerScreen(
                                                                     ),
                                                                 )
                                                             }
-                                                            if (showVideoButton) {
+                                                            // WAV0: video and cast live in the player itself; this slot adds the song to a playlist.
+                                                            if (wavSong != null) {
                                                                 add(
                                                                     WavPlayerAction(
-                                                                        icon = MetrolistIcons.Outlined.SmartDisplay,
-                                                                        label = stringResource(Res.string.video),
-                                                                        active = isVideoModeActive,
-                                                                        enabled = !isVideoModeResolving,
+                                                                        icon = MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd,
+                                                                        label = stringResource(Res.string.add_to_playlist),
                                                                         onClick = {
                                                                             hapticManager.perform(HapticEvent.PRESS)
-                                                                            playerConnection?.setVideoMode(!isVideoModeActive)
-                                                                            queueSheetState.collapseSoft()
-                                                                        },
-                                                                    ),
-                                                                )
-                                                            }
-                                                            if (!isListenTogetherGuest && platform.supportsCasting && Settings.shared.isPlayerCastButtonVisible) {
-                                                                add(
-                                                                    WavPlayerAction(
-                                                                        icon = MetrolistIcons.Outlined.Cast,
-                                                                        label = stringResource(Res.string.cast),
-                                                                        active = castState.isConnected,
-                                                                        onClick = {
-                                                                            hapticManager.perform(HapticEvent.PRESS)
-                                                                            openCastDialog()
+                                                                            wavAddToPlaylist(listOf(wavSong.toSongItem()))
                                                                         },
                                                                     ),
                                                                 )

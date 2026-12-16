@@ -9,7 +9,7 @@ internal fun shouldEnableArtworkSwipe(
 internal fun artworkSwipeThresholdPx(
     widthPx: Float,
     sensitivity: Float,
-): Float = widthPx * (0.42f - sensitivity.coerceIn(0f, 100f) * 0.0024f)
+): Float = widthPx * (0.42f - sensitivity.coerceIn(0f, 100f) * 0.0024f).coerceAtLeast(0.3f) // WAV0: at least 30% of the width
 
 fun shouldShowMusicVideoSurface(
     isVideoModeActive: Boolean,

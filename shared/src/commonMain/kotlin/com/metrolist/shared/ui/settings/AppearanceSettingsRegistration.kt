@@ -301,13 +301,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     selectedChoiceId = selectedTab,
                     description = stringResource(Res.string.settings_initial_tab_summary),
                 ) { settings.updateDefaultOpenTab(it) }
-
-                switch(
-                    id = "forceBottomNavBar",
-                    title = stringResource(Res.string.force_bottom_navbar),
-                    checked = settings.forceBottomNavBar,
-                    description = stringResource(Res.string.settings_bottom_navigation_summary),
-                ) { settings.forceBottomNavBar = it }
             }
         }
         if (host.platform == SettingsPlatform.DESKTOP) {
@@ -519,12 +512,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     ) { settings.floatingTopBar = it }
                 }
                 if (host.platform == SettingsPlatform.ANDROID) {
-                    switch(
-                        id = "forceBottomNavBar",
-                        title = stringResource(Res.string.force_bottom_navbar),
-                        checked = settings.forceBottomNavBar,
-                        description = stringResource(Res.string.settings_bottom_navigation_summary),
-                    ) { settings.forceBottomNavBar = it }
                     switch(
                         id = "voiceSearch",
                         title = stringResource(Res.string.voice_search),
