@@ -249,6 +249,26 @@ val aboutCommunityLinks: List<AboutCommunityLink> =
         AboutCommunityLink(AboutCommunityLinkKind.REPOSITORY, APP_REPOSITORY_URL),
     )
 
+/** WAV0: the GitHub pages shown on the About screen. */
+const val METROLIST_REPOSITORY_URL = "https://github.com/MetrolistGroup/Metrolist"
+
+@Composable
+internal fun Wav0RepositoryLinks(onOpenLink: (AboutCommunityLink) -> Unit) {
+    PlayerMenuPrimaryActions(
+        actions =
+            listOf(
+                "WAV0" to APP_REPOSITORY_URL,
+                "Metrolist" to METROLIST_REPOSITORY_URL,
+            ).map { (name, url) ->
+                PlayerMenuAction(
+                    icon = MetrolistIconsBrand.Github,
+                    title = name,
+                    onClick = { onOpenLink(AboutCommunityLink(AboutCommunityLinkKind.REPOSITORY, url)) },
+                )
+            },
+    )
+}
+
 val aboutLicenseLink: AboutCommunityLink =
     AboutCommunityLink(AboutCommunityLinkKind.LICENSE, "$APP_REPOSITORY_URL/blob/main/LICENSE")
 

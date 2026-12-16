@@ -73,6 +73,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.BuildConfig
+import com.metrolist.shared.generated.resources.wav0_about_description
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.about_play_favorite_song
 import com.metrolist.shared.generated.resources.app_name
@@ -232,43 +233,16 @@ fun AboutScreen(
                 onLogoClick = ::handleLogoClick,
             )
 
-            CommunitySection(
-                text = text,
-                onOpenLink = openCommunityLink,
+            // WAV0: one line about the project and its two GitHub pages, instead of community links and credits.
+            Text(
+                text = stringResource(Res.string.wav0_about_description),
+                style = MaterialTheme.typography.bodyLarge,
+                textAlign = TextAlign.Center,
+                color = colorScheme.onSurface,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
             )
 
-            CollaboratorsList(
-                contributors = listOf(AboutContributors.lead),
-                text = text,
-                title = text.creatorSection,
-                avatarSize = 64.dp,
-                colorScheme = colorScheme,
-                onContributorClick = { selectedContributor = it },
-                onContributorLongClick = onContributorLongClick,
-            )
-
-            CollaboratorsList(
-                contributors = AboutContributors.leads,
-                text = text,
-                title = text.leadsSection,
-                avatarSize = 64.dp,
-                colorScheme = colorScheme,
-                onContributorClick = { selectedContributor = it },
-                onContributorLongClick = onContributorLongClick,
-            )
-
-            CollaboratorsList(
-                contributors = AboutContributors.collaborators,
-                text = text,
-                colorScheme = colorScheme,
-                onContributorClick = { contributor ->
-                    val unlockedNow = isShowProfile(contributor) && handleShowProfileClick()
-                    if (!unlockedNow) {
-                        selectedContributor = contributor
-                    }
-                },
-                onContributorLongClick = onContributorLongClick,
-            )
+            Wav0RepositoryLinks(onOpenLink = openCommunityLink)
 
             Text(
                 text = text.licenseDescription,

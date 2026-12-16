@@ -5957,4 +5957,5 @@
     <string name="diagnostics_android" translatable="false">Android</string>
     <string name="linux_audio_legacy_fallback">WAV0 uses PipeWire for audio on Linux. PipeWire is unavailable, so playback is using the legacy audio output. PulseAudio users can keep listening or switch to PipeWire.</string>
     <string name="swipe_for_more">Swipe up for more</string>
+    <string name="wav0_about_description">WAV0 is a public project run by a single person and AI, based on Metrolist. WAV0 exists only because of its creator\'s own taste.</string>
 </resources>

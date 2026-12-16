@@ -2918,4 +2918,5 @@
     <string name="android_auto_play_radio">Mezcla de radio basada en la canción seleccionada</string>
     <string name="history_sort_date_listened">Fecha de escucha</string>
     <string name="swipe_for_more">Desliza para más</string>
+    <string name="wav0_about_description">WAV0 es un proyecto público llevado por una sola persona y por IA, basado en Metrolist. WAV0 existe únicamente por los gustos propios del creador.</string>
 </resources>
