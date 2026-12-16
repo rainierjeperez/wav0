@@ -2,6 +2,24 @@
 
 package com.metrolist.shared.ui.screens
 
+import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.CoroutineScope
+import com.metrolist.shared.generated.resources.search_songs
+import com.metrolist.shared.ui.components.CompactSearchBar
+import com.metrolist.shared.ui.components.CollectionPlayActions
+import com.metrolist.shared.ui.components.CollectionLeadingActions
+import com.metrolist.shared.ui.components.CollectionDownload
+import com.metrolist.shared.state.GlobalYouTubeRepository
+import com.metrolist.shared.model.SearchFilter
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.OutlinedIconButton
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.Stable
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -183,6 +201,8 @@ fun PlaylistContent(
     onMoreOptions: (() -> Unit)? = null,
     onEdit: (() -> Unit)? = null,
     onAddSong: (() -> Unit)? = null,
+    download: CollectionDownload? = null,
+    onPlaySearchResult: ((List<SongItem>, Int) -> Unit)? = null,
 ) {
     val currentSongIdState = rememberUpdatedState(currentSongId)
     val currentQueueItemIdState = rememberUpdatedState(currentQueueItemId)
@@ -250,7 +270,25 @@ fun PlaylistContent(
             }
         }
     val displayedSongs = remember(songs, displayedIndices) { displayedIndices?.map(songs::get) ?: songs }
-    val effectiveSuggestions = suggestions.takeIf { effectiveQuery.isBlank() }.orEmpty()
+    // WAV0: the magnifier beside "Suggestions" searches all of YouTube Music for songs to add.
+    val suggestionSearch = rememberSuggestionSearch(playlist?.id)
+    val suggestionSearchAvailable = onAddSuggestion != null && effectiveQuery.isBlank()
+    val effectiveSuggestions =
+        when {
+            effectiveQuery.isNotBlank() -> emptyList()
+            suggestionSearch.open -> suggestionSearch.results
+            else -> suggestions
+        }
+    val showSuggestions =
+        effectiveSuggestions.isNotEmpty() || suggestionSearchAvailable ||
+            (suggestionFooter != null && effectiveQuery.isBlank())
+    val showSuggestionFooter = effectiveQuery.isBlank() && !suggestionSearch.open
+    val suggestionClick: (SongItem, Int) -> Unit =
+        if (suggestionSearch.open) {
+            { _, index -> onPlaySearchResult?.invoke(effectiveSuggestions, index - displayedSongs.size) }
+        } else {
+            onTrackClick
+        }
     val preferQueueItemIdState =
         rememberUpdatedState(
             currentQueueItemId != null &&
@@ -281,6 +319,7 @@ fun PlaylistContent(
 
     val showPlayback = displayedSongs.isNotEmpty()
     val onAddToLibrary = onFavorite.takeUnless { playlist?.isEditable == true || playlist?.isLocal == true }
+    val hasActionRow = showPlayback || onAddToLibrary != null || download != null
     val layoutDirection = LocalLayoutDirection.current
     var titleBottom by remember(playlist?.id) { mutableFloatStateOf(Float.POSITIVE_INFINITY) }
     var listTop by remember { mutableFloatStateOf(0f) }
@@ -333,9 +372,7 @@ fun PlaylistContent(
                     } else {
                         1 + (if (header != null) 1 else 0) +
                             (
-                                if (loadingHeader == null &&
-                                    (orderControls != null || aboveOrderControls != null || searchEnabled || isSearchOpen)
-                                ) {
+                                if (loadingHeader == null && (hasActionRow || orderControls != null || aboveOrderControls != null || searchEnabled || isSearchOpen)) {
                                     1
                                 } else {
                                     0
@@ -460,6 +497,7 @@ fun PlaylistContent(
                                                             isFavorite = isFavorite,
                                                             onFavorite = onAddToLibrary,
                                                             buttonHeight = 48.dp,
+                                                            download = download,
                                                         )
                                                     }
                                                 } else {
@@ -547,15 +585,9 @@ fun PlaylistContent(
                                                 if (paginationContent != null) {
                                                     item(key = "pagination") { paginationContent() }
                                                 }
-                                                if (effectiveSuggestions.isNotEmpty() ||
-                                                    (suggestionFooter != null && effectiveQuery.isBlank())
-                                                ) {
+                                                if (showSuggestions) {
                                                     item(key = "suggestions_title") {
-                                                        Text(
-                                                            text = text.suggestions,
-                                                            style = MaterialTheme.typography.titleLargeEmphasized,
-                                                            modifier = Modifier.padding(16.dp),
-                                                        )
+                                                        SuggestionsTitle(text.suggestions, suggestionSearch, suggestionSearchAvailable)
                                                     }
 
                                                     itemsIndexed(
@@ -567,6 +599,8 @@ fun PlaylistContent(
                                                             song = song,
                                                             onAddSuggestion = onAddSuggestion,
                                                             isAddingSuggestion = isAddingSuggestion,
+                                                            added = song.id in suggestionSearch.added,
+                                                            onAdded = suggestionSearch::markAdded,
                                                             index = index,
                                                             count = effectiveSuggestions.size,
                                                             offset = displayedSongs.size,
@@ -575,14 +609,14 @@ fun PlaylistContent(
                                                             preferQueueItemId = preferQueueItemIdState,
                                                             isPlaying = isPlayingState,
                                                             isDownloaded = song.id in downloadedSongIds,
-                                                            onTrackClick = onTrackClick,
+                                                            onTrackClick = suggestionClick,
                                                             onTrackMenuClick = onTrackMenuClick,
                                                             onArtistClick = onArtistClick,
                                                             trackContainer = trackContainer,
                                                         )
                                                     }
                                                 }
-                                                suggestionFooter?.takeIf { effectiveQuery.isBlank() }?.let { footer ->
+                                                suggestionFooter?.takeIf { showSuggestionFooter }?.let { footer ->
                                                     item(key = "suggestions_footer") {
                                                         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { footer() }
                                                     }
@@ -655,30 +689,15 @@ fun PlaylistContent(
                                             fallbackIcon = fallbackIcon,
                                             isMedium = isMedium,
                                             mediumArtworkSize = mediumArtworkSize,
-                                            actions =
-                                                if (showPlayback || onAddToLibrary != null) {
-                                                    {
-                                                        PlaylistHeaderActions(
-                                                            onPlayAll = onPlayAll,
-                                                            onShuffle = onShuffle,
-                                                            playLabel = text.play,
-                                                            shuffleLabel = text.shuffle,
-                                                            showPlayback = showPlayback,
-                                                            isFavorite = isFavorite,
-                                                            onFavorite = onAddToLibrary,
-                                                            buttonHeight = 40.dp,
-                                                        )
-                                                    }
-                                                } else {
-                                                    null
-                                                },
+                                            // WAV0: the actions live in the row below, next to sort and search.
+                                            actions = null,
                                         )
                                     }
                                 }
                             }
 
                             if (loadingHeader == null &&
-                                (orderControls != null || aboveOrderControls != null || searchEnabled || isSearchOpen)
+                                (hasActionRow || orderControls != null || aboveOrderControls != null || searchEnabled || isSearchOpen)
                             ) {
                                 item(key = "order_controls") {
                                     Box(itemModifier.then(controlsModifier)) {
@@ -690,6 +709,13 @@ fun PlaylistContent(
                                             onClose = toggleSearch,
                                             orderControls = orderControls,
                                             aboveOrderControls = aboveOrderControls,
+                                            leadingActions = { CollectionLeadingActions(isFavorite, onAddToLibrary, download) },
+                                            trailingActions =
+                                                if (showPlayback) {
+                                                    { CollectionPlayActions(onPlayAll, onShuffle, text.play, text.shuffle) }
+                                                } else {
+                                                    null
+                                                },
                                         )
                                     }
                                 }
@@ -750,14 +776,10 @@ fun PlaylistContent(
                             if (paginationContent != null) {
                                 item(key = "pagination") { paginationContent() }
                             }
-                            if (effectiveSuggestions.isNotEmpty() || (suggestionFooter != null && effectiveQuery.isBlank())) {
+                            if (showSuggestions) {
                                 item(key = "suggestions_title") {
                                     Box(itemModifier) {
-                                        Text(
-                                            text = text.suggestions,
-                                            style = MaterialTheme.typography.titleLargeEmphasized,
-                                            modifier = Modifier.padding(16.dp),
-                                        )
+                                        SuggestionsTitle(text.suggestions, suggestionSearch, suggestionSearchAvailable)
                                     }
                                 }
 
@@ -770,6 +792,8 @@ fun PlaylistContent(
                                         song = song,
                                         onAddSuggestion = onAddSuggestion,
                                         isAddingSuggestion = isAddingSuggestion,
+                                        added = song.id in suggestionSearch.added,
+                                        onAdded = suggestionSearch::markAdded,
                                         index = index,
                                         count = effectiveSuggestions.size,
                                         offset = displayedSongs.size,
@@ -779,14 +803,14 @@ fun PlaylistContent(
                                         preferQueueItemId = preferQueueItemIdState,
                                         isPlaying = isPlayingState,
                                         isDownloaded = song.id in downloadedSongIds,
-                                        onTrackClick = onTrackClick,
+                                        onTrackClick = suggestionClick,
                                         onTrackMenuClick = onTrackMenuClick,
                                         onArtistClick = onArtistClick,
                                         trackContainer = trackContainer,
                                     )
                                 }
                             }
-                            suggestionFooter?.takeIf { effectiveQuery.isBlank() }?.let { footer ->
+                            suggestionFooter?.takeIf { showSuggestionFooter }?.let { footer ->
                                 item(key = "suggestions_footer") {
                                     Box(itemModifier.fillMaxWidth(), contentAlignment = Alignment.Center) { footer() }
                                 }
@@ -1012,6 +1036,8 @@ private fun PlaylistSuggestionItemRow(
     song: SongItem,
     onAddSuggestion: ((SongItem) -> Unit)?,
     isAddingSuggestion: Boolean,
+    added: Boolean,
+    onAdded: (String) -> Unit,
     index: Int,
     count: Int,
     offset: Int,
@@ -1045,20 +1071,160 @@ private fun PlaylistSuggestionItemRow(
                 trailingContent =
                     onAddSuggestion?.let { add ->
                         {
-                            IconButton(
-                                onClick = { add(song) },
-                                enabled = !isAddingSuggestion && !song.isUnavailable,
-                                shapes = IconButtonDefaults.shapes(),
-                            ) {
-                                Icon(
-                                    MetrolistIcons.Default.Add,
-                                    contentDescription = stringResource(Res.string.add_to_playlist),
-                                    modifier = Modifier.size(20.dp),
-                                )
+                            if (added) {
+                                FilledIconButton(
+                                    onClick = {},
+                                    shapes = IconButtonDefaults.shapes(),
+                                    colors =
+                                        IconButtonDefaults.filledIconButtonColors(
+                                            containerColor = MaterialTheme.colorScheme.onSurface,
+                                            contentColor = MaterialTheme.colorScheme.surface,
+                                        ),
+                                ) {
+                                    Icon(MetrolistIcons.Filled.Check, contentDescription = null, modifier = Modifier.size(20.dp))
+                                }
+                            } else {
+                                OutlinedIconButton(
+                                    onClick = {
+                                        add(song)
+                                        onAdded(song.id)
+                                    },
+                                    enabled = !isAddingSuggestion && !song.isUnavailable,
+                                    shapes = IconButtonDefaults.shapes(),
+                                ) {
+                                    Icon(
+                                        MetrolistIcons.Default.Add,
+                                        contentDescription = stringResource(Res.string.add_to_playlist),
+                                        modifier = Modifier.size(20.dp),
+                                    )
+                                }
                             }
                         }
                     },
             )
+        }
+    }
+}
+
+/** WAV0: state of the song search under a playlist's suggestions. */
+@Stable
+internal class SuggestionSearchState(
+    private val scope: CoroutineScope,
+) {
+    var open by mutableStateOf(false)
+        private set
+    var query by mutableStateOf("")
+        private set
+    var results by mutableStateOf<List<SongItem>>(emptyList())
+        private set
+    var searching by mutableStateOf(false)
+        private set
+    var added by mutableStateOf<Set<String>>(emptySet())
+        private set
+    private var job: Job? = null
+
+    fun toggle() {
+        open = !open
+        if (!open) {
+            job?.cancel()
+            query = ""
+            results = emptyList()
+            searching = false
+        }
+    }
+
+    fun markAdded(id: String) {
+        added = added + id
+    }
+
+    fun updateQuery(value: String) {
+        query = value
+        job?.cancel()
+        if (value.isBlank()) {
+            results = emptyList()
+            searching = false
+            return
+        }
+        job =
+            scope.launch {
+                delay(350)
+                searching = true
+                try {
+                    results =
+                        GlobalYouTubeRepository.instance
+                            .searchFiltered(value, SearchFilter.SONG)
+                            .items
+                            .filterIsInstance<SongItem>()
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (_: Exception) {
+                    results = emptyList()
+                } finally {
+                    searching = false
+                }
+            }
+    }
+}
+
+@Composable
+internal fun rememberSuggestionSearch(key: String?): SuggestionSearchState {
+    val scope = rememberCoroutineScope()
+    return remember(key) { SuggestionSearchState(scope) }
+}
+
+@Composable
+private fun SuggestionsTitle(
+    title: String,
+    search: SuggestionSearchState,
+    searchAvailable: Boolean,
+) {
+    Column(Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleLargeEmphasized,
+                modifier = Modifier.weight(1f),
+            )
+            if (searchAvailable) {
+                IconButton(onClick = search::toggle, shapes = IconButtonDefaults.shapes()) {
+                    Icon(
+                        if (search.open) MetrolistIcons.Default.Close else MetrolistIcons.Default.Search,
+                        contentDescription = stringResource(Res.string.search_songs),
+                        tint = if (search.open) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+            }
+        }
+        if (searchAvailable && search.open) {
+            val focusRequester = remember { FocusRequester() }
+            LaunchedEffect(Unit) { focusRequester.requestFocus() }
+            CompactSearchBar(
+                query = search.query,
+                onQueryChange = search::updateQuery,
+                placeholder = stringResource(Res.string.search_songs),
+                focusRequester = focusRequester,
+                onClose = search::toggle,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+            when {
+                search.searching -> {
+                    Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
+                        ContainedLoadingIndicator()
+                    }
+                }
+
+                search.query.isNotBlank() && search.results.isEmpty() -> {
+                    Text(
+                        text = stringResource(Res.string.search_no_results),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.fillMaxWidth().padding(16.dp),
+                    )
+                }
+            }
         }
     }
 }

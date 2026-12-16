@@ -2,6 +2,7 @@
 
 package com.metrolist.android.ui.menu
 
+import com.metrolist.shared.storage.DownloadedPlaylists
 import android.widget.Toast
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -103,6 +104,9 @@ internal fun rememberMediaDownloadAction(
             }
         }
     }.collectAsState(initial = item is PlaylistItem && item.isDownloaded)
+    // WAV0: a playlist or mix marked to stay downloaded counts as on while its new songs are still downloading.
+    val keepsDownloaded = item is PlaylistItem && DownloadedPlaylists.contains(item.id)
+    val downloadActive = allDownloaded || keepsDownloaded
     var preparingRemoval by remember(item.id) { mutableStateOf(false) }
     var awaitingPermission by remember(item.id) { mutableStateOf(false) }
     var pendingRemovalIds by remember(item.id) { mutableStateOf<Set<String>?>(null) }
@@ -125,9 +129,9 @@ internal fun rememberMediaDownloadAction(
     }
 
     return MediaDownloadAction(
-        isDownloaded = allDownloaded,
+        isDownloaded = downloadActive,
         invoke = {
-            if (allDownloaded) {
+            if (downloadActive) {
                 if (item is SongItem) {
                     remove(setOf(item.id))
                 } else {
@@ -159,6 +163,11 @@ internal fun rememberMediaDownloadAction(
                             Toast.makeText(context, getString(Res.string.home_load_item_failed, item.title), Toast.LENGTH_SHORT).show()
                         } finally {
                             preparingRemoval = false
+                        }
+                        // Nothing downloaded yet: switch off without asking.
+                        if (pendingRemovalIds?.isEmpty() == true) {
+                            pendingRemovalIds = null
+                            remove(emptySet())
                         }
                     }
                 }

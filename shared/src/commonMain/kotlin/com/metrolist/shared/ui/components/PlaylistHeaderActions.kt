@@ -21,6 +21,12 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import com.metrolist.shared.generated.resources.remove_download
+import com.metrolist.shared.generated.resources.action_download
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
@@ -38,6 +44,15 @@ import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 import org.jetbrains.compose.resources.stringResource
 
+/**
+ * WAV0: the collection's download switch. While [active] every song is kept downloaded, new songs included;
+ * turning it off removes those downloads and leaves the collection itself alone.
+ */
+class CollectionDownload(
+    val active: Boolean,
+    val onToggle: () -> Unit,
+)
+
 @Composable
 fun PlaylistHeaderActions(
     onPlayAll: () -> Unit,
@@ -48,31 +63,80 @@ fun PlaylistHeaderActions(
     isFavorite: Boolean,
     onFavorite: (() -> Unit)?,
     buttonHeight: Dp,
+    download: CollectionDownload? = null,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (showPlayback) {
-            HeaderPlaybackButtons(onPlayAll, onShuffle, playLabel, shuffleLabel, buttonHeight, Modifier.weight(1f))
-        } else {
-            Spacer(Modifier.weight(1f))
+        CollectionLeadingActions(isFavorite, onFavorite, download)
+        Spacer(Modifier.weight(1f))
+        if (showPlayback) CollectionPlayActions(onPlayAll, onShuffle, playLabel, shuffleLabel)
+    }
+}
+
+/** WAV0: download and save-to-library icons at the start of a collection's action row. */
+@Composable
+fun CollectionLeadingActions(
+    isFavorite: Boolean,
+    onFavorite: (() -> Unit)?,
+    download: CollectionDownload?,
+) {
+    if (download != null) {
+        IconButton(
+            onClick = download.onToggle,
+            modifier = Modifier.tvFocusHighlight(CircleShape),
+            shapes = IconButtonDefaults.shapes(),
+        ) {
+            Icon(
+                if (download.active) MetrolistIcons.Outlined.OfflinePin else MetrolistIcons.Outlined.Download,
+                stringResource(if (download.active) Res.string.remove_download else Res.string.action_download),
+                tint = if (download.active) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
-        if (onFavorite != null) {
-            ToggleButton(
-                checked = isFavorite,
-                onCheckedChange = { onFavorite() },
-                modifier = Modifier.height(buttonHeight).width(48.dp).tvFocusHighlight(CircleShape),
-                shapes = ToggleButtonDefaults.shapesFor(buttonHeight).withStaticCorners(),
-                contentPadding = PaddingValues(0.dp),
-            ) {
-                Icon(
-                    if (isFavorite) MetrolistIcons.Filled.Favorite else MetrolistIcons.Default.FavoriteBorder,
-                    stringResource(if (isFavorite) Res.string.remove_from_favorites else Res.string.add_to_favorites),
-                    Modifier.size(20.dp),
-                )
-            }
+    }
+    if (onFavorite != null) {
+        IconButton(
+            onClick = onFavorite,
+            modifier = Modifier.tvFocusHighlight(CircleShape),
+            shapes = IconButtonDefaults.shapes(),
+        ) {
+            Icon(
+                if (isFavorite) MetrolistIcons.Filled.Favorite else MetrolistIcons.Default.FavoriteBorder,
+                stringResource(if (isFavorite) Res.string.remove_from_favorites else Res.string.add_to_favorites),
+                tint = if (isFavorite) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+/** WAV0: shuffle icon and the large round play button at the end of a collection's action row. */
+@Composable
+fun CollectionPlayActions(
+    onPlayAll: () -> Unit,
+    onShuffle: () -> Unit,
+    playLabel: String,
+    shuffleLabel: String,
+) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        IconButton(
+            onClick = onShuffle,
+            modifier = Modifier.tvFocusHighlight(CircleShape),
+            shapes = IconButtonDefaults.shapes(),
+        ) {
+            Icon(MetrolistIcons.Rounded.Shuffle, shuffleLabel, tint = MaterialTheme.colorScheme.onSurface)
+        }
+        FilledIconButton(
+            onClick = onPlayAll,
+            modifier = Modifier.size(56.dp).tvFocusHighlight(CircleShape),
+            shapes = IconButtonDefaults.shapes(),
+            colors =
+                IconButtonDefaults.filledIconButtonColors(
+                    containerColor = MaterialTheme.colorScheme.onSurface,
+                    contentColor = MaterialTheme.colorScheme.surface,
+                ),
+        ) {
+            Icon(MetrolistIcons.Rounded.PlayArrow, playLabel, Modifier.size(32.dp))
         }
     }
 }

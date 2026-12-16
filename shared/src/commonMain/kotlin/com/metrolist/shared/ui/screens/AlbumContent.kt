@@ -2,6 +2,9 @@
 
 package com.metrolist.shared.ui.screens
 
+import com.metrolist.shared.ui.components.CollectionPlayActions
+import com.metrolist.shared.ui.components.CollectionLeadingActions
+import com.metrolist.shared.ui.components.CollectionDownload
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -136,6 +139,7 @@ fun AlbumContent(
     selectionControls: @Composable (() -> Unit)? = null,
     trackTrailingContent: @Composable ((SongItem, Int) -> Unit)? = null,
     isTrackSelected: (SongItem) -> Boolean = { false },
+    download: CollectionDownload? = null,
 ) {
     val currentSongIdState = rememberUpdatedState(currentSongId)
     val isPlayingState = rememberUpdatedState(isPlaying)
@@ -289,6 +293,7 @@ fun AlbumContent(
                                 showPlayback = showPlayback,
                                 isFavorite = isFavorite,
                                 onFavorite = onFavorite,
+                                download = download,
                             )
                         }
                     } else {
@@ -509,12 +514,13 @@ fun AlbumContent(
                                         showLessLabel = text.showLess,
                                         isMedium = isMedium,
                                         mediumArtworkSize = mediumArtworkSize,
-                                        actions = playbackActions,
+                                        // WAV0: the actions live in the row below, next to sort and search.
+                                        actions = null,
                                     )
                                 }
                             }
 
-                            if (sortAvailable || searchAvailable) {
+                            if (sortAvailable || searchAvailable || showPlayback || onFavorite != null || download != null) {
                                 item(key = "order_controls") {
                                     Box(itemModifier.then(controlsModifier)) {
                                         InlineSearchRow(
@@ -523,6 +529,20 @@ fun AlbumContent(
                                             onQueryChange = updateQuery,
                                             onClose = toggleSearch,
                                             onSearchToggle = toggleSearch.takeIf { searchAvailable },
+                                            leadingActions = { CollectionLeadingActions(isFavorite, onFavorite, download) },
+                                            trailingActions =
+                                                if (showPlayback) {
+                                                    {
+                                                        CollectionPlayActions(
+                                                            { playDisplayed(onPlayAll) },
+                                                            { playDisplayed(onShuffle) },
+                                                            text.play,
+                                                            text.shuffle,
+                                                        )
+                                                    }
+                                                } else {
+                                                    null
+                                                },
                                         ) {
                                             if (sortAvailable) {
                                                 PlaylistOrderControls(

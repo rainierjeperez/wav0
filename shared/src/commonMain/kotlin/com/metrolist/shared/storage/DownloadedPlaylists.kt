@@ -35,7 +35,8 @@ fun trackedDownloadPlaylistId(id: String): String? =
     when (val normalized = id.removePrefix("VL")) {
         "auto:liked", PlaylistEntity.LIKED_PLAYLIST_ID, "LM" -> "LM"
         PlaylistEntity.DOWNLOADED_PLAYLIST_ID, PlaylistEntity.WEEKLY_MOST_PLAYLIST_ID, PlaylistEntity.MONTHLY_MOST_PLAYLIST_ID -> null
-        else -> normalized.takeIf { it.startsWith("PL") || it.startsWith("LP") }
+        // WAV0: mixes (RD) and album playlists (OLAK) can stay downloaded too.
+        else -> normalized.takeIf { it.startsWith("PL") || it.startsWith("LP") || it.startsWith("RD") || it.startsWith("OLAK") }
     }
 
 object DownloadedPlaylists {

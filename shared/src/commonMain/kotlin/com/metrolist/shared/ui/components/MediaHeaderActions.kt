@@ -36,7 +36,6 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -93,6 +92,8 @@ fun InlineSearchRow(
     modifier: Modifier = Modifier,
     placeholder: String = stringResource(Res.string.search_songs),
     aboveOrderControls: (@Composable () -> Unit)? = null,
+    leadingActions: (@Composable () -> Unit)? = null,
+    trailingActions: (@Composable () -> Unit)? = null,
     orderControls: (@Composable () -> Unit)? = null,
 ) {
     val visibility = remember { MutableTransitionState(false) }
@@ -124,20 +125,25 @@ fun InlineSearchRow(
         ) {
             Column {
                 aboveOrderControls?.invoke()
+                // WAV0: one row of icons (download, sort, reorder, search) with shuffle and play at the end.
                 Row(
                     Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Box(Modifier.weight(1f)) { orderControls?.invoke() }
+                    leadingActions?.invoke()
+                    Box(Modifier.weight(1f, fill = trailingActions == null)) { orderControls?.invoke() }
                     if (onSearchToggle != null) {
-                        FilledTonalIconButton(
+                        IconButton(
                             onClick = onSearchToggle,
                             modifier = Modifier.focusRequester(searchButtonFocus).tvFocusHighlight(CircleShape),
                             shapes = IconButtonDefaults.shapes(),
                         ) {
-                            Icon(MetrolistIcons.Default.Search, placeholder)
+                            Icon(MetrolistIcons.Default.Search, placeholder, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
+                    }
+                    if (trailingActions != null) {
+                        Spacer(Modifier.weight(1f))
+                        trailingActions()
                     }
                 }
             }

@@ -5,6 +5,8 @@
 
 package com.metrolist.android.ui.screens
 
+import com.metrolist.shared.ui.components.CollectionDownload
+import com.metrolist.android.ui.menu.rememberMediaDownloadAction
 import android.content.Intent
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
@@ -363,7 +365,14 @@ fun AlbumScreen(
 
                 else -> {
                     (albumInfo ?: preview)?.let { info ->
+                        // WAV0: one tap downloads the whole album; another removes those downloads.
+                        val headerDownload =
+                            albumInfo?.let { loaded ->
+                                rememberMediaDownloadAction(loaded, onDismiss = {}, loadSongs = viewModel.shared::allSongs)
+                            }
+                        headerDownload?.confirmationDialog?.invoke {}
                         AlbumContent(
+                            download = headerDownload?.let { CollectionDownload(it.isDownloaded, it.invoke) },
                             album = info,
                             songs = songs,
                             text = albumContentText(),

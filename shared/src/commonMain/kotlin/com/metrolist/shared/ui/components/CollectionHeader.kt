@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -77,13 +78,20 @@ internal fun CollectionHeader(
                 artwork(Modifier.size(mediumArtworkSize), uiEnhanced(8.dp, 16.dp))
                 CollectionInfoCard(Modifier.weight(1f), content)
             }
-        } else {
-            artwork(Modifier.fillMaxWidth().aspectRatio(1f), uiEnhanced(8.dp, if (isWide) 20.dp else 28.dp))
+        } else if (isWide) {
+            artwork(Modifier.fillMaxWidth().aspectRatio(1f), uiEnhanced(8.dp, 20.dp))
             Spacer(Modifier.height(16.dp))
+            CollectionInfoCard(content = content)
+        } else {
+            // WAV0: a centered cover that leaves the first songs in view, with the title right on the background.
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                artwork(Modifier.fillMaxWidth(0.72f).widthIn(max = 320.dp).aspectRatio(1f), 10.dp)
+            }
+            Spacer(Modifier.height(20.dp))
             CollectionInfoCard(content = content)
         }
         actions?.let {
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(8.dp))
             it()
         }
     }
@@ -94,13 +102,8 @@ fun CollectionInfoCard(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = collectionInfoCardShape(),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-    ) {
-        Column(modifier = Modifier.padding(16.dp), content = content)
-    }
+    // WAV0: no card behind the title and details.
+    Column(modifier = modifier.fillMaxWidth().padding(vertical = 4.dp), content = content)
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

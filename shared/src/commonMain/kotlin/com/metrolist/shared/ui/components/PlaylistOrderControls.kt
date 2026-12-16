@@ -14,6 +14,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SplitButtonDefaults
 import androidx.compose.material3.SplitButtonLayout
@@ -66,87 +68,34 @@ fun PlaylistOrderControls(
     onReorderModeChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // WAV0: compact icon controls that share one row with the collection's download and play actions.
     var sortMenuExpanded by remember { mutableStateOf(false) }
     var sortMenuOffset by remember { mutableStateOf(IntOffset.Zero) }
-    val leadingFocusRequester = remember { FocusRequester() }
-    val trailingFocusRequester = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
+    val idleTint = MaterialTheme.colorScheme.onSurfaceVariant
     Row(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .heightIn(min = SplitButtonDefaults.MediumContainerHeight),
+        modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Box(Modifier.weight(1f).trackPressPosition { sortMenuOffset = it.round() }) {
-            SplitButtonLayout(
-                leadingButton = {
-                    SplitButtonDefaults.TonalLeadingButton(
-                        onClick = {
-                            // Touch-mode buttons reject focus; release the search field in that case.
-                            if (!leadingFocusRequester.requestFocus()) focusManager.clearFocus()
-                            sortMenuExpanded = true
-                        },
-                        enabled = !reorderMode,
-                        modifier =
-                            Modifier
-                                .focusRequester(leadingFocusRequester)
-                                .tvFocusHighlight(
-                                    RoundedCornerShape(topStart = 24.dp, bottomStart = 24.dp, topEnd = 4.dp, bottomEnd = 4.dp),
-                                ).menuAnchorSemantics(sortMenuExpanded)
-                                .semantics { contentDescription = text.sortOptions },
-                    ) {
-                        Text(text.sortLabels.getValue(sort), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
-                    }
+        Box(Modifier.trackPressPosition { sortMenuOffset = it.round() }) {
+            IconButton(
+                onClick = {
+                    focusManager.clearFocus()
+                    sortMenuExpanded = true
                 },
-                trailingButton = {
-                    SplitButtonDefaults.TrailingButton(
-                        colors = ButtonDefaults.filledTonalButtonColors(),
-                        elevation = ButtonDefaults.filledTonalButtonElevation(),
-                        onClick = {
-                            if (!trailingFocusRequester.requestFocus()) focusManager.clearFocus()
-                            onSortDirectionChange(
-                                if (sortDirection ==
-                                    SortDirection.ASCENDING
-                                ) {
-                                    SortDirection.DESCENDING
-                                } else {
-                                    SortDirection.ASCENDING
-                                },
-                            )
-                        },
-                        enabled = !reorderMode && sort != PlaylistSongSort.ORIGINAL,
-                        modifier =
-                            Modifier
-                                .focusRequester(trailingFocusRequester)
-                                .tvFocusHighlight(
-                                    RoundedCornerShape(topStart = 4.dp, bottomStart = 4.dp, topEnd = 24.dp, bottomEnd = 24.dp),
-                                ).clip(
-                                    RoundedCornerShape(
-                                        topStart = 4.dp,
-                                        bottomStart = 4.dp,
-                                        topEnd = 24.dp,
-                                        bottomEnd = 24.dp,
-                                    ),
-                                ),
-                        shapes = SplitButtonDefaults.trailingButtonShapesFor(SplitButtonDefaults.MediumContainerHeight),
-                    ) {
-                        val rotation by animateFloatAsState(
-                            targetValue = if (sortDirection == SortDirection.ASCENDING) 180f else 0f,
-                            label = "Playlist sort direction icon rotation",
-                        )
-                        Icon(
-                            imageVector = MetrolistIcons.Outlined.KeyboardArrowDown,
-                            contentDescription = if (sortDirection == SortDirection.ASCENDING) text.descending else text.ascending,
-                            modifier =
-                                Modifier
-                                    .size(SplitButtonDefaults.TrailingIconSize)
-                                    .graphicsLayer { rotationZ = rotation },
-                        )
-                    }
-                },
-            )
+                enabled = !reorderMode,
+                modifier =
+                    Modifier
+                        .tvFocusHighlight(CircleShape)
+                        .menuAnchorSemantics(sortMenuExpanded),
+                shapes = IconButtonDefaults.shapes(),
+            ) {
+                Icon(
+                    MetrolistIcons.Outlined.Sort,
+                    contentDescription = text.sortOptions + ": " + text.sortLabels.getValue(sort),
+                    tint = if (sort == PlaylistSongSort.ORIGINAL) idleTint else MaterialTheme.colorScheme.onSurface,
+                )
+            }
             ExpressiveSelectionMenu(
                 expanded = sortMenuExpanded,
                 onDismissRequest = { sortMenuExpanded = false },
@@ -157,29 +106,48 @@ fun PlaylistOrderControls(
                 onOptionSelected = { option -> onSortChange(option) },
             )
         }
+        if (sort != PlaylistSongSort.ORIGINAL && !reorderMode) {
+            IconButton(
+                onClick = {
+                    onSortDirectionChange(
+                        if (sortDirection == SortDirection.ASCENDING) SortDirection.DESCENDING else SortDirection.ASCENDING,
+                    )
+                },
+                modifier = Modifier.tvFocusHighlight(CircleShape),
+                shapes = IconButtonDefaults.shapes(),
+            ) {
+                val rotation by animateFloatAsState(
+                    targetValue = if (sortDirection == SortDirection.ASCENDING) 180f else 0f,
+                    label = "Playlist sort direction icon rotation",
+                )
+                Icon(
+                    imageVector = MetrolistIcons.Outlined.KeyboardArrowDown,
+                    contentDescription = if (sortDirection == SortDirection.ASCENDING) text.descending else text.ascending,
+                    modifier = Modifier.graphicsLayer { rotationZ = rotation },
+                    tint = MaterialTheme.colorScheme.onSurface,
+                )
+            }
+        }
         if (canReorder) {
-            FilledTonalButton(
+            IconButton(
                 onClick = { onReorderModeChange(!reorderMode) },
                 enabled = reorderMode || sort.allowsReordering(),
                 modifier = Modifier.tvFocusHighlight(CircleShape).semantics { selected = reorderMode },
+                shapes = IconButtonDefaults.shapes(),
                 colors =
-                    ButtonDefaults.filledTonalButtonColors(
-                        containerColor =
-                            if (reorderMode) {
-                                MaterialTheme.colorScheme.secondary
-                            } else {
-                                MaterialTheme.colorScheme.secondaryContainer
-                            },
-                        contentColor =
-                            if (reorderMode) {
-                                MaterialTheme.colorScheme.onSecondary
-                            } else {
-                                MaterialTheme.colorScheme.onSecondaryContainer
-                            },
-                    ),
-                shapes = ButtonDefaults.shapes(),
+                    if (reorderMode) {
+                        IconButtonDefaults.filledIconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.onSurface,
+                            contentColor = MaterialTheme.colorScheme.surface,
+                        )
+                    } else {
+                        IconButtonDefaults.iconButtonColors(contentColor = idleTint)
+                    },
             ) {
-                Text(if (reorderMode) text.lock else text.reorder, maxLines = 1, softWrap = false)
+                Icon(
+                    if (reorderMode) MetrolistIcons.Filled.Check else MetrolistIcons.Outlined.SwapVert,
+                    contentDescription = if (reorderMode) text.lock else text.reorder,
+                )
             }
         }
     }

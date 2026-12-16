@@ -5,6 +5,8 @@
 
 package com.metrolist.android.ui.screens
 
+import com.metrolist.shared.ui.components.CollectionDownload
+import com.metrolist.android.ui.menu.rememberMediaDownloadAction
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -790,7 +792,20 @@ fun PlaylistScreen(
                     ) { Text(stringResource(Res.string.retry)) }
                 }
             } else {
+                // WAV0: the download switch in the header keeps the whole playlist downloaded, new songs included.
+                val headerDownload =
+                    playlistInfo?.let { info ->
+                        rememberMediaDownloadAction(
+                            info,
+                            onDismiss = {},
+                            onDownload = { viewModel.withAllSongs { downloadSongs(it, trackedPlaylistId = info.id) } },
+                            loadSongs = { songs },
+                        )
+                    }
+                headerDownload?.confirmationDialog?.invoke {}
                 PlaylistContent(
+                    download = headerDownload?.let { CollectionDownload(it.isDownloaded, it.invoke) },
+                    onPlaySearchResult = { results, index -> playerConnection?.playQueue(results, index, suggestionsTitle) },
                     selectionActive = selection.active,
                     playlist = playlistInfo ?: preview,
                     loadingHeader =

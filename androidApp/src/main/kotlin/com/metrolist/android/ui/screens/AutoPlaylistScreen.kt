@@ -10,6 +10,8 @@
 
 package com.metrolist.android.ui.screens
 
+import com.metrolist.shared.ui.components.CollectionDownload
+import com.metrolist.android.ui.menu.rememberMediaDownloadAction
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -906,7 +908,22 @@ fun AutoPlaylistScreen(
             modifier = Modifier.fillMaxSize(),
         ) {
             Box(modifier = Modifier.fillMaxSize().padding(bottom = paddingValues.calculateBottomPadding())) {
+                // WAV0: download switch for built-in collections (not for Downloads or the cache themselves).
+                val headerDownload =
+                    if (currentType != "downloaded" && currentType != "cached") {
+                        val headerTitle = autoPlaylistTitle(currentType)
+                        rememberMediaDownloadAction(
+                            BuiltinPlaylist.fromId("auto:$currentType")?.playlist(headerTitle)
+                                ?: PlaylistItem(id = "auto:$currentType", title = headerTitle, thumbnail = null),
+                            onDismiss = {},
+                            loadSongs = { songs },
+                        )
+                    } else {
+                        null
+                    }
+                headerDownload?.confirmationDialog?.invoke {}
                 PlaylistContent(
+                    download = headerDownload?.let { CollectionDownload(it.isDownloaded, it.invoke) },
                     selectionActive = selection.active,
                     onMoreOptions = { showCollectionMenu = true },
                     playlist =

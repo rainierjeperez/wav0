@@ -8,6 +8,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
@@ -20,29 +21,17 @@ fun GroupedListItem(
     isCurrent: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val topRadius = if (index == 0) 16.dp else 4.dp
-    val bottomRadius = if (index == count - 1) 16.dp else 4.dp
-
+    // WAV0: plain rows on the black background; only the selected or playing song gets a fill.
     val colors =
         animateCurrentSongColors(
             isCurrent = isCurrent,
-            container = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer,
+            container = if (isSelected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
         )
 
-    Box(modifier.padding(bottom = if (index < count - 1) 3.dp else 0.dp)) {
+    Box(modifier) {
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape =
-                if (isCurrent) {
-                    CircleShape
-                } else {
-                    RoundedCornerShape(
-                        topStart = topRadius,
-                        topEnd = topRadius,
-                        bottomStart = bottomRadius,
-                        bottomEnd = bottomRadius,
-                    )
-                },
+            shape = if (isCurrent) CircleShape else RoundedCornerShape(12.dp),
             color = colors.container,
             content = content,
         )
