@@ -2,7 +2,7 @@
 
 # WAV0
 
-Cliente de YouTube Music con Material Design para Android y escritorio.
+Cliente de YouTube Music con Material Design para Android (y iOS).
 
 WAV0 es una versión modificada de [Metrolist](https://github.com/MetrolistGroup/Metrolist), creada por MetrolistGroup y sus colaboradores. Todo el mérito del código original es suyo; este repositorio solo agrega cambios personales encima.
 

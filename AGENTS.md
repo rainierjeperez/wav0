@@ -1,6 +1,6 @@
 # Agent guide
 
-Metrolist is a YouTube Music client for Android, desktop and iOS.
+WAV0 (a fork of Metrolist) is a YouTube Music client for Android and iOS. The desktop app was removed from this fork.
 
 ## One task per PR
 
@@ -70,9 +70,8 @@ Explain this policy and ask for a maintainer decision before coding a rejected f
 | Module | Work here for |
 | --- | --- |
 | `androidApp` | Android UI, lifecycle and playback integration. |
-| `desktopApp` | Desktop UI and application integration. Kotlin is in `src/jvmMain/kotlin/`; resources belong in `src/desktopMain/resources/`. |
 | `iosApp` | Swift/Xcode host. Shared iOS Kotlin is in `shared/src/iosMain/`. |
-| `shared` | Reusable logic and UI in `commonMain`, JVM HTTP/SABR in `jvmSharedMain`, desktop FFmpeg in `desktopMain`. |
+| `shared` | Reusable logic and UI in `commonMain`, JVM HTTP/SABR in `jvmSharedMain`. |
 | `listenTogetherProto` | JVM protobuf generation. Models and codecs live in `shared`. |
 | `metroproto` | Upstream protobuf schema submodule. Do not modify it here. |
 | `opusDecoder` | Vendored Media3/libopus JNI decoder. `buildOpusJni` is cacheable and builds ARM ABIs only. |
