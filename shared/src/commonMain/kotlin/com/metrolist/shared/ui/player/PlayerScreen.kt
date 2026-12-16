@@ -996,9 +996,10 @@ fun PlayerScreen(
         (isFullscreen && isPlayerContentVisible) ||
             (bottomSheetState.isExpanded && (isImmersive || uiState.isLyricsExpanded))
 
-    val playerType = Settings.shared.playerType
+    // WAV0 has one fixed player design.
+    val playerType = PlayerType.MODERN
     // Opt-in layout that moves the top bar actions into the bottom controls.
-    val playerActionsAtBottom = Settings.shared.playerActionsAtBottom && playerType != PlayerType.CLASSIC
+    val playerActionsAtBottom = false && playerType != PlayerType.CLASSIC
     val usesFullscreenThumbnail = playerThumbnailStyle == PlayerThumbnailStyle.FULLSCREEN
     val prefersTallCover = usesFullscreenThumbnail && !isLandscape
     val playbackNetwork by PlaybackNetworkStateStore.state.collectAsState()

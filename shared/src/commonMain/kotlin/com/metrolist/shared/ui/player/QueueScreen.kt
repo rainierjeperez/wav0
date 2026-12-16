@@ -114,6 +114,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
+import com.metrolist.shared.generated.resources.play_next
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_download
 import com.metrolist.shared.generated.resources.action_like
@@ -156,7 +157,6 @@ import com.metrolist.shared.playback.QueueRemoval
 import com.metrolist.shared.settings.AiSongLabels
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
-import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.LocalPlayerAppColorScheme
 import com.metrolist.shared.ui.components.PlayerMenuAction
@@ -190,6 +190,7 @@ import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import kotlinx.coroutines.launch
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
@@ -199,6 +200,10 @@ private val queueItemShape = RoundedCornerShape(12.dp)
 
 sealed class QueueEvent {
     data class PlayTrack(
+        val entryKey: Long,
+    ) : QueueEvent()
+
+    data class PlayNextTrack(
         val entryKey: Long,
     ) : QueueEvent()
 
@@ -419,9 +424,11 @@ fun QueueScreen(
     val hapticManager = rememberMetrolistHaptics()
     val hasSelection = state.selectedEntryKeys.isNotEmpty()
     var draggingEntryKey by remember { mutableStateOf<Long?>(null) }
-    val isUnlocked = !Settings.shared.isQueueLocked
+    // WAV0: no queue lock on phones; selection mode stays TV only.
+    val isUnlocked = isTv && !Settings.shared.isQueueLocked
     val isTv = LocalIsTv.current
-    val swipeToRemoveWhenLocked = !isDesktopPanel && !isTv && Settings.shared.swipeToRemoveFromQueue
+    // Swipe left removes, swipe right plays next, long press drags to reorder.
+    val queueGestures = !isTv
     val queueFocusRequester = remember { FocusRequester() }
     var tvMovement by remember { mutableStateOf(TvQueueMovement()) }
     var tvSelecting by remember { mutableStateOf(hasSelection) }
@@ -605,16 +612,6 @@ fun QueueScreen(
                     )
                 }
 
-                if (state.chips.isNotEmpty()) {
-                    ChipShelf(
-                        options = state.chips,
-                        selectedOption = state.chips.firstOrNull(RadioQueueChip::isSelected),
-                        onSelectionChange = { chip -> chip?.let { onEvent(QueueEvent.SelectChip(it.id)) } },
-                        label = { chip -> chip.title },
-                        selectionRequired = true,
-                    )
-                }
-
                 Spacer(modifier = Modifier.height(queueItemGap))
 
                 val reorderableState =
@@ -724,6 +721,19 @@ fun QueueScreen(
                                 enabled = track.isReorderTarget(draggingEntryKey, state.selectedEntryKeys),
                             ) {
                                 // Keep the handle composed while the committed move awaits the player so the row does not shift.
+                                val rowDragModifier =
+                                    if (queueGestures && canControlPlayback && track.canRemove) {
+                                        Modifier.longPressDraggableHandle(
+                                            enabled = reorderEnabled,
+                                            onDragStarted = {
+                                                draggingEntryKey = track.entryKey
+                                                hapticManager.perform(HapticEvent.DRAG_START)
+                                            },
+                                            onDragStopped = { draggingEntryKey = null },
+                                        )
+                                    } else {
+                                        Modifier
+                                    }
                                 val dragModifier =
                                     if (isUnlocked && canControlPlayback && track.canRemove) {
                                         Modifier
@@ -741,13 +751,14 @@ fun QueueScreen(
                                 val canSwipeRemove = track.canRemove && !hasSelection && canControlPlayback && !isDragging
                                 QueueTrackSwipeToDismissBox(
                                     trackKey = track.uniqueKey,
-                                    enableStartToEnd = isUnlocked && canSwipeRemove,
-                                    enableEndToStart = (isUnlocked || swipeToRemoveWhenLocked) && canSwipeRemove,
+                                    enableStartToEnd = queueGestures && canSwipeRemove && !isActive,
+                                    enableEndToStart = queueGestures && canSwipeRemove,
                                     onDismiss = {
                                         if (canControlPlayback) {
                                             onEvent(QueueEvent.RemoveTrack(track.entryKey))
                                         }
                                     },
+                                    onPlayNext = { onEvent(QueueEvent.PlayNextTrack(track.entryKey)) },
                                 ) {
                                     TrackItem(
                                         track = track,
@@ -763,6 +774,7 @@ fun QueueScreen(
                                         movementMode = isTv && tvMovement.enabled,
                                         modifier =
                                             Modifier
+                                                .then(rowDragModifier)
                                                 .focusRequester(rowFocusRequester)
                                                 .onFocusChanged { if (it.isFocused) focusedEntryKey = track.entryKey }
                                                 .onPreviewKeyEvent { event ->
@@ -846,6 +858,7 @@ fun QueueScreen(
                                             }
                                         },
                                         dragHandleModifier = dragModifier,
+                                        longPressOpensMenu = !queueGestures || !canControlPlayback || !track.canRemove,
                                     )
                                 }
                             }
@@ -869,13 +882,14 @@ fun QueueScreen(
                                     val canSwipeRemove = track.canRemove && !hasSelection && canControlPlayback
                                     QueueTrackSwipeToDismissBox(
                                         trackKey = track.uniqueKey,
-                                        enableStartToEnd = isUnlocked && canSwipeRemove,
-                                        enableEndToStart = (isUnlocked || swipeToRemoveWhenLocked) && canSwipeRemove,
+                                        enableStartToEnd = queueGestures && canSwipeRemove,
+                                        enableEndToStart = queueGestures && canSwipeRemove,
                                         onDismiss = {
                                             if (canControlPlayback) {
                                                 onEvent(QueueEvent.RemoveTrack(track.entryKey))
                                             }
                                         },
+                                        onPlayNext = { onEvent(QueueEvent.PlayNextTrack(track.entryKey)) },
                                     ) {
                                         TrackItem(
                                             track = track,
@@ -937,7 +951,7 @@ fun QueueScreen(
             )
         }
 
-        if (!isTv && (hasSelection || canControlPlayback)) {
+        if (!isTv && hasSelection) {
             QueueBottomToolbar(
                 isShuffleOn = state.isShuffleOn,
                 repeatMode = state.repeatMode,
@@ -1213,20 +1227,6 @@ private fun PlaylistHeader(
                 } else {
                     actions()
                 }
-                if (selectedCount == 0 && !LocalIsTv.current) {
-                    FilledTonalIconToggleButton(
-                        checked = isUnlocked,
-                        onCheckedChange = onUnlockedChange,
-                        modifier = Modifier.size(48.dp),
-                        shapes = IconButtonDefaults.toggleableShapes(),
-                    ) {
-                        Icon(
-                            imageVector = if (isUnlocked) MetrolistIcons.Rounded.LockOpen else MetrolistIcons.Rounded.Lock,
-                            contentDescription = stringResource(if (isUnlocked) Res.string.lock_queue else Res.string.unlock_queue),
-                            modifier = Modifier.size(22.dp),
-                        )
-                    }
-                }
             }
         }
     }
@@ -1239,10 +1239,12 @@ private fun QueueTrackSwipeToDismissBox(
     enableStartToEnd: Boolean,
     enableEndToStart: Boolean,
     onDismiss: () -> Unit,
+    onPlayNext: () -> Unit = {},
     modifier: Modifier = Modifier,
     content: @Composable RowScope.() -> Unit,
 ) {
     val hapticManager = rememberMetrolistHaptics()
+    val swipeScope = rememberCoroutineScope()
     val positionalThreshold = SwipeToDismissBoxDefaults.positionalThreshold
     val dismissState =
         remember(trackKey) {
@@ -1300,14 +1302,21 @@ private fun QueueTrackSwipeToDismissBox(
                 modifier =
                     Modifier
                         .fillMaxSize()
-                        .background(if (direction == SwipeToDismissBoxValue.Settled) Color.Transparent else backgroundColor)
+                        .background(
+                            when (direction) {
+                                SwipeToDismissBoxValue.Settled -> Color.Transparent
+                                SwipeToDismissBoxValue.StartToEnd -> MaterialTheme.colorScheme.primaryContainer
+                                SwipeToDismissBoxValue.EndToStart -> backgroundColor
+                            },
+                        )
                         .padding(horizontal = 20.dp),
                 contentAlignment = alignment,
             ) {
                 if (direction != SwipeToDismissBoxValue.Settled) {
+                    val playNext = direction == SwipeToDismissBoxValue.StartToEnd
                     Icon(
-                        imageVector = MetrolistIcons.Outlined.Delete,
-                        contentDescription = stringResource(Res.string.delete),
+                        imageVector = if (playNext) MetrolistIcons.AutoMirrored.Filled.PlaylistPlay else MetrolistIcons.Outlined.Delete,
+                        contentDescription = stringResource(if (playNext) Res.string.play_next else Res.string.delete),
                         tint = iconColor,
                         modifier =
                             Modifier.graphicsLayer {
@@ -1321,8 +1330,14 @@ private fun QueueTrackSwipeToDismissBox(
         enableDismissFromStartToEnd = enableStartToEnd,
         enableDismissFromEndToStart = enableEndToStart,
         gesturesEnabled = enableStartToEnd || enableEndToStart,
-        onDismiss = { _ ->
-            onDismiss()
+        onDismiss = { value ->
+            if (value == SwipeToDismissBoxValue.StartToEnd) {
+                // Play next keeps the row: move it after the current song and spring back.
+                onPlayNext()
+                swipeScope.launch { dismissState.reset() }
+            } else {
+                onDismiss()
+            }
         },
         content = content,
     )
@@ -1346,6 +1361,7 @@ private fun TrackItem(
     movementMode: Boolean = false,
     modifier: Modifier = Modifier,
     dragHandleModifier: Modifier = Modifier,
+    longPressOpensMenu: Boolean = true,
     onMoveUp: (() -> Unit)? = null,
     onMoveDown: (() -> Unit)? = null,
     onMoveToTop: (() -> Unit)? = null,
@@ -1435,8 +1451,8 @@ private fun TrackItem(
                     interactionSource = interactionSource,
                     indication = null,
                     onClick = onClick,
-                    onLongClickLabel = stringResource(Res.string.more_options),
-                    onLongClick = { onEvent(QueueEvent.OpenTrackMenu(track.entryKey, contextMenu.offset)) },
+                    onLongClickLabel = if (longPressOpensMenu) stringResource(Res.string.more_options) else null,
+                    onLongClick = if (longPressOpensMenu) ({ onEvent(QueueEvent.OpenTrackMenu(track.entryKey, contextMenu.offset)) }) else null,
                 ).semantics {
                     contentDescription = trackActionDescription
                     selected = isSelected || isMoving
@@ -1940,6 +1956,10 @@ fun QueueScreen(
 
                 QueueEvent.TogglePlayPause -> {
                     viewModel.togglePlayPause()
+                }
+
+                is QueueEvent.PlayNextTrack -> {
+                    viewModel.playNextQueueEntry(event.entryKey)
                 }
 
                 QueueEvent.Previous -> {

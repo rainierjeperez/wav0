@@ -584,12 +584,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     description = stringResource(Res.string.appearance_swipe_song_gesture_playlists_description),
                     checked = settings.swipeToRemoveSong,
                 ) { settings.swipeToRemoveSong = it }
-                switch(
-                    id = "swipeToRemoveFromQueue",
-                    title = stringResource(Res.string.appearance_swipe_song_gesture_queue),
-                    description = stringResource(Res.string.appearance_swipe_song_gesture_queue_description),
-                    checked = settings.swipeToRemoveFromQueue,
-                ) { settings.swipeToRemoveFromQueue = it }
             }
         }
         if (host.platform != SettingsPlatform.DESKTOP) {
@@ -652,13 +646,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
         val selectedThumbnailStyle =
             settings.playerThumbnailStyle.takeIf { style -> thumbnailChoices.any { it.id == style.name } }
                 ?: PlayerThumbnailStyle.COMPACT
-        val playerTypeChoices =
-            listOf(
-                SettingsChoice(PlayerType.MODERN.name, stringResource(Res.string.player_type_modern)),
-                SettingsChoice(PlayerType.VINTAGE.name, stringResource(Res.string.player_type_vintage)),
-                SettingsChoice(PlayerType.CLASSIC.name, stringResource(Res.string.player_type_classic)),
-            )
-        val selectedPlayerType = settings.playerType
         val playerBackgroundChoices =
             buildList {
                 add(SettingsChoice(PlayerBackgroundStyle.BLURRED_ARTWORK.name, stringResource(Res.string.blurred_artwork)))
@@ -710,31 +697,7 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     val style = PlayerThumbnailStyle.valueOf(selected)
                     settings.playerThumbnailStyle = style
                 }
-                choice(
-                    id = "playerType",
-                    title = stringResource(Res.string.player_type),
-                    description = stringResource(Res.string.settings_player_layout_summary),
-                    valueLabel =
-                        playerTypeChoices.firstOrNull { it.id == selectedPlayerType.name }?.label ?: playerTypeChoices.first().label,
-                    choices = playerTypeChoices,
-                    selectedChoiceId = selectedPlayerType.name,
-                ) {
-                    val type = PlayerType.valueOf(it)
-                    settings.playerType = type
-                    if (type == PlayerType.CLASSIC) {
-                        settings.monochromePlayerControls = true
-                    }
-                }
                 // The desktop player has its own layout.
-                if (host.platform != SettingsPlatform.DESKTOP) {
-                    switch(
-                        id = "playerActionsAtBottom",
-                        title = stringResource(Res.string.player_actions_at_bottom),
-                        description = stringResource(Res.string.player_actions_at_bottom_description),
-                        checked = settings.playerActionsAtBottom,
-                        enabled = selectedPlayerType != PlayerType.CLASSIC,
-                    ) { settings.playerActionsAtBottom = it }
-                }
                 if (host.platform != SettingsPlatform.DESKTOP) {
                     switch(
                         id = "immersivePlayer",
@@ -743,11 +706,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                         checked = settings.immersivePlayer,
                     ) { settings.immersivePlayer = it }
                 }
-                switch(
-                    id = "roundedPlayButton",
-                    title = stringResource(Res.string.use_rounded_rect_play_button),
-                    checked = settings.useRoundedRectPlayButton,
-                ) { settings.useRoundedRectPlayButton = it }
                 switch(
                     id = "monochromePlayerControls",
                     title = stringResource(Res.string.monochrome_player_controls),
