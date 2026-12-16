@@ -425,8 +425,8 @@ fun QueueScreen(
     val hasSelection = state.selectedEntryKeys.isNotEmpty()
     var draggingEntryKey by remember { mutableStateOf<Long?>(null) }
     // WAV0: no queue lock on phones; selection mode stays TV only.
-    val isUnlocked = isTv && !Settings.shared.isQueueLocked
     val isTv = LocalIsTv.current
+    val isUnlocked = isTv && !Settings.shared.isQueueLocked
     // Swipe left removes, swipe right plays next, long press drags to reorder.
     val queueGestures = !isTv
     val queueFocusRequester = remember { FocusRequester() }

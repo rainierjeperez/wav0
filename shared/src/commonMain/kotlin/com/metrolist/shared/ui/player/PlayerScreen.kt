@@ -193,6 +193,8 @@ import com.metrolist.shared.generated.resources.seek_feedback_description
 import com.metrolist.shared.generated.resources.seek_feedback_seconds
 import com.metrolist.shared.generated.resources.shuffle
 import com.metrolist.shared.generated.resources.more
+import com.metrolist.shared.generated.resources.action_download
+import com.metrolist.shared.generated.resources.downloaded
 import com.metrolist.shared.generated.resources.share
 import com.metrolist.shared.generated.resources.small_album_art
 import com.metrolist.shared.generated.resources.song
@@ -3138,6 +3140,10 @@ fun PlayerScreen(
                                                             },
                                                 )
                                                 if (!isTv) {
+                                                    val wavDownloadedIds = platform.downloadedSongIds()
+                                                    val wavDownloadSongs = platform.rememberSongDownloader()
+                                                    val wavSong = uiState.currentSong
+                                                    val wavIsDownloaded = wavSong?.id?.let { it in wavDownloadedIds } == true
                                                     val wavActions =
                                                         buildList {
                                                             add(
@@ -3183,6 +3189,20 @@ fun PlayerScreen(
                                                                     onClick = { shareDisplayedSong() },
                                                                 ),
                                                             )
+                                                            if (wavSong != null && !wavSong.isLocal) {
+                                                                add(
+                                                                    WavPlayerAction(
+                                                                        icon = if (wavIsDownloaded) MetrolistIcons.Outlined.OfflinePin else MetrolistIcons.Outlined.Download,
+                                                                        label = stringResource(if (wavIsDownloaded) Res.string.downloaded else Res.string.action_download),
+                                                                        active = wavIsDownloaded,
+                                                                        onClick = {
+                                                                            hapticManager.perform(HapticEvent.PRESS)
+                                                                            // Removing a download stays in the full menu so it is never one stray tap away.
+                                                                            if (wavIsDownloaded) showPlayerMenu = true else wavDownloadSongs(listOf(wavSong.toSongItem()))
+                                                                        },
+                                                                    ),
+                                                                )
+                                                            }
                                                             if (showVideoButton) {
                                                                 add(
                                                                     WavPlayerAction(
