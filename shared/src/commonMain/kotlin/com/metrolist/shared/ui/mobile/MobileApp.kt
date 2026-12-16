@@ -906,7 +906,6 @@ fun MobileApp(
                 // WAV0: the tab bar stays on every screen.
                 navigationVisible = true,
                 floatingNavigation = useFloatingNavBar,
-                floatingSeparateKey = MobileRoute.Search.takeIf { it in visibleTabRoutes },
                 onFloatingNavigationHeightChanged = { floatingNavBarHeight = it },
                 navigationSuiteType = adaptiveLayout.navigationSuiteType,
                 navigationItemVerticalArrangement = Arrangement.Center,
