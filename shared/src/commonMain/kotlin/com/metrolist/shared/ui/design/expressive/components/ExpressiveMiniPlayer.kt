@@ -7,6 +7,7 @@
 
 package com.metrolist.shared.ui.design.expressive.components
 
+import com.metrolist.shared.ui.components.WavStarGold
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -403,7 +404,7 @@ fun ExpressiveMiniPlayer(
                                                 if (isLiked) Res.string.remove_from_favorites else Res.string.add_to_favorites,
                                             ),
                                         background = scheme.onPrimary,
-                                        tint = if (isLiked) scheme.error else scheme.primary,
+                                        tint = if (isLiked) WavStarGold else scheme.primary,
                                         enabled = onLike != null,
                                         onClick = {
                                             haptics.toggle(!isLiked)

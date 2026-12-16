@@ -1,5 +1,6 @@
 package com.metrolist.shared.ui.menu
 
+import com.metrolist.shared.ui.components.WavStarGold
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -75,6 +76,7 @@ fun songSelectionMenuModel(
             onLikeAll?.let {
                 PlayerMenuAction(
                     icon = if (allLiked) MetrolistIcons.Filled.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
+                    iconTint = if (allLiked) WavStarGold else null,
                     title = if (allLiked) dislikeAllLabel else likeAllLabel,
                     selected = allLiked,
                     onClick = it,

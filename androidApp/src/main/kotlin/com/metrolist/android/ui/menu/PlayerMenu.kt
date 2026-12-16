@@ -312,85 +312,91 @@ fun PlayerMenu(
                                 item { PlayerMenuActionGroup(actions = extraActions) }
                             }
 
-                            item {
-                                Card(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    shape = RoundedCornerShape(28.dp),
-                                    colors =
-                                        CardDefaults.cardColors(
-                                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                                        ),
-                                ) {
-                                    Column(
-                                        modifier = Modifier.padding(20.dp),
-                                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                            // WAV0: on phones this lives in the swipe-up panel, the player or Settings.
+                            if (isTv) {
+                                item {
+                                    Card(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        shape = RoundedCornerShape(28.dp),
+                                        colors =
+                                            CardDefaults.cardColors(
+                                                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                            ),
                                     ) {
-                                        Text(
-                                            text = stringResource(Res.string.volume),
-                                            style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.Bold,
-                                        )
-
-                                        Row(
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                        Column(
+                                            modifier = Modifier.padding(20.dp),
+                                            verticalArrangement = Arrangement.spacedBy(12.dp),
                                         ) {
-                                            val percentSymbol = stringResource(Res.string.percent_symbol)
-                                            val volumeLabelStyle =
-                                                MaterialTheme.typography.labelLarge.copy(
-                                                    fontWeight = FontWeight.Bold,
-                                                    fontFeatureSettings = "tnum",
-                                                )
-                                            val textMeasurer = rememberTextMeasurer()
-                                            val volumeLabelWidth =
-                                                with(LocalDensity.current) {
-                                                    textMeasurer
-                                                        .measure(100.toString() + percentSymbol, volumeLabelStyle)
-                                                        .size.width
-                                                        .toDp()
-                                                }
-                                            val sliderState = rememberSliderState(value = volume)
-                                            sliderState.value = volume
-                                            Slider(
-                                                state = sliderState,
-                                                onValueChange = onVolumeChange,
-                                                modifier = Modifier.weight(1f),
-                                                colors =
-                                                    SliderDefaults.colors(
-                                                        thumbColor = appColorScheme.primary,
-                                                        activeTrackColor = appColorScheme.primary,
-                                                        inactiveTrackColor = appColorScheme.onSurfaceVariant.copy(alpha = 0.3f),
-                                                    ),
+                                            Text(
+                                                text = stringResource(Res.string.volume),
+                                                style = MaterialTheme.typography.titleMedium,
+                                                fontWeight = FontWeight.Bold,
                                             )
 
-                                            Text(
-                                                text = (volume.coerceIn(0f, 1f) * 100).roundToInt().toString() + percentSymbol,
-                                                modifier = Modifier.width(volumeLabelWidth),
-                                                style = volumeLabelStyle,
-                                                textAlign = TextAlign.End,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            )
+                                            Row(
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                            ) {
+                                                val percentSymbol = stringResource(Res.string.percent_symbol)
+                                                val volumeLabelStyle =
+                                                    MaterialTheme.typography.labelLarge.copy(
+                                                        fontWeight = FontWeight.Bold,
+                                                        fontFeatureSettings = "tnum",
+                                                    )
+                                                val textMeasurer = rememberTextMeasurer()
+                                                val volumeLabelWidth =
+                                                    with(LocalDensity.current) {
+                                                        textMeasurer
+                                                            .measure(100.toString() + percentSymbol, volumeLabelStyle)
+                                                            .size.width
+                                                            .toDp()
+                                                    }
+                                                val sliderState = rememberSliderState(value = volume)
+                                                sliderState.value = volume
+                                                Slider(
+                                                    state = sliderState,
+                                                    onValueChange = onVolumeChange,
+                                                    modifier = Modifier.weight(1f),
+                                                    colors =
+                                                        SliderDefaults.colors(
+                                                            thumbColor = appColorScheme.primary,
+                                                            activeTrackColor = appColorScheme.primary,
+                                                            inactiveTrackColor = appColorScheme.onSurfaceVariant.copy(alpha = 0.3f),
+                                                        ),
+                                                )
+
+                                                Text(
+                                                    text = (volume.coerceIn(0f, 1f) * 100).roundToInt().toString() + percentSymbol,
+                                                    modifier = Modifier.width(volumeLabelWidth),
+                                                    style = volumeLabelStyle,
+                                                    textAlign = TextAlign.End,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                )
+                                            }
                                         }
                                     }
                                 }
                             }
 
-                            item {
-                                PlayerMenuPrimaryActions(
-                                    actions =
-                                        songPrimaryActions(
-                                            onDismiss = onDismiss,
-                                            isGuest = isGuest,
-                                            onAddToPlaylist = {
-                                                currentSong?.toSongItem()?.let { song ->
-                                                    addToPlaylist(listOf(song))
-                                                    onDismiss()
-                                                }
-                                            },
-                                            onShare = playerViewModel::shareSong,
-                                            onAltShare = { playerViewModel.copySongLink() },
-                                        ),
-                                )
+                            // WAV0: on phones this lives in the swipe-up panel, the player or Settings.
+                            if (isTv) {
+                                item {
+                                    PlayerMenuPrimaryActions(
+                                        actions =
+                                            songPrimaryActions(
+                                                onDismiss = onDismiss,
+                                                isGuest = isGuest,
+                                                onAddToPlaylist = {
+                                                    currentSong?.toSongItem()?.let { song ->
+                                                        addToPlaylist(listOf(song))
+                                                        onDismiss()
+                                                    }
+                                                },
+                                                onShare = playerViewModel::shareSong,
+                                                onAltShare = { playerViewModel.copySongLink() },
+                                            ),
+                                    )
+                                }
                             }
 
                             if (isGuest) {
@@ -415,8 +421,8 @@ fun PlayerMenu(
                                 PlayerMenuActionGroup(
                                     actions =
                                         buildList {
-                                            artistAction?.let(::add)
-                                            albumNavigationMenuAction(
+                                            if (isTv) artistAction?.let(::add)
+                                            if (isTv) albumNavigationMenuAction(
                                                 onDismiss,
                                                 currentSong?.albumId?.let { albumId -> { onNavigateToAlbum(albumId) } },
                                                 currentSong?.album?.takeIf { it.isNotBlank() },
@@ -452,7 +458,7 @@ fun PlayerMenu(
                                 PlayerMenuActionGroup(
                                     actions =
                                         buildList {
-                                            add(
+                                            if (isTv) add(
                                                 PlayerMenuAction(
                                                     icon =
                                                         if (isDownloaded) {
@@ -539,40 +545,46 @@ fun PlayerMenu(
                                 )
                             }
 
-                            if (Settings.shared.listenTogetherEnabled) {
-                                item {
-                                    PlayerMenuActionGroup(
-                                        actions =
-                                            listOf(
-                                                PlayerMenuAction(
-                                                    icon = MetrolistIcons.Default.Groups,
-                                                    title = stringResource(Res.string.listen_together),
-                                                    onClick = {
-                                                        onDismiss()
-                                                        onNavigateToListenTogether()
-                                                    },
+                            // WAV0: on phones this lives in the swipe-up panel, the player or Settings.
+                            if (isTv) {
+                                if (Settings.shared.listenTogetherEnabled) {
+                                    item {
+                                        PlayerMenuActionGroup(
+                                            actions =
+                                                listOf(
+                                                    PlayerMenuAction(
+                                                        icon = MetrolistIcons.Default.Groups,
+                                                        title = stringResource(Res.string.listen_together),
+                                                        onClick = {
+                                                            onDismiss()
+                                                            onNavigateToListenTogether()
+                                                        },
+                                                    ),
                                                 ),
-                                            ),
-                                    )
+                                        )
+                                    }
                                 }
                             }
 
-                            item {
-                                PlayerMenuActionGroup(
-                                    actions =
-                                        listOfNotNull(
-                                            equalizerMenuAction(onOpen = {
-                                                if (isTv) {
-                                                    showEqualizer = true
-                                                } else {
-                                                    coroutineScope.launch {
-                                                        if (menuSheetState.hide()) showEqualizer = true
+                            // WAV0: on phones this lives in the swipe-up panel, the player or Settings.
+                            if (isTv) {
+                                item {
+                                    PlayerMenuActionGroup(
+                                        actions =
+                                            listOfNotNull(
+                                                equalizerMenuAction(onOpen = {
+                                                    if (isTv) {
+                                                        showEqualizer = true
+                                                    } else {
+                                                        coroutineScope.launch {
+                                                            if (menuSheetState.hide()) showEqualizer = true
+                                                        }
                                                     }
-                                                }
-                                            }),
-                                            tempoPitchMenuAction(Settings.shared.varispeed) { showPlaybackSpeed = true },
-                                        ),
-                                )
+                                                }),
+                                                tempoPitchMenuAction(Settings.shared.varispeed) { showPlaybackSpeed = true },
+                                            ),
+                                    )
+                                }
                             }
                         }
                     }

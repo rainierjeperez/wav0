@@ -2,6 +2,8 @@
 
 package com.metrolist.android.ui.screens
 
+import androidx.compose.material3.LocalContentColor
+import com.metrolist.shared.ui.components.WavStarGold
 import android.Manifest
 import android.app.Activity
 import android.content.Context
@@ -1366,6 +1368,7 @@ private fun RecognitionResultActions(
                     Icon(
                         imageVector = if (isLiked) MetrolistIcons.Filled.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
                         contentDescription = null,
+                        tint = if (isLiked) WavStarGold else LocalContentColor.current,
                         modifier = Modifier.size(24.dp),
                     )
                 }

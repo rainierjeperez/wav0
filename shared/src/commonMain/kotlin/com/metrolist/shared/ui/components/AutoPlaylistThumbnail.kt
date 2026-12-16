@@ -61,8 +61,8 @@ private fun autoPlaylistIconStyle(iconIdentifier: String?): Triple<ImageVector, 
     return when (iconIdentifier) {
         AUTO_PLAYLIST_ICON_LIKED -> {
             Triple(
-                MetrolistIcons.Outlined.FavoriteBorder,
-                colorScheme.onSecondaryContainer,
+                MetrolistIcons.Filled.Favorite,
+                WavStarGold,
                 colorScheme.secondaryContainer,
             )
         }

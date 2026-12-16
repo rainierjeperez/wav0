@@ -1,5 +1,7 @@
 package com.metrolist.shared.ui.components
 
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.ui.graphics.Color
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
@@ -44,6 +46,7 @@ data class PlayerMenuAction(
     val prominent: Boolean = false,
     val onLongClick: (() -> Unit)? = null,
     val isLoading: Boolean = false,
+    val iconTint: Color? = null,
     val onClick: () -> Unit,
 )
 
@@ -194,6 +197,6 @@ fun PlayerMenuActionIcon(
     if (action.isLoading) {
         ContainedLoadingIndicator(modifier)
     } else {
-        Icon(action.icon, contentDescription = null, modifier = modifier)
+        Icon(action.icon, contentDescription = null, modifier = modifier, tint = action.iconTint ?: LocalContentColor.current)
     }
 }

@@ -2,6 +2,7 @@
 
 package com.metrolist.shared.ui.screens
 
+import com.metrolist.shared.ui.components.WavStarGold
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -1971,10 +1972,10 @@ private fun ArtistCompactSongColumn(
                                     imageVector = if (isLiked) MetrolistIcons.Filled.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
                                     contentDescription = stringResource(if (isLiked) Res.string.unlike else Res.string.action_like),
                                     tint =
-                                        if (isCurrent) {
+                                        if (isLiked) {
+                                            WavStarGold
+                                        } else if (isCurrent) {
                                             colors.content
-                                        } else if (isLiked) {
-                                            MaterialTheme.colorScheme.primary
                                         } else {
                                             MaterialTheme.colorScheme.onSurfaceVariant
                                         },
@@ -2142,10 +2143,10 @@ private fun ArtistSongListItem(
                     imageVector = if (isLiked) MetrolistIcons.Filled.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
                     contentDescription = stringResource(if (isLiked) Res.string.unlike else Res.string.action_like),
                     tint =
-                        if (isCurrent) {
+                        if (isLiked) {
+                            WavStarGold
+                        } else if (isCurrent) {
                             contentColor
-                        } else if (isLiked) {
-                            MaterialTheme.colorScheme.primary
                         } else {
                             MaterialTheme.colorScheme.onSurfaceVariant
                         },

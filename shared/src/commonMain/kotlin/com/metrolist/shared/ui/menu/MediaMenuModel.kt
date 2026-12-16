@@ -2,6 +2,7 @@
 
 package com.metrolist.shared.ui.menu
 
+import com.metrolist.shared.ui.components.WavStarGold
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.ButtonDefaults
@@ -247,6 +248,7 @@ fun songMediaMenuModel(
                     icon = if (isLiked) MetrolistIcons.Filled.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
                     title = if (isLiked) unlikeLabel else likeLabel,
                     selected = isLiked,
+                    iconTint = if (isLiked) WavStarGold else null,
                     onClick = it,
                 )
             },

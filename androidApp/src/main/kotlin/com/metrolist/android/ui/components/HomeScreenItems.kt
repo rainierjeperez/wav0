@@ -159,7 +159,7 @@ private fun SongStatusBadges(
                 imageVector = SongStatusIcons.Liked,
                 contentDescription = stringResource(Res.string.song_liked),
                 tint = Color.Unspecified,
-                modifier = Modifier.offset(y = 1.dp).size(11.dp, 10.dp),
+                modifier = Modifier.offset(y = 1.dp).size(11.dp),
             )
         }
         if (song.libraryRemoveToken != null) {

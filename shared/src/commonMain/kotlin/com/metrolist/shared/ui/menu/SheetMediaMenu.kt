@@ -2,6 +2,7 @@
 
 package com.metrolist.shared.ui.menu
 
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -70,6 +71,7 @@ fun MediaMenuSheetContent(model: MediaMenuModel) {
                     icon = action.icon,
                     contentDescription = action.title,
                     onClick = action.onClick,
+                    tint = action.iconTint,
                     isPrimary = action.prominent,
                     isToggle = action.selected != null,
                     isChecked = action.selected == true,
@@ -221,6 +223,7 @@ fun ExpressiveMediaMenuHeader(
                                     Icon(
                                         imageVector = action.icon,
                                         contentDescription = action.contentDescription,
+                                        tint = action.tint ?: LocalContentColor.current,
                                         modifier = Modifier.size(28.dp),
                                     )
                                 }
@@ -257,6 +260,7 @@ fun ExpressiveMediaMenuHeader(
                                     Icon(
                                         imageVector = action.icon,
                                         contentDescription = action.contentDescription,
+                                        tint = action.tint ?: LocalContentColor.current,
                                         modifier = Modifier.size(28.dp),
                                     )
                                 }

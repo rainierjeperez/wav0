@@ -257,36 +257,11 @@ internal class MobilePlayerPlatform(
                         song.artists.firstOrNull { it.id != null }?.let { artist ->
                             { BlockedContent.blockArtist(artist) }
                         },
-                    onAddToPlaylist = { onAddToPlaylist(listOf(song)) },
-                    downloadState = downloadState(isDownloaded),
-                    onDownload = { if (isDownloaded) onRemoveDownloads(listOf(song.id)) else onDownloadSongs(listOf(song)) },
-                    onGoToArtist = onNavigateToArtist,
-                    onGoToAlbum = song.album?.id?.let { albumId -> { onNavigateToAlbum(albumId) } },
-                    onShare = viewModel::shareSong,
-                    onAltShare = { viewModel.copySongLink() },
                     isPlayerMenu = true,
                     onShowDetails = onShowSongDetails,
-                    additionalActions =
-                        extraActions +
-                            listOfNotNull(
-                                equalizerMenuAction(
-                                    onOpen = {
-                                        scope.launch {
-                                            if (menuSheetState.hide()) showEqualizer = true
-                                        }
-                                    },
-                                    showDescription = false,
-                                ),
-                                tempoPitchMenuAction(varispeed = Settings.shared.varispeed) { showTempoPitch = true },
-                                PlayerMenuAction(
-                                    icon = MetrolistIcons.Outlined.Group,
-                                    title = stringResource(Res.string.listen_together),
-                                    onClick = {
-                                        onDismiss()
-                                        onNavigateToListenTogether()
-                                    },
-                                ).takeIf { Settings.shared.listenTogetherEnabled },
-                            ),
+                    // WAV0: download, share, playlists, artist and album, equalizer, tempo and Listen
+                    // together are in the swipe-up panel, the player or Settings.
+                    additionalActions = extraActions,
                 ),
             )
         }
