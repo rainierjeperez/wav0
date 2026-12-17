@@ -51,6 +51,7 @@ import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.AdaptiveLayout
 import com.metrolist.shared.ui.navigation.AdaptiveNavigationItem
 import com.metrolist.shared.ui.navigation.AdaptiveNavigationScaffold
+import com.metrolist.shared.ui.navigation.FloatingNavigationCollapseState
 import com.metrolist.shared.ui.navigation.NavigationState
 import com.metrolist.shared.ui.navigation.Navigator
 import com.metrolist.shared.ui.navigation.Screen
@@ -113,6 +114,7 @@ fun MetrolistNavigationScaffold(
     onSearchLongClick: () -> Unit,
     modifier: Modifier = Modifier,
     floatingNavigation: Boolean = false,
+    floatingCollapseState: FloatingNavigationCollapseState? = null,
     onFloatingNavigationOccupiedHeightChanged: (Dp) -> Unit = {},
     selectedItemFocusRequester: FocusRequester = FocusRequester.Default,
     bottomExitFocusRequester: FocusRequester = FocusRequester.Default,
@@ -192,6 +194,7 @@ fun MetrolistNavigationScaffold(
         modifier = modifier.background(containerColor),
         navigationVisible = navigationVisible,
         floatingNavigation = useFloatingNavigation,
+        floatingCollapseState = floatingCollapseState,
         onFloatingNavigationOccupiedHeightChanged = onFloatingNavigationOccupiedHeightChanged,
         navigationSuiteType = navigationSuiteType,
         navigationSuiteColors =

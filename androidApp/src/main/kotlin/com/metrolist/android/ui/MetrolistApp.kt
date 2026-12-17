@@ -237,6 +237,7 @@ import com.metrolist.innertubex.utils.YouTubeUrlParser
 import com.metrolist.shared.auth.AuthManager
 import com.metrolist.shared.auth.YouTubeSessionState
 import com.metrolist.shared.constants.ModernMiniPlayerBottomSpacing
+import com.metrolist.shared.constants.ModernMiniPlayerHorizontalPadding
 import com.metrolist.shared.constants.WideNavigationRailCollapsedWidth
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.entities.KIND_DOWNLOAD
@@ -323,6 +324,9 @@ import com.metrolist.shared.ui.menu.settingsPage
 import com.metrolist.shared.ui.mobile.rememberSongsPlaylistAdder
 import com.metrolist.shared.ui.navigation.AdaptiveFormFactor
 import com.metrolist.shared.ui.navigation.AdaptiveHeightBreakpoint
+import com.metrolist.shared.ui.navigation.FloatingNavigationBarHeight
+import com.metrolist.shared.ui.navigation.FloatingNavigationHorizontalPadding
+import com.metrolist.shared.ui.navigation.FloatingNavigationVerticalPadding
 import com.metrolist.shared.ui.navigation.LocalAlbumArtworkSource
 import com.metrolist.shared.ui.navigation.LocalContentObscured
 import com.metrolist.shared.ui.navigation.LocalFloatingNavBar
@@ -336,6 +340,7 @@ import com.metrolist.shared.ui.navigation.Screen
 import com.metrolist.shared.ui.navigation.currentAdaptiveLayout
 import com.metrolist.shared.ui.navigation.isNavigationBar
 import com.metrolist.shared.ui.navigation.navigationPopupSource
+import com.metrolist.shared.ui.navigation.rememberFloatingNavigationCollapseState
 import com.metrolist.shared.ui.navigation.rememberNavigationMotion
 import com.metrolist.shared.ui.navigation.rememberNavigationState
 import com.metrolist.shared.ui.navigation.toEntries
@@ -850,11 +855,23 @@ fun MetrolistApp(
                 playerHeight = if (shouldRenderMiniPlayer) miniPlayerHeight else 0.dp,
                 playerBottomSpacing = if (shouldRenderMiniPlayer) miniPlayerBottomSpacing else 0.dp,
             )
+        val floatingCollapseState = rememberFloatingNavigationCollapseState()
+        // When the pill shrinks to a circle, the mini player drops down beside it.
+        val miniPlayerBesideNavigation =
+            useFloatingNavBar && shouldShowNavigationBar && shouldRenderMiniPlayer && floatingCollapseState.collapsed &&
+                floatingNavBarHeight > FloatingNavigationBarHeight + FloatingNavigationVerticalPadding
+        val miniPlayerBesideProgress =
+            animateFloatAsState(
+                targetValue = if (miniPlayerBesideNavigation) 1f else 0f,
+                animationSpec = spring(dampingRatio = 0.9f, stiffness = 500f),
+                label = "miniPlayerBesideNavigation",
+            )
         val miniPlayerCollapsedBound =
-            if (!shouldRenderMiniPlayer) {
-                0.dp
-            } else {
-                miniPlayerHeight + miniPlayerInsets.bottomOffset
+            when {
+                !shouldRenderMiniPlayer -> 0.dp
+                miniPlayerBesideNavigation ->
+                    miniPlayerHeight + floatingNavBarHeight - FloatingNavigationBarHeight - FloatingNavigationVerticalPadding
+                else -> miniPlayerHeight + miniPlayerInsets.bottomOffset
             }
 
         val hiddenMiniPlayerContentInset =
@@ -879,6 +896,8 @@ fun MetrolistApp(
         val floatingActionsMinInset =
             maxOf(navigationBottomInset, hiddenMiniPlayerBottomOffset) -
                 if (navigationConsumesSpace) navigationBottomInset else 0.dp
+        val miniPlayerBesideShift =
+            FloatingNavigationHorizontalPadding + FloatingNavigationBarHeight + 8.dp - ModernMiniPlayerHorizontalPadding
         val miniPlayerRailPadding = {
             if (
                 adaptiveFormFactor == AdaptiveFormFactor.TOUCH &&
@@ -886,7 +905,7 @@ fun MetrolistApp(
             ) {
                 WideNavigationRailCollapsedWidth * navigationVisibilityProgress.value
             } else {
-                0.dp
+                miniPlayerBesideShift * miniPlayerBesideProgress.value
             }
         }
         val menuState = remember { MenuState() }
@@ -1299,6 +1318,7 @@ fun MetrolistApp(
                                 containerColor = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surface,
                                 onSearchLongClick = { navigator.navigate(Screen.Recognition) },
                                 floatingNavigation = useFloatingNavBar,
+                                floatingCollapseState = floatingCollapseState,
                                 onFloatingNavigationOccupiedHeightChanged = {
                                     floatingNavBarHeight = it
                                 },

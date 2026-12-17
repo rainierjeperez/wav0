@@ -83,6 +83,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
@@ -281,6 +282,7 @@ fun <T> AdaptiveNavigationScaffold(
     modifier: Modifier = Modifier,
     navigationVisible: Boolean = true,
     floatingNavigation: Boolean = false,
+    floatingCollapseState: FloatingNavigationCollapseState? = null,
     onFloatingNavigationHeightChanged: (Dp) -> Unit = {},
     onFloatingNavigationOccupiedHeightChanged: (Dp) -> Unit = {},
     navigationSuiteType: NavigationSuiteType = layout.navigationSuiteType,
@@ -343,6 +345,9 @@ fun <T> AdaptiveNavigationScaffold(
     val slimBar = !floatingBar && navigationSuiteType.isShortNavigationBar
     val customNavigation = desktopRail || floatingBar || slimBar
     val density = LocalDensity.current
+    val collapseState = floatingCollapseState.takeIf { floatingBar }
+    // A new tab or a hidden bar always comes back as the full pill.
+    LaunchedEffect(collapseState, selectedKey, navigationVisible) { collapseState?.expand() }
 
     // Keep the screen under one lookahead parent when navigation preferences or window size change.
     NavigationSuiteScaffold(
@@ -379,7 +384,12 @@ fun <T> AdaptiveNavigationScaffold(
                         .fillMaxWidth()
                         .then(if (desktopRail) Modifier.background(MaterialTheme.colorScheme.surfaceContainer) else Modifier),
                 ) {
-                    Box(Modifier.fillMaxSize().then(if (floatingBar || slimBar) Modifier.clipToBounds() else Modifier)) {
+                    Box(
+                        Modifier
+                            .fillMaxSize()
+                            .then(if (floatingBar || slimBar) Modifier.clipToBounds() else Modifier)
+                            .then(if (collapseState != null) Modifier.nestedScroll(collapseState.nestedScrollConnection) else Modifier),
+                    ) {
                         // Custom navigation layouts use the same content color as a Material surface.
                         CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface, content = content)
                     }
@@ -398,6 +408,8 @@ fun <T> AdaptiveNavigationScaffold(
                                 navigationVisible = navigationVisible,
                                 itemModifier = itemModifier,
                                 onBarHeightChanged = onFloatingNavigationHeightChanged,
+                                collapsed = collapseState?.collapsed == true,
+                                onExpand = { collapseState?.expand() },
                             )
                         }
                     }
