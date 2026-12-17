@@ -387,7 +387,7 @@ fun LyricsShareDialog(
                             item {
                                 LyricsColorSwatches(
                                     stringResource(Res.string.text_color),
-                                    (palette + listOf(Color.White, Color.Black, Color(0xFF1DB954))).distinct(),
+                                    (palette + listOf(Color.White, Color.Black)).distinct(),
                                     style.textColor,
                                     !busy,
                                 ) { style = style.copy(textColor = it) }
@@ -399,7 +399,7 @@ fun LyricsShareDialog(
                                     stringResource(Res.string.secondary_text_color),
                                     (
                                         palette.map { it.copy(alpha = 0.7f) } +
-                                            listOf(Color.White.copy(alpha = 0.7f), Color.Black.copy(alpha = 0.7f), Color(0xFF1DB954))
+                                            listOf(Color.White.copy(alpha = 0.7f), Color.Black.copy(alpha = 0.7f))
                                     ).distinct(),
                                     style.secondaryColor,
                                     !busy,

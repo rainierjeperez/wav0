@@ -55,6 +55,7 @@ import androidx.compose.material3.FilledTonalIconToggleButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
@@ -114,7 +115,6 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
-import com.metrolist.shared.generated.resources.play_next
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_download
 import com.metrolist.shared.generated.resources.action_like
@@ -131,6 +131,7 @@ import com.metrolist.shared.generated.resources.more_options
 import com.metrolist.shared.generated.resources.n_selected
 import com.metrolist.shared.generated.resources.pause_track_by_artist
 import com.metrolist.shared.generated.resources.play
+import com.metrolist.shared.generated.resources.play_next
 import com.metrolist.shared.generated.resources.play_track_by_artist
 import com.metrolist.shared.generated.resources.queue
 import com.metrolist.shared.generated.resources.queue_loading
@@ -155,6 +156,7 @@ import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.LocalPlayerAppColorScheme
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.ReorderMenu
+import com.metrolist.shared.ui.components.WavStarGold
 import com.metrolist.shared.ui.components.animateCurrentSongColors
 import com.metrolist.shared.ui.components.animatedCurrentSongArtworkShape
 import com.metrolist.shared.ui.components.currentSongSemantics
@@ -178,11 +180,11 @@ import com.metrolist.shared.utils.Logger
 import com.metrolist.shared.utils.formatQueueDuration
 import com.metrolist.shared.viewmodels.PlayerViewModel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
-import kotlinx.coroutines.launch
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
@@ -1415,7 +1417,7 @@ private fun MetadataIcons(
             Icon(
                 imageVector = SongStatusIcons.Liked,
                 contentDescription = stringResource(Res.string.liked),
-                tint = Color.Unspecified,
+                tint = WavStarGold,
                 modifier = Modifier.size(13.dp),
             )
         }
@@ -1426,7 +1428,7 @@ private fun MetadataIcons(
             Icon(
                 imageVector = SongStatusIcons.Saved,
                 contentDescription = stringResource(Res.string.saved_to_library),
-                tint = Color.Unspecified,
+                tint = LocalContentColor.current.copy(alpha = 0.7f),
                 modifier = Modifier.size(13.dp),
             )
         }
@@ -1434,7 +1436,7 @@ private fun MetadataIcons(
             Icon(
                 imageVector = SongStatusIcons.Downloaded,
                 contentDescription = stringResource(Res.string.filter_downloaded),
-                tint = Color.Unspecified,
+                tint = LocalContentColor.current.copy(alpha = 0.7f),
                 modifier = Modifier.size(13.dp),
             )
         }
@@ -1449,7 +1451,7 @@ private fun ExplicitTag(
     Icon(
         imageVector = SongStatusIcons.Explicit,
         contentDescription = stringResource(Res.string.explicit),
-        tint = Color.Unspecified,
+        tint = LocalContentColor.current.copy(alpha = 0.7f),
         modifier = modifier.size(size),
     )
 }

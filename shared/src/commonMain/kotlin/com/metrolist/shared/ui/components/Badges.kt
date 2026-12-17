@@ -173,7 +173,7 @@ fun SongStatusBadges(
             Icon(
                 imageVector = SongStatusIcons.Liked,
                 contentDescription = stringResource(Res.string.liked),
-                tint = Color.Unspecified,
+                tint = WavStarGold,
                 modifier = Modifier.offset(y = 1.dp).size(13.dp),
             )
         }

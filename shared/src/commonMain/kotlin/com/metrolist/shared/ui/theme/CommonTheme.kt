@@ -40,12 +40,13 @@ import com.metrolist.shared.utils.artworkColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-val DefaultThemeColor = Color(0xFF6750A4)
+// WAV0: a neutral gray seed, so nothing falls back to Material purple.
+val DefaultThemeColor = Color(0xFF8A8A86)
 
 val LocalPlayerDarkThemeColorScheme = staticCompositionLocalOf<ColorScheme?> { null }
 
-// Official material-color-utilities Score fallback (Google Blue), used when the artwork has no usable colour.
-val ArtworkFallbackSeedColor = Color(0xFF4285F4)
+// Used when the artwork has no usable colour; gray keeps the player black and white.
+val ArtworkFallbackSeedColor = Color(0xFF8A8A87)
 
 fun parseThemeSeedColor(value: Long): Color {
     if (value == 0L) return DefaultThemeColor
