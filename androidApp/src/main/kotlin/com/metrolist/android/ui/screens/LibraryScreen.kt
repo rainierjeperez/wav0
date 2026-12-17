@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
@@ -39,15 +40,16 @@ import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.DropdownMenuGroup
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -144,16 +146,12 @@ import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ChipShelf
-import com.metrolist.shared.ui.components.FabMenuPopup
 import com.metrolist.shared.ui.components.LibraryItemContainer
 import com.metrolist.shared.ui.components.PlaylistDeleteConfirmation
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.components.RefreshIndicator
-import com.metrolist.shared.ui.components.ScrollingAddButton
 import com.metrolist.shared.ui.components.isLikedAsState
-import com.metrolist.shared.ui.components.rememberScrollingFabState
 import com.metrolist.shared.ui.icons.MetrolistIcons
-import com.metrolist.shared.ui.menu.groupedMenuItemShapes
 import com.metrolist.shared.ui.menu.loadMediaItemSongs
 import com.metrolist.shared.ui.menu.toggleAlbumInLibrary
 import com.metrolist.shared.ui.navigation.LocalRootContentActive
@@ -169,6 +167,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.stringResource
@@ -257,12 +256,9 @@ fun LibraryScreen(
                         LibraryFilter.PODCASTS
                     }
 
-                    LibraryFilterType.DOWNLOADED -> {
-                        LibraryFilter.DOWNLOADED
-                    }
-
-                    LibraryFilterType.LIKED -> {
-                        LibraryFilter.LIKED
+                    // WAV0: Liked and Downloaded are pinned at the top instead of being filters.
+                    LibraryFilterType.DOWNLOADED, LibraryFilterType.LIKED -> {
+                        null
                     }
                 },
             )
@@ -300,6 +296,12 @@ fun LibraryScreen(
     val topPadding = tabContentTopPadding()
     val moreOptionsLabel = stringResource(Res.string.more_options)
     val autoPlaylists = libraryAutoPlaylists()
+    val pinnedItems by remember(database) {
+        database
+            .speedDialDao()
+            .getAll()
+            .map { pinned -> pinned.mapNotNull { runCatching { it.toYTItem() }.getOrNull() } }
+    }.collectAsStateWithLifecycle(initialValue = emptyList())
 
     fun share(
         url: String,
@@ -581,6 +583,40 @@ fun LibraryScreen(
                     bottomPadding = miniPlayerInset,
                     extraBottomPadding = 0.dp,
                     scrollState = activeLibraryGridState,
+                    pinnedItems = pinnedItems,
+                    headerAction = {
+                        Box {
+                            FilledTonalIconButton(
+                                onClick = { showNewPlaylistMenu = true },
+                                modifier = Modifier.size(40.dp),
+                                shapes = IconButtonDefaults.shapes(),
+                            ) {
+                                Icon(MetrolistIcons.Default.Add, contentDescription = stringResource(Res.string.new_playlist))
+                            }
+                            DropdownMenu(
+                                expanded = rootActive && showNewPlaylistMenu,
+                                onDismissRequest = { showNewPlaylistMenu = false },
+                            ) {
+                                DropdownMenuItem(
+                                    modifier = Modifier.navigationPopupSource(),
+                                    text = { Text(stringResource(Res.string.create_playlist)) },
+                                    onClick = {
+                                        showNewPlaylistMenu = false
+                                        remoteCreationAvailable = GlobalYouTubeRepository.instance.canManagePlaylists()
+                                        createLocally = !remoteCreationAvailable
+                                        showCreateDialog = true
+                                    },
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(Res.string.import_playlist)) },
+                                    onClick = {
+                                        showNewPlaylistMenu = false
+                                        onNavigateToPlaylistImport()
+                                    },
+                                )
+                            }
+                        }
+                    },
                 )
             }
         }
@@ -812,44 +848,6 @@ fun LibraryScreen(
             },
             modifier = Modifier.fillMaxSize(),
         ) { content() }
-
-        ScrollingAddButton(
-            label = stringResource(Res.string.new_playlist),
-            onClick = { showNewPlaylistMenu = true },
-            state = rememberScrollingFabState(activeLibraryGridState),
-            modifier =
-                Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(end = 16.dp, bottom = floatingActionsBottomInset.value + 16.dp),
-        ) {
-            FabMenuPopup(
-                expanded = rootActive && showNewPlaylistMenu,
-                onDismissRequest = { showNewPlaylistMenu = false },
-            ) {
-                DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
-                    DropdownMenuItem(
-                        modifier = Modifier.navigationPopupSource(),
-                        text = { Text(stringResource(Res.string.create_playlist)) },
-                        shape = groupedMenuItemShapes(0, 2).shape,
-                        onClick = {
-                            showNewPlaylistMenu = false
-                            remoteCreationAvailable = GlobalYouTubeRepository.instance.canManagePlaylists()
-                            createLocally = !remoteCreationAvailable
-                            showCreateDialog = true
-                        },
-                    )
-                    DropdownMenuItem(
-                        modifier = Modifier,
-                        text = { Text(stringResource(Res.string.import_playlist)) },
-                        shape = groupedMenuItemShapes(1, 2).shape,
-                        onClick = {
-                            showNewPlaylistMenu = false
-                            onNavigateToPlaylistImport()
-                        },
-                    )
-                }
-            }
-        }
     }
 
     PopupVisibility(visible = rootActive && showCreateDialog) {

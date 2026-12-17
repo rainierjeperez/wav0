@@ -26,10 +26,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
@@ -97,6 +100,7 @@ import com.metrolist.shared.generated.resources.playlist_direction_ascending
 import com.metrolist.shared.generated.resources.playlist_direction_descending
 import com.metrolist.shared.generated.resources.song_count
 import com.metrolist.shared.generated.resources.try_again
+import com.metrolist.shared.generated.resources.wav0_library_pinned
 import com.metrolist.shared.generated.resources.you
 import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.ArtistItem
@@ -283,6 +287,8 @@ fun LibraryContent(
     downloadedItems: List<SongItem> = emptyList(),
     downloadedAlbums: List<AlbumItem> = emptyList(),
     downloadedAlbumSongIds: Map<String, List<String>> = emptyMap(),
+    pinnedItems: List<YTItem> = emptyList(),
+    headerAction: (@Composable () -> Unit)? = null,
 ) {
     val currentSongIdState = rememberUpdatedState(currentSongId)
     val isPlayingState = rememberUpdatedState(isPlaying)
@@ -459,6 +465,21 @@ fun LibraryContent(
             }
         }
 
+    // Without a filter, Liked, Downloaded and what you pinned on Home sit in a row above everything else.
+    val showPinnedRow = effectiveFilter == null && searchQuery.isBlank()
+    val pinnedAutoPlaylists =
+        if (showPinnedRow) searchedAutoPlaylists.filter { it.type in PinnedAutoPlaylistTypes } else emptyList()
+    val listedAutoPlaylists =
+        if (showPinnedRow) searchedAutoPlaylists.filterNot { it.type in PinnedAutoPlaylistTypes } else searchedAutoPlaylists
+    val visiblePinnedItems =
+        remember(pinnedItems, hiddenItemKeys, showPinnedRow, contentFilterVersion) {
+            if (showPinnedRow) {
+                BlockedContent.filterItems(pinnedItems).filterNot { HiddenLibraryItem.from(it).key in hiddenItemKeys }
+            } else {
+                emptyList()
+            }
+        }
+
     val toggleSearch = {
         if (isSearchOpen) onSearchQueryChange?.invoke("")
         onSearchToggle()
@@ -580,6 +601,7 @@ fun LibraryContent(
                                 onSearchToggle = toggleSearch,
                                 onFilterChange = onFilterChange,
                                 onGridViewChange = onGridViewChange,
+                                headerAction = headerAction,
                             )
                         }
                         if (onSearchQueryChange != null) {
@@ -591,6 +613,18 @@ fun LibraryContent(
                                     onClose = toggleSearch,
                                     placeholder = text.searchPlaceholder,
                                     modifier = Modifier.padding(top = 8.dp),
+                                )
+                            }
+                        }
+                        if (pinnedAutoPlaylists.isNotEmpty() || visiblePinnedItems.isNotEmpty()) {
+                            item(key = "library_pinned", contentType = "pinned", span = { GridItemSpan(maxLineSpan) }) {
+                                LibraryPinnedRow(
+                                    autoPlaylists = pinnedAutoPlaylists,
+                                    items = visiblePinnedItems,
+                                    artistLabel = text.artist,
+                                    onAutoPlaylistClick = onAutoPlaylistClick,
+                                    onItemClick = onItemClick,
+                                    itemContainer = itemContainer,
                                 )
                             }
                         }
@@ -622,12 +656,12 @@ fun LibraryContent(
                             }
                         }
                         items(
-                            count = searchedAutoPlaylists.size,
-                            key = { "auto_${searchedAutoPlaylists[it].type}" },
+                            count = listedAutoPlaylists.size,
+                            key = { "auto_${listedAutoPlaylists[it].type}" },
                             contentType = { "auto_playlist" },
                             span = { GridItemSpan(if (isGridView) 1 else maxLineSpan) },
                         ) { index ->
-                            val playlist = searchedAutoPlaylists[index]
+                            val playlist = listedAutoPlaylists[index]
                             Box(Modifier.animateItem()) {
                                 itemContainer(
                                     HiddenLibraryItem(
@@ -644,7 +678,7 @@ fun LibraryContent(
                                 }
                             }
                         }
-                        if (searchedItems.isEmpty() && searchedAutoPlaylists.isEmpty() && !error) {
+                        if (searchedItems.isEmpty() && searchedAutoPlaylists.isEmpty() && visiblePinnedItems.isEmpty() && !error) {
                             item(key = "library_empty", contentType = "status", span = { GridItemSpan(maxLineSpan) }) {
                                 Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) {
                                     if (isLoading) {
@@ -791,6 +825,7 @@ private fun LibraryHeader(
     onSearchToggle: () -> Unit,
     onFilterChange: (LibraryFilter?) -> Unit,
     onGridViewChange: (Boolean) -> Unit,
+    headerAction: (@Composable () -> Unit)? = null,
 ) {
     var sortExpanded by remember { mutableStateOf(false) }
     var sortMenuOffset by remember { mutableStateOf(IntOffset.Zero) }
@@ -810,9 +845,9 @@ private fun LibraryHeader(
             }
 
             else -> {
-                LibraryFilter.entries
-                    .filterNot { it == LibraryFilter.TRACKS || (it == LibraryFilter.PODCASTS && Settings.shared.hidePodcasts) } +
-                    LibraryFilter.TRACKS
+                // Filters are only by type; Liked and Downloaded live in the pinned row.
+                listOf(LibraryFilter.PLAYLISTS, LibraryFilter.ALBUMS, LibraryFilter.ARTISTS, LibraryFilter.TRACKS) +
+                    listOfNotNull(LibraryFilter.PODCASTS.takeUnless { Settings.shared.hidePodcasts })
             }
         }
     val visibleFilter = selectedFilter.takeIf { it in filterOptions }
@@ -959,6 +994,7 @@ private fun LibraryHeader(
                         contentDescription = text.search,
                     )
                 }
+                headerAction?.invoke()
             }
             ButtonGroup(
                 overflowIndicator = { menuState -> ButtonGroupDefaults.OverflowIndicator(menuState) },
@@ -1037,6 +1073,55 @@ private fun LibrarySortType.isAvailableFor(filter: LibraryFilter?): Boolean =
             true
         }
     }
+
+private val PinnedAutoPlaylistTypes = setOf("liked", "downloaded")
+private val PinnedTileWidth = 112.dp
+
+@Composable
+private fun LibraryPinnedRow(
+    autoPlaylists: List<LibraryAutoPlaylist>,
+    items: List<YTItem>,
+    artistLabel: String,
+    onAutoPlaylistClick: (String) -> Unit,
+    onItemClick: (YTItem) -> Unit,
+    itemContainer: @Composable (HiddenLibraryItem, YTItem?, Boolean, () -> Unit, @Composable () -> Unit) -> Unit,
+) {
+    Column(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            text = stringResource(Res.string.wav0_library_pinned),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            items(autoPlaylists, key = { "pinned_auto_${it.type}" }) { playlist ->
+                Box(Modifier.width(PinnedTileWidth)) {
+                    itemContainer(
+                        HiddenLibraryItem(HiddenLibraryItemType.AUTO, playlist.type, playlist.title, subtitle = playlist.subtitle),
+                        null,
+                        true,
+                        { onAutoPlaylistClick(playlist.type) },
+                    ) {
+                        AutoPlaylistItem(playlist, isGridView = true, artworkModifier = Modifier)
+                    }
+                }
+            }
+            items(items, key = { "pinned_${it.id}" }) { item ->
+                Box(Modifier.width(PinnedTileWidth)) {
+                    itemContainer(HiddenLibraryItem.from(item), item, true, { onItemClick(item) }) {
+                        LibraryItem(
+                            artistLabel = artistLabel,
+                            item = item,
+                            isGridView = true,
+                            artworkModifier = Modifier,
+                            isCurrent = false,
+                            isPlaying = false,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
 
 @Composable
 private fun AutoPlaylistItem(
