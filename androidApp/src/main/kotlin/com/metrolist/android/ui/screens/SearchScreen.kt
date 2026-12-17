@@ -88,6 +88,7 @@ import com.metrolist.android.utils.copyToClipboard
 import com.metrolist.android.utils.startActivitySafely
 import com.metrolist.android.viewmodels.SearchViewModel
 import com.metrolist.innertubex.utils.YouTubeUrlParser
+import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.album_link
 import com.metrolist.shared.generated.resources.artist_link
@@ -135,10 +136,12 @@ import com.metrolist.shared.utils.ShareUrls
 import com.metrolist.shared.utils.parseYouTubeStartPositionMs
 import com.metrolist.shared.utils.parseYouTubeUrl
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -275,6 +278,11 @@ fun SearchScreen(
         searchViewModel.shared.refreshSearchHistory()
         searchViewModel.shared.loadBrowseSections()
     }
+
+    val database = koinInject<MusicDatabase>()
+    val pinnedIds by remember(database) {
+        database.speedDialDao().getAll().map { pinned -> pinned.map { it.id } }
+    }.collectAsState(initial = emptyList())
 
     val routeYouTubeUrl: (String) -> Boolean = { text ->
         dismissKeyboardAndFocus()
@@ -505,6 +513,7 @@ fun SearchScreen(
                         onClearHistory = searchViewModel.shared::clearSearchHistory,
                         onRemoveRecentItem = searchViewModel.shared::removeRecentPlayedSearchSong,
                         onClearRecentItems = searchViewModel.shared::clearRecentPlayedSearchSongs,
+                        pinnedIds = pinnedIds,
                         onFilterSelected = { filter ->
                             if (filter == null) searchViewModel.shared.clearFilter() else searchViewModel.shared.searchFiltered(filter)
                         },

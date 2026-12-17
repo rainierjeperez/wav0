@@ -156,7 +156,7 @@ class SearchViewModel(
     // YouTube Charts titles and only lists published by YouTube are kept.
     private suspend fun chartPlaylist(
         query: String,
-        mustContain: String,
+        names: List<String>,
     ): List<PlaylistItem> =
         try {
             repository
@@ -164,8 +164,9 @@ class SearchViewModel(
                 .items
                 .filterIsInstance<PlaylistItem>()
                 .filter { item ->
+                    // Titles come in the app language ("Mexico" is "Mexico" in Spanish), so any known name counts.
                     item.author?.contains("YouTube", ignoreCase = true) == true &&
-                        item.title.contains(mustContain, ignoreCase = true)
+                        item.title.foldAccents().let { title -> names.any { title.contains(it.foldAccents(), ignoreCase = true) } }
                 }
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -176,7 +177,7 @@ class SearchViewModel(
     private suspend fun globalChartPlaylists(): List<YTItem> =
         coroutineScope {
             GLOBAL_CHART_QUERIES
-                .map { query -> async { chartPlaylist(query, "Global").take(2) } }
+                .map { query -> async { chartPlaylist(query, GLOBAL_NAMES).take(2) } }
                 .awaitAll()
                 .flatten()
                 .distinctBy { it.id }
@@ -187,7 +188,7 @@ class SearchViewModel(
         coroutineScope {
             CHART_COUNTRIES
                 .filterNot { (code, _) -> code.equals(contentCountry, ignoreCase = true) }
-                .map { (_, name) -> async { chartPlaylist("Top 100 Songs $name", name).firstOrNull() } }
+                .map { (_, names) -> async { chartPlaylist("Top 100 Songs ${names.first()}", names).firstOrNull() } }
                 .awaitAll()
                 .filterNotNull()
                 .distinctBy { it.id }
@@ -769,21 +770,46 @@ class SearchViewModel(
         val BROWSE_PAGES = listOf("FEmusic_charts", "FEmusic_explore")
         const val MAX_BROWSE_SECTIONS = 5
         val GLOBAL_CHART_QUERIES = listOf("Top 100 Songs Global", "Top 100 Music Videos Global", "Trending 20 Global")
+        val GLOBAL_NAMES = listOf("Global", "mundial", "mundo", "world")
+
+        // English name first (used in the query), then the names YouTube may use in the title.
         val CHART_COUNTRIES =
             listOf(
-                "US" to "United States",
-                "MX" to "Mexico",
-                "ES" to "Spain",
-                "CO" to "Colombia",
-                "AR" to "Argentina",
-                "DO" to "Dominican Republic",
-                "PR" to "Puerto Rico",
-                "CL" to "Chile",
-                "PE" to "Peru",
-                "BR" to "Brazil",
-                "GB" to "United Kingdom",
-                "KR" to "South Korea",
+                "US" to listOf("United States", "Estados Unidos", "EE. UU.", "EE.UU."),
+                "MX" to listOf("Mexico"),
+                "ES" to listOf("Spain", "Espana"),
+                "CO" to listOf("Colombia"),
+                "AR" to listOf("Argentina"),
+                "DO" to listOf("Dominican Republic", "Republica Dominicana"),
+                "PR" to listOf("Puerto Rico"),
+                "CL" to listOf("Chile"),
+                "PE" to listOf("Peru"),
+                "VE" to listOf("Venezuela"),
+                "EC" to listOf("Ecuador"),
+                "GT" to listOf("Guatemala"),
+                "BR" to listOf("Brazil", "Brasil"),
+                "GB" to listOf("United Kingdom", "Reino Unido"),
+                "CA" to listOf("Canada"),
+                "FR" to listOf("France", "Francia"),
+                "DE" to listOf("Germany", "Alemania"),
+                "IT" to listOf("Italy", "Italia"),
+                "JP" to listOf("Japan", "Japon"),
+                "KR" to listOf("South Korea", "Corea del Sur"),
             )
+
+        private val ACCENTS =
+            mapOf(
+                'a' to "\u00e1\u00e0\u00e4\u00e2",
+                'e' to "\u00e9\u00e8\u00eb\u00ea",
+                'i' to "\u00ed\u00ec\u00ef\u00ee",
+                'o' to "\u00f3\u00f2\u00f6\u00f4",
+                'u' to "\u00fa\u00f9\u00fc\u00fb",
+                'n' to "\u00f1",
+                'c' to "\u00e7",
+            )
+
+        internal fun String.foldAccents(): String =
+            lowercase().map { ch -> ACCENTS.entries.firstOrNull { ch in it.value }?.key ?: ch }.joinToString("")
     }
 
     data class SearchUiState(

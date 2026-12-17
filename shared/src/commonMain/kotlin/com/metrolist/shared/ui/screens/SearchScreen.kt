@@ -137,6 +137,7 @@ fun SearchScreen(
     showSearchBar: Boolean = true,
     searchBarEndPadding: Dp = 0.dp,
     onAlbumPlay: ((AlbumItem) -> Unit)? = null,
+    pinnedIds: List<String> = emptyList(),
 ) {
     val query = uiState.query
     val isQuerySubmitted = uiState.isQuerySubmitted
@@ -243,6 +244,7 @@ fun SearchScreen(
                     modifier = Modifier.weight(1f),
                     onAlbumPlay = onAlbumPlay,
                     isSearchFieldFocused = searchFieldFocused,
+                    pinnedIds = pinnedIds,
                 )
             }
         }

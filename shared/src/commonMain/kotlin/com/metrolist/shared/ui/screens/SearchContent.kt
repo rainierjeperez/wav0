@@ -124,6 +124,7 @@ import com.metrolist.shared.model.displayThumbnailUrl
 import com.metrolist.shared.model.filterAvailableSearchFilters
 import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.model.isVideoShelf
+import com.metrolist.shared.model.speedDialItemId
 import com.metrolist.shared.model.thumbnailAspectRatio
 import com.metrolist.shared.settings.ArtistNameAliases
 import com.metrolist.shared.settings.Settings
@@ -263,6 +264,7 @@ fun SearchContent(
     itemContainer: @Composable (YTItem, @Composable () -> Unit) -> Unit = { _, content -> content() },
     onAlbumPlay: ((AlbumItem) -> Unit)? = null,
     isSearchFieldFocused: Boolean = true,
+    pinnedIds: List<String> = emptyList(),
 ) {
     val query = uiState.query
     val isQuerySubmitted = uiState.isQuerySubmitted
@@ -308,6 +310,7 @@ fun SearchContent(
                                 SearchStartPage(
                                     recentItems = recentItems,
                                     browseSections = uiState.browseSections,
+                                    pinnedIds = pinnedIds,
                                     onItemClick = onItemClick,
                                     onVideoItemClick = onVideoItemClick,
                                     onItemLongClick = onItemLongClick,
@@ -607,6 +610,7 @@ private fun SearchEmptyState(
 private fun SearchStartPage(
     recentItems: List<YTItem>,
     browseSections: List<HomeSection>,
+    pinnedIds: List<String>,
     onItemClick: (YTItem) -> Unit,
     onVideoItemClick: (YTItem) -> Unit,
     onItemLongClick: (YTItem) -> Unit,
@@ -617,6 +621,11 @@ private fun SearchStartPage(
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
+    // What is pinned to Quick access comes first in its row, in the Quick access order.
+    val pinnedOrder = remember(pinnedIds) { pinnedIds.withIndex().associate { (index, id) -> speedDialItemId(id) to index } }
+    val pinnedFirst: (List<YTItem>) -> List<YTItem> = { items ->
+        if (pinnedOrder.isEmpty()) items else items.sortedBy { pinnedOrder[speedDialItemId(it.id)] ?: Int.MAX_VALUE }
+    }
     DragScrollableColumn(
         state = listState,
         modifier = modifier.fillMaxWidth().desktopArrowScroll(listState),
@@ -627,7 +636,7 @@ private fun SearchStartPage(
             item(key = "recently_played") {
                 SearchStartRow(
                     title = stringResource(Res.string.recently_played),
-                    items = recentItems.take(10),
+                    items = pinnedFirst(recentItems.take(10)),
                     onItemClick = { if (it is SongItem && recentItems.isVideoShelf()) onVideoItemClick(it) else onItemClick(it) },
                     onItemLongClick = onRemoveRecentItem,
                     longClickLabel = text.removeRecentSearchItemAction,
@@ -640,7 +649,7 @@ private fun SearchStartPage(
             item(key = "browse_${index}_${section.browseId ?: section.title}") {
                 SearchStartRow(
                     title = section.title,
-                    items = section.items,
+                    items = pinnedFirst(section.items),
                     onItemClick = onItemClick,
                     onItemLongClick = onItemLongClick,
                     longClickLabel = text.moreOptions,
