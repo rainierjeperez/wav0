@@ -107,7 +107,6 @@ import com.metrolist.shared.generated.resources.saved
 import com.metrolist.shared.generated.resources.search_load_more_failed
 import com.metrolist.shared.generated.resources.search_online_failed
 import com.metrolist.shared.generated.resources.song_type
-import com.metrolist.shared.generated.resources.wav0_search_your_playlists
 import com.metrolist.shared.generated.resources.youtube_request_failed
 import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.ArtistItem
@@ -264,7 +263,6 @@ fun SearchContent(
     itemContainer: @Composable (YTItem, @Composable () -> Unit) -> Unit = { _, content -> content() },
     onAlbumPlay: ((AlbumItem) -> Unit)? = null,
     isSearchFieldFocused: Boolean = true,
-    userPlaylists: List<YTItem> = emptyList(),
 ) {
     val query = uiState.query
     val isQuerySubmitted = uiState.isQuerySubmitted
@@ -304,11 +302,10 @@ fun SearchContent(
                         // Before typing, Search shows music to play; the search field shows only past searches.
                         val showStartPage =
                             !isSearchFieldFocused &&
-                                (userPlaylists.isNotEmpty() || uiState.browseSections.isNotEmpty() || recentItems.isNotEmpty())
+                                (uiState.browseSections.isNotEmpty() || recentItems.isNotEmpty())
                         Crossfade(targetState = showStartPage, label = "Search start page") { startPage ->
                             if (startPage) {
                                 SearchStartPage(
-                                    userPlaylists = userPlaylists,
                                     recentItems = recentItems,
                                     browseSections = uiState.browseSections,
                                     onItemClick = onItemClick,
@@ -608,7 +605,6 @@ private fun SearchEmptyState(
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun SearchStartPage(
-    userPlaylists: List<YTItem>,
     recentItems: List<YTItem>,
     browseSections: List<HomeSection>,
     onItemClick: (YTItem) -> Unit,
@@ -627,19 +623,6 @@ private fun SearchStartPage(
         contentPadding = PaddingValues(top = 8.dp, bottom = 8.dp + bottomContentPadding),
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
-        if (userPlaylists.isNotEmpty()) {
-            item(key = "your_playlists") {
-                SearchStartRow(
-                    title = stringResource(Res.string.wav0_search_your_playlists),
-                    items = userPlaylists,
-                    onItemClick = onItemClick,
-                    onItemLongClick = onItemLongClick,
-                    longClickLabel = text.moreOptions,
-                    text = text,
-                    isWide = isWide,
-                )
-            }
-        }
         if (recentItems.isNotEmpty()) {
             item(key = "recently_played") {
                 SearchStartRow(

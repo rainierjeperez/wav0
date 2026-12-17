@@ -4,6 +4,9 @@ import com.metrolist.innertubex.utils.YouTubeUrlParser
 import com.metrolist.shared.api.YouTubeRepository
 import com.metrolist.shared.auth.isDelegationInstallationOf
 import com.metrolist.shared.auth.isVisitorPublicationOf
+import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.wav0_search_top_countries
+import com.metrolist.shared.generated.resources.wav0_search_top_global
 import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.ArtistItem
 import com.metrolist.shared.model.HomeSection
@@ -17,10 +20,15 @@ import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.model.filterAvailableSearchFilters
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.state.GlobalYouTubeRepository
+import com.metrolist.shared.utils.systemCountryCode
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -33,6 +41,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import org.jetbrains.compose.resources.getString
 import kotlin.time.Duration.Companion.milliseconds
 
 class SearchViewModel(
@@ -112,22 +121,78 @@ class SearchViewModel(
         if (browseCountry == country && _uiState.value.browseSections.isNotEmpty()) return
         browseJob =
             scope.launch {
-                val sections =
-                    BROWSE_PAGES.flatMap { browseId ->
-                        try {
-                            repository.getHomePageData(browseId = browseId).sections.searchBrowseSections()
-                        } catch (cancelled: CancellationException) {
-                            throw cancelled
-                        } catch (_: Exception) {
-                            emptyList()
+                val chartSections =
+                    async {
+                        BROWSE_PAGES.flatMap { browseId ->
+                            try {
+                                repository.getHomePageData(browseId = browseId).sections.searchBrowseSections()
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (_: Exception) {
+                                emptyList()
+                            }
                         }
                     }
+                val globalTop = async { globalChartPlaylists() }
+                val countryTops =
+                    async { countryChartPlaylists(country.takeUnless { it == GlobalYouTube.SYSTEM } ?: systemCountryCode()) }
+                val sections =
+                    listOfNotNull(
+                        globalTop.await().takeIf { it.size >= 2 }?.let {
+                            HomeSection(title = getString(Res.string.wav0_search_top_global), items = it)
+                        },
+                        countryTops.await().takeIf { it.size >= 2 }?.let {
+                            HomeSection(title = getString(Res.string.wav0_search_top_countries), items = it)
+                        },
+                    ) + chartSections.await().take(MAX_BROWSE_SECTIONS)
                 if (sections.isNotEmpty()) {
                     browseCountry = country
-                    _uiState.update { it.copy(browseSections = sections.take(MAX_BROWSE_SECTIONS)) }
+                    _uiState.update { it.copy(browseSections = sections) }
                 }
             }
     }
+
+    // The library can only ask for the charts of the content country, so the other charts are found by their
+    // YouTube Charts titles and only lists published by YouTube are kept.
+    private suspend fun chartPlaylist(
+        query: String,
+        mustContain: String,
+    ): List<PlaylistItem> =
+        try {
+            repository
+                .searchFiltered(query, SearchFilter.FEATURED_PLAYLIST, allowOfflineFallback = true)
+                .items
+                .filterIsInstance<PlaylistItem>()
+                .filter { item ->
+                    item.author?.contains("YouTube", ignoreCase = true) == true &&
+                        item.title.contains(mustContain, ignoreCase = true)
+                }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            emptyList()
+        }
+
+    private suspend fun globalChartPlaylists(): List<YTItem> =
+        coroutineScope {
+            GLOBAL_CHART_QUERIES
+                .map { query -> async { chartPlaylist(query, "Global").take(2) } }
+                .awaitAll()
+                .flatten()
+                .distinctBy { it.id }
+                .let(BlockedContent::filterItems)
+        }
+
+    private suspend fun countryChartPlaylists(contentCountry: String): List<YTItem> =
+        coroutineScope {
+            CHART_COUNTRIES
+                .filterNot { (code, _) -> code.equals(contentCountry, ignoreCase = true) }
+                .map { (_, name) -> async { chartPlaylist("Top 100 Songs $name", name).firstOrNull() } }
+                .awaitAll()
+                .filterNotNull()
+                .distinctBy { it.id }
+                .let(BlockedContent::filterItems)
+        }
 
     private fun List<HomeSection>.searchBrowseSections(): List<HomeSection> =
         filter { section -> !section.isCategoryComponent && section.hasTitle }
@@ -703,6 +768,22 @@ class SearchViewModel(
     private companion object {
         val BROWSE_PAGES = listOf("FEmusic_charts", "FEmusic_explore")
         const val MAX_BROWSE_SECTIONS = 5
+        val GLOBAL_CHART_QUERIES = listOf("Top 100 Songs Global", "Top 100 Music Videos Global", "Trending 20 Global")
+        val CHART_COUNTRIES =
+            listOf(
+                "US" to "United States",
+                "MX" to "Mexico",
+                "ES" to "Spain",
+                "CO" to "Colombia",
+                "AR" to "Argentina",
+                "DO" to "Dominican Republic",
+                "PR" to "Puerto Rico",
+                "CL" to "Chile",
+                "PE" to "Peru",
+                "BR" to "Brazil",
+                "GB" to "United Kingdom",
+                "KR" to "South Korea",
+            )
     }
 
     data class SearchUiState(

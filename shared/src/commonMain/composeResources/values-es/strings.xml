@@ -2785,4 +2785,6 @@
     <string name="wav0_recognition_capture_notice_message">Para reconocer la música que suena en este teléfono, Android pide permiso para compartir la pantalla. WAV0 solo escucha el sonido unos segundos para identificar la canción; no graba ni ve tu pantalla.</string>
     <string name="wav0_search_your_playlists">Tus listas</string>
     <string name="wav0_library_pinned">Fijados</string>
+    <string name="wav0_search_top_global">Top mundial</string>
+    <string name="wav0_search_top_countries">Top por países</string>
 </resources>

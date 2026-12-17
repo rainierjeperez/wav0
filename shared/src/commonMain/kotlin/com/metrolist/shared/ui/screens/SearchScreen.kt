@@ -137,7 +137,6 @@ fun SearchScreen(
     showSearchBar: Boolean = true,
     searchBarEndPadding: Dp = 0.dp,
     onAlbumPlay: ((AlbumItem) -> Unit)? = null,
-    userPlaylists: List<YTItem> = emptyList(),
 ) {
     val query = uiState.query
     val isQuerySubmitted = uiState.isQuerySubmitted
@@ -244,7 +243,6 @@ fun SearchScreen(
                     modifier = Modifier.weight(1f),
                     onAlbumPlay = onAlbumPlay,
                     isSearchFieldFocused = searchFieldFocused,
-                    userPlaylists = userPlaylists,
                 )
             }
         }
