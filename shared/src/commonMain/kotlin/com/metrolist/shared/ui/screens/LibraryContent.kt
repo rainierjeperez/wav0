@@ -293,6 +293,9 @@ fun LibraryContent(
     val currentSongIdState = rememberUpdatedState(currentSongId)
     val isPlayingState = rememberUpdatedState(isPlaying)
     val rootActive = LocalRootContentActive.current
+    // WAV0: YouTube's "Liked music" playlist repeats Liked, so the Library leaves it out.
+    @Suppress("NAME_SHADOWING")
+    val items = remember(items) { items.filterNot(YTItem::isYouTubeLikedMusic) }
 
     val sortingFilter = selectedFilter?.let { LibraryFilterType.valueOf(it.name) } ?: LibraryFilterType.ALL
     val sorting = Settings.shared.librarySorting(sortingFilter)
@@ -465,20 +468,29 @@ fun LibraryContent(
             }
         }
 
-    // Without a filter, Liked, Downloaded and what you pinned on Home sit in a row above everything else.
+    // Without a filter, what you pinned sits in a row above everything else. Nothing is pinned by default.
     val showPinnedRow = effectiveFilter == null && searchQuery.isBlank()
-    val pinnedAutoPlaylists =
-        if (showPinnedRow) searchedAutoPlaylists.filter { it.type in PinnedAutoPlaylistTypes } else emptyList()
-    val listedAutoPlaylists =
-        if (showPinnedRow) searchedAutoPlaylists.filterNot { it.type in PinnedAutoPlaylistTypes } else searchedAutoPlaylists
-    val visiblePinnedItems =
-        remember(pinnedItems, hiddenItemKeys, showPinnedRow, contentFilterVersion) {
-            if (showPinnedRow) {
-                BlockedContent.filterItems(pinnedItems).filterNot { HiddenLibraryItem.from(it).key in hiddenItemKeys }
-            } else {
+    val pinnedEntries =
+        remember(pinnedItems, visibleAutoPlaylists, hiddenItemKeys, showPinnedRow, contentFilterVersion) {
+            if (!showPinnedRow) {
                 emptyList()
+            } else {
+                BlockedContent
+                    .filterItems(pinnedItems)
+                    .mapNotNull { item ->
+                        // A pinned YouTube "Liked music" shows as Liked, so there is only one liked list.
+                        val autoType =
+                            if (item.isYouTubeLikedMusic()) "liked" else item.id.removePrefix("auto:").takeIf { item.id.startsWith("auto:") }
+                        when {
+                            autoType != null -> visibleAutoPlaylists.firstOrNull { it.type == autoType }?.let(LibraryPinnedEntry::Auto)
+                            HiddenLibraryItem.from(item).key in hiddenItemKeys -> null
+                            else -> LibraryPinnedEntry.Item(item)
+                        }
+                    }.distinctBy(LibraryPinnedEntry::key)
             }
         }
+    val pinnedAutoTypes = pinnedEntries.mapNotNullTo(mutableSetOf()) { (it as? LibraryPinnedEntry.Auto)?.playlist?.type }
+    val listedAutoPlaylists = searchedAutoPlaylists.filterNot { it.type in pinnedAutoTypes }
 
     val toggleSearch = {
         if (isSearchOpen) onSearchQueryChange?.invoke("")
@@ -616,11 +628,10 @@ fun LibraryContent(
                                 )
                             }
                         }
-                        if (pinnedAutoPlaylists.isNotEmpty() || visiblePinnedItems.isNotEmpty()) {
+                        if (pinnedEntries.isNotEmpty()) {
                             item(key = "library_pinned", contentType = "pinned", span = { GridItemSpan(maxLineSpan) }) {
                                 LibraryPinnedRow(
-                                    autoPlaylists = pinnedAutoPlaylists,
-                                    items = visiblePinnedItems,
+                                    entries = pinnedEntries,
                                     artistLabel = text.artist,
                                     onAutoPlaylistClick = onAutoPlaylistClick,
                                     onItemClick = onItemClick,
@@ -678,7 +689,7 @@ fun LibraryContent(
                                 }
                             }
                         }
-                        if (searchedItems.isEmpty() && searchedAutoPlaylists.isEmpty() && visiblePinnedItems.isEmpty() && !error) {
+                        if (searchedItems.isEmpty() && searchedAutoPlaylists.isEmpty() && pinnedEntries.isEmpty() && !error) {
                             item(key = "library_empty", contentType = "status", span = { GridItemSpan(maxLineSpan) }) {
                                 Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) {
                                     if (isLoading) {
@@ -1074,13 +1085,30 @@ private fun LibrarySortType.isAvailableFor(filter: LibraryFilter?): Boolean =
         }
     }
 
-private val PinnedAutoPlaylistTypes = setOf("liked", "downloaded")
 private val PinnedTileWidth = 112.dp
+
+private fun YTItem.isYouTubeLikedMusic(): Boolean = this is PlaylistItem && (id == "LM" || id == "VLLM")
+
+private sealed interface LibraryPinnedEntry {
+    val key: String
+        get() =
+            when (this) {
+                is Auto -> "pinned_auto_${playlist.type}"
+                is Item -> "pinned_${item.id}"
+            }
+
+    data class Auto(
+        val playlist: LibraryAutoPlaylist,
+    ) : LibraryPinnedEntry
+
+    data class Item(
+        val item: YTItem,
+    ) : LibraryPinnedEntry
+}
 
 @Composable
 private fun LibraryPinnedRow(
-    autoPlaylists: List<LibraryAutoPlaylist>,
-    items: List<YTItem>,
+    entries: List<LibraryPinnedEntry>,
     artistLabel: String,
     onAutoPlaylistClick: (String) -> Unit,
     onItemClick: (YTItem) -> Unit,
@@ -1093,29 +1121,34 @@ private fun LibraryPinnedRow(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            items(autoPlaylists, key = { "pinned_auto_${it.type}" }) { playlist ->
+            items(entries, key = LibraryPinnedEntry::key) { entry ->
                 Box(Modifier.width(PinnedTileWidth)) {
-                    itemContainer(
-                        HiddenLibraryItem(HiddenLibraryItemType.AUTO, playlist.type, playlist.title, subtitle = playlist.subtitle),
-                        null,
-                        true,
-                        { onAutoPlaylistClick(playlist.type) },
-                    ) {
-                        AutoPlaylistItem(playlist, isGridView = true, artworkModifier = Modifier)
-                    }
-                }
-            }
-            items(items, key = { "pinned_${it.id}" }) { item ->
-                Box(Modifier.width(PinnedTileWidth)) {
-                    itemContainer(HiddenLibraryItem.from(item), item, true, { onItemClick(item) }) {
-                        LibraryItem(
-                            artistLabel = artistLabel,
-                            item = item,
-                            isGridView = true,
-                            artworkModifier = Modifier,
-                            isCurrent = false,
-                            isPlaying = false,
-                        )
+                    when (entry) {
+                        is LibraryPinnedEntry.Auto -> {
+                            val playlist = entry.playlist
+                            itemContainer(
+                                HiddenLibraryItem(HiddenLibraryItemType.AUTO, playlist.type, playlist.title, subtitle = playlist.subtitle),
+                                null,
+                                true,
+                                { onAutoPlaylistClick(playlist.type) },
+                            ) {
+                                AutoPlaylistItem(playlist, isGridView = true, artworkModifier = Modifier)
+                            }
+                        }
+
+                        is LibraryPinnedEntry.Item -> {
+                            val item = entry.item
+                            itemContainer(HiddenLibraryItem.from(item), item, true, { onItemClick(item) }) {
+                                LibraryItem(
+                                    artistLabel = artistLabel,
+                                    item = item,
+                                    isGridView = true,
+                                    artworkModifier = Modifier,
+                                    isCurrent = false,
+                                    isPlaying = false,
+                                )
+                            }
+                        }
                     }
                 }
             }
