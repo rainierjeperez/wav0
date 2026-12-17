@@ -79,7 +79,6 @@ import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
 import coil3.size.Scale
-import com.metrolist.shared.api.artwork.YouTubeCanvasClip
 import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
 import com.metrolist.shared.ui.components.LiquidBackground
@@ -92,7 +91,6 @@ import com.metrolist.shared.ui.components.playbackAnimationOrigin
 import com.metrolist.shared.ui.utils.artworkHorizontalProgressiveBlur
 import com.metrolist.shared.ui.utils.supportsNativeBlur
 import com.metrolist.shared.ui.utils.toImageBitmap
-import com.metrolist.shared.youtube.playback.PlaybackResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.delay
@@ -295,10 +293,7 @@ internal fun FullscreenThumbnailBackground(
     controlsBesideArtwork: Boolean = false,
     animatedCoverUrl: String? = null,
     animatedCoverHeaders: Map<String, String> = emptyMap(),
-    animatedCoverPlaybackResource: PlaybackResource? = null,
-    animatedCoverClips: List<YouTubeCanvasClip> = emptyList(),
     animatedCoverCacheKey: String? = null,
-    animatedCoverVideoBytes: ByteArray? = null,
     onAnimatedCoverError: (String) -> Unit = {},
     canvasContent: (@Composable (Modifier, ((ImageBitmap?) -> Unit)?) -> Unit)? = null,
     canvasReady: Boolean = false,
@@ -319,10 +314,7 @@ internal fun FullscreenThumbnailBackground(
             controlsBesideArtwork = controlsBesideArtwork,
             animatedCoverUrl = animatedCoverUrl,
             animatedCoverHeaders = animatedCoverHeaders,
-            animatedCoverPlaybackResource = animatedCoverPlaybackResource,
-            animatedCoverClips = animatedCoverClips,
             animatedCoverCacheKey = animatedCoverCacheKey,
-            animatedCoverVideoBytes = animatedCoverVideoBytes,
             onAnimatedCoverError = onAnimatedCoverError,
             canvasContent = canvasContent,
             canvasReady = canvasReady,
@@ -540,10 +532,7 @@ internal fun FullscreenThumbnailBackground(
                 AnimatedCoverVideo(
                     url = animatedCoverUrl,
                     cacheKey = animatedCoverCacheKey,
-                    videoBytes = animatedCoverVideoBytes,
                     headers = animatedCoverHeaders,
-                    playbackResource = animatedCoverPlaybackResource,
-                    clips = animatedCoverClips,
                     onError = {
                         coverReady = false
                         canvasFrame = null
@@ -589,10 +578,7 @@ private fun LandscapeFullscreenThumbnailBackground(
     controlsBesideArtwork: Boolean,
     animatedCoverUrl: String? = null,
     animatedCoverHeaders: Map<String, String> = emptyMap(),
-    animatedCoverPlaybackResource: PlaybackResource? = null,
-    animatedCoverClips: List<YouTubeCanvasClip> = emptyList(),
     animatedCoverCacheKey: String? = null,
-    animatedCoverVideoBytes: ByteArray? = null,
     onAnimatedCoverError: (String) -> Unit = {},
     canvasContent: (@Composable (Modifier, ((ImageBitmap?) -> Unit)?) -> Unit)? = null,
     canvasReady: Boolean = false,
@@ -819,10 +805,7 @@ private fun LandscapeFullscreenThumbnailBackground(
                     AnimatedCoverVideo(
                         url = animatedCoverUrl,
                         cacheKey = animatedCoverCacheKey,
-                        videoBytes = animatedCoverVideoBytes,
                         headers = animatedCoverHeaders,
-                        playbackResource = animatedCoverPlaybackResource,
-                        clips = animatedCoverClips,
                         onError = {
                             coverReady = false
                             onAnimatedCoverError(animatedCoverUrl)

@@ -44,7 +44,6 @@
     <string name="enable_animated_covers">Aktiver animerede covers</string>
     <string name="canvas_content_order">Rækkefølge af lærredsindhold</string>
     <string name="canvas_content_order_desc">Vælg, hvilken kilde til animerede billeder der prøves først.</string>
-    <string name="canvas_source_youtube_music_video">YouTube-musikvideo</string>
     <string name="openrouter_auth_instruction">Indsæt godkendelseskoden, som OpenRouter viser i din browser.</string>
     <string name="openrouter_auth_code">Godkendelseskode</string>
     <string name="tempo_and_pitch">Tempo og tonehøjde</string>
@@ -401,7 +400,6 @@
     <string name="search_placeholder">Søg efter musik…</string>
     <string name="ai_setup_privacy_hint">Din datapolitik i OpenRouter udelukker denne models slutpunkter. Gennemgå valgene for gratis modeller og udbydere i OpenRouters privatlivsindstillinger, og prøv igen.</string>
     <string name="ai_translation">AI-oversættelse</string>
-    <string name="updates_changelogs">Ændringslogge</string>
     <string name="discord_refresh_error">Kunne ikke opdatere aktivitetsstatus</string>
     <string name="listen_together_log_host_changed">Vært skiftet</string>
     <string name="device_connect_sync_conflict">Stop fjernafspilning, før du caster.</string>
@@ -509,7 +507,6 @@
     <string name="import_provider_deezer_desc">Tilknyt din konto, eller indsæt et Deezer-link</string>
     <string name="artist_photo_position">%1$d af %2$d</string>
     <string name="or_choose_existing_playlist">Eller vælg en eksisterende afspilningsliste</string>
-    <string name="appearance_swipe_song_gesture_playlists">Stryg på en sang i afspilningslister</string>
     <string name="credits_creator_section">Skaber</string>
     <string name="ai_connection">Forbindelse</string>
     <string name="stored_remove_all_message">Dette fjerner de gemte lydfiler fra denne enhed.</string>
@@ -758,7 +755,6 @@
     <string name="settings_artist_source_custom">Brugerdefineret</string>
     <string name="unable_to_load_podcast">Kunne ikke indlæse podcasten</string>
     <string name="could_not_queue_download">Kunne ikke sætte download i kø</string>
-    <string name="appearance_swipe_song_gesture">Stryg på en sang</string>
     <string name="playlist_unavailable">Afspilningslisten er ikke tilgængelig</string>
     <string name="tray_show_miniplayer">Vis miniafspiller</string>
     <string name="menu_show_playing_next">Vis næste i køen</string>
@@ -808,7 +804,6 @@
     <string name="liquid">Flydende</string>
     <string name="shortcut_cycle_repeat">Skift gentagelsestilstand</string>
     <string name="deezer_login_failed">Deezer-login mislykkedes</string>
-    <string name="appearance_floating_top_bar">Svævende toplinje</string>
     <string name="slim">Smal</string>
     <string name="keyboard_shortcuts">Tastaturgenveje</string>
     <string name="token_login_saved">Token bekræftet og gemt.</string>
@@ -1023,7 +1018,6 @@
     <string name="action_import">Importér</string>
     <string name="listen_together_edit_server">Rediger serveroplysninger</string>
     <string name="voice_search_setting_desc">Brug mikrofonknappen til at søge med stemmen. Hold fingeren på Søg i navigationslinjen for at genkende musik i nærheden.</string>
-    <string name="settings_artist_sources">Kilder til kunstnerbilleder</string>
     <string name="tray_play">Afspil</string>
     <string name="error_with_message">Fejl: %1$s</string>
     <string name="widget_playlists_description">Genveje til afspilningslister med knapper til miniafspilleren</string>
@@ -1154,7 +1148,6 @@
     <string name="hide_recent_searches">Skjul “Fra seneste søgninger”</string>
     <string name="delete">Slet</string>
     <string name="audio_track_playback_params_description">Brug Androids AudioTrack til at styre afspilningshastigheden. Ved ændringer af tonehøjden skifter appen automatisk til softwarebaseret behandling. Indstillingen kræver genstart af appen.</string>
-    <string name="appearance_swipe_song_gesture_description">Stryg til venstre på en sang for at føje den til køen eller til højre for at afspille den som den næste</string>
     <string name="remove_from_saved_episodes">Fjern fra gemte episoder</string>
     <string name="lyrics_plus_lighter">Plus-lighter</string>
     <string name="settings_layouts">Layout</string>
@@ -1220,7 +1213,6 @@
     <string name="selected">Valgt</string>
     <string name="theme_palette_content">Indhold</string>
     <string name="slider_standard">Standard</string>
-    <string name="appearance_floating_bottom_nav">Svævende navigationslinje</string>
     <string name="listenbrainz_connect_title">Tilknyt ListenBrainz</string>
     <string name="settings_sound">Lyd</string>
     <string name="android_auto_youtube_playlist">YouTube-afspilningsliste</string>
@@ -1482,7 +1474,6 @@
     <string name="ai_provider_group_custom">Brugerdefinerede slutpunkter</string>
     <string name="menu_repeat">Gentag</string>
     <string name="discord_button1_text_default">Lyt på YouTube Music</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Stryg på en sang for at fjerne den fra en afspilningsliste</string>
     <string name="updates_changelog_preview">Nyheder</string>
     <string name="app_font_downloads">Hurtig download af skrifttyper</string>
     <string name="lyrics_editor_import">Importér eller indsæt JSON eller LRC</string>
@@ -1538,7 +1529,6 @@
     <string name="show_queue">Vis kø</string>
     <string name="filter_videos">Videoer</string>
     <string name="apple_music_sign_in">Apple Music-login</string>
-    <string name="artwork_sources">Billedkilder</string>
     <string name="listen_together_entry_subtitle">Lyt til musik med venner i realtid.</string>
     <string name="statistics_choose_dates">Vælg datoer</string>
     <string name="new_releases">Nye udgivelser</string>
@@ -2018,7 +2008,6 @@
     <string name="language_korean">Koreansk</string>
     <string name="side_menu_welcome">Velkommen til WAV0</string>
     <string name="keep_listening">Lyt videre</string>
-    <string name="appearance_floating_bottom_nav_description">Vis en svævende linje over systemets navigationsområde. Den har Hjem, Bibliotek og en separat søgeknap.</string>
     <string name="video_stats_video_codec">Videocodec</string>
     <string name="play">Afspil</string>
     <string name="scrobble_max_delay_description">Maksimalt antal sekunder, før scrobbling gennemtvinges</string>
@@ -2288,7 +2277,6 @@
     <string name="discord_button1_url">URL til knap 1</string>
     <string name="device_connect_title">Device Connect</string>
     <string name="statistics_no_data">Ingen data</string>
-    <string name="appearance_floating_top_bar_description">Vis toplinjen som separate, svævende, afrundede knapper i stedet for en linje langs skærmens øverste kant.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">Loginprofilen i WebView kunne ikke fjernes.</string>
     <string name="integration_on">Til</string>

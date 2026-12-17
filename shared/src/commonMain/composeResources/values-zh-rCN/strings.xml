@@ -304,7 +304,6 @@
     <string name="layout">布局</string>
     <string name="background">背景</string>
     <string name="progress_bar">进度条</string>
-    <string name="artwork_sources">封面来源</string>
     <string name="immersive_player">沉浸式播放器</string>
     <string name="immersive_player_description">播放器展开时隐藏系统栏</string>
     <string name="song_gestures">歌曲手势</string>
@@ -322,10 +321,6 @@
     <string name="mysterious_fourth_tab_description">首页、搜索和媒体库已隐藏。请打开账号菜单，进入设置以重新显示这些标签页。</string>
     <string name="appearance_slim_bottom_nav">精简底部导航栏</string>
     <string name="appearance_slim_bottom_nav_description">从导航栏移除标签</string>
-    <string name="appearance_swipe_song_gesture">歌曲滑动手势</string>
-    <string name="appearance_swipe_song_gesture_description">向左滑动歌曲可添加到队列，或向右滑动以接下来播放</string>
-    <string name="appearance_swipe_song_gesture_playlists">播放列表中的歌曲滑动手势</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">在歌曲上滑动以将其从播放列表中移除</string>
     <string name="appearance_enable_haptic_feedback">触觉反馈</string>
     <string name="appearance_enable_haptic_feedback_description">按钮按下和交互时振动</string>
     <string name="appearance_auto_playlists">自动播放列表</string>
@@ -457,7 +452,6 @@
     <string name="youtube_canvas_mode_full_video">完整音乐视频</string>
     <string name="canvas_content_order">Canvas 内容顺序</string>
     <string name="canvas_content_order_desc">选择优先尝试的动态封面来源</string>
-    <string name="canvas_source_youtube_music_video">YouTube 音乐视频</string>
     <string name="openrouter_auth_instruction">粘贴 OpenRouter 在浏览器中显示的授权码。</string>
     <string name="openrouter_auth_code">授权码</string>
     <string name="voice_search_setting_desc">使用麦克风按钮进行语音搜索。长按搜索导航项可识别附近正在播放的音乐。</string>
@@ -917,7 +911,6 @@
     <string name="player_background_style">背景</string>
     <string name="add_to_library">添加到库</string>
     <string name="updates_checking">正在检查更新…</string>
-    <string name="updates_changelogs">更新日志</string>
     <string name="updates_check">检查更新</string>
     <string name="updates_notifications">更新通知</string>
     <string name="updates_auto_check">自动检查更新</string>
@@ -2204,7 +2197,6 @@
     <string name="lyrics_share_content_scale">内容缩放比例：%1$d%</string>
     <string name="all">全部</string>
     <string name="liquid">液态</string>
-    <string name="appearance_floating_top_bar">浮动顶栏</string>
     <string name="token_login_saved">已验证并保存令牌。</string>
     <string name="auto_playlist_downloaded_subtitle">离线歌曲</string>
     <string name="lyrics_romanization_as_main_description">在下方显示原文。仅在原文中逐词高亮显示。</string>
@@ -2258,7 +2250,6 @@
     <string name="listen_together_leave">离开</string>
     <string name="use_rounded_rect_play_button">圆角矩形播放按钮</string>
     <string name="listen_together_copy_link">复制链接</string>
-    <string name="settings_artist_sources">艺人图片来源</string>
     <string name="video_viewer">视频查看器</string>
     <string name="download_filter_unavailable">无法加载完整的播放列表。当前显示所有下载内容。请重试以按播放列表筛选。</string>
     <string name="device_connect_default_device">默认播放设备</string>
@@ -2318,7 +2309,6 @@
     </plurals>
     <string name="selected">已选择</string>
     <string name="theme_palette_content">内容</string>
-    <string name="appearance_floating_bottom_nav">浮动导航栏</string>
     <string name="settings_sound">音效</string>
     <string name="spotify_import_picker_title">选择Spotify播放列表</string>
     <string name="ai_provider_group_services">翻译服务</string>
@@ -2530,7 +2520,6 @@
     <string name="lyrics_editor_invalid_timestamp">第 %1$d 行的时间戳无效。请使用 [mm:ss.cc] 格式。草稿将保留至您修正错误。</string>
     <string name="ai_translation_failed_model">AI 翻译失败：模型不可用</string>
     <string name="hide_from_home">从首页中隐藏</string>
-    <string name="appearance_floating_bottom_nav_description">在系统导航区域上方显示一个浮动栏。该浮动栏包含“首页”、“媒体库”和一个单独的“搜索”按钮。</string>
     <string name="ai_provider_group_direct">直接供应商</string>
     <string name="mini_player_shape_motion">播放时旋转饼干形封面</string>
     <string name="lastfm_profile_hint">您可以帮忙补充这位艺人的 Last.fm 个人资料。</string>
@@ -2601,7 +2590,6 @@
     <string name="video_id">视频 ID</string>
     <string name="privacy_diagnostics">诊断</string>
     <string name="playlist_removed_from_youtube">此播放列表已在 YouTube Music 上失效，已从您的媒体库中移除。已下载的歌曲仍可播放。</string>
-    <string name="appearance_floating_top_bar_description">将顶部栏显示为单独的浮动圆形按钮，而非固定在屏幕顶部的栏。</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="ai_setup_sign_in">登录 OpenRouter</string>
     <string name="menu_history">历史记录</string>

@@ -216,7 +216,6 @@
     <string name="enable_animated_covers">אפשר עטיפות מונפשות</string>
     <string name="canvas_content_order">סדר תוכן קנבס</string>
     <string name="canvas_content_order_desc">בחר איזה מקור לעטיפות מונפשות לנסות קודם</string>
-    <string name="canvas_source_youtube_music_video">קליפ מ־YouTube</string>
     <string name="openrouter_auth_instruction">יש להדביק את קוד ההרשאה שמוצג על ידי OpenRouter בדפדפן שלך.</string>
     <string name="openrouter_auth_code">קוד הרשאה</string>
     <string name="tempo_and_pitch">קצב וגובה צליל</string>
@@ -567,7 +566,6 @@
     <string name="search_placeholder">חיפוש מוזיקה…</string>
     <string name="ai_setup_privacy_hint">מדיניות הנתונים שלך ב־OpenRouter אינה מאפשרת שימוש בנקודות הקצה של המודל הזה. בדוק את האפשרויות למודלים חינמיים ולספקים בהגדרות הפרטיות של OpenRouter ונסה שוב.</string>
     <string name="ai_translation">תרגום באמצעות בינה מלאכותית</string>
-    <string name="updates_changelogs">יומני שינויים</string>
     <string name="discord_refresh_error">רענון מצב הנוכחות נכשל</string>
     <string name="listen_together_log_host_changed">המארח התחלף</string>
     <string name="device_connect_sync_conflict">עצור את ההשמעה מרחוק לפני השידור.</string>
@@ -655,7 +653,6 @@
     <string name="import_provider_deezer_desc">חבר את החשבון שלך או הדבק קישור מ־Deezer</string>
     <string name="artist_photo_position">%1$d מתוך %2$d</string>
     <string name="or_choose_existing_playlist">או בחר פלייליסט קיים</string>
-    <string name="appearance_swipe_song_gesture_playlists">מחוות החלקה על שיר בפלייליסטים</string>
     <string name="credits_creator_section">יוצר</string>
     <string name="ai_connection">חיבור</string>
     <string name="stored_remove_all_message">קובצי השמע המאוחסנים יוסרו מהמכשיר הזה.</string>
@@ -864,7 +861,6 @@
     <string name="settings_artist_source_custom">מותאם אישית</string>
     <string name="unable_to_load_podcast">לא ניתן לטעון את הפודקאסט</string>
     <string name="could_not_queue_download">לא ניתן להוסיף את ההורדה לתור</string>
-    <string name="appearance_swipe_song_gesture">מחוות החלקה על שיר</string>
     <string name="playlist_unavailable">הפלייליסט אינו זמין</string>
     <string name="tray_show_miniplayer">הצג נגן ממוזער</string>
     <string name="menu_show_playing_next">הצג את הבאים בתור</string>
@@ -908,7 +904,6 @@
     <string name="liquid">נוזלי</string>
     <string name="shortcut_cycle_repeat">מעבר בין מצבי חזרה</string>
     <string name="deezer_login_failed">ההתחברות ל־Deezer נכשלה</string>
-    <string name="appearance_floating_top_bar">סרגל עליון צף</string>
     <string name="keyboard_shortcuts">קיצורי מקשים</string>
     <string name="token_login_saved">האסימון אומת ונשמר.</string>
     <string name="updates_download_failed">לא ניתן להוריד את העדכון.</string>
@@ -1098,7 +1093,6 @@
     <string name="action_import">ייבוא</string>
     <string name="listen_together_edit_server">עריכת פרטי השרת</string>
     <string name="voice_search_setting_desc">הקש על לחצן המיקרופון לחיפוש קולי. לחץ לחיצה ארוכה על חיפוש בסרגל הניווט כדי לזהות מוזיקה שמתנגנת בסביבה.</string>
-    <string name="settings_artist_sources">מקורות לתמונות אמנים</string>
     <string name="tray_play">נגן</string>
     <string name="error_with_message">שגיאה: %1$s</string>
     <string name="widget_playlists_description">קיצורי דרך לפלייליסטים עם פקדי נגן ממוזער</string>
@@ -1217,7 +1211,6 @@
     <string name="listen_together_create_room_title">צור חדר</string>
     <string name="hide_recent_searches">הסתרת “מחיפושים אחרונים”</string>
     <string name="audio_track_playback_params_description">שימוש ב־AudioTrack של Android לשינוי מהירות ההשמעה. בשינוי גובה הצליל האפליקציה עוברת אוטומטית לעיבוד בתוכנה. הגדרה זו דורשת הפעלה מחדש של האפליקציה.</string>
-    <string name="appearance_swipe_song_gesture_description">החלק שמאלה על שיר כדי להוסיף אותו לתור או ימינה כדי לנגן אותו מיד אחרי השיר הנוכחי</string>
     <string name="remove_from_saved_episodes">הסר מהפרקים השמורים</string>
     <string name="lyrics_plus_lighter">הבהרה בחיבור צבעים</string>
     <string name="settings_layouts">פריסות</string>
@@ -1275,7 +1268,6 @@
     <string name="selected">נבחר</string>
     <string name="theme_palette_content">תוכן</string>
     <string name="slider_standard">רגיל</string>
-    <string name="appearance_floating_bottom_nav">סרגל ניווט צף</string>
     <string name="listenbrainz_connect_title">חיבור ל־ListenBrainz</string>
     <string name="settings_sound">צליל</string>
     <string name="android_auto_youtube_playlist">פלייליסט של YouTube</string>
@@ -1510,7 +1502,6 @@
     <string name="ai_provider_group_custom">נקודות קצה מותאמות אישית</string>
     <string name="menu_repeat">חזרה</string>
     <string name="discord_button1_text_default">האזנה ב־YouTube Music</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">החלק על שיר כדי להסיר אותו מפלייליסט</string>
     <string name="updates_changelog_preview">מה חדש</string>
     <string name="app_font_downloads">הורדה מהירה של גופנים</string>
     <string name="lyrics_editor_import">ייבוא או הדבקה של JSON או LRC</string>
@@ -1554,7 +1545,6 @@
     <string name="discord_error_invalid_scope">היקף ההרשאות לא תקין. התחבר שוב.</string>
     <string name="show_queue">הצג את התור</string>
     <string name="apple_music_sign_in">התחברות ל־Apple Music</string>
-    <string name="artwork_sources">מקורות לעטיפות</string>
     <string name="listen_together_entry_subtitle">האזנה למוזיקה עם חברים בזמן אמת.</string>
     <string name="statistics_choose_dates">בחר תאריכים</string>
     <string name="new_releases">יצירות חדשות</string>
@@ -1963,7 +1953,6 @@
     <string name="hide_from_home">הסתר מדף הבית</string>
     <string name="language_korean">קוריאנית</string>
     <string name="side_menu_welcome">ברוכים הבאים ל־WAV0</string>
-    <string name="appearance_floating_bottom_nav_description">הצגת סרגל צף מעל אזור הניווט של המערכת. הסרגל כולל את דף הבית, הספרייה ולחצן חיפוש נפרד.</string>
     <string name="video_stats_video_codec">מקודד וידאו</string>
     <string name="scrobble_max_delay_description">מספר השניות המרבי לפני דיווח כפוי על השמעה</string>
     <string name="theme_mode_light">בהיר</string>
@@ -2197,7 +2186,6 @@
     <string name="discord_button1_url">כתובת URL ללחצן 1</string>
     <string name="device_connect_title">חיבור מכשירים</string>
     <string name="statistics_no_data">אין נתונים</string>
-    <string name="appearance_floating_top_bar_description">הצגת הסרגל העליון כלחצנים מעוגלים נפרדים שצפים על המסך במקום סרגל צמוד לראש המסך.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">לא ניתן להסיר את פרופיל ההתחברות של WebView.</string>
     <string name="integration_on">פעיל</string>

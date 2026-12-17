@@ -304,7 +304,6 @@
     <string name="youtube_canvas_mode_full_video">الفيديو الموسيقي بالكامل</string>
     <string name="canvas_content_order">ترتيب محتوى Canvas</string>
     <string name="canvas_content_order_desc">اختر مصدر الأغلفة المتحركة الذي يجرّبه التطبيق أولًا</string>
-    <string name="canvas_source_youtube_music_video">فيديو موسيقي من YouTube</string>
     <string name="song_cache_location_custom_desc">مجلد مخصص تم اختياره من خلال منتقي ملفات النظام</string>
     <string name="settings_clear_search_history_description">حذف سجل البحث المحفوظ على هذا الجهاز وفي يوتيوب</string>
     <string name="settings_clear_search_history_confirm_message">سيؤدي هذا إلى إزالة جميع سجلات البحث المحفوظة. لا يمكن التراجع عن هذا الإجراء.</string>
@@ -698,7 +697,6 @@
     <string name="search_placeholder">ابحث عن موسيقى…</string>
     <string name="ai_setup_privacy_hint">تستبعد سياسة بيانات OpenRouter نقاط نهاية هذا النموذج. راجع خيارات النماذج المجانية والمزوّدين في إعدادات الخصوصية في OpenRouter، ثم أعد المحاولة.</string>
     <string name="ai_translation">ترجمة بالذكاء الاصطناعي</string>
-    <string name="updates_changelogs">سجلات التغييرات</string>
     <string name="discord_refresh_error">فشل تحديث الحالة</string>
     <string name="listen_together_log_host_changed">تغيّر المضيف</string>
     <string name="device_connect_sync_conflict">أوقف التشغيل عن بُعد قبل البث.</string>
@@ -785,7 +783,6 @@
     <string name="import_provider_deezer_desc">اربط حسابك أو الصق رابط Deezer</string>
     <string name="artist_photo_position">%1$d من %2$d</string>
     <string name="or_choose_existing_playlist">أو اختر قائمة تشغيل موجودة</string>
-    <string name="appearance_swipe_song_gesture_playlists">تمكين إيماءة سحب الأغنية في قوائم التشغيل</string>
     <string name="credits_creator_section">المنشئ</string>
     <string name="ai_connection">الاتصال</string>
     <string name="stored_remove_all_message">سيؤدي هذا إلى إزالة ملفات الصوت المخزّنة من هذا الجهاز.</string>
@@ -983,7 +980,6 @@
     <string name="settings_artist_source_custom">مخصص</string>
     <string name="unable_to_load_podcast">تعذّر تحميل البودكاست</string>
     <string name="could_not_queue_download">تعذّر إضافة التنزيل إلى قائمة الانتظار</string>
-    <string name="appearance_swipe_song_gesture">حركة إيماءة سحب الأغنية</string>
     <string name="tray_show_miniplayer">إظهار المشغّل المصغّر</string>
     <string name="menu_show_playing_next">إظهار التالي</string>
     <string name="credits_leads_section">المطوّرون الرئيسيون</string>
@@ -1021,7 +1017,6 @@
     <string name="liquid">سائل</string>
     <string name="shortcut_cycle_repeat">التنقل بين أوضاع التكرار</string>
     <string name="deezer_login_failed">فشل تسجيل الدخول إلى Deezer</string>
-    <string name="appearance_floating_top_bar">الشريط العلوي العائم</string>
     <string name="slim">رفيع</string>
     <string name="keyboard_shortcuts">اختصارات لوحة المفاتيح</string>
     <string name="token_login_saved">تم التحقق من الرمز وحفظه.</string>
@@ -1200,7 +1195,6 @@
     <string name="action_import">استيراد</string>
     <string name="listen_together_edit_server">تعديل تفاصيل الخادم</string>
     <string name="voice_search_setting_desc">استعمل زر الميكروفون للبحث بالصوت. اضغط مطولًا على علامة البحث للتعرّف على الموسيقى المحيطة.</string>
-    <string name="settings_artist_sources">مصادر صور الفنانين</string>
     <string name="tray_play">تشغيل</string>
     <string name="error_with_message">خطأ: %1$s</string>
     <string name="widget_playlists_description">اختصارات قوائم التشغيل مع أدوات المشغّل المصغّر</string>
@@ -1312,7 +1306,6 @@
     <string name="listen_together_create_room_title">إنشاء غرفة</string>
     <string name="hide_recent_searches">إخفاء قسم «من عمليات البحث الأخيرة»</string>
     <string name="audio_track_playback_params_description">استخدم AudioTrack في Android لسرعة التشغيل. لتغيير طبقة الصوت، ينتقل التطبيق تلقائيًا إلى المعالجة البرمجية. يتطلب هذا الإعداد إعادة تشغيل التطبيق.</string>
-    <string name="appearance_swipe_song_gesture_description">اسحب الأغنية لليسار لإضافتها إلى قائمة الانتظار، أو لليمين لتشغيلها تاليًا</string>
     <string name="remove_from_saved_episodes">إزالة من الحلقات المحفوظة</string>
     <string name="lyrics_plus_lighter">توهّج إضافي</string>
     <string name="settings_layouts">التخطيطات</string>
@@ -1368,7 +1361,6 @@
     <string name="selected">محدد</string>
     <string name="theme_palette_content">المحتوى</string>
     <string name="slider_standard">قياسي</string>
-    <string name="appearance_floating_bottom_nav">شريط التنقّل العائم</string>
     <string name="listenbrainz_connect_title">ربط ListenBrainz</string>
     <string name="settings_sound">الصوت</string>
     <string name="android_auto_youtube_playlist">قائمة تشغيل من YouTube</string>
@@ -1589,7 +1581,6 @@
     <string name="ai_provider_group_custom">نقاط نهاية مخصصة</string>
     <string name="menu_repeat">تكرار</string>
     <string name="discord_button1_text_default">استمع على YouTube Music</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">سحب الأغنية لإزالتها من قائمة التشغيل</string>
     <string name="updates_changelog_preview">الجديد</string>
     <string name="app_font_downloads">تحميلات سريعة للخط</string>
     <string name="lyrics_editor_import">استيراد/لصق JSON أو LRC</string>
@@ -1630,7 +1621,6 @@
     <string name="discord_error_invalid_scope">نطاق الصلاحيات غير صالح. سجّل الدخول مرة أخرى.</string>
     <string name="show_queue">إظهار قائمة الانتظار</string>
     <string name="apple_music_sign_in">تسجيل الدخول إلى Apple Music</string>
-    <string name="artwork_sources">مصادر الأغلفة</string>
     <string name="listen_together_entry_subtitle">استمع إلى الموسيقى مع أصدقائك في الوقت الفعلي.</string>
     <string name="statistics_choose_dates">اختر التواريخ</string>
     <string name="updates_notification_title">WAV0 %1$s جاهز</string>
@@ -2015,7 +2005,6 @@
     <string name="hide_from_home">إخفاء من الصفحة الرئيسية</string>
     <string name="language_korean">الكورية</string>
     <string name="side_menu_welcome">مرحبًا بك في WAV0</string>
-    <string name="appearance_floating_bottom_nav_description">إظهار شريط عائم فوق شريط تنقّل النظام، يضمّ الصفحة الرئيسية والمكتبة وزرًّا منفصلًا للبحث.</string>
     <string name="video_stats_video_codec">ترميز الفيديو</string>
     <string name="scrobble_max_delay_description">أقصى عدد ثوانٍ قبل التسجيل الإجباري</string>
     <string name="theme_mode_light">فاتح</string>
@@ -2243,7 +2232,6 @@
     <string name="discord_button1_url">رابط الزر رقم 1</string>
     <string name="device_connect_title">الاتصال بالأجهزة</string>
     <string name="statistics_no_data">لا توجد بيانات</string>
-    <string name="appearance_floating_top_bar_description">عرض الشريط العلوي كأزرار عائمة مستديرة الحواف بدلًا من شريط مثبّت في أعلى الشاشة.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">تعذّرت إزالة ملف تعريف تسجيل الدخول في WebView.</string>
     <string name="integration_on">مفعلة</string>

@@ -2,6 +2,10 @@
 
 package com.metrolist.android.ui.screens
 
+import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.generated.resources.continue_action
+import com.metrolist.shared.generated.resources.wav0_recognition_capture_notice_message
+import com.metrolist.shared.generated.resources.wav0_recognition_capture_notice_title
 import androidx.compose.material3.LocalContentColor
 import com.metrolist.shared.ui.components.WavStarGold
 import android.Manifest
@@ -252,6 +256,8 @@ fun RecognitionScreen(
     }
     val addToPlaylist = LocalPlaylistAdder.current
     var recognitionRequested by remember { mutableStateOf(false) }
+    // WAV0: Android shows its screen-sharing prompt to capture the phone's own audio, so explain it first.
+    var showCaptureNotice by remember { mutableStateOf(false) }
     val permissionLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             hasPermission = granted
@@ -288,7 +294,9 @@ fun RecognitionScreen(
                 if (MusicRecognitionService.hasRecordPermission(context)) {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && MusicRecognitionService.shouldUseInternalAudio(context)) {
                         val manager = context.getSystemService(Context.MEDIA_PROJECTION_SERVICE) as? MediaProjectionManager
-                        if (manager != null) {
+                        if (manager != null && !Settings.shared.wav0RecognitionCaptureNoticeSeen) {
+                            showCaptureNotice = true
+                        } else if (manager != null) {
                             val _ =
                                 runCatching { mediaProjectionLauncher.launch(manager.createScreenCaptureIntent()) }
                                     .onFailure {
@@ -320,6 +328,28 @@ fun RecognitionScreen(
                 startRecognition()
             }
         }
+    }
+
+    if (showCaptureNotice) {
+        AlertDialog(
+            onDismissRequest = { showCaptureNotice = false },
+            title = { Text(stringResource(Res.string.wav0_recognition_capture_notice_title)) },
+            text = { Text(stringResource(Res.string.wav0_recognition_capture_notice_message)) },
+            confirmButton = {
+                Button(onClick = {
+                    showCaptureNotice = false
+                    Settings.shared.wav0RecognitionCaptureNoticeSeen = true
+                    recognitionRequested = true
+                }, shapes = ButtonDefaults.shapes()) {
+                    Text(stringResource(Res.string.continue_action))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showCaptureNotice = false }, shapes = ButtonDefaults.shapes()) {
+                    Text(stringResource(Res.string.cancel))
+                }
+            },
+        )
     }
 
     if (showPermissionDialog) {

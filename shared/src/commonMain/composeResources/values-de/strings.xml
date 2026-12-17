@@ -337,7 +337,6 @@
     <string name="layout">Layout</string>
     <string name="background">Hintergrund</string>
     <string name="progress_bar">Fortschrittsbalken</string>
-    <string name="artwork_sources">Artwork-Quellen</string>
     <string name="immersive_player">Immersiver Player</string>
     <string name="immersive_player_description">Systemleisten ausblenden, während der erweiterte Player geöffnet ist</string>
     <string name="song_gestures">Song-Gesten</string>
@@ -355,10 +354,6 @@
     <string name="mysterious_fourth_tab_description">Startseite, Suche und Mediathek sind ausgeblendet. Öffne im Account-Menü die Einstellungen, um sie wieder einzublenden.</string>
     <string name="appearance_slim_bottom_nav">Schmale untere Navigationsleiste</string>
     <string name="appearance_slim_bottom_nav_description">Beschriftungen in der Navigationsleiste entfernen</string>
-    <string name="appearance_swipe_song_gesture">Wischgeste für Songs</string>
-    <string name="appearance_swipe_song_gesture_description">Wische auf einem Song nach links, um ihn zur Warteschlange hinzuzufügen, oder nach rechts, um ihn als Nächstes abzuspielen</string>
-    <string name="appearance_swipe_song_gesture_playlists">Song-Wischgeste in Playlists</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Wische über einen Song, um ihn aus der Playlist zu entfernen</string>
     <string name="appearance_enable_haptic_feedback">Haptisches Feedback</string>
     <string name="appearance_enable_haptic_feedback_description">Bei Knopfdruck und Interaktionen vibrieren</string>
     <string name="appearance_auto_playlists">Automatische Playlists</string>
@@ -558,7 +553,6 @@
     <string name="updates_status_current">Auf WAV0-Version %1$s aktualisiert</string>
     <string name="updates_auto_check">Automatisch nach Updates suchen</string>
     <string name="updates_notifications">Update-Benachrichtigungen</string>
-    <string name="updates_changelogs">Änderungsprotokolle</string>
     <string name="updates_last_check">Letzte erfolgreiche Updateprüfung</string>
     <string name="updates_pending_title">Ausstehendes Update</string>
     <string name="updates_version">WAV0-Version</string>
@@ -1258,7 +1252,6 @@
     <string name="settings_solid">Einfarbig</string>
     <string name="settings_swap_player_controls">Bedienelemente und Songinfo tauschen</string>
     <string name="settings_swap_player_controls_description">Bedienelemente in der Mitte und Songinformationen links platzieren</string>
-    <string name="settings_artist_sources">Quellen für Künstler-Grafiken</string>
     <string name="settings_artist_icon_source">Quelle für Künstlersymbole</string>
     <string name="settings_artist_banner_source">Künstlerbanner-Quelle</string>
     <string name="settings_artist_source_custom">Benutzerdefiniert</string>
@@ -1762,7 +1755,6 @@
     <string name="youtube_canvas_mode_full_video">Vollständiges Musikvideo</string>
     <string name="canvas_content_order">Reihenfolge der Canvas-Inhalte</string>
     <string name="canvas_content_order_desc">Wähle, welche Quelle animierter Grafiken zuerst verwendet wird</string>
-    <string name="canvas_source_youtube_music_video">YouTube-Musikvideo</string>
     <string name="seek_feedback_description">%1$s, %2$s</string>
     <string name="keep_screen_on">Bildschirm eingeschaltet lassen</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>
@@ -2129,8 +2121,6 @@
     <string name="device_connect_peer_details">%1$s\n%2$s</string>
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="settings_sound">Sound</string>
-    <string name="appearance_floating_bottom_nav">Schwebende Navigationsleiste</string>
-    <string name="appearance_floating_bottom_nav_description">Zeige über der Systemnavigation eine schwebende Leiste mit Startseite, Mediathek und einer separaten Schaltfläche für die Suche.</string>
     <string name="lyrics_accessibility">Eingabehilfe</string>
     <string name="privacy_diagnostics">Diagnose</string>
     <string name="scrobble_create_account">Account erstellen</string>
@@ -2476,8 +2466,6 @@
     <string name="matugen_colors">Matugen-Farben</string>
     <string name="matugen_colors_description">Verwende die von Matugen erstellte Hintergrund-Palette in ~/.config/metrolist/matugen.properties</string>
     <string name="theme_palette_content">Inhalt</string>
-    <string name="appearance_floating_top_bar">Schwebende obere Leiste</string>
-    <string name="appearance_floating_top_bar_description">Zeige die obere Leiste als separate, schwebende, abgerundete Schaltflächen anstelle einer am oberen Bildschirmrand angebrachten Leiste an.</string>
     <string name="active_lyrics_alignment">Ausrichtung der aktiven Textzeile</string>
     <string name="blocked_songs">Blockierte Songs</string>
     <string name="blocked_songs_desc">Songs wiederherstellen, die du mit „Gefällt mir nicht“ markiert oder blockiert hast</string>

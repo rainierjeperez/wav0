@@ -188,7 +188,6 @@
     <string name="enable_animated_covers">ਐਨੀਮੇਟਡ ਕਵਰ</string>
     <string name="canvas_content_order">ਕੈਨਵਸ ਸਮੱਗਰੀ ਦੀ ਤਰਤੀਬ</string>
     <string name="canvas_content_order_desc">ਚੁਣੋ ਕਿ ਕਿਹੜਾ ਐਨੀਮੇਟਡ ਆਰਟਵਰਕ ਸਰੋਤ ਪਹਿਲਾਂ ਅਜ਼ਮਾਇਆ ਜਾਵੇ</string>
-    <string name="canvas_source_youtube_music_video">YouTube ਸੰਗੀਤ ਵੀਡੀਓ</string>
     <string name="openrouter_auth_instruction">ਆਪਣੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ OpenRouter ਵੱਲੋਂ ਦਿਖਾਇਆ ਪ੍ਰਮਾਣੀਕਰਨ ਕੋਡ ਪੇਸਟ ਕਰੋ।</string>
     <string name="openrouter_auth_code">ਪ੍ਰਮਾਣੀਕਰਨ ਕੋਡ</string>
     <string name="tempo_and_pitch">ਗਤੀ ਅਤੇ ਸੁਰ ਦੀ ਉਚਾਈ</string>
@@ -470,7 +469,6 @@
     <string name="search_placeholder">ਸੰਗੀਤ ਖੋਜੋ…</string>
     <string name="ai_setup_privacy_hint">ਤੁਹਾਡੀ OpenRouter ਡਾਟਾ ਨੀਤੀ ਇਸ ਮਾਡਲ ਦੇ ਐਂਡਪੁਆਇੰਟਾਂ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਦਿੰਦੀ। OpenRouter ਦੀਆਂ ਨਿੱਜਤਾ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਮੁਫ਼ਤ ਮਾਡਲ ਅਤੇ ਪ੍ਰਦਾਤਾ ਦੇ ਵਿਕਲਪ ਵੇਖੋ, ਫਿਰ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="ai_translation">AI ਅਨੁਵਾਦ</string>
-    <string name="updates_changelogs">ਤਬਦੀਲੀਆਂ ਦੇ ਵੇਰਵੇ</string>
     <string name="discord_refresh_error">ਸਰਗਰਮੀ ਤਾਜ਼ਾ ਨਹੀਂ ਹੋ ਸਕੀ</string>
     <string name="listen_together_log_host_changed">ਮੇਜ਼ਬਾਨ ਬਦਲ ਗਿਆ</string>
     <string name="device_connect_sync_conflict">ਕਾਸਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਰਿਮੋਟ ਪਲੇਬੈਕ ਬੰਦ ਕਰੋ।</string>
@@ -570,7 +568,6 @@
     <string name="import_provider_deezer_desc">ਆਪਣਾ ਖਾਤਾ ਜੋੜੋ ਜਾਂ Deezer ਲਿੰਕ ਪੇਸਟ ਕਰੋ</string>
     <string name="artist_photo_position">%2$d ਵਿੱਚੋਂ %1$d</string>
     <string name="or_choose_existing_playlist">ਜਾਂ ਕੋਈ ਮੌਜੂਦਾ ਪਲੇਲਿਸਟ ਚੁਣੋ</string>
-    <string name="appearance_swipe_song_gesture_playlists">ਪਲੇਲਿਸਟਾਂ ਵਿੱਚ ਗੀਤ 'ਤੇ ਸਵਾਈਪ ਕਰੋ</string>
     <string name="credits_creator_section">ਸਿਰਜਣਹਾਰ</string>
     <string name="ai_connection">ਕਨੈਕਸ਼ਨ</string>
     <string name="stored_remove_all_message">ਇਸ ਨਾਲ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਸਾਂਭੀਆਂ ਆਡੀਓ ਫ਼ਾਈਲਾਂ ਹਟ ਜਾਣਗੀਆਂ।</string>
@@ -811,7 +808,6 @@
     <string name="settings_artist_source_custom">ਕਸਟਮ</string>
     <string name="unable_to_load_podcast">ਪੌਡਕਾਸਟ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ</string>
     <string name="could_not_queue_download">ਡਾਊਨਲੋਡ ਕਤਾਰ ਵਿੱਚ ਨਹੀਂ ਪਾ ਸਕੇ</string>
-    <string name="appearance_swipe_song_gesture">ਗੀਤ 'ਤੇ ਸਵਾਈਪ ਕਰੋ</string>
     <string name="playlist_unavailable">ਪਲੇਲਿਸਟ ਉਪਲਬਧ ਨਹੀਂ</string>
     <string name="tray_show_miniplayer">ਮਿਨੀ ਪਲੇਅਰ ਦਿਖਾਓ</string>
     <string name="menu_show_playing_next">ਅੱਗੇ ਚੱਲਣ ਵਾਲੇ ਗੀਤ ਦਿਖਾਓ</string>
@@ -861,7 +857,6 @@
     <string name="liquid">ਤਰਲ</string>
     <string name="shortcut_cycle_repeat">ਦੁਹਰਾਉਣ ਦਾ ਮੋਡ ਵਾਰੀ-ਵਾਰੀ ਬਦਲੋ</string>
     <string name="deezer_login_failed">Deezer ਸਾਈਨ ਇਨ ਅਸਫਲ ਰਿਹਾ</string>
-    <string name="appearance_floating_top_bar">ਉੱਪਰਲੀ ਤੈਰਦੀ ਪੱਟੀ</string>
     <string name="slim">ਪਤਲਾ</string>
     <string name="keyboard_shortcuts">ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ</string>
     <string name="token_login_saved">ਟੋਕਨ ਤਸਦੀਕ ਕਰਕੇ ਸਾਂਭਿਆ ਗਿਆ।</string>
@@ -1070,7 +1065,6 @@
     <string name="action_import">ਇੰਪੋਰਟ ਕਰੋ</string>
     <string name="listen_together_edit_server">ਸਰਵਰ ਦੇ ਵੇਰਵੇ ਸੰਪਾਦਿਤ ਕਰੋ</string>
     <string name="voice_search_setting_desc">ਆਵਾਜ਼ ਰਾਹੀਂ ਖੋਜਣ ਲਈ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਬਟਨ ਵਰਤੋ। ਨੇੜੇ ਚੱਲ ਰਿਹਾ ਸੰਗੀਤ ਪਛਾਣਨ ਲਈ ਨੈਵੀਗੇਸ਼ਨ ਵਿੱਚ ਖੋਜ ਬਟਨ ਦਬਾ ਕੇ ਰੱਖੋ।</string>
-    <string name="settings_artist_sources">ਕਲਾਕਾਰ ਦੀਆਂ ਤਸਵੀਰਾਂ ਦੇ ਸਰੋਤ</string>
     <string name="tray_play">ਚਲਾਓ</string>
     <string name="error_with_message">ਗਲਤੀ: %1$s</string>
     <string name="widget_playlists_description">ਮਿਨੀ ਪਲੇਅਰ ਕੰਟਰੋਲਾਂ ਵਾਲੇ ਪਲੇਲਿਸਟ ਸ਼ਾਰਟਕੱਟ</string>
@@ -1201,7 +1195,6 @@
     <string name="listen_together_create_room_title">ਕਮਰਾ ਬਣਾਓ</string>
     <string name="hide_recent_searches">“ਹਾਲੀਆ ਖੋਜਾਂ ਵਿੱਚੋਂ” ਲੁਕਾਓ</string>
     <string name="audio_track_playback_params_description">ਪਲੇਬੈਕ ਦੀ ਗਤੀ ਲਈ Android ਦਾ AudioTrack ਵਰਤੋ। ਸੁਰ ਦੀ ਉਚਾਈ ਬਦਲਣ ਲਈ ਐਪ ਆਪੇ ਸੌਫਟਵੇਅਰ ਪ੍ਰੋਸੈਸਿੰਗ ਵਰਤਦੀ ਹੈ। ਇਸ ਸੈਟਿੰਗ ਲਈ ਐਪ ਮੁੜ ਚਾਲੂ ਕਰਨੀ ਪਵੇਗੀ।</string>
-    <string name="appearance_swipe_song_gesture_description">ਗੀਤ ਕਤਾਰ ਵਿੱਚ ਜੋੜਨ ਲਈ ਉਸ 'ਤੇ ਖੱਬੇ ਜਾਂ ਅੱਗੇ ਚਲਾਉਣ ਲਈ ਸੱਜੇ ਸਵਾਈਪ ਕਰੋ</string>
     <string name="remove_from_saved_episodes">ਸਾਂਭੇ ਐਪੀਸੋਡਾਂ ਵਿੱਚੋਂ ਹਟਾਓ</string>
     <string name="lyrics_plus_lighter">ਪਲੱਸ ਲਾਈਟਰ</string>
     <string name="settings_layouts">ਖਾਕੇ</string>
@@ -1267,7 +1260,6 @@
     <string name="selected">ਚੁਣੇ ਹੋਏ</string>
     <string name="theme_palette_content">ਸਮੱਗਰੀ</string>
     <string name="slider_standard">ਮਿਆਰੀ</string>
-    <string name="appearance_floating_bottom_nav">ਤੈਰਦੀ ਨੈਵੀਗੇਸ਼ਨ ਪੱਟੀ</string>
     <string name="settings_filter_q_summary">Q ਚੁਣੇ ਫਿਲਟਰ ਦੀ ਚੌੜਾਈ ਜਾਂ ਗੂੰਜ ਨੂੰ ਕੰਟਰੋਲ ਕਰਦਾ ਹੈ</string>
     <string name="listenbrainz_connect_title">ListenBrainz ਜੋੜੋ</string>
     <string name="settings_sound">ਆਵਾਜ਼</string>
@@ -1530,7 +1522,6 @@
     <string name="ai_provider_group_custom">ਕਸਟਮ ਐਂਡਪੁਆਇੰਟ</string>
     <string name="menu_repeat">ਦੁਹਰਾਓ</string>
     <string name="discord_button1_text_default">YouTube Music 'ਤੇ ਸੁਣੋ</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">ਪਲੇਲਿਸਟ ਵਿੱਚੋਂ ਗੀਤ ਹਟਾਉਣ ਲਈ ਉਸ 'ਤੇ ਸਵਾਈਪ ਕਰੋ</string>
     <string name="updates_changelog_preview">ਨਵਾਂ ਕੀ ਹੈ</string>
     <string name="app_font_downloads">ਫੌਂਟ ਝੱਟ ਡਾਊਨਲੋਡ ਕਰੋ</string>
     <string name="lyrics_editor_import">JSON ਜਾਂ LRC ਇੰਪੋਰਟ/ਪੇਸਟ ਕਰੋ</string>
@@ -1579,7 +1570,6 @@
     <string name="discord_error_invalid_scope">ਅਵੈਧ ਦਾਇਰਾ। ਮੁੜ ਲੌਗ ਇਨ ਕਰੋ।</string>
     <string name="show_queue">ਕਤਾਰ ਦਿਖਾਓ</string>
     <string name="apple_music_sign_in">Apple Music ਸਾਈਨ ਇਨ</string>
-    <string name="artwork_sources">ਤਸਵੀਰਾਂ ਦੇ ਸਰੋਤ</string>
     <string name="listen_together_entry_subtitle">ਦੋਸਤਾਂ ਨਾਲ ਇੱਕੋ ਵੇਲੇ ਸੰਗੀਤ ਸੁਣੋ।</string>
     <string name="statistics_choose_dates">ਮਿਤੀਆਂ ਚੁਣੋ</string>
     <string name="new_releases">ਨਵੀਆਂ ਰਿਲੀਜ਼ਾਂ</string>
@@ -2043,7 +2033,6 @@
     <string name="hide_from_home">ਹੋਮ ਤੋਂ ਲੁਕਾਓ</string>
     <string name="language_korean">ਕੋਰੀਆਈ</string>
     <string name="side_menu_welcome">WAV0 ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ</string>
-    <string name="appearance_floating_bottom_nav_description">ਸਿਸਟਮ ਦੇ ਨੈਵੀਗੇਸ਼ਨ ਖੇਤਰ ਉੱਪਰ ਤੈਰਦੀ ਪੱਟੀ ਦਿਖਾਓ। ਇਸ ਵਿੱਚ ਹੋਮ, ਲਾਇਬ੍ਰੇਰੀ ਅਤੇ ਖੋਜ ਲਈ ਵੱਖਰਾ ਬਟਨ ਹੈ।</string>
     <string name="settings_auto_playlist_summary">ਇਹ ਆਪੇ ਬਣੀ ਪਲੇਲਿਸਟ ਆਪਣੀ ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ ਦਿਖਾਓ</string>
     <string name="video_stats_video_codec">ਵੀਡੀਓ ਕੋਡੈਕ</string>
     <string name="scrobble_max_delay_description">ਲਾਜ਼ਮੀ ਸਕ੍ਰੌਬਲ ਤੋਂ ਪਹਿਲਾਂ ਵੱਧ ਤੋਂ ਵੱਧ ਸਕਿੰਟ</string>
@@ -2311,7 +2300,6 @@
     <string name="discord_button1_url">ਬਟਨ 1 ਦਾ URL</string>
     <string name="device_connect_title">ਡਿਵਾਈਸ ਕਨੈਕਟ</string>
     <string name="statistics_no_data">ਕੋਈ ਡਾਟਾ ਨਹੀਂ</string>
-    <string name="appearance_floating_top_bar_description">ਸਕ੍ਰੀਨ ਦੇ ਸਿਖਰ ਨਾਲ ਜੁੜੀ ਪੱਟੀ ਦੀ ਥਾਂ ਵੱਖੋ-ਵੱਖਰੇ ਤੈਰਦੇ ਗੋਲ ਬਟਨ ਦਿਖਾਓ।</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">WebView ਲੌਗ ਇਨ ਪ੍ਰੋਫ਼ਾਈਲ ਹਟ ਨਹੀਂ ਸਕੀ।</string>
     <string name="integration_on">ਚਾਲੂ</string>

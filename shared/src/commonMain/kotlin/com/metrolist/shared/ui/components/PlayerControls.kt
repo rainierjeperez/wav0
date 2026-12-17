@@ -745,6 +745,8 @@ fun PlayerLikeShareButtons(
     // WAV0 puts lyrics in this slot; share lives in the swipe-up panel.
     shareIcon: ImageVector = MetrolistIcons.Outlined.Share,
     shareLabel: String? = null,
+    // WAV0: greys out the lyrics button when the song has no lyrics.
+    shareDimmed: Boolean = false,
 ) {
     val isTv = LocalIsTv.current
 
@@ -854,6 +856,7 @@ fun PlayerLikeShareButtons(
                                     if (isCopied) MetrolistIcons.Default.Check else shareIcon,
                                     contentDescription = null,
                                     modifier = Modifier.size(iconSize),
+                                    tint = LocalContentColor.current.copy(alpha = if (shareDimmed) 0.38f else 1f),
                                 )
                             }
                         }

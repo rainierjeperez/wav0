@@ -62,7 +62,6 @@ import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.LocalPlaylistAdder
 import com.metrolist.android.playback.LocalPlayerConnection
 import com.metrolist.android.playback.SongDownloadManager
-import com.metrolist.android.ui.component.SwipeGestureHandler
 import com.metrolist.android.ui.download.rememberDownloadPermissionGate
 import com.metrolist.android.ui.menu.AlbumMenu
 import com.metrolist.android.ui.menu.SongMenu
@@ -460,12 +459,7 @@ fun AlbumScreen(
                                     bottom = miniPlayerInset,
                                 ),
                             trackContainer = { song, content ->
-                                SwipeGestureHandler(
-                                    onSwipeLeft = { playerConnection?.addToQueue(song) },
-                                    onSwipeRight = { playerConnection?.addToQueue(song, playNext = true) },
-                                    enabled = playerConnection != null && false /* WAV0: rows use the built-in queue and star swipes */,
-                                    content = content,
-                                )
+                                content()
                             },
                         )
                     }

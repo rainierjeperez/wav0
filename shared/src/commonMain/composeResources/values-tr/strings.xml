@@ -341,7 +341,6 @@
     <string name="layout">Düzen</string>
     <string name="background">Arka plan</string>
     <string name="progress_bar">İlerleme çubuğu</string>
-    <string name="artwork_sources">Kapak kaynakları</string>
     <string name="immersive_player">Sürükleyici oynatıcı</string>
     <string name="immersive_player_description">Oynatıcı genişletildiğinde sistem çubuklarını gizle</string>
     <string name="song_gestures">Şarkı hareketleri</string>
@@ -359,10 +358,6 @@
     <string name="mysterious_fourth_tab_description">Ana sayfa, Arama ve Kütüphane gizli. Tekrar göstermek için hesap menüsünü, ardından Ayarlar'ı açın.</string>
     <string name="appearance_slim_bottom_nav">İnce alt gezinme çubuğu</string>
     <string name="appearance_slim_bottom_nav_description">Gezinme çubuğundaki etiketleri kaldır</string>
-    <string name="appearance_swipe_song_gesture">Şarkı kaydırma hareketi</string>
-    <string name="appearance_swipe_song_gesture_description">Bir şarkıyı sıraya eklemek için sola, sıradaki parça olarak çalmak için sağa kaydırın</string>
-    <string name="appearance_swipe_song_gesture_playlists">Çalma listelerinde şarkı kaydırma hareketi</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Bir şarkıyı çalma listesinden kaldırmak için kaydırın</string>
     <string name="appearance_enable_haptic_feedback">Dokunsal geri bildirim</string>
     <string name="appearance_enable_haptic_feedback_description">Düğmelere basıldığında ve etkileşimlerde titreş</string>
     <string name="appearance_auto_playlists">Otomatik çalma listeleri</string>
@@ -562,7 +557,6 @@
     <string name="updates_status_current">WAV0 %1$s sürümüne güncellendi</string>
     <string name="updates_auto_check">Güncellemeleri otomatik kontrol et</string>
     <string name="updates_notifications">Güncelleme bildirimleri</string>
-    <string name="updates_changelogs">Değişiklik günlükleri</string>
     <string name="updates_last_check">Son başarılı güncelleme kontrolü</string>
     <string name="updates_pending_title">Bekleyen güncelleme</string>
     <string name="updates_version">WAV0 sürümü</string>
@@ -1265,7 +1259,6 @@
     <string name="settings_solid">Düz</string>
     <string name="settings_swap_player_controls">Oynatıcı düğmeleriyle şarkı bilgilerinin yerini değiştir</string>
     <string name="settings_swap_player_controls_description">Oynatıcı kontrollerini ortaya, şarkı bilgilerini sola yerleştir</string>
-    <string name="settings_artist_sources">Sanatçı görsel kaynakları</string>
     <string name="settings_artist_icon_source">Sanatçı simgesi kaynağı</string>
     <string name="settings_artist_banner_source">Sanatçı afişi kaynağı</string>
     <string name="settings_artist_source_custom">Özel</string>
@@ -1751,7 +1744,6 @@
     <string name="youtube_canvas_mode_full_video">Tam müzik videosu</string>
     <string name="canvas_content_order">Canvas içerik sırası</string>
     <string name="canvas_content_order_desc">Hareketli resimler için önce hangi kaynağın deneneceğini seçin</string>
-    <string name="canvas_source_youtube_music_video">YouTube müzik videosu</string>
     <string name="openrouter_auth_instruction">OpenRouter’ın tarayıcınızda gösterdiği yetkilendirme kodunu yapıştırın.</string>
     <string name="openrouter_auth_code">Yetkilendirme kodu</string>
     <string name="tempo_and_pitch">Tempo ve perde</string>
@@ -2044,8 +2036,6 @@
     <string name="settings_sound">Ses</string>
     <string name="ui_enhancements">Arayüz geliştirmeleri</string>
     <string name="ui_enhancements_description">Daha yuvarlak kapak görselleri, ifade gücü yüksek sanatçı şekilleri ve oynatma düğmeleri yerine oynatma göstergeleri</string>
-    <string name="appearance_floating_bottom_nav">Yüzen gezinti çubuğu</string>
-    <string name="appearance_floating_bottom_nav_description">Sistem gezinme alanının üzerinde Ana sayfa, Kütüphane ve ayrı bir Arama düğmesi içeren yüzen bir çubuk göster.</string>
     <string name="lyrics_provider_lrcred_description">Zaman damgalı veya otomatik senkronizasyonlu satır ve kelime düzeyinde şarkı sözü veritabanı</string>
     <string name="lyrics_accessibility">Erişilebilirlik</string>
     <string name="lyrics_active_by_real_timing">Şarkı sözlerini zaman damgalarına göre vurgula</string>
@@ -2471,8 +2461,6 @@
     <string name="devtools_render_backend_software">Yazılım</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="theme_palette_content">İçerik</string>
-    <string name="appearance_floating_top_bar">Yüzen üst çubuk</string>
-    <string name="appearance_floating_top_bar_description">Üst çubuğu, ekranın üst kenarına bitişik tek bir çubuk yerine ayrı, yuvarlatılmış ve yüzen düğmeler şeklinde göster.</string>
     <string name="active_lyrics_alignment">Etkin şarkı sözü satırının hizalaması</string>
     <string name="blocked_songs">Engellenmiş şarkılar</string>
     <string name="blocked_songs_desc">Beğenmediğiniz veya engellediğiniz şarkıları yeniden etkinleştirin</string>

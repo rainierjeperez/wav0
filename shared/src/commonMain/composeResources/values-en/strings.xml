@@ -40,7 +40,6 @@
     <string name="enable_animated_covers_desc">Show animated covers from Spotify and Apple Music when available. Uses more storage and mobile data.</string>
     <string name="canvas_content_order">Canvas content order</string>
     <string name="canvas_content_order_desc">Choose which animated artwork source the app tries first</string>
-    <string name="canvas_source_youtube_music_video">YouTube music video</string>
     <string name="openrouter_auth_instruction">Paste the authorization code shown by OpenRouter in your browser.</string>
     <string name="openrouter_auth_code">Authorization code</string>
     <string name="connected_devices">Connected devices</string>

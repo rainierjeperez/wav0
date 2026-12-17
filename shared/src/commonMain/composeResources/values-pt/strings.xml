@@ -341,7 +341,6 @@
     <string name="appearance_player_style_description">Leitor, capa, fundos, controlo de deslize, cores dos botões</string>
     <string name="background">Fundo</string>
     <string name="progress_bar">Barra de progresso</string>
-    <string name="artwork_sources">Fontes de capas</string>
     <string name="immersive_player">Leitor imersivo</string>
     <string name="appearance_enable_swipe_to_change_track">Desliza as capas para mudar de música</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Reproduzir vídeos no minileitor</string>
@@ -354,8 +353,6 @@
     <string name="appearance_show_library_tab">Mostrar o separador Biblioteca</string>
     <string name="mysterious_fourth_tab">O misterioso quarto separador</string>
     <string name="mysterious_fourth_tab_description">Os separadores Início, Pesquisar e Biblioteca estão ocultos. Abre o menu da conta e depois as Definições para os voltares a mostrar.</string>
-    <string name="appearance_swipe_song_gesture_description">Desliza uma música para a esquerda para a adicionar à fila, ou para a direita para a reproduzir a seguir</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Desliza uma música para a remover de uma lista de reprodução</string>
     <string name="appearance_show_liked_playlist">Mostrar lista de reprodução de gostos</string>
     <string name="appearance_show_downloaded_playlist">Mostrar lista de reprodução transferida</string>
     <string name="player_settings_title">Reprodução e áudio</string>
@@ -508,7 +505,6 @@
     <string name="updates_status_current">WAV0 atualizado para a versão %1$s</string>
     <string name="updates_auto_check">Procurar atualizações automaticamente</string>
     <string name="updates_notifications">Ativar notificações de atualizações</string>
-    <string name="updates_changelogs">Registos de alterações</string>
     <string name="updates_last_check">Última procura de atualizações bem-sucedida</string>
     <string name="updates_pending_title">Atualização pendente</string>
     <string name="updates_version">Versão do WAV0</string>
@@ -600,7 +596,6 @@
     <string name="youtube_canvas_mode_full_video">Vídeo musical completo</string>
     <string name="canvas_content_order">Ordem do conteúdo do Canvas</string>
     <string name="canvas_content_order_desc">Escolha que fonte de arte animada experimentar primeiro</string>
-    <string name="canvas_source_youtube_music_video">Vídeo musical do YouTube</string>
     <string name="openrouter_auth_instruction">Cole o código de autorização apresentado pelo OpenRouter no navegador.</string>
     <string name="openrouter_auth_code">Código de autorização</string>
     <string name="tempo_and_pitch">Tempo e altura do som</string>
@@ -1381,7 +1376,6 @@
     <string name="spotify_import_selected_count">Seleção: %1$d</string>
     <string name="action_import">Importar</string>
     <string name="listen_together_edit_server">Editar detalhes do servidor</string>
-    <string name="settings_artist_sources">Fontes das imagens do artista</string>
     <string name="tray_play">Reproduzir</string>
     <string name="error_with_message">Erro: %1$s</string>
     <string name="video_viewer">Visualizador de vídeo</string>
@@ -2309,12 +2303,6 @@
     <string name="song_gestures">Gestos nas músicas</string>
     <string name="appearance_slim_bottom_nav">Barra de navegação inferior estreita</string>
     <string name="appearance_slim_bottom_nav_description">Remove legendas da barra de navegação</string>
-    <string name="appearance_floating_bottom_nav">Barra de navegação flutuante</string>
-    <string name="appearance_floating_bottom_nav_description">Mostrar uma barra flutuante acima da área de navegação do sistema com Início, Biblioteca e um botão Pesquisar separado.</string>
-    <string name="appearance_floating_top_bar">Painel do topo flutuante</string>
-    <string name="appearance_floating_top_bar_description">Mostrar a barra superior como botões flutuantes arredondados e separados, em vez de uma barra fixa no topo do ecrã.</string>
-    <string name="appearance_swipe_song_gesture">Gesto de deslizar música</string>
-    <string name="appearance_swipe_song_gesture_playlists">Gesto de deslizar músicas nas listas de reprodução</string>
     <string name="appearance_swipe_song_gesture_queue">Gesto de deslizar músicas na fila</string>
     <string name="appearance_swipe_song_gesture_queue_description">Desliza uma música em direção à margem inicial para a remover da fila, mesmo quando a fila estiver bloqueada</string>
     <string name="skip_silence_instant">Saltar silêncios de imediato</string>

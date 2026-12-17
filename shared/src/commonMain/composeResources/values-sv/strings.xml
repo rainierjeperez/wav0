@@ -333,7 +333,6 @@
     <string name="layout">Layout</string>
     <string name="background">Bakgrund</string>
     <string name="progress_bar">Förloppsindikator</string>
-    <string name="artwork_sources">Källor till bildmaterial</string>
     <string name="immersive_player">Uppslukande spelare</string>
     <string name="immersive_player_description">Dölj systemfälten när spelaren är utfälld</string>
     <string name="song_gestures">Gester för låtar</string>
@@ -351,10 +350,6 @@
     <string name="mysterious_fourth_tab_description">Flikarna Hem, Sök och Bibliotek är dolda. Öppna kontomenyn och välj Inställningar för att visa dem igen.</string>
     <string name="appearance_slim_bottom_nav">Smalt navigeringsfält i nederkant</string>
     <string name="appearance_slim_bottom_nav_description">Ta bort etiketter från navigeringsfältet</string>
-    <string name="appearance_swipe_song_gesture">Svepgest för låt</string>
-    <string name="appearance_swipe_song_gesture_description">Svep en låt åt vänster för att lägga till den i kön, eller åt höger för att spela den härnäst</string>
-    <string name="appearance_swipe_song_gesture_playlists">Svepgest för låtar i spellistor</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Svep på en låt för att ta bort den från en spellista</string>
     <string name="appearance_enable_haptic_feedback">Haptisk återkoppling</string>
     <string name="appearance_enable_haptic_feedback_description">Vibrera vid knapptryckningar och interaktioner</string>
     <string name="appearance_auto_playlists">Automatiska spellistor</string>
@@ -554,7 +549,6 @@
     <string name="updates_status_current">Uppdaterat till WAV0 %1$s</string>
     <string name="updates_auto_check">Sök automatiskt efter uppdateringar</string>
     <string name="updates_notifications">Aktivera uppdateringsaviseringar</string>
-    <string name="updates_changelogs">Ändringsloggar</string>
     <string name="updates_last_check">Senaste lyckade sökningen efter uppdateringar</string>
     <string name="updates_pending_title">Väntande uppdatering</string>
     <string name="updates_version">WAV0-version</string>
@@ -1404,7 +1398,6 @@
     <string name="youtube_canvas_mode_full_video">Hela musikvideon</string>
     <string name="canvas_content_order">Ordning för canvasinnehåll</string>
     <string name="canvas_content_order_desc">Välj vilken källa till animerade omslag som appen ska prova först</string>
-    <string name="canvas_source_youtube_music_video">YouTube-musikvideo</string>
     <string name="openrouter_auth_instruction">Klistra in auktoriseringskoden som OpenRouter visar i webbläsaren.</string>
     <string name="openrouter_auth_code">Auktoriseringskod</string>
     <string name="tempo_and_pitch">Tempo och tonhöjd</string>
@@ -1833,7 +1826,6 @@
     <string name="switch_to_audio">Byt till ljud</string>
     <string name="shortcut_cycle_repeat">Växla upprepningsläge</string>
     <string name="deezer_login_failed">Inloggningen på Deezer misslyckades</string>
-    <string name="appearance_floating_top_bar">Flytande övre fält</string>
     <string name="token_login_saved">Token har verifierats och sparats.</string>
     <string name="density_huge">Mycket stor (175%)</string>
     <string name="import_from_file">Importera från fil</string>
@@ -1919,7 +1911,6 @@
     <string name="background_color">Bakgrundsfärg</string>
     <string name="listen_together_server_maintainer">Ansvarig</string>
     <string name="listen_together_edit_server">Redigera serveruppgifter</string>
-    <string name="settings_artist_sources">Källor för artistbilder</string>
     <string name="tray_play">Spela</string>
     <string name="error_with_message">Fel: %1$s</string>
     <string name="video_viewer">Videovisare</string>
@@ -2018,7 +2009,6 @@
     <string name="selected">Vald</string>
     <string name="theme_palette_content">Innehåll</string>
     <string name="slider_standard">Standard</string>
-    <string name="appearance_floating_bottom_nav">Flytande navigeringsfält</string>
     <string name="settings_sound">Ljud</string>
     <string name="restore_backup_confirm">Återställ säkerhetskopia?</string>
     <string name="ai_provider_group_services">Översättningstjänster</string>
@@ -2347,7 +2337,6 @@
     <string name="lyrics_editor_invalid_timestamp">Ogiltig tidsstämpel på rad %1$d. Använd [mm:ss.cc]. Ditt utkast behålls tills du rättar till felet.</string>
     <string name="ai_translation_failed_model">AI-översättningen misslyckades: modellen är inte tillgänglig</string>
     <string name="hide_from_home">Dölj från Hem</string>
-    <string name="appearance_floating_bottom_nav_description">Visa ett flytande fält ovanför systemets navigeringsområde. Det innehåller Hem, Bibliotek och en separat sökknapp.</string>
     <string name="video_stats_video_codec">Videokodek</string>
     <string name="eq_wizard">AutoEQ-guide</string>
     <string name="ai_provider_group_direct">Direktleverantörer</string>
@@ -2471,7 +2460,6 @@
     <string name="sync_playlist">Synkronisera spellista</string>
     <string name="import_notifier_title">Importerar spellista</string>
     <string name="lyrics_share_save_image">Spara PNG</string>
-    <string name="appearance_floating_top_bar_description">Visa det övre fältet som separata, flytande, rundade knappar i stället för ett fält fäst vid skärmens överkant.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">Det gick inte att ta bort inloggningsprofilen för WebView.</string>
     <string name="integration_on">På</string>

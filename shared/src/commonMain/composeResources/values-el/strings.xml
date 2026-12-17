@@ -214,7 +214,6 @@
     <string name="enable_animated_covers">Ενεργοποίηση κινούμενων εξώφυλλων</string>
     <string name="canvas_content_order">Σειρά περιεχομένου καμβά</string>
     <string name="canvas_content_order_desc">Επιλέξτε ποια πηγή κινούμενων εικόνων θα δοκιμάζει πρώτη η εφαρμογή</string>
-    <string name="canvas_source_youtube_music_video">Μουσικό βίντεο YouTube</string>
     <string name="openrouter_auth_instruction">Επικολλήστε τον κωδικό εξουσιοδότησης που εμφανίζει το OpenRouter στο πρόγραμμα περιήγησής σας.</string>
     <string name="openrouter_auth_code">Κωδικός εξουσιοδότησης</string>
     <string name="tempo_and_pitch">Τέμπο και ύψος τόνου</string>
@@ -557,7 +556,6 @@
     <string name="search_placeholder">Αναζήτηση μουσικής…</string>
     <string name="ai_setup_privacy_hint">Η πολιτική δεδομένων σας στο OpenRouter αποκλείει τα τελικά σημεία αυτού του μοντέλου. Ελέγξτε τις επιλογές δωρεάν μοντέλων και παρόχων στις ρυθμίσεις απορρήτου του OpenRouter και δοκιμάστε ξανά.</string>
     <string name="ai_translation">Μετάφραση με τεχνητή νοημοσύνη</string>
-    <string name="updates_changelogs">Αρχεία αλλαγών</string>
     <string name="discord_refresh_error">Αποτυχία ανανέωσης κατάστασης</string>
     <string name="listen_together_log_host_changed">Άλλαξε ο οικοδεσπότης</string>
     <string name="device_connect_sync_conflict">Διακόψτε την απομακρυσμένη αναπαραγωγή πριν από τη μετάδοση.</string>
@@ -648,7 +646,6 @@
     <string name="import_provider_deezer_desc">Συνδέστε τον λογαριασμό σας ή επικολλήστε σύνδεσμο Deezer</string>
     <string name="artist_photo_position">%1$d από %2$d</string>
     <string name="or_choose_existing_playlist">Ή επιλέξτε υπάρχουσα λίστα</string>
-    <string name="appearance_swipe_song_gesture_playlists">Σάρωση σε τραγούδι λίστας</string>
     <string name="credits_creator_section">Δημιουργός</string>
     <string name="ai_connection">Σύνδεση</string>
     <string name="stored_remove_all_message">Θα αφαιρεθούν τα αποθηκευμένα αρχεία ήχου από αυτή τη συσκευή.</string>
@@ -859,7 +856,6 @@
     <string name="settings_artist_source_custom">Προσαρμοσμένη</string>
     <string name="unable_to_load_podcast">Αδυναμία φόρτωσης podcast</string>
     <string name="could_not_queue_download">Αδυναμία προσθήκης της λήψης στην ουρά</string>
-    <string name="appearance_swipe_song_gesture">Σάρωση σε τραγούδι</string>
     <string name="playlist_unavailable">Η λίστα δεν είναι διαθέσιμη</string>
     <string name="tray_show_miniplayer">Εμφάνιση μίνι αναπαραγωγέα</string>
     <string name="menu_show_playing_next">Εμφάνιση επόμενων κομματιών</string>
@@ -904,7 +900,6 @@
     <string name="liquid">Ρευστό</string>
     <string name="shortcut_cycle_repeat">Εναλλαγή λειτουργιών επανάληψης</string>
     <string name="deezer_login_failed">Αποτυχία σύνδεσης στο Deezer</string>
-    <string name="appearance_floating_top_bar">Αιωρούμενη επάνω γραμμή</string>
     <string name="keyboard_shortcuts">Συντομεύσεις πληκτρολογίου</string>
     <string name="token_login_saved">Το διακριτικό επαληθεύτηκε και αποθηκεύτηκε.</string>
     <string name="updates_download_failed">Αδυναμία λήψης της ενημέρωσης.</string>
@@ -1094,7 +1089,6 @@
     <string name="action_import">Εισαγωγή</string>
     <string name="listen_together_edit_server">Επεξεργασία στοιχείων διακομιστή</string>
     <string name="voice_search_setting_desc">Πατήστε το κουμπί του μικροφώνου για φωνητική αναζήτηση. Πατήστε παρατεταμένα την Αναζήτηση στη γραμμή πλοήγησης για να αναγνωρίσετε μουσική που παίζει κοντά σας.</string>
-    <string name="settings_artist_sources">Πηγές εικόνων καλλιτέχνη</string>
     <string name="tray_play">Αναπαραγωγή</string>
     <string name="error_with_message">Σφάλμα: %1$s</string>
     <string name="video_viewer">Πρόγραμμα προβολής βίντεο</string>
@@ -1213,7 +1207,6 @@
     <string name="listen_together_create_room_title">Δημιουργία δωματίου</string>
     <string name="hide_recent_searches">Απόκρυψη της ενότητας «Από πρόσφατες αναζητήσεις»</string>
     <string name="audio_track_playback_params_description">Χρήση του AudioTrack του Android για την ταχύτητα αναπαραγωγής. Για αλλαγές ύψους τόνου, η εφαρμογή μεταβαίνει αυτόματα σε επεξεργασία μέσω λογισμικού. Η ρύθμιση απαιτεί επανεκκίνηση της εφαρμογής.</string>
-    <string name="appearance_swipe_song_gesture_description">Σύρετε ένα τραγούδι αριστερά για προσθήκη στην ουρά ή δεξιά για αναπαραγωγή αμέσως μετά</string>
     <string name="remove_from_saved_episodes">Αφαίρεση από τα αποθηκευμένα επεισόδια</string>
     <string name="lyrics_plus_lighter">Πρόσθεση φωτεινότητας</string>
     <string name="settings_layouts">Διατάξεις</string>
@@ -1275,7 +1268,6 @@
     <string name="selected">Επιλεγμένα</string>
     <string name="theme_palette_content">Περιεχόμενο</string>
     <string name="slider_standard">Τυπικό</string>
-    <string name="appearance_floating_bottom_nav">Αιωρούμενη γραμμή πλοήγησης</string>
     <string name="listenbrainz_connect_title">Σύνδεση με το ListenBrainz</string>
     <string name="settings_sound">Ήχος</string>
     <string name="android_auto_youtube_playlist">Λίστα YouTube</string>
@@ -1511,7 +1503,6 @@
     <string name="ai_provider_group_custom">Προσαρμοσμένα τελικά σημεία</string>
     <string name="menu_repeat">Επανάληψη</string>
     <string name="discord_button1_text_default">Ακρόαση στο YouTube Music</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Σύρετε ένα τραγούδι για να το αφαιρέσετε από τη λίστα</string>
     <string name="updates_changelog_preview">Τι νέο υπάρχει</string>
     <string name="app_font_downloads">Γρήγορες λήψεις γραμματοσειρών</string>
     <string name="lyrics_editor_import">Εισαγωγή/επικόλληση JSON ή LRC</string>
@@ -1557,7 +1548,6 @@
     <string name="discord_error_invalid_scope">Μη έγκυρο εύρος δικαιωμάτων. Συνδεθείτε ξανά.</string>
     <string name="show_queue">Εμφάνιση ουράς</string>
     <string name="apple_music_sign_in">Σύνδεση στο Apple Music</string>
-    <string name="artwork_sources">Πηγές εικόνων</string>
     <string name="listen_together_entry_subtitle">Ακούστε μουσική με φίλους σε πραγματικό χρόνο.</string>
     <string name="statistics_choose_dates">Επιλογή ημερομηνιών</string>
     <string name="updates_notification_title">Το WAV0 %1$s είναι έτοιμο</string>
@@ -1979,7 +1969,6 @@
     <string name="hide_from_home">Απόκρυψη από την αρχική</string>
     <string name="language_korean">Κορεατικά</string>
     <string name="side_menu_welcome">Καλώς ήρθατε στο WAV0</string>
-    <string name="appearance_floating_bottom_nav_description">Εμφάνιση αιωρούμενης γραμμής πάνω από την περιοχή πλοήγησης του συστήματος. Περιλαμβάνει την Αρχική, τη Βιβλιοθήκη και ξεχωριστό κουμπί Αναζήτησης.</string>
     <string name="video_stats_video_codec">Κωδικοποιητής βίντεο</string>
     <string name="scrobble_max_delay_description">Μέγιστος αριθμός δευτερολέπτων πριν από την υποχρεωτική καταγραφή</string>
     <string name="crossfade">Σταδιακή μίξη</string>
@@ -2219,7 +2208,6 @@
     <string name="discord_button1_url">URL κουμπιού 1</string>
     <string name="device_connect_title">Device Connect</string>
     <string name="statistics_no_data">Δεν υπάρχουν δεδομένα</string>
-    <string name="appearance_floating_top_bar_description">Εμφάνιση ξεχωριστών αιωρούμενων στρογγυλεμένων κουμπιών αντί για σταθερή γραμμή στο επάνω μέρος της οθόνης.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">Δεν ήταν δυνατή η κατάργηση του προφίλ σύνδεσης WebView.</string>
     <string name="integration_on">Ενεργό</string>

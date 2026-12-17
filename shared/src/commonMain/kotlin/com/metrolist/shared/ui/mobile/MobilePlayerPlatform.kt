@@ -20,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.metrolist.shared.api.artwork.YouTubeCanvasClip
 import com.metrolist.shared.api.lyrics.LyricsUtils
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.entities.KIND_DOWNLOAD
@@ -28,7 +27,6 @@ import com.metrolist.shared.deviceconnect.DcSyncState
 import com.metrolist.shared.deviceconnect.DeviceConnectManager
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.cast_keep_app_open
-import com.metrolist.shared.generated.resources.listen_together
 import com.metrolist.shared.generated.resources.playback_pitch
 import com.metrolist.shared.generated.resources.playback_speed
 import com.metrolist.shared.generated.resources.remove_from_queue
@@ -52,22 +50,18 @@ import com.metrolist.shared.ui.components.isDislikedAsState
 import com.metrolist.shared.ui.components.rememberModalSheetState
 import com.metrolist.shared.ui.equalizer.EqualizerDialog
 import com.metrolist.shared.ui.equalizer.MetroEqSheet
-import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.LyricsMenu
 import com.metrolist.shared.ui.menu.MediaDownloadState
 import com.metrolist.shared.ui.menu.MediaMenuSheetContent
-import com.metrolist.shared.ui.menu.equalizerMenuAction
 import com.metrolist.shared.ui.menu.listenTogetherMenuAction
 import com.metrolist.shared.ui.menu.rememberDeleteUploadAction
 import com.metrolist.shared.ui.menu.songMediaMenuModel
-import com.metrolist.shared.ui.menu.tempoPitchMenuAction
 import com.metrolist.shared.ui.playback.LocalPlaybackController
 import com.metrolist.shared.ui.player.PlayerArtworkCrossfade
 import com.metrolist.shared.ui.player.PlayerPlatform
 import com.metrolist.shared.ui.theme.ComponentShapes
 import com.metrolist.shared.viewmodels.LyricsUiState
 import com.metrolist.shared.viewmodels.PlayerViewModel
-import com.metrolist.shared.youtube.playback.PlaybackResource
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
@@ -133,20 +127,13 @@ internal class MobilePlayerPlatform(
     override fun AnimatedCoverVideo(
         url: String,
         headers: Map<String, String>,
-        playbackResource: PlaybackResource?,
         cacheKey: String?,
-        videoBytes: ByteArray?,
-        clips: List<YouTubeCanvasClip>,
         playing: Boolean,
         onError: (() -> Unit)?,
         onReadyChanged: ((Boolean) -> Unit)?,
         onFrame: ((ImageBitmap?) -> Unit)?,
         modifier: Modifier,
     ) {
-        if (playbackResource != null || videoBytes != null || clips.isNotEmpty()) {
-            LaunchedEffect(url) { onError?.invoke() }
-            return
-        }
         MobileAnimatedCoverVideo(
             url = url,
             headers = headers,

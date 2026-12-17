@@ -209,7 +209,6 @@
     <string name="enable_animated_covers">அசைவூட்டப்பட்ட அட்டைகள்</string>
     <string name="canvas_content_order">கேன்வாஸ் உள்ளடக்க வரிசை</string>
     <string name="canvas_content_order_desc">அசைவூட்டப்பட்ட படங்களுக்கு முதலில் எந்த மூலத்தைச் செயலி முயல வேண்டும் எனத் தேர்ந்தெடுக்கவும்</string>
-    <string name="canvas_source_youtube_music_video">YouTube இசை வீடியோ</string>
     <string name="openrouter_auth_instruction">உங்கள் உலாவியில் OpenRouter காட்டும் அங்கீகாரக் குறியீட்டை ஒட்டவும்.</string>
     <string name="openrouter_auth_code">அங்கீகாரக் குறியீடு</string>
     <string name="tempo_and_pitch">டெம்போ மற்றும் சுருதி</string>
@@ -490,7 +489,6 @@
     <string name="search_placeholder">இசையைத் தேடு…</string>
     <string name="ai_setup_privacy_hint">உங்கள் OpenRouter தரவுக் கொள்கை இந்த மாதிரியின் முனையங்களை அனுமதிக்கவில்லை. OpenRouter தனியுரிமை அமைப்புகளில் இலவச மாதிரி மற்றும் வழங்குநர் விருப்பங்களைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
     <string name="ai_translation">AI மொழிபெயர்ப்பு</string>
-    <string name="updates_changelogs">மாற்றப் பதிவுகள்</string>
     <string name="discord_refresh_error">நிலையைப் புதுப்பிக்க முடியவில்லை</string>
     <string name="listen_together_log_host_changed">நடத்துநர் மாறினார்</string>
     <string name="device_connect_sync_conflict">திரையிடும் முன் தொலைநிலை இயக்கத்தை நிறுத்தவும்.</string>
@@ -589,7 +587,6 @@
     <string name="import_provider_deezer_desc">கணக்கை இணைக்கவும் அல்லது Deezer இணைப்பை ஒட்டவும்</string>
     <string name="artist_photo_position">%2$d இல் %1$d</string>
     <string name="or_choose_existing_playlist">அல்லது ஏற்கெனவே உள்ள பாடல் பட்டியலைத் தேர்ந்தெடு</string>
-    <string name="appearance_swipe_song_gesture_playlists">பாடல் பட்டியல்களில் பாடலை நகர்த்தும் சைகை</string>
     <string name="credits_creator_section">உருவாக்கியவர்</string>
     <string name="ai_connection">இணைப்பு</string>
     <string name="stored_remove_all_message">இந்தச் சாதனத்தில் சேமித்த ஒலிக் கோப்புகள் அகற்றப்படும்.</string>
@@ -827,7 +824,6 @@
     <string name="settings_artist_source_custom">தனிப்பயன்</string>
     <string name="unable_to_load_podcast">பாட்காஸ்டை ஏற்ற முடியவில்லை</string>
     <string name="could_not_queue_download">பதிவிறக்கத்தை வரிசையில் சேர்க்க முடியவில்லை</string>
-    <string name="appearance_swipe_song_gesture">பாடலை நகர்த்தும் சைகை</string>
     <string name="playlist_unavailable">பாடல் பட்டியல் கிடைக்கவில்லை</string>
     <string name="tray_show_miniplayer">சிறு இசைப்பானைக் காட்டு</string>
     <string name="menu_show_playing_next">அடுத்து இயங்குவதைக் காட்டு</string>
@@ -876,7 +872,6 @@
     <string name="liquid">திரவம்</string>
     <string name="shortcut_cycle_repeat">மீண்டும் இயக்கும் முறையை மாற்று</string>
     <string name="deezer_login_failed">Deezer உள்நுழைவு தோல்வியடைந்தது</string>
-    <string name="appearance_floating_top_bar">மிதக்கும் மேல் பட்டி</string>
     <string name="slim">மெலிதானது</string>
     <string name="keyboard_shortcuts">விசைப்பலகைக் குறுக்குவழிகள்</string>
     <string name="token_login_saved">டோக்கன் சரிபார்த்துச் சேமிக்கப்பட்டது.</string>
@@ -1081,7 +1076,6 @@
     <string name="action_import">இறக்குமதி செய்</string>
     <string name="listen_together_edit_server">சேவையக விவரங்களைத் திருத்து</string>
     <string name="voice_search_setting_desc">குரலில் தேட மைக்ரோஃபோன் பொத்தானைப் பயன்படுத்தவும். அருகில் ஒலிக்கும் இசையை அடையாளம் காண வழிசெலுத்தல் பட்டியில் தேடலை அழுத்திப் பிடிக்கவும்.</string>
-    <string name="settings_artist_sources">கலைஞர் பட மூலங்கள்</string>
     <string name="tray_play">இயக்கு</string>
     <string name="error_with_message">பிழை: %1$s</string>
     <string name="widget_playlists_description">சிறு இசைப்பான் கட்டுப்பாடுகளுடன் பாடல் பட்டியல் குறுக்குவழிகள்</string>
@@ -1211,7 +1205,6 @@
     <string name="listen_together_create_room_title">அறையை உருவாக்கு</string>
     <string name="hide_recent_searches">“சமீபத்திய தேடல்களிலிருந்து” பகுதியை மறை</string>
     <string name="audio_track_playback_params_description">இயக்க வேகத்துக்கு Android இன் AudioTrack ஐப் பயன்படுத்து. சுருதியை மாற்றும்போது செயலி தானாக மென்பொருள் செயலாக்கத்துக்கு மாறும். இந்த அமைப்புக்குச் செயலியை மீண்டும் தொடங்க வேண்டும்.</string>
-    <string name="appearance_swipe_song_gesture_description">வரிசையில் சேர்க்கப் பாடலை இடப்புறமும், அடுத்து இயக்க வலப்புறமும் நகர்த்தவும்</string>
     <string name="remove_from_saved_episodes">சேமித்த அத்தியாயங்களிலிருந்து அகற்று</string>
     <string name="lyrics_plus_lighter">பிளஸ் லைட்டர்</string>
     <string name="settings_layouts">தளவமைப்புகள்</string>
@@ -1276,7 +1269,6 @@
     <string name="selected">தேர்ந்தெடுத்தவை</string>
     <string name="theme_palette_content">உள்ளடக்கம்</string>
     <string name="slider_standard">நிலையானது</string>
-    <string name="appearance_floating_bottom_nav">மிதக்கும் வழிசெலுத்தல் பட்டி</string>
     <string name="settings_filter_q_summary">தேர்ந்தெடுத்த வடிகட்டியின் அகலம் அல்லது ஒத்ததிர்வை Q கட்டுப்படுத்தும்</string>
     <string name="listenbrainz_connect_title">ListenBrainz ஐ இணை</string>
     <string name="settings_sound">ஒலி</string>
@@ -1536,7 +1528,6 @@
     <string name="ai_provider_group_custom">தனிப்பயன் முனையங்கள்</string>
     <string name="menu_repeat">மீண்டும் இயக்கு</string>
     <string name="discord_button1_text_default">YouTube Music இல் கேளுங்கள்</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">பட்டியலிலிருந்து அகற்றப் பாடலில் விரலை நகர்த்தவும்</string>
     <string name="updates_changelog_preview">புதிதாக என்ன?</string>
     <string name="app_font_downloads">விரைவு எழுத்துருப் பதிவிறக்கங்கள்</string>
     <string name="lyrics_editor_import">JSON அல்லது LRC ஐ இறக்குமதி செய்/ஒட்டு</string>
@@ -1585,7 +1576,6 @@
     <string name="discord_error_invalid_scope">செல்லாத அனுமதி வரம்பு. மீண்டும் உள்நுழையவும்.</string>
     <string name="show_queue">வரிசையைக் காட்டு</string>
     <string name="apple_music_sign_in">Apple Music உள்நுழைவு</string>
-    <string name="artwork_sources">அட்டைப்பட மூலங்கள்</string>
     <string name="listen_together_entry_subtitle">நண்பர்களுடன் ஒரே நேரத்தில் இசை கேளுங்கள்.</string>
     <string name="statistics_choose_dates">தேதிகளைத் தேர்ந்தெடு</string>
     <string name="new_releases">புதிய வெளியீடுகள்</string>
@@ -2043,7 +2033,6 @@
     <string name="hide_from_home">முகப்பில் மறை</string>
     <string name="language_korean">கொரியன்</string>
     <string name="side_menu_welcome">WAV0 உங்களை வரவேற்கிறது</string>
-    <string name="appearance_floating_bottom_nav_description">கணினி வழிசெலுத்தல் பகுதிக்கு மேல் மிதக்கும் பட்டியைக் காட்டு. இதில் முகப்பு, நூலகம் மற்றும் தனித் தேடல் பொத்தான் உள்ளன.</string>
     <string name="settings_auto_playlist_summary">இந்தத் தானியங்கு பாடல் பட்டியலை நூலகத்தில் காட்டு</string>
     <string name="video_stats_video_codec">வீடியோ கோடெக்</string>
     <string name="scrobble_max_delay_description">கட்டாயமாகப் பதிவுசெய்யும் முன் காத்திருக்கும் அதிகபட்ச வினாடிகள்</string>
@@ -2306,7 +2295,6 @@
     <string name="discord_button1_url">பொத்தான் 1 URL</string>
     <string name="device_connect_title">சாதன இணைப்பு</string>
     <string name="statistics_no_data">தரவு இல்லை</string>
-    <string name="appearance_floating_top_bar_description">திரையின் மேலே ஒட்டிய பட்டிக்குப் பதிலாகத் தனித்தனியாக மிதக்கும் வட்டப் பொத்தான்களைக் காட்டு.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">WebView உள்நுழைவுச் சுயவிவரத்தை அகற்ற முடியவில்லை.</string>
     <string name="integration_on">இயக்கத்தில்</string>

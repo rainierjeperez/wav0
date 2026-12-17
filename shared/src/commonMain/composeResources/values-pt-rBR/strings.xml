@@ -345,7 +345,6 @@
     <string name="layout">Layout</string>
     <string name="background">Fundo</string>
     <string name="progress_bar">Barra de progressão</string>
-    <string name="artwork_sources">Fontes das capas</string>
     <string name="immersive_player">Reprodutor imersivo</string>
     <string name="immersive_player_description">Esconda as barras do sistema enquanto o reprodutor está expandido</string>
     <string name="song_gestures">Gestos de músicas</string>
@@ -363,10 +362,6 @@
     <string name="mysterious_fourth_tab_description">As abas Início, Pesquisa e Biblioteca estão ocultas. Abra o menu da conta e depois Configurações para exibi-las novamente.</string>
     <string name="appearance_slim_bottom_nav">Barra de navegação inferior estreita</string>
     <string name="appearance_slim_bottom_nav_description">Remova as etiquetas da barra de navegação</string>
-    <string name="appearance_swipe_song_gesture">Gesto de deslizar uma música</string>
-    <string name="appearance_swipe_song_gesture_description">Deslize uma música para a esquerda para adicioná-la à fila, ou para a direita para reproduzi-la em seguida</string>
-    <string name="appearance_swipe_song_gesture_playlists">Gestos de deslizar músicas nas playlists</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Deslize uma música para removê-la da playlist</string>
     <string name="appearance_enable_haptic_feedback">Feedback háptico</string>
     <string name="appearance_enable_haptic_feedback_description">Vibrar ao pressionar botões e interagir com o app</string>
     <string name="appearance_auto_playlists">Playlists automáticas</string>
@@ -570,7 +565,6 @@
     <string name="updates_status_current">Atualizado para o WAV0 %1$s</string>
     <string name="updates_auto_check">Automaticamente buscar por atualizações</string>
     <string name="updates_notifications">Notificações de atualização</string>
-    <string name="updates_changelogs">Registro de alterações</string>
     <string name="updates_last_check">Última verificação de atualização bem-sucedida</string>
     <string name="updates_pending_title">Atualização pendente</string>
     <string name="updates_version">Versão do WAV0</string>
@@ -1421,7 +1415,6 @@
     <string name="settings_content_country">País padrão do conteúdo</string>
     <string name="settings_swap_player_controls">Trocar a posição dos botões do reprodutor e das informações da música</string>
     <string name="settings_swap_player_controls_description">Coloca os controles do reprodutor no centro e as informações da música à esquerda</string>
-    <string name="settings_artist_sources">Fontes das imagens do artista</string>
     <string name="settings_artist_icon_source">Fonte do ícone do artista</string>
     <string name="settings_artist_banner_source">Fonte do banner do artista</string>
     <string name="lastfm_logged_in_as">Conectado como %1$s</string>
@@ -1494,7 +1487,6 @@
     <string name="youtube_canvas_mode_full_video">Videoclipe completo</string>
     <string name="canvas_content_order">Ordem do conteúdo do Canvas</string>
     <string name="canvas_content_order_desc">Escolha qual fonte de arte animada é testada primeiro</string>
-    <string name="canvas_source_youtube_music_video">Videoclipe do YouTube</string>
     <string name="menu_seek_forward">Avançar</string>
     <string name="menu_seek_backward">Retroceder</string>
     <string name="menu_remove_download">Remover download</string>
@@ -2375,7 +2367,6 @@
     <string name="canvas">Canvas</string>
     <string name="desktop_minimize_to_tray">Minimizar para a bandeja</string>
     <string name="switch_to_audio">Alternar para áudio</string>
-    <string name="appearance_floating_top_bar">Barra superior flutuante</string>
     <string name="token_login_saved">Token verificado e salvo.</string>
     <string name="density_huge">Muito grande (175%)</string>
     <string name="could_not_load_info">Não foi possível carregar as informações do artista</string>
@@ -2429,7 +2420,6 @@
     <string name="ai_translation_failed_network">Falha na tradução por IA: conexão perdida ou tempo esgotado</string>
     <string name="import_youtube_playlist">Importar playlist do YouTube</string>
     <string name="theme_palette_content">Conteúdo</string>
-    <string name="appearance_floating_bottom_nav">Barra de navegação flutuante</string>
     <string name="artist_monthly_audience">Ouvintes mensais</string>
     <string name="lyrics_romanization_larger_text_description">Escolha se a letra ou a romanização deve aparecer em tamanho maior quando ambas forem exibidas.</string>
     <string name="equalizer_usage_warning">A equipe do WAV0 não se responsabiliza pelo seu uso do MetroEQ.</string>
@@ -2534,7 +2524,6 @@
     <string name="lyrics_editor_invalid_timestamp">Marcação de tempo inválida na linha %1$d. Use [mm:ss.cc]. Seu rascunho será mantido até você corrigir a marcação.</string>
     <string name="ai_translation_failed_model">Falha na tradução por IA: modelo indisponível</string>
     <string name="hide_from_home">Ocultar do Início</string>
-    <string name="appearance_floating_bottom_nav_description">Exibir uma barra flutuante acima da área de navegação do sistema com Início, Biblioteca e um botão de Busca separado.</string>
     <string name="mini_player_shape_motion">Girar a capa em formato de biscoito durante a reprodução</string>
     <string name="lastfm_profile_hint">Você pode ajudar adicionando informações ao perfil dele no Last.fm.</string>
     <string name="artist_photo_view_author">Ver perfil de quem enviou a imagem no Last.fm</string>
@@ -2577,7 +2566,6 @@
     <string name="chip_content_description">%1$s, etiqueta</string>
     <string name="playlist_removed_from_youtube">Esta playlist não está mais disponível no YouTube Music e foi removida da sua biblioteca. As músicas baixadas continuam disponíveis.</string>
     <string name="sync_playlist">Sincronizar playlist</string>
-    <string name="appearance_floating_top_bar_description">Exibir a barra superior como botões flutuantes arredondados separados, em vez de uma barra fixada no topo da tela.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="ai_setup_sign_in">Entrar no OpenRouter</string>
     <string name="ai_translation_failed_privacy">Tradução por IA bloqueada pelas configurações de privacidade</string>

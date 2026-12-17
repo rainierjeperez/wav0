@@ -278,7 +278,6 @@
     <string name="layout">Raspored</string>
     <string name="background">Pozadina</string>
     <string name="progress_bar">Traka napretka</string>
-    <string name="artwork_sources">Izvori naslovnica</string>
     <string name="immersive_player">Player preko cijelog zaslona</string>
     <string name="immersive_player_description">Sakrij trake sustava dok je player proširen</string>
     <string name="song_gestures">Geste za pjesme</string>
@@ -296,10 +295,6 @@
     <string name="mysterious_fourth_tab_description">Kartice Početna, Pretraživanje i Zbirka su skrivene. Otvorite izbornik računa pa Postavke da ih ponovo prikažete.</string>
     <string name="appearance_slim_bottom_nav">Tanka donja navigacijska traka</string>
     <string name="appearance_slim_bottom_nav_description">Ukloni oznake iz navigacijske trake</string>
-    <string name="appearance_swipe_song_gesture">Pokret klizanja za pjesmu</string>
-    <string name="appearance_swipe_song_gesture_description">Povucite pjesmu ulijevo da je dodate u red čekanja ili udesno da je reproducirate sljedeću</string>
-    <string name="appearance_swipe_song_gesture_playlists">Pokret povlačenja za pjesme na popisima za reprodukciju</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Povucite pjesmu da je uklonite s popisa za reprodukciju</string>
     <string name="appearance_enable_haptic_feedback">Haptička povratna informacija</string>
     <string name="appearance_enable_haptic_feedback_description">Vibriraj pri pritisku gumba i drugim radnjama</string>
     <string name="appearance_auto_playlists">Automatski popisi pjesama</string>
@@ -361,7 +356,6 @@
     <string name="youtube_canvas_mode_full_video">Cijeli glazbeni spot</string>
     <string name="canvas_content_order">Redoslijed sadržaja za Canvas</string>
     <string name="canvas_content_order_desc">Odaberite koji će se izvor animiranih slika prvi provjeriti</string>
-    <string name="canvas_source_youtube_music_video">Glazbeni spot s YouTubea</string>
     <string name="openrouter_auth_instruction">Zalijepite autorizacijski kod koji OpenRouter prikazuje u pregledniku.</string>
     <string name="openrouter_auth_code">Autorizacijski kod</string>
     <string name="tempo_and_pitch">Tempo i visina tona</string>
@@ -639,7 +633,6 @@
     <string name="search_placeholder">Pretraži glazbu…</string>
     <string name="ai_setup_privacy_hint">Vaša pravila o podacima na OpenRouteru isključuju krajnje točke ovog modela. Provjerite opcije besplatnih modela i pružatelja u postavkama privatnosti OpenRoutera pa pokušajte ponovno.</string>
     <string name="ai_translation">Prijevod pomoću umjetne inteligencije</string>
-    <string name="updates_changelogs">Popisi promjena</string>
     <string name="discord_refresh_error">Osvježavanje statusa nije uspjelo</string>
     <string name="listen_together_log_host_changed">Domaćin se promijenio</string>
     <string name="device_connect_sync_conflict">Prije emitiranja zaustavite udaljenu reprodukciju.</string>
@@ -992,7 +985,6 @@
     <string name="liquid">Tekuće</string>
     <string name="shortcut_cycle_repeat">Promijeni način ponavljanja</string>
     <string name="deezer_login_failed">Prijava na Deezer nije uspjela</string>
-    <string name="appearance_floating_top_bar">Plutajuća gornja traka</string>
     <string name="keyboard_shortcuts">Tipkovni prečaci</string>
     <string name="token_login_saved">Token je provjeren i spremljen.</string>
     <string name="updates_download_failed">Preuzimanje ažuriranja nije uspjelo.</string>
@@ -1180,7 +1172,6 @@
     <string name="action_import">Uvezi</string>
     <string name="listen_together_edit_server">Uredi podatke poslužitelja</string>
     <string name="voice_search_setting_desc">Za glasovno pretraživanje dodirnite gumb mikrofona. Za prepoznavanje glazbe u blizini držite pritisnutu stavku Pretraživanje na navigacijskoj traci.</string>
-    <string name="settings_artist_sources">Izvori slika izvođača</string>
     <string name="tray_play">Reproduciraj</string>
     <string name="error_with_message">Pogreška: %1$s</string>
     <string name="widget_playlists_description">Prečaci za playliste s kontrolama malog playera</string>
@@ -1360,7 +1351,6 @@
     <string name="selected">Odabrano</string>
     <string name="theme_palette_content">Sadržaj</string>
     <string name="slider_standard">Standardni</string>
-    <string name="appearance_floating_bottom_nav">Plutajuća navigacijska traka</string>
     <string name="settings_filter_q_summary">Q određuje širinu ili rezonanciju odabranog filtra</string>
     <string name="listenbrainz_connect_title">Poveži ListenBrainz</string>
     <string name="settings_sound">Zvuk</string>
@@ -2053,7 +2043,6 @@
     <string name="hide_from_home">Sakrij s početne stranice</string>
     <string name="language_korean">Korejski</string>
     <string name="side_menu_welcome">Dobro došli u WAV0</string>
-    <string name="appearance_floating_bottom_nav_description">Prikaži plutajuću traku iznad područja navigacije sustava s karticama Početna i Zbirka te zasebnim gumbom za pretraživanje.</string>
     <string name="settings_auto_playlist_summary">Prikaži ovu automatsku playlistu u zbirci</string>
     <string name="video_stats_video_codec">Videokodek</string>
     <string name="scrobble_max_delay_description">Najviše sekundi prije prisilnog bilježenja slušanja</string>
@@ -2304,7 +2293,6 @@
     <string name="discord_button1_url">URL gumba 1</string>
     <string name="device_connect_title">Device Connect</string>
     <string name="statistics_no_data">Nema podataka</string>
-    <string name="appearance_floating_top_bar_description">Umjesto trake pričvršćene uz vrh zaslona prikaži odvojene plutajuće zaobljene gumbe.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">Uklanjanje profila za prijavu u WebViewu nije uspjelo.</string>
     <string name="integration_on">Uključeno</string>

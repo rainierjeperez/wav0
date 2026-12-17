@@ -337,7 +337,6 @@
     <string name="layout">लेआउट</string>
     <string name="background">पृष्ठभूमि</string>
     <string name="progress_bar">प्रगति पट्टी</string>
-    <string name="artwork_sources">कलाकृति स्रोतहरू</string>
     <string name="immersive_player">पूर्ण अनुभव प्लेयर</string>
     <string name="immersive_player_description">प्लेयर विस्तार भएको बेला सिस्टम बारहरू लुकाउनुहोस्</string>
     <string name="song_gestures">गीतका इशाराहरू</string>
@@ -355,10 +354,6 @@
     <string name="mysterious_fourth_tab_description">होम, खोज र लाइब्रेरी लुकाइएका छन्। ती फेरि देखाउन खाता मेनु खोल्नुहोस् र त्यसपछि सेटिङ्स खोल्नुहोस्।</string>
     <string name="appearance_slim_bottom_nav">पातलो तल्लो नेभिगेसन बार</string>
     <string name="appearance_slim_bottom_nav_description">नेभिगेसन बारबाट लेबलहरू हटाउनुहोस्</string>
-    <string name="appearance_swipe_song_gesture">गीतमा स्वाइप गर्ने इशारा</string>
-    <string name="appearance_swipe_song_gesture_description">गीतमा बायाँ स्वाइप गरेर त्यसलाई क्युमा थप्नुहोस् वा दायाँ स्वाइप गरेर यसपछि बजाउनुहोस्</string>
-    <string name="appearance_swipe_song_gesture_playlists">प्लेलिस्टमा गीत स्वाइप गर्ने इशारा</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">प्लेलिस्टबाट गीत हटाउन त्यसमा स्वाइप गर्नुहोस्</string>
     <string name="appearance_enable_haptic_feedback">ह्याप्टिक प्रतिक्रिया</string>
     <string name="appearance_enable_haptic_feedback_description">बटन थिच्दा र प्रतिक्रियाहरूमा कम्पन हुने</string>
     <string name="appearance_auto_playlists">स्वचालित प्लेलिस्ट</string>
@@ -557,7 +552,6 @@
     <string name="updates_status_current">WAV0 %1$s मा अपडेट गरियो</string>
     <string name="updates_auto_check">अपडेटहरू स्वचालित रूपमा खोज्नुहोस्</string>
     <string name="updates_notifications">अपडेटका सूचनाहरू</string>
-    <string name="updates_changelogs">परिवर्तनहरू</string>
     <string name="updates_last_check">अपडेटको पछिल्लो सफल खोज</string>
     <string name="updates_pending_title">प्रतीक्षामा रहेको अपडेट</string>
     <string name="updates_version">WAV0 संस्करण</string>
@@ -868,7 +862,6 @@
     <string name="youtube_canvas_mode_full_video">पूरा म्युजिक भिडियो</string>
     <string name="canvas_content_order">क्यानभास सामग्री क्रम</string>
     <string name="canvas_content_order_desc">कुन एनिमेटेड कलाकृति स्रोत पहिले प्रयोग गर्ने हो छान्नुहोस्</string>
-    <string name="canvas_source_youtube_music_video">YouTube संगीत भिडियो</string>
     <string name="openrouter_auth_instruction">तपाईंको ब्राउजरमा OpenRouter ले देखाएको अनुमति कोड टाँस्नुहोस्।</string>
     <string name="openrouter_auth_code">अनुमति कोड</string>
     <string name="tempo_and_pitch">गति र स्वरको उचाइ</string>
@@ -1471,7 +1464,6 @@
     <string name="switch_to_audio">अडियोमा जानुहोस्</string>
     <string name="shortcut_cycle_repeat">दोहोर्‍याउने मोड पालैपालो बदल्ने</string>
     <string name="deezer_login_failed">Deezer मा लग इन गर्न सकिएन</string>
-    <string name="appearance_floating_top_bar">तैरिने शीर्ष बार</string>
     <string name="token_login_saved">टोकन प्रमाणित गरेर सेभ गरियो।</string>
     <string name="ai_deepl_formality_less">कम औपचारिक</string>
     <string name="beta_tag">[बिटा]</string>
@@ -1602,7 +1594,6 @@
     <string name="spotify_import_selected_count">%1$d वटा छानिए</string>
     <string name="action_import">आयात गर्नुहोस्</string>
     <string name="listen_together_edit_server">सर्भरका विवरण सम्पादन गर्नुहोस्</string>
-    <string name="settings_artist_sources">कलाकारका तस्बिरका स्रोतहरू</string>
     <string name="tray_play">बजाउनुहोस्</string>
     <string name="error_with_message">त्रुटि: %1$s</string>
     <string name="download_filter_unavailable">पूरै प्लेलिस्ट लोड गर्न सकिएन। सबै डाउनलोड देखाइँदै छ। प्लेलिस्टको फिल्टर लागू गर्न फेरि प्रयास गर्नुहोस्।</string>
@@ -1725,7 +1716,6 @@
     <string name="rename_playlist_description">प्लेलिस्टको नाम परिवर्तन गर्नुहोस्</string>
     <string name="selected">छानिएका</string>
     <string name="theme_palette_content">सामग्री</string>
-    <string name="appearance_floating_bottom_nav">तैरिने नेभिगेसन बार</string>
     <string name="settings_filter_q_summary">Q ले छानिएको फिल्टरको चौडाइ वा अनुनाद नियन्त्रण गर्छ</string>
     <string name="restore_backup_confirm">ब्याकअप पुनःस्थापना गर्ने?</string>
     <string name="could_not_open_file_picker">फाइल छान्ने विन्डो खोल्न सकिएन: %1$s</string>
@@ -2206,7 +2196,6 @@
     <string name="export_failed">प्लेलिस्ट निर्यात गर्न सकिएन</string>
     <string name="clear_collection_confirm">%1$s खाली गर्ने हो?</string>
     <string name="hide_from_home">होमबाट लुकाउनुहोस्</string>
-    <string name="appearance_floating_bottom_nav_description">सिस्टमको नेभिगेसन क्षेत्रमाथि तैरिने बार देखाउनुहोस्। यसमा होम, लाइब्रेरी र खोजका लागि छुट्टै बटन हुन्छ।</string>
     <string name="settings_auto_playlist_summary">यो स्वचालित प्लेलिस्ट आफ्नो लाइब्रेरीमा देखाउनुहोस्</string>
     <string name="video_stats_video_codec">भिडियो कोडेक</string>
     <string name="crossfade">क्रसफेड</string>
@@ -2382,7 +2371,6 @@
     <string name="sync_playlist">प्लेलिस्ट सिंक गर्नुहोस्</string>
     <string name="profile">प्रोफाइल</string>
     <string name="lyrics_share_save_image">PNG सेभ गर्नुहोस्</string>
-    <string name="appearance_floating_top_bar_description">स्क्रिनको माथिल्लो भागमा टाँसिएको बारको सट्टा छुट्टाछुट्टै तैरिने गोलाकार बटनहरू देखाउनुहोस्।</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">WebView को लग इन प्रोफाइल हटाउन सकिएन।</string>
     <string name="ai_setup_sign_in">OpenRouter मा लग इन गर्नुहोस्</string>

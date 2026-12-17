@@ -323,7 +323,6 @@
     <string name="layout">Susun atur</string>
     <string name="background">Latar belakang</string>
     <string name="progress_bar">Bar kemajuan</string>
-    <string name="artwork_sources">Sumber karya seni</string>
     <string name="immersive_player">Pemain imersif</string>
     <string name="immersive_player_description">Sembunyikan bar sistem semasa pemain dikembangkan</string>
     <string name="song_gestures">Gerak isyarat lagu</string>
@@ -341,10 +340,6 @@
     <string name="mysterious_fourth_tab_description">Tab Utama, Carian dan Pustaka disembunyikan. Buka menu akaun, kemudian Tetapan untuk memaparkannya semula.</string>
     <string name="appearance_slim_bottom_nav">Bar navigasi bawah yang nipis</string>
     <string name="appearance_slim_bottom_nav_description">Alih keluar label daripada bar navigasi</string>
-    <string name="appearance_swipe_song_gesture">Gerak isyarat leret lagu</string>
-    <string name="appearance_swipe_song_gesture_description">Leret lagu ke kiri untuk menambahkannya ke dalam baris gilir, atau ke kanan untuk memainkannya seterusnya</string>
-    <string name="appearance_swipe_song_gesture_playlists">Gerak isyarat leret lagu dalam senarai main</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Leret pada lagu untuk mengalih keluarnya daripada senarai main</string>
     <string name="appearance_enable_haptic_feedback">Maklum balas haptik</string>
     <string name="appearance_enable_haptic_feedback_description">Bergetar semasa menekan butang dan interaksi</string>
     <string name="appearance_auto_playlists">Senarai main automatik</string>
@@ -523,7 +518,6 @@
     <string name="updates_status_current">Dikemas kini kepada WAV0 %1$s</string>
     <string name="updates_auto_check">Semak kemas kini secara automatik</string>
     <string name="updates_notifications">Pemberitahuan kemas kini</string>
-    <string name="updates_changelogs">Log perubahan</string>
     <string name="updates_last_check">Semakan kemas kini terakhir yang berjaya</string>
     <string name="updates_pending_title">Kemas kini belum selesai</string>
     <string name="updates_version">Versi WAV0</string>
@@ -886,7 +880,6 @@
     <string name="youtube_canvas_mode_full_video">Video muzik penuh</string>
     <string name="canvas_content_order">Susunan kandungan Canvas</string>
     <string name="canvas_content_order_desc">Pilih sumber karya seni animasi yang dicuba dahulu</string>
-    <string name="canvas_source_youtube_music_video">Video muzik YouTube</string>
     <string name="openrouter_auth_instruction">Tampalkan kod kebenaran yang dipaparkan oleh OpenRouter dalam pelayar anda.</string>
     <string name="openrouter_auth_code">Kod kebenaran</string>
     <string name="tempo_and_pitch">Tempo dan pic</string>
@@ -1499,7 +1492,6 @@
     <string name="switch_to_audio">Tukar kepada audio</string>
     <string name="shortcut_cycle_repeat">Tukar mod ulang secara bergilir</string>
     <string name="deezer_login_failed">Log masuk Deezer gagal</string>
-    <string name="appearance_floating_top_bar">Bar atas terapung</string>
     <string name="keyboard_shortcuts">Pintasan papan kekunci</string>
     <string name="token_login_saved">Token disahkan dan disimpan.</string>
     <string name="beta_tag">[BETA]</string>
@@ -1622,7 +1614,6 @@
     <string name="spotify_import_selected_count">%1$d dipilih</string>
     <string name="action_import">Import</string>
     <string name="listen_together_edit_server">Edit butiran pelayan</string>
-    <string name="settings_artist_sources">Sumber imej artis</string>
     <string name="tray_play">Main</string>
     <string name="error_with_message">Ralat: %1$s</string>
     <string name="video_viewer">Pemapar video</string>
@@ -1761,7 +1752,6 @@
     <string name="selected">Dipilih</string>
     <string name="theme_palette_content">Kandungan</string>
     <string name="slider_standard">Standard</string>
-    <string name="appearance_floating_bottom_nav">Bar navigasi terapung</string>
     <string name="settings_sound">Bunyi</string>
     <string name="restore_backup_confirm">Pulihkan sandaran?</string>
     <string name="could_not_open_file_picker">Tidak dapat membuka pemilih fail: %1$s</string>
@@ -2221,7 +2211,6 @@
     <string name="ai_translation_failed_model">Terjemahan AI gagal: model tidak tersedia</string>
     <string name="clear_collection_confirm">Kosongkan %1$s?</string>
     <string name="hide_from_home">Sembunyikan daripada Utama</string>
-    <string name="appearance_floating_bottom_nav_description">Paparkan bar terapung di atas kawasan navigasi sistem. Bar ini mengandungi Utama, Pustaka dan butang Carian yang berasingan.</string>
     <string name="video_stats_video_codec">Kodek video</string>
     <string name="crossfade">Pudar silang</string>
     <string name="eq_wizard">Pembantu AutoEQ</string>
@@ -2389,7 +2378,6 @@
     <string name="import_notifier_title">Mengimport senarai main</string>
     <string name="update_available_title">Kemas kini tersedia</string>
     <string name="lyrics_share_save_image">Simpan PNG</string>
-    <string name="appearance_floating_top_bar_description">Paparkan bar atas sebagai butang bulat terapung yang berasingan dan bukannya bar yang melekat di bahagian atas skrin.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">Profil log masuk WebView tidak dapat dialih keluar.</string>
     <string name="integration_on">Hidup</string>

@@ -39,7 +39,6 @@
     <string name="enable_animated_covers">متحرک کور</string>
     <string name="canvas_content_order">کینوس کے مواد کی ترتیب</string>
     <string name="canvas_content_order_desc">منتخب کریں کہ ایپ متحرک تصاویر کے لیے کون سا ذریعہ پہلے آزمائے</string>
-    <string name="canvas_source_youtube_music_video">YouTube میوزک ویڈیو</string>
     <string name="openrouter_auth_instruction">اپنے براؤزر میں OpenRouter کا دکھایا ہوا اجازت نامے کا کوڈ چسپاں کریں۔</string>
     <string name="openrouter_auth_code">اجازت نامے کا کوڈ</string>
     <string name="tempo_and_pitch">رفتار اور آواز کی اونچائی</string>
@@ -396,7 +395,6 @@
     <string name="search_placeholder">موسیقی تلاش کریں…</string>
     <string name="ai_setup_privacy_hint">آپ کی OpenRouter ڈیٹا پالیسی اس ماڈل کے اینڈ پوائنٹس کی اجازت نہیں دیتی۔ OpenRouter کی رازداری کی ترتیبات میں مفت ماڈلز اور فراہم کنندگان کے اختیارات دیکھیں، پھر دوبارہ کوشش کریں۔</string>
     <string name="ai_translation">AI ترجمہ</string>
-    <string name="updates_changelogs">تبدیلیوں کی فہرستیں</string>
     <string name="discord_refresh_error">سرگرمی ریفریش نہیں ہو سکی</string>
     <string name="listen_together_log_host_changed">میزبان بدل گیا</string>
     <string name="device_connect_sync_conflict">کاسٹ کرنے سے پہلے ریموٹ پلے بیک روکیں۔</string>
@@ -504,7 +502,6 @@
     <string name="import_provider_deezer_desc">اپنا اکاؤنٹ جوڑیں یا Deezer کا لنک چسپاں کریں</string>
     <string name="artist_photo_position">%2$d میں سے %1$d</string>
     <string name="or_choose_existing_playlist">یا کوئی موجودہ پلے لسٹ منتخب کریں</string>
-    <string name="appearance_swipe_song_gesture_playlists">پلے لسٹس میں گانے پر سوائپ کریں</string>
     <string name="credits_creator_section">تخلیق کار</string>
     <string name="ai_connection">کنکشن</string>
     <string name="stored_remove_all_message">اس سے ذخیرہ شدہ آڈیو فائلیں اس ڈیوائس سے ہٹ جائیں گی۔</string>
@@ -753,7 +750,6 @@
     <string name="settings_artist_source_custom">حسب ضرورت</string>
     <string name="unable_to_load_podcast">پوڈکاسٹ لوڈ نہیں ہو سکا</string>
     <string name="could_not_queue_download">ڈاؤن لوڈ قطار میں شامل نہیں ہو سکا</string>
-    <string name="appearance_swipe_song_gesture">گانے پر سوائپ کریں</string>
     <string name="playlist_unavailable">پلے لسٹ دستیاب نہیں</string>
     <string name="tray_show_miniplayer">منی پلیئر دکھائیں</string>
     <string name="menu_show_playing_next">اگلے گانے دکھائیں</string>
@@ -804,7 +800,6 @@
     <string name="liquid">سیال</string>
     <string name="shortcut_cycle_repeat">دہرانے کا موڈ بدلیں</string>
     <string name="deezer_login_failed">Deezer میں سائن ان ناکام رہا</string>
-    <string name="appearance_floating_top_bar">تیرتی ہوئی بالائی پٹی</string>
     <string name="slim">پتلا</string>
     <string name="keyboard_shortcuts">کی بورڈ شارٹ کٹس</string>
     <string name="token_login_saved">ٹوکن کی تصدیق ہو گئی اور اسے محفوظ کر لیا گیا۔</string>
@@ -1019,7 +1014,6 @@
     <string name="action_import">درآمد کریں</string>
     <string name="listen_together_edit_server">سرور کی تفصیلات میں ترمیم کریں</string>
     <string name="voice_search_setting_desc">آواز سے تلاش کرنے کے لیے مائیکروفون کا بٹن استعمال کریں۔ آس پاس چلنے والی موسیقی پہچاننے کے لیے نیویگیشن میں تلاش کا بٹن دبا کر رکھیں۔</string>
-    <string name="settings_artist_sources">فنکار کی تصاویر کے ذرائع</string>
     <string name="tray_play">چلائیں</string>
     <string name="error_with_message">خرابی: %1$s</string>
     <string name="widget_playlists_description">منی پلیئر کے کنٹرولز کے ساتھ پلے لسٹ شارٹ کٹس</string>
@@ -1150,7 +1144,6 @@
     <string name="hide_recent_searches">“حالیہ تلاشوں سے” چھپائیں</string>
     <string name="delete">حذف کریں</string>
     <string name="audio_track_playback_params_description">پلے بیک کی رفتار کے لیے Android کا AudioTrack استعمال کریں۔ آواز کی اونچائی بدلنے کے لیے ایپ خود بخود سافٹ ویئر پروسیسنگ پر منتقل ہو جاتی ہے۔ اس ترتیب کے لیے ایپ دوبارہ شروع کرنا ضروری ہے۔</string>
-    <string name="appearance_swipe_song_gesture_description">گانا قطار میں شامل کرنے کے لیے اس پر بائیں طرف اور اگلا چلانے کے لیے دائیں طرف سوائپ کریں</string>
     <string name="remove_from_saved_episodes">محفوظ شدہ اقساط سے ہٹائیں</string>
     <string name="lyrics_plus_lighter">پلس لائٹر</string>
     <string name="settings_layouts">لے آؤٹس</string>
@@ -1216,7 +1209,6 @@
     <string name="selected">منتخب</string>
     <string name="theme_palette_content">مواد</string>
     <string name="slider_standard">معیاری</string>
-    <string name="appearance_floating_bottom_nav">تیرتی ہوئی نیویگیشن پٹی</string>
     <string name="listenbrainz_connect_title">ListenBrainz جوڑیں</string>
     <string name="settings_sound">آواز</string>
     <string name="android_auto_youtube_playlist">YouTube پلے لسٹ</string>
@@ -1480,7 +1472,6 @@
     <string name="ai_provider_group_custom">حسب ضرورت اینڈ پوائنٹس</string>
     <string name="menu_repeat">دہرائیں</string>
     <string name="discord_button1_text_default">YouTube Music پر سنیں</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">پلے لسٹ سے گانا ہٹانے کے لیے اس پر سوائپ کریں</string>
     <string name="updates_changelog_preview">نیا کیا ہے</string>
     <string name="app_font_downloads">فونٹس فوری ڈاؤن لوڈ کریں</string>
     <string name="lyrics_editor_import">JSON یا LRC درآمد کریں یا چسپاں کریں</string>
@@ -1536,7 +1527,6 @@
     <string name="show_queue">قطار دکھائیں</string>
     <string name="filter_videos">ویڈیوز</string>
     <string name="apple_music_sign_in">Apple Music سائن ان</string>
-    <string name="artwork_sources">تصاویر کے ذرائع</string>
     <string name="listen_together_entry_subtitle">دوستوں کے ساتھ بیک وقت موسیقی سنیں۔</string>
     <string name="statistics_choose_dates">تاریخیں منتخب کریں</string>
     <string name="new_releases">نئی ریلیز</string>
@@ -2018,7 +2008,6 @@
     <string name="language_korean">کوریائی</string>
     <string name="side_menu_welcome">WAV0 میں خوش آمدید</string>
     <string name="keep_listening">سنتے رہیں</string>
-    <string name="appearance_floating_bottom_nav_description">سسٹم کی نیویگیشن کے اوپر تیرتی ہوئی پٹی دکھائیں۔ اس میں ہوم، لائبریری اور تلاش کا الگ بٹن ہے۔</string>
     <string name="video_stats_video_codec">ویڈیو کوڈیک</string>
     <string name="play">چلائیں</string>
     <string name="scrobble_max_delay_description">کتنے سیکنڈ بعد لازماً اسکروبل کریں</string>
@@ -2288,7 +2277,6 @@
     <string name="discord_button1_url">بٹن 1 کا URL</string>
     <string name="device_connect_title">ڈیوائس کنیکٹ</string>
     <string name="statistics_no_data">کوئی ڈیٹا نہیں</string>
-    <string name="appearance_floating_top_bar_description">اسکرین کے اوپری کنارے سے جڑی پٹی کی جگہ الگ الگ تیرتے ہوئے گول بٹن دکھائیں۔</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">WebView کی لاگ ان پروفائل ہٹائی نہیں جا سکی۔</string>
     <string name="integration_on">آن</string>

@@ -19,7 +19,6 @@ import androidx.media3.datasource.cache.SimpleCache
 import com.metrolist.shared.api.artwork.CanvasContentSource
 import com.metrolist.shared.api.artwork.isHlsArtworkUrl
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.youtube.playback.PlaybackResource
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import java.io.File
@@ -302,12 +301,3 @@ class CanvasCache(
     }
 }
 
-internal fun PlaybackResource.canvasCacheIdentity(): String =
-    listOf(
-        videoId,
-        videoItag,
-        videoContentLengthBytes,
-        videoMimeType,
-        videoCodecs,
-        sabrVideoBootstrap?.selectedVideoFormat?.lastModified,
-    ).joinToString("|")

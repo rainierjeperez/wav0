@@ -209,7 +209,6 @@
     <string name="enable_animated_covers">Animált borítók engedélyezése</string>
     <string name="canvas_content_order">Vászontartalom sorrendje</string>
     <string name="canvas_content_order_desc">Válaszd ki, melyik forrásból próbáljon először animált borítót betölteni az alkalmazás</string>
-    <string name="canvas_source_youtube_music_video">YouTube zenei videó</string>
     <string name="openrouter_auth_instruction">Illeszd be az OpenRouter által a böngésződben megjelenített engedélyezési kódot.</string>
     <string name="openrouter_auth_code">Engedélyezési kód</string>
     <string name="tempo_and_pitch">Tempó és hangmagasság</string>
@@ -558,7 +557,6 @@
     <string name="search_placeholder">Zene keresése…</string>
     <string name="ai_setup_privacy_hint">Az OpenRouter adatvédelmi beállításai kizárják a modell végpontjait. Ellenőrizd az ingyenes modellekre és a szolgáltatókra vonatkozó lehetőségeket az OpenRouter adatvédelmi beállításaiban, majd próbáld újra.</string>
     <string name="ai_translation">MI-fordítás</string>
-    <string name="updates_changelogs">Változásnaplók</string>
     <string name="discord_refresh_error">Nem sikerült frissíteni az aktivitásjelzést</string>
     <string name="listen_together_log_host_changed">Megváltozott a házigazda</string>
     <string name="device_connect_sync_conflict">Átküldés előtt állítsd le a távoli lejátszást.</string>
@@ -645,7 +643,6 @@
     <string name="import_provider_deezer_desc">Csatlakoztasd a fiókodat, vagy illessz be egy Deezer-hivatkozást</string>
     <string name="artist_photo_position">%1$d / %2$d</string>
     <string name="or_choose_existing_playlist">Vagy válassz egy meglévő lejátszási listát</string>
-    <string name="appearance_swipe_song_gesture_playlists">Dal elhúzása a lejátszási listákon</string>
     <string name="credits_creator_section">Készítő</string>
     <string name="ai_connection">Kapcsolat</string>
     <string name="stored_remove_all_message">Ezzel eltávolítod a tárolt hangfájlokat erről az eszközről.</string>
@@ -846,7 +843,6 @@
     <string name="settings_artist_source_custom">Egyéni</string>
     <string name="unable_to_load_podcast">Nem sikerült betölteni a podcastot</string>
     <string name="could_not_queue_download">Nem sikerült sorba állítani a letöltést</string>
-    <string name="appearance_swipe_song_gesture">Dal elhúzása</string>
     <string name="tray_show_miniplayer">Minilejátszó megjelenítése</string>
     <string name="menu_show_playing_next">Következő számok megjelenítése</string>
     <string name="credits_leads_section">Vezetők</string>
@@ -885,7 +881,6 @@
     <string name="liquid">Folyékony</string>
     <string name="shortcut_cycle_repeat">Ismétlési mód váltása</string>
     <string name="deezer_login_failed">Sikertelen Deezer-bejelentkezés</string>
-    <string name="appearance_floating_top_bar">Lebegő felső sáv</string>
     <string name="keyboard_shortcuts">Billentyűparancsok</string>
     <string name="token_login_saved">Token ellenőrizve és mentve.</string>
     <string name="updates_download_failed">Nem sikerült letölteni a frissítést.</string>
@@ -1066,7 +1061,6 @@
     <string name="action_import">Importálás</string>
     <string name="listen_together_edit_server">Szerver adatainak szerkesztése</string>
     <string name="voice_search_setting_desc">A hangalapú kereséshez használd a mikrofon gombot. A közelben szóló zene felismeréséhez tartsd lenyomva a Keresés gombot a navigációs sávon.</string>
-    <string name="settings_artist_sources">Előadói képek forrásai</string>
     <string name="tray_play">Lejátszás</string>
     <string name="error_with_message">Hiba: %1$s</string>
     <string name="video_viewer">Videólejátszó</string>
@@ -1175,7 +1169,6 @@
     <string name="density_large">Nagy (125%)</string>
     <string name="listen_together_create_room_title">Szoba létrehozása</string>
     <string name="hide_recent_searches">A „Legutóbbi keresések alapján” rész elrejtése</string>
-    <string name="appearance_swipe_song_gesture_description">Húzd balra a dalt, hogy a lejátszási sorba kerüljön, vagy jobbra, hogy az szóljon következőként</string>
     <string name="remove_from_saved_episodes">Eltávolítás a mentett epizódok közül</string>
     <string name="lyrics_plus_lighter">Additív világosítás</string>
     <string name="settings_layouts">Elrendezések</string>
@@ -1231,7 +1224,6 @@
     <string name="selected">Kijelölve</string>
     <string name="theme_palette_content">Tartalom</string>
     <string name="slider_standard">Normál</string>
-    <string name="appearance_floating_bottom_nav">Lebegő navigációs sáv</string>
     <string name="listenbrainz_connect_title">ListenBrainz csatlakoztatása</string>
     <string name="settings_sound">Hangzás</string>
     <string name="android_auto_youtube_playlist">YouTube-lejátszási lista</string>
@@ -1456,7 +1448,6 @@
     <string name="ai_provider_group_custom">Egyéni végpontok</string>
     <string name="menu_repeat">Ismétlés</string>
     <string name="discord_button1_text_default">Hallgatás a YouTube Musicban</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Húzd el a dalt a lejátszási listáról való eltávolításhoz</string>
     <string name="updates_changelog_preview">Újdonságok</string>
     <string name="app_font_downloads">Betűtípusok gyors letöltése</string>
     <string name="lyrics_editor_import">JSON vagy LRC importálása vagy beillesztése</string>
@@ -1498,7 +1489,6 @@
     <string name="compact_rounded">Kompakt, lekerekített</string>
     <string name="show_queue">Lejátszási sor megjelenítése</string>
     <string name="apple_music_sign_in">Apple Music-bejelentkezés</string>
-    <string name="artwork_sources">Borítók forrásai</string>
     <string name="listen_together_entry_subtitle">Hallgass zenét a barátaiddal valós időben.</string>
     <string name="statistics_choose_dates">Dátumok kiválasztása</string>
     <string name="new_releases">Új megjelenések</string>
@@ -1892,7 +1882,6 @@
     <string name="hide_from_home">Elrejtés a kezdőlapon</string>
     <string name="language_korean">Koreai</string>
     <string name="side_menu_welcome">Üdv a WAV0ban!</string>
-    <string name="appearance_floating_bottom_nav_description">Lebegő sáv megjelenítése a rendszer navigációs területe felett a Kezdőlap és a Könyvtár gombjával, valamint külön Keresés gombbal.</string>
     <string name="video_stats_video_codec">Videókodek</string>
     <string name="scrobble_max_delay_description">Ennyi másodperc elteltével az alkalmazás mindenképpen beküldi a lejátszást</string>
     <string name="theme_mode_light">Világos</string>
@@ -2119,7 +2108,6 @@
     <string name="discord_button1_url">Az 1. gomb URL-címe</string>
     <string name="device_connect_title">Device Connect</string>
     <string name="statistics_no_data">Nincs adat</string>
-    <string name="appearance_floating_top_bar_description">A képernyő tetejéhez rögzített sáv helyett különálló, lebegő, lekerekített gombok megjelenítése.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">Nem sikerült eltávolítani a WebView bejelentkezési profilját.</string>
     <string name="integration_on">Be</string>

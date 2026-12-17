@@ -181,12 +181,9 @@ import com.metrolist.android.playback.isRunnable
 import com.metrolist.android.playback.resolveIncomingPlaybackSong
 import com.metrolist.android.playback.voiceSearchRequest
 import com.metrolist.android.ui.component.BottomSheetMenu
-import com.metrolist.android.ui.component.FloatingTopAppBar
 import com.metrolist.android.ui.component.LocalMenuState
 import com.metrolist.android.ui.component.MenuState
 import com.metrolist.android.ui.component.TabTopBarHeight
-import com.metrolist.android.ui.component.TopBarIconButton
-import com.metrolist.android.ui.component.floatingBarCircle
 import com.metrolist.android.ui.components.AccountMenu
 import com.metrolist.android.ui.components.DesktopCaptionBar
 import com.metrolist.android.ui.components.DesktopMiniPlayerHeight
@@ -291,7 +288,6 @@ import com.metrolist.shared.generated.resources.youtube_music
 import com.metrolist.shared.generated.resources.youtube_session_expired_message
 import com.metrolist.shared.generated.resources.youtube_session_expired_title
 import com.metrolist.shared.listentogether.parseListenTogetherInvitation
-import com.metrolist.shared.model.ArtistTiny
 import com.metrolist.shared.model.BuiltinPlaylist
 import com.metrolist.shared.model.SearchFilter
 import com.metrolist.shared.model.SongItem
@@ -824,9 +820,9 @@ fun MetrolistApp(
         val navigationSuiteType = adaptiveLayout.navigationSuiteType
         val useNavigationRail = !navigationSuiteType.isNavigationBar
         // Hiding navigation must not move the retained lookahead tree between scaffolds.
+        // WAV0: the bottom navigation is always the floating pill.
         val useFloatingNavBar =
-            Settings.shared.floatingNavBar && !useDesktopUi && !usesDirectionalNavigation &&
-                navigationSuiteType.isNavigationBar
+            !useDesktopUi && !usesDirectionalNavigation && navigationSuiteType.isNavigationBar
         val isImeVisible = WindowInsets.ime.asPaddingValues().calculateBottomPadding() > 0.dp
         val shouldHideMiniPlayerForIme = adaptiveLayout.heightBreakpoint == AdaptiveHeightBreakpoint.COMPACT && isImeVisible
         val shouldShowMiniPlayer = hasMedia
@@ -837,7 +833,6 @@ fun MetrolistApp(
         val shouldShowTopBar =
             navigationState.topLevelRoute in topLevelScreens && currentRoute in topLevelScreens
 
-        val useFloatingTopBar = Settings.shared.floatingTopBar && !hasDesktopCaption
         val topAppBarScrollBehavior = appBarScrollBehavior()
         val selectedRailFocusRequester = remember { FocusRequester() }
         val contentFocusRequester = remember { FocusRequester() }
@@ -1546,8 +1541,8 @@ fun MetrolistApp(
                                                     if (displayedTopBarRoute in setOf(Screen.Home, Screen.Library) &&
                                                         Screen.History !in railScreens
                                                     ) {
-                                                        TopBarIconButton(
-                                                            floating = useFloatingTopBar,
+                                                        IconButton(
+                                                            shapes = IconButtonDefaults.shapes(),
                                                             onClick = { navigator.navigate(Screen.History) },
                                                             modifier =
                                                                 Modifier.tvFocusHighlight(
@@ -1566,8 +1561,8 @@ fun MetrolistApp(
                                                     if (displayedTopBarRoute == Screen.Library &&
                                                         downloadRequests.any { it.state.isRunnable }
                                                     ) {
-                                                        TopBarIconButton(
-                                                            floating = useFloatingTopBar,
+                                                        IconButton(
+                                                            shapes = IconButtonDefaults.shapes(),
                                                             onClick = { navigator.navigate(Screen.Downloads) },
                                                         ) {
                                                             Icon(
@@ -1577,8 +1572,8 @@ fun MetrolistApp(
                                                         }
                                                     }
                                                     if (Settings.shared.devtoolsUnlocked) {
-                                                        TopBarIconButton(
-                                                            floating = useFloatingTopBar,
+                                                        IconButton(
+                                                            shapes = IconButtonDefaults.shapes(),
                                                             onClick = { navigator.navigate(Screen.Devtools) },
                                                             modifier =
                                                                 Modifier.tvFocusHighlight(
@@ -1595,8 +1590,8 @@ fun MetrolistApp(
                                                         }
                                                     }
                                                     if (Settings.shared.listenTogetherEnabled && Screen.ListenTogether !in railScreens) {
-                                                        TopBarIconButton(
-                                                            floating = useFloatingTopBar,
+                                                        IconButton(
+                                                            shapes = IconButtonDefaults.shapes(),
                                                             onClick = { navigator.navigate(Screen.ListenTogether) },
                                                             modifier =
                                                                 Modifier.tvFocusHighlight(
@@ -1613,44 +1608,36 @@ fun MetrolistApp(
                                                         }
                                                     }
                                                     if (!hasDesktopCaption) {
-                                                        appAccountButton(if (useFloatingTopBar) Modifier.floatingBarCircle() else Modifier)
+                                                        appAccountButton(Modifier)
                                                     }
                                                 }
-                                                if (useFloatingTopBar) {
-                                                    FloatingTopAppBar(
-                                                        title = topBarTitle,
-                                                        subtitle = topBarSubtitle,
-                                                        actions = topBarActions,
-                                                    )
-                                                } else {
-                                                    TopAppBar(
-                                                        expandedHeight = TabTopBarHeight,
-                                                        navigationIcon = {
-                                                        },
-                                                        title = topBarTitle,
-                                                        subtitle = topBarSubtitle,
-                                                        actions = topBarActions,
-                                                        scrollBehavior = topAppBarScrollBehavior,
-                                                        colors =
-                                                            TopAppBarDefaults.topAppBarColors(
-                                                                containerColor =
-                                                                    if (pureBlack) {
-                                                                        Color.Black
-                                                                    } else {
-                                                                        MaterialTheme.colorScheme.surface
-                                                                    },
-                                                                scrolledContainerColor =
-                                                                    if (pureBlack) {
-                                                                        Color.Black
-                                                                    } else {
-                                                                        MaterialTheme.colorScheme.surface
-                                                                    },
-                                                                titleContentColor = MaterialTheme.colorScheme.onSurface,
-                                                                actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                                navigationIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                            ),
-                                                    )
-                                                }
+                                                TopAppBar(
+                                                    expandedHeight = TabTopBarHeight,
+                                                    navigationIcon = {
+                                                    },
+                                                    title = topBarTitle,
+                                                    subtitle = topBarSubtitle,
+                                                    actions = topBarActions,
+                                                    scrollBehavior = topAppBarScrollBehavior,
+                                                    colors =
+                                                        TopAppBarDefaults.topAppBarColors(
+                                                            containerColor =
+                                                                if (pureBlack) {
+                                                                    Color.Black
+                                                                } else {
+                                                                    MaterialTheme.colorScheme.surface
+                                                                },
+                                                            scrolledContainerColor =
+                                                                if (pureBlack) {
+                                                                    Color.Black
+                                                                } else {
+                                                                    MaterialTheme.colorScheme.surface
+                                                                },
+                                                            titleContentColor = MaterialTheme.colorScheme.onSurface,
+                                                            actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                            navigationIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                        ),
+                                                )
                                             }
                                         },
                                         modifier =

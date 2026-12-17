@@ -48,39 +48,6 @@ internal suspend fun loadCanvasSources(
         spotifyResult.await() to appleResult.await()
     }
 
-internal suspend fun <T : Any> retryCanvasLookup(load: suspend () -> T?): T? {
-    repeat(3) { attempt ->
-        if (attempt > 0) delay(30_000L)
-        try {
-            return load()
-        } catch (error: CancellationException) {
-            throw error
-        } catch (error: Exception) {
-            Logger.w("Canvas", "Canvas lookup failed", error)
-        }
-    }
-    return null
-}
-
-internal class CanvasPlaybackRecovery {
-    private var attempted = false
-
-    fun reset() {
-        attempted = false
-    }
-
-    suspend fun <T> recover(
-        expired: Boolean = false,
-        reportFailure: suspend () -> Unit,
-        refresh: suspend () -> T?,
-    ): T? {
-        val refreshAllowed = !attempted
-        attempted = true
-        if (!expired) reportFailure()
-        return if (refreshAllowed) refresh() else null
-    }
-}
-
 internal class CanvasFetchRequest(
     private val scope: CoroutineScope,
 ) {

@@ -347,7 +347,6 @@
     <string name="layout">Diseño</string>
     <string name="background">Fondo</string>
     <string name="progress_bar">Barra de progreso</string>
-    <string name="artwork_sources">Fuentes de portadas</string>
     <string name="immersive_player">Reproductor inmersivo</string>
     <string name="immersive_player_description">Ocultar las barras del sistema mientras el reproductor está maximizado</string>
     <string name="song_gestures">Gestos para canciones</string>
@@ -365,10 +364,6 @@
     <string name="mysterious_fourth_tab_description">Inicio, Buscar y Biblioteca están ocultos. Abre el menú de la cuenta y después Ajustes para volver a mostrarlos.</string>
     <string name="appearance_slim_bottom_nav">Barra de navegación delgada</string>
     <string name="appearance_slim_bottom_nav_description">Eliminar etiquetas de la barra de navegación</string>
-    <string name="appearance_swipe_song_gesture">Gesto de deslizar la canción</string>
-    <string name="appearance_swipe_song_gesture_description">Deslizar una canción a la izquierda para añadirla a la cola, o a la derecha para reproducirla a continuación</string>
-    <string name="appearance_swipe_song_gesture_playlists">Gesto de deslizar canción en listas de reproducción</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Deslizar una canción para eliminarla de la lista de reproducción</string>
     <string name="appearance_enable_haptic_feedback">Respuesta háptica</string>
     <string name="appearance_enable_haptic_feedback_description">Vibrar al presionar botones e interactuar con ellos</string>
     <string name="appearance_auto_playlists">Listas de reproducción automáticas</string>
@@ -573,7 +568,6 @@
     <string name="updates_status_current">Actualizado a WAV0 %1$s</string>
     <string name="updates_auto_check">Comprobar automáticamente si hay actualizaciones</string>
     <string name="updates_notifications">Notificaciones de actualización</string>
-    <string name="updates_changelogs">Registros de cambios</string>
     <string name="updates_last_check">Última búsqueda de actualizaciones completada</string>
     <string name="updates_pending_title">Actualización pendiente</string>
     <string name="updates_version">Versión de WAV0</string>
@@ -1298,7 +1292,6 @@
     <string name="settings_solid">Sólido</string>
     <string name="settings_swap_player_controls">Intercambiar botones del reproductor e información de la canción</string>
     <string name="settings_swap_player_controls_description">Coloque los controles del reproductor en el medio y la información de la canción a la izquierda</string>
-    <string name="settings_artist_sources">Fuentes de obras de arte del artista</string>
     <string name="settings_artist_icon_source">Fuente del icono del artista</string>
     <string name="settings_artist_banner_source">Fuente del banner del artista</string>
     <string name="settings_artist_source_custom">Personalizado</string>
@@ -1805,7 +1798,6 @@
     <string name="youtube_canvas_mode_full_video">Vídeo musical completo</string>
     <string name="canvas_content_order">Orden de las fuentes de contenido de Canvas</string>
     <string name="canvas_content_order_desc">Elige qué fuente de ilustraciones animadas debe probar primero la aplicación</string>
-    <string name="canvas_source_youtube_music_video">Vídeo musical de YouTube</string>
     <string name="seek_duration_description_android">Segundos a saltar al hacer doble toque en la carátula o usando los controles de salto</string>
     <string name="seek_duration_description_skip_controls">Segundos a saltar con los controles de salto</string>
     <string name="seek_feedback_seconds">%1$d s</string>
@@ -2251,8 +2243,6 @@
     <string name="device_connect_peer_details">%1$s\n%2$s</string>
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="settings_sound">Sonido</string>
-    <string name="appearance_floating_bottom_nav">Barra de navegación flotante</string>
-    <string name="appearance_floating_bottom_nav_description">Muestra una barra flotante encima del área de navegación del sistema. Incluye los botones «Inicio», «Biblioteca» y un botón de «Búsqueda» independiente.</string>
     <string name="lyrics_accessibility">Accesibilidad</string>
     <string name="lyrics_active_by_real_timing">Resaltar la letra según sus marcas de tiempo</string>
     <string name="lyrics_active_by_real_timing_description">Resalta cada línea únicamente durante su propio intervalo de tiempo, incluso cuando las líneas se solapen</string>
@@ -2510,8 +2500,6 @@
     <string name="devtools_render_backend_software">Software</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="theme_palette_content">Contenido</string>
-    <string name="appearance_floating_top_bar">Barra superior flotante</string>
-    <string name="appearance_floating_top_bar_description">Muestra la barra superior como botones flotantes redondeados y separados en lugar de una barra fija en la parte superior de la pantalla.</string>
     <string name="active_lyrics_alignment">Alineación de la línea de letra activa</string>
     <string name="listen_together_host_action">Crear sala</string>
     <string name="play_oldest_first">Reproducir desde las más antiguas</string>
@@ -2919,4 +2907,6 @@
     <string name="history_sort_date_listened">Fecha de escucha</string>
     <string name="swipe_for_more">Desliza para más</string>
     <string name="wav0_about_description">WAV0 es un proyecto público llevado por una sola persona y por IA, basado en Metrolist. WAV0 existe únicamente por los gustos propios del creador.</string>
+    <string name="wav0_recognition_capture_notice_title">Cómo escucha el reconocimiento</string>
+    <string name="wav0_recognition_capture_notice_message">Para reconocer la música que suena en este teléfono, Android pide permiso para compartir la pantalla. WAV0 solo escucha el sonido unos segundos para identificar la canción; no graba ni ve tu pantalla.</string>
 </resources>

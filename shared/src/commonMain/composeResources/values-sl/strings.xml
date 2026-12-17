@@ -326,7 +326,6 @@
     <string name="youtube_canvas_mode_full_video">Celoten glasbeni video</string>
     <string name="canvas_content_order">Vrstni red vsebine platna</string>
     <string name="canvas_content_order_desc">Izberite, kateri vir animiranih slik bo najprej preverjen</string>
-    <string name="canvas_source_youtube_music_video">YouTube glasbeni video</string>
     <string name="openrouter_auth_instruction">Prilepite avtorizacijsko kodo, ki jo OpenRouter prikaže v brskalniku.</string>
     <string name="openrouter_auth_code">Avtorizacijska koda</string>
     <string name="tempo_and_pitch">Tempo in višina tona</string>
@@ -617,7 +616,6 @@
     <string name="search_placeholder">Išči glasbo…</string>
     <string name="ai_setup_privacy_hint">Vaš pravilnik o podatkih v storitvi OpenRouter izključuje končne točke tega modela. V nastavitvah zasebnosti storitve OpenRouter preverite možnosti za brezplačne modele in ponudnike ter poskusite znova.</string>
     <string name="ai_translation">Prevod z umetno inteligenco</string>
-    <string name="updates_changelogs">Dnevniki sprememb</string>
     <string name="discord_refresh_error">Osvežitev prisotnosti ni uspela</string>
     <string name="listen_together_log_host_changed">Gostitelj se je zamenjal</string>
     <string name="device_connect_sync_conflict">Pred predvajanjem v drugi napravi ustavite oddaljeno predvajanje.</string>
@@ -711,7 +709,6 @@
     <string name="import_provider_deezer_desc">Povežite račun ali prilepite povezavo iz storitve Deezer</string>
     <string name="artist_photo_position">%1$d od %2$d</string>
     <string name="or_choose_existing_playlist">Ali pa izberite obstoječi seznam predvajanja</string>
-    <string name="appearance_swipe_song_gesture_playlists">Podrs po skladbi na seznamu predvajanja</string>
     <string name="credits_creator_section">Ustvarjalec</string>
     <string name="ai_connection">Povezava</string>
     <string name="stored_remove_all_message">S tem boste odstranili shranjene zvočne datoteke iz te naprave.</string>
@@ -928,7 +925,6 @@
     <string name="settings_artist_source_custom">Po meri</string>
     <string name="unable_to_load_podcast">Podkasta ni mogoče naložiti</string>
     <string name="could_not_queue_download">Prenosa ni bilo mogoče dodati v čakalno vrsto</string>
-    <string name="appearance_swipe_song_gesture">Podrs po skladbi</string>
     <string name="playlist_unavailable">Seznam predvajanja ni na voljo</string>
     <string name="tray_show_miniplayer">Prikaži mali predvajalnik</string>
     <string name="menu_show_playing_next">Prikaži, kaj sledi</string>
@@ -976,7 +972,6 @@
     <string name="liquid">Tekoče</string>
     <string name="shortcut_cycle_repeat">Preklopi na naslednji način ponavljanja</string>
     <string name="deezer_login_failed">Prijava v Deezer ni uspela</string>
-    <string name="appearance_floating_top_bar">Plavajoča zgornja vrstica</string>
     <string name="keyboard_shortcuts">Bližnjice na tipkovnici</string>
     <string name="token_login_saved">Žeton je preverjen in shranjen.</string>
     <string name="updates_download_failed">Posodobitve ni bilo mogoče prenesti.</string>
@@ -1165,7 +1160,6 @@
     <string name="action_import">Uvozi</string>
     <string name="listen_together_edit_server">Uredi podatke o strežniku</string>
     <string name="voice_search_setting_desc">Za glasovno iskanje uporabite gumb mikrofona. Za prepoznavanje glasbe v okolici pridržite zavihek Iskanje.</string>
-    <string name="settings_artist_sources">Viri slik izvajalcev</string>
     <string name="tray_play">Predvajaj</string>
     <string name="error_with_message">Napaka: %1$s</string>
     <string name="widget_playlists_description">Bližnjice do seznamov predvajanja s kontrolniki malega predvajalnika</string>
@@ -1284,7 +1278,6 @@
     <string name="listen_together_create_room_title">Ustvari sobo</string>
     <string name="hide_recent_searches">Skrij »Iz nedavnih iskanj«</string>
     <string name="audio_track_playback_params_description">Za hitrost predvajanja uporabi Androidov AudioTrack. Pri spremembah višine tona aplikacija samodejno preklopi na programsko obdelavo. Ta nastavitev zahteva ponovni zagon aplikacije.</string>
-    <string name="appearance_swipe_song_gesture_description">Podrsajte po skladbi v levo, da jo dodate v čakalno vrsto, ali v desno, da jo predvajate naslednjo</string>
     <string name="remove_from_saved_episodes">Odstrani iz shranjenih epizod</string>
     <string name="lyrics_plus_lighter">Svetlejše seštevanje</string>
     <string name="settings_layouts">Postavitve</string>
@@ -1345,7 +1338,6 @@
     <string name="selected">Izbrano</string>
     <string name="theme_palette_content">Vsebina</string>
     <string name="slider_standard">Standarden</string>
-    <string name="appearance_floating_bottom_nav">Plavajoča vrstica za krmarjenje</string>
     <string name="settings_filter_q_summary">Q določa širino ali resonanco izbranega filtra</string>
     <string name="listenbrainz_connect_title">Poveži ListenBrainz</string>
     <string name="settings_sound">Zvok</string>
@@ -1584,7 +1576,6 @@
     <string name="settings_quick_add_summary">Seznam predvajanja za gumb »Dodaj na seznam predvajanja« v Android Auto</string>
     <string name="ai_provider_group_custom">Končne točke po meri</string>
     <string name="menu_repeat">Ponavljanje</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Podrsajte po skladbi, da jo odstranite s seznama predvajanja</string>
     <string name="updates_changelog_preview">Novosti</string>
     <string name="app_font_downloads">Hitri prenos pisav</string>
     <string name="lyrics_editor_import">Uvozi ali prilepi JSON ali LRC</string>
@@ -1630,7 +1621,6 @@
     <string name="compact_rounded">Strnjeno in zaobljeno</string>
     <string name="show_queue">Prikaži čakalno vrsto</string>
     <string name="apple_music_sign_in">Prijava v Apple Music</string>
-    <string name="artwork_sources">Viri slik</string>
     <string name="listen_together_entry_subtitle">Poslušajte glasbo s prijatelji v realnem času.</string>
     <string name="statistics_choose_dates">Izberite datume</string>
     <string name="updates_notification_title">WAV0 %1$s je pripravljen</string>
@@ -2047,7 +2037,6 @@
     <string name="hide_from_home">Skrij z domače strani</string>
     <string name="language_korean">Korejščina</string>
     <string name="side_menu_welcome">Dobrodošli v aplikaciji WAV0</string>
-    <string name="appearance_floating_bottom_nav_description">Nad sistemskim območjem za krmarjenje prikaži plavajočo vrstico z zavihkoma Domov in Knjižnica ter ločenim gumbom za iskanje.</string>
     <string name="settings_auto_playlist_summary">Prikaži ta samodejni seznam predvajanja v knjižnici</string>
     <string name="video_stats_video_codec">Video kodek</string>
     <string name="scrobble_max_delay_description">Največje število sekund pred prisilnim beleženjem poslušanja</string>
@@ -2292,7 +2281,6 @@
     <string name="discord_button1_url">URL prvega gumba</string>
     <string name="device_connect_title">Povezovanje naprav</string>
     <string name="statistics_no_data">Ni podatkov</string>
-    <string name="appearance_floating_top_bar_description">Namesto vrstice na vrhu zaslona prikaži ločene plavajoče zaobljene gumbe.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">Prijavnega profila WebView ni bilo mogoče odstraniti.</string>
     <string name="integration_on">Vklopljeno</string>

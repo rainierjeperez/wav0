@@ -2741,14 +2741,12 @@ class MusicPlayer internal constructor(
         listOf(
             Settings.shared.isCanvasEnabled,
             Settings.shared.enableAnimatedCovers,
-            Settings.shared.canvasEnabledSources,
             Settings.shared.animatedCoverResolution,
             Settings.shared.disableAnimatedArtworkOnMobileData,
         )
 
     private fun isNowPlayingAnimatedArtworkEnabled(): Boolean =
         Settings.shared.isAnimatedArtworkAllowedOnNetwork() &&
-            CanvasContentSource.APPLE_MUSIC in CanvasContentSource.parseEnabled(Settings.shared.canvasEnabledSources) &&
             CanvasContentSource.APPLE_MUSIC.isEnabled(Settings.shared.isCanvasEnabled, Settings.shared.enableAnimatedCovers)
 
     private fun clearNowPlayingAnimatedArtwork(updateInfo: Boolean) {

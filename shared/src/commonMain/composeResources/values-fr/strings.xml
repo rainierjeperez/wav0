@@ -375,7 +375,6 @@
     <string name="import_error_local_files_require_local_playlist">Les fichiers audio locaux ne peuvent être importés que dans une playlist locale.</string>
     <string name="import_error_file_read_failed">Impossible de lire le fichier de playlist. Sélectionnez-le à nouveau et autorisez l’accès au fichier.</string>
     <string name="appearance_enable_haptic_feedback">Retour haptique</string>
-    <string name="artwork_sources">Sources des canvas et pochettes animées</string>
     <string name="immersive_player">Lecteur immersif</string>
     <string name="immersive_player_description">Masque les barres système lorsque le lecteur est étendu</string>
     <string name="song_gestures">Gestes</string>
@@ -393,9 +392,6 @@
     <string name="mysterious_fourth_tab_description">Les onglets Accueil, Recherche et Bibliothèque sont masqués. Ouvrez le menu du compte, puis les paramètres pour les réafficher.</string>
     <string name="appearance_slim_bottom_nav">Barre de navigation étroite</string>
     <string name="appearance_slim_bottom_nav_description">Retire les libellés de la barre de navigation inférieure</string>
-    <string name="appearance_swipe_song_gesture">Gestes d'ajout à la file d'attente</string>
-    <string name="appearance_swipe_song_gesture_description">Balayez un titre vers la gauche pour l'ajouter à la file d'attente, vers la droite pour le lire ensuite</string>
-    <string name="appearance_swipe_song_gesture_playlists">Gestes dans les playlists</string>
     <string name="appearance_enable_haptic_feedback_description">Émet des vibrations lors d'appuis et interactions avec certains éléments de l'interface</string>
     <string name="appearance_auto_playlists">Playlists automatiques</string>
     <string name="appearance_show_liked_playlist">Playlist Favoris</string>
@@ -478,7 +474,6 @@
         <item quantity="many">%1$d titres</item>
         <item quantity="other">%1$d titres</item>
     </plurals>
-    <string name="appearance_swipe_song_gesture_playlists_description">Balayez un titre vers un côté pour le supprimer d'une playlist</string>
     <string name="lyrics_respect_agent_positioning">Aligner selon le rôle</string>
     <string name="lyrics_provider_unison_description">Source communautaire avec correspondance des titres par identifiant YouTube ou métadonnées. Les paroles peuvent être simples, synchronisées mot par mot ou ligne par ligne.</string>
     <string name="android_auto_driving_playlists">Playlists de conduite</string>
@@ -588,7 +583,6 @@
     <string name="updates_status_current">Application mise à jour vers WAV0 %1$s</string>
     <string name="updates_auto_check">Rechercher automatiquement</string>
     <string name="updates_notifications">Notifier quand une mise à jour est disponible</string>
-    <string name="updates_changelogs">Notes de mise à jour</string>
     <string name="updates_last_check">Dernière vérification réussie</string>
     <string name="updates_pending_title">Mise à jour disponible</string>
     <string name="updates_version">Version de WAV0</string>
@@ -725,7 +719,6 @@
     <string name="apple_music_artist_video_quality_description">Sélectionnez la résolution maximale des images d'artistes animées</string>
     <string name="canvas_content_order">Ordre du contenu Canvas</string>
     <string name="canvas_content_order_desc">Modifiez l'ordre des sources à utiliser en priorité</string>
-    <string name="canvas_source_youtube_music_video">Clip vidéo YouTube</string>
     <string name="app_language_system">Par défaut</string>
     <string name="settings_content_language">Langue du contenu</string>
     <string name="settings_content_country">Région du contenu</string>
@@ -1339,7 +1332,6 @@
     <string name="enable_landscape_scaling">Mise à l'échelle paysage</string>
     <string name="enable_landscape_scaling_desc">Met à l'échelle l'interface en position paysage pour les écrans plus larges</string>
     <string name="force_bottom_navbar">Forcer la barre de navigation inférieure</string>
-    <string name="settings_artist_sources">Sources des images d'artistes</string>
     <string name="settings_history_playlists_desc">Crée une playlist hebdomadaire et une playlist mensuelle à partir de votre historique d'écoute. Elles s'actualisent automatiquement et apparaissent dans votre bibliothèque.</string>
     <string name="history_playlist_monthly">Top du mois</string>
     <string name="lyrics_share_content_scale">Échelle : %1$d%</string>
@@ -2126,8 +2118,6 @@
     <string name="device_connect_peer_details">%1$s\n%2$s</string>
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="settings_sound">Audio</string>
-    <string name="appearance_floating_bottom_nav">Barre de navigation flottante</string>
-    <string name="appearance_floating_bottom_nav_description">Affiche une barre de navigation flottante avec les boutons Accueil et Bibliothèque, et un bouton de recherche séparé</string>
     <string name="lyrics_provider_lrcred_description">Base de données de paroles ligne par ligne et mot par mot avec horodatage ou synchronisation automatique</string>
     <string name="lyrics_accessibility">Accessibilité</string>
     <string name="lyrics_plus_lighter">Plus lighter</string>
@@ -2289,8 +2279,6 @@
     <string name="restore_hidden_item_message">Afficher %1$s à nouveau ?</string>
     <string name="unblock_artist_title">Débloquer l'artiste ?</string>
     <string name="unblock_artist_message">Autoriser à nouveau « %1$s » dans les files d'attente, les recommandations et les statistiques ?</string>
-    <string name="appearance_floating_top_bar">Barre supérieure flottante</string>
-    <string name="appearance_floating_top_bar_description">Affiche des boutons flottants arrondis et séparés à la place de la barre fixée en haut de l'écran.</string>
     <string name="active_lyrics_alignment">Alignement de la ligne de paroles affichée dans le lecteur</string>
     <string name="listen_together_host_action">Créer</string>
     <string name="updates_share_app">Partager l'application</string>

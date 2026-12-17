@@ -40,7 +40,6 @@
     <string name="enable_animated_covers">Iespējot animētus vākus</string>
     <string name="canvas_content_order">Kanvas satura secība</string>
     <string name="canvas_content_order_desc">Izvēlies, kuru animēto attēlu avotu izmēģināt vispirms</string>
-    <string name="canvas_source_youtube_music_video">YouTube mūzikas video</string>
     <string name="openrouter_auth_instruction">Ielīmē autorizācijas kodu, ko OpenRouter parāda pārlūkprogrammā.</string>
     <string name="openrouter_auth_code">Autorizācijas kods</string>
     <string name="tempo_and_pitch">Temps un skaņas augstums</string>
@@ -335,7 +334,6 @@
     <string name="search_placeholder">Meklēt mūziku…</string>
     <string name="ai_setup_privacy_hint">Tava OpenRouter datu politika neļauj izmantot šī modeļa galapunktus. OpenRouter konfidencialitātes iestatījumos pārskati bezmaksas modeļu un pakalpojumu sniedzēju opcijas un mēģini vēlreiz.</string>
     <string name="ai_translation">MI tulkojums</string>
-    <string name="updates_changelogs">Izmaiņu žurnāli</string>
     <string name="discord_refresh_error">Neizdevās atsvaidzināt statusu</string>
     <string name="listen_together_log_host_changed">Mainījies vadītājs</string>
     <string name="device_connect_sync_conflict">Pirms apraides apturi attālo atskaņošanu.</string>
@@ -447,7 +445,6 @@
     <string name="import_provider_deezer_desc">Savieno savu kontu vai ielīmē Deezer saiti</string>
     <string name="artist_photo_position">%1$d no %2$d</string>
     <string name="or_choose_existing_playlist">Vai izvēlies esošu atskaņošanas sarakstu</string>
-    <string name="appearance_swipe_song_gesture_playlists">Dziesmas vilkšana atskaņošanas sarakstos</string>
     <string name="credits_creator_section">Autors</string>
     <string name="ai_connection">Savienojums</string>
     <string name="stored_remove_all_message">Saglabātie audiofaili tiks noņemti no šīs ierīces.</string>
@@ -703,7 +700,6 @@
     <string name="settings_artist_source_custom">Pielāgots</string>
     <string name="unable_to_load_podcast">Neizdevās ielādēt aplādi</string>
     <string name="could_not_queue_download">Neizdevās pievienot lejupielādi rindai</string>
-    <string name="appearance_swipe_song_gesture">Dziesmas vilkšanas žests</string>
     <string name="playlist_unavailable">Atskaņošanas saraksts nav pieejams</string>
     <string name="tray_show_miniplayer">Rādīt mazo atskaņotāju</string>
     <string name="menu_show_playing_next">Rādīt nākamos ierakstus</string>
@@ -756,7 +752,6 @@
     <string name="liquid">Plūstošs</string>
     <string name="shortcut_cycle_repeat">Pārslēgt atkārtošanas režīmu</string>
     <string name="deezer_login_failed">Neizdevās pierakstīties pakalpojumā Deezer</string>
-    <string name="appearance_floating_top_bar">Peldoša augšējā josla</string>
     <string name="slim">Plāns</string>
     <string name="keyboard_shortcuts">Īsinājumtaustiņi</string>
     <string name="token_login_saved">Pilnvara pārbaudīta un saglabāta.</string>
@@ -975,7 +970,6 @@
     <string name="action_import">Importēt</string>
     <string name="listen_together_edit_server">Rediģēt servera informāciju</string>
     <string name="voice_search_setting_desc">Lai meklētu ar balsi, izmanto mikrofona pogu. Lai atpazītu tuvumā skanošo mūziku, turi nospiestu navigācijas pogu “Meklēt”.</string>
-    <string name="settings_artist_sources">Izpildītāju attēlu avoti</string>
     <string name="tray_play">Atskaņot</string>
     <string name="error_with_message">Kļūda: %1$s</string>
     <string name="widget_playlists_description">Atskaņošanas sarakstu saīsnes ar mazā atskaņotāja vadīklām</string>
@@ -1110,7 +1104,6 @@
     <string name="hide_recent_searches">Paslēpt sadaļu “Nesenie meklējumi”</string>
     <string name="delete">Dzēst</string>
     <string name="audio_track_playback_params_description">Atskaņošanas ātruma maiņai izmantot Android AudioTrack. Mainot skaņas augstumu, lietotne automātiski pārslēdzas uz apstrādi programmatūrā. Šim iestatījumam nepieciešama lietotnes restartēšana.</string>
-    <string name="appearance_swipe_song_gesture_description">Velc dziesmu pa kreisi, lai pievienotu to rindai, vai pa labi, lai atskaņotu to nākamo</string>
     <string name="remove_from_saved_episodes">Noņemt no saglabātajām epizodēm</string>
     <string name="lyrics_plus_lighter">Gaišināšana ar summēšanu</string>
     <string name="settings_layouts">Izkārtojumi</string>
@@ -1178,7 +1171,6 @@
     <string name="selected">Atlasīts</string>
     <string name="theme_palette_content">Saturs</string>
     <string name="slider_standard">Standarta</string>
-    <string name="appearance_floating_bottom_nav">Peldoša navigācijas josla</string>
     <string name="settings_filter_q_summary">Q nosaka atlasītā filtra platumu vai rezonansi</string>
     <string name="listenbrainz_connect_title">Savienot ar ListenBrainz</string>
     <string name="settings_sound">Skaņa</string>
@@ -1454,7 +1446,6 @@
     <string name="ai_provider_group_custom">Pielāgoti galapunkti</string>
     <string name="menu_repeat">Atkārtot</string>
     <string name="discord_button1_text_default">Klausīties pakalpojumā YouTube Music</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Pavelc dziesmu, lai to noņemtu no atskaņošanas saraksta</string>
     <string name="updates_changelog_preview">Jaunumi</string>
     <string name="app_font_downloads">Ātrā fontu lejupielāde</string>
     <string name="lyrics_editor_import">Importēt vai ielīmēt JSON vai LRC</string>
@@ -1511,7 +1502,6 @@
     <string name="show_queue">Rādīt rindu</string>
     <string name="filter_videos">Videoklipi</string>
     <string name="apple_music_sign_in">Pierakstīšanās pakalpojumā Apple Music</string>
-    <string name="artwork_sources">Attēlu avoti</string>
     <string name="listen_together_entry_subtitle">Klausies mūziku kopā ar draugiem reāllaikā.</string>
     <string name="statistics_choose_dates">Izvēlēties datumus</string>
     <string name="new_releases">Jaunumi</string>
@@ -2007,7 +1997,6 @@
     <string name="language_korean">Korejiešu</string>
     <string name="side_menu_welcome">Laipni lūdzam lietotnē WAV0</string>
     <string name="keep_listening">Turpināt klausīties</string>
-    <string name="appearance_floating_bottom_nav_description">Rādīt peldošu joslu virs sistēmas navigācijas apgabala. Tajā ir sākumlapa, bibliotēka un atsevišķa meklēšanas poga.</string>
     <string name="settings_auto_playlist_summary">Rādīt šo automātisko atskaņošanas sarakstu bibliotēkā</string>
     <string name="video_stats_video_codec">Video kodeks</string>
     <string name="play">Atskaņot</string>
@@ -2288,7 +2277,6 @@
     <string name="discord_button1_url">1. pogas URL</string>
     <string name="device_connect_title">Ierīču savienošana</string>
     <string name="statistics_no_data">Nav datu</string>
-    <string name="appearance_floating_top_bar_description">Ekrāna augšmalai piestiprinātas joslas vietā rādīt atsevišķas peldošas, noapaļotas pogas.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">Neizdevās noņemt WebView pierakstīšanās profilu.</string>
     <string name="integration_on">Ieslēgts</string>

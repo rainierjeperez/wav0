@@ -853,7 +853,7 @@ fun MobileApp(
 
     var miniPlayerBounds by remember { mutableStateOf<Rect?>(null) }
     var floatingNavBarHeight by remember { mutableStateOf(0.dp) }
-    val useFloatingNavBar = Settings.shared.floatingNavBar && adaptiveLayout.navigationSuiteType.isNavigationBar
+    val useFloatingNavBar = adaptiveLayout.navigationSuiteType.isNavigationBar
     val floatingContentInset = if (useFloatingNavBar && routeStack.isEmpty()) floatingNavBarHeight else 0.dp
     val miniPlayerHeight =
         when (Settings.shared.miniPlayerType) {
@@ -1251,7 +1251,7 @@ fun MobileApp(
                                 SearchScreen(
                                     focusRequester = searchFocusRequester,
                                     itemContainer = { item, content ->
-                                        if (item is SongItem) SongSwipeActions(item, onSwipeFeedback, content = content) else content()
+                                        content()
                                     },
                                     uiState = searchState,
                                     text = searchScreenText(),

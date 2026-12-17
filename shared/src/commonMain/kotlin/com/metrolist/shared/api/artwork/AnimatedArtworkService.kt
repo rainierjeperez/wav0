@@ -161,9 +161,7 @@ class AnimatedArtworkService internal constructor(
 
     private val cache = mutableMapOf<String, CacheEntry>()
     private val cacheMutex = Mutex()
-    private val artistCache = mutableMapOf<String, ArtistCacheEntry>()
     private var saveJob: Job? = null
-    private var artistSaveJob: Job? = null
     private var cacheGeneration = 0L
     private val scope = CoroutineScope(SupervisorJob())
     private val json =
@@ -178,7 +176,6 @@ class AnimatedArtworkService internal constructor(
     private val cacheLoadJob =
         scope.launch(cacheLoadDispatcher) {
             loadCacheFromDisk()
-            loadArtistCacheFromDisk()
         }
 
     internal fun dispose() {
@@ -194,8 +191,6 @@ class AnimatedArtworkService internal constructor(
         private const val CACHE_MISS_MAX_AGE_SECONDS = 60L
         private const val MAX_COVER_CACHE_ENTRIES = 1_000
         private const val MAX_COLLECTION_CANDIDATES = 8
-        private const val ARTIST_NEGATIVE_CACHE_MAX_AGE_SECONDS = 7L * 24 * 60 * 60
-        private const val MAX_ARTIST_CACHE_ENTRIES = 500
         private const val MAX_JSON_RESPONSE_BYTES = 4 * 1024 * 1024
         private const val MAX_HTML_RESPONSE_BYTES = 4 * 1024 * 1024
         private const val MAX_SCRIPT_RESPONSE_BYTES = 16 * 1024 * 1024
@@ -283,32 +278,6 @@ class AnimatedArtworkService internal constructor(
         }
     }
 
-    private fun loadArtistCacheFromDisk() {
-        runCatching {
-            val raw = Settings.shared.appleMusicArtistCacheJson
-            if (raw.isBlank() || raw == "{}") return
-            val now = currentTimeSeconds()
-            json
-                .decodeFromString<Map<String, ArtistCacheEntry>>(raw)
-                .entries
-                .sortedByDescending { it.value.cachedAt }
-                .take(MAX_ARTIST_CACHE_ENTRIES)
-                .forEach { (key, entry) ->
-                    val maxAge = if (entry.shortLived) ARTIST_NEGATIVE_CACHE_MAX_AGE_SECONDS else CACHE_MAX_AGE_SECONDS
-                    if (
-                        now - entry.cachedAt <= maxAge &&
-                        entry.imageUrl?.let(::isTrustedArtworkUrl) != false &&
-                        entry.videoUrl?.let(::isTrustedArtworkUrl) != false &&
-                        entry.logoUrl?.let(::isTrustedArtworkUrl) != false
-                    ) {
-                        artistCache[key] = entry
-                    }
-                }
-        }.onFailure {
-            YtLogger.w(TAG, "Failed to load artist artwork cache (${it::class.simpleName})")
-        }
-    }
-
     private fun parseCacheEntry(value: JsonElement): CacheEntry? {
         val obj = value as? JsonObject ?: return null
         val url =
@@ -358,104 +327,6 @@ class AnimatedArtworkService internal constructor(
         } catch (e: Exception) {
             YtLogger.e(TAG, "Failed to save animated cover cache (${e::class.simpleName})")
         }
-    }
-
-    suspend fun fetchArtistArtwork(artist: String): ArtistArtworkFetchResult {
-        val includeImage = Settings.shared.enableAppleMusicArtistImages
-        val includeVideo = Settings.shared.enableAppleMusicArtistVideos && Settings.shared.isAnimatedArtworkAllowedOnNetwork()
-        if (!includeImage && !includeVideo) return ArtistArtworkFetchResult.Unavailable
-
-        cacheLoadJob.join()
-
-        val country =
-            Settings.shared.lastResolvedContentCountry
-                .lowercase()
-                .takeIf(String::isNotBlank) ?: return ArtistArtworkFetchResult.Unavailable
-        val language =
-            Settings.shared.lastResolvedContentLanguage
-                .lowercase()
-                .takeIf(String::isNotBlank)
-                .orEmpty()
-        val videoResolution = Settings.shared.appleMusicArtistVideoResolution
-        val cacheKey = "v4|$country|$language|${normalizeArtistProfileName(artist)}|$includeImage|$includeVideo|${videoResolution.name}"
-        val generation =
-            cacheMutex.withLock {
-                artistCache[cacheKey]?.let { entry ->
-                    val maxAge = if (entry.shortLived) ARTIST_NEGATIVE_CACHE_MAX_AGE_SECONDS else CACHE_MAX_AGE_SECONDS
-                    if (currentTimeSeconds() - entry.cachedAt <= maxAge) return entry.toFetchResult()
-                    artistCache.remove(cacheKey)
-                }
-                cacheGeneration
-            }
-
-        val fetchResult =
-            try {
-                val artistId =
-                    withContext(Dispatchers.Default) {
-                        resolveArtistId(artist, preserveFullName = true, country = country, propagateFailures = true)
-                    }
-                if (artistId == null) {
-                    ArtistAssetsFetch(null, videoFailed = false)
-                } else {
-                    val token = withContext(Dispatchers.Default) { getDevToken(country) } ?: return ArtistArtworkFetchResult.Unavailable
-                    withContext(Dispatchers.Default) {
-                        fetchArtistAssets(artistId, token, country, language, includeImage, includeVideo, videoResolution)
-                    }
-                }
-            } catch (e: TimeoutCancellationException) {
-                currentCoroutineContext().ensureActive()
-                YtLogger.w(TAG, "Artist artwork fetch timed out")
-                return ArtistArtworkFetchResult.Unavailable
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                currentCoroutineContext().ensureActive()
-                YtLogger.w(TAG, "Artist artwork fetch failed (${e::class.simpleName})")
-                return ArtistArtworkFetchResult.Unavailable
-            }
-        if (fetchResult.videoFailed) {
-            return fetchResult.artwork?.let { ArtistArtworkFetchResult.Found(it, videoFailed = true) }
-                ?: ArtistArtworkFetchResult.Unavailable
-        }
-        val result = fetchResult.artwork
-        val shouldSave =
-            cacheMutex.withLock {
-                if (cacheGeneration != generation) return@withLock false
-                artistCache[cacheKey] =
-                    ArtistCacheEntry(
-                        imageUrl = result?.imageUrl,
-                        videoUrl = result?.videoUrl,
-                        logoUrl = result?.logoUrl,
-                        cachedAt = currentTimeSeconds(),
-                        isMissing = result == null,
-                        shortLived = result == null || (includeVideo && result.videoUrl == null),
-                    )
-                while (artistCache.size > MAX_ARTIST_CACHE_ENTRIES) {
-                    artistCache.minByOrNull { it.value.cachedAt }?.key?.let(artistCache::remove)
-                }
-                true
-            }
-        if (shouldSave) scheduleArtistCacheSave()
-        return result?.let(ArtistArtworkFetchResult::Found) ?: ArtistArtworkFetchResult.Missing
-    }
-
-    private fun scheduleArtistCacheSave() {
-        artistSaveJob?.cancel()
-        artistSaveJob =
-            scope.launch {
-                try {
-                    delay(500.milliseconds)
-                    val (snapshot, generation) = cacheMutex.withLock { artistCache.toMap() to cacheGeneration }
-                    val encoded = json.encodeToString(snapshot)
-                    cacheMutex.withLock {
-                        if (cacheGeneration == generation) Settings.shared.appleMusicArtistCacheJson = encoded
-                    }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    YtLogger.w(TAG, "Failed to save artist artwork cache (${e::class.simpleName})")
-                }
-            }
     }
 
     suspend fun fetchAnimatedCover(
@@ -625,13 +496,10 @@ class AnimatedArtworkService internal constructor(
         cacheLoadJob.join()
         cacheMutex.withLock {
             cache.clear()
-            artistCache.clear()
             cacheGeneration++
         }
         saveJob?.cancel()
-        artistSaveJob?.cancel()
         Settings.shared.animatedCoverCacheJson = "{}"
-        Settings.shared.appleMusicArtistCacheJson = "{}"
         YtLogger.d(TAG, "Animated artwork URL caches cleared")
     }
 
@@ -1086,136 +954,6 @@ class AnimatedArtworkService internal constructor(
                 .decodeToString()
         }.getOrNull()
 
-    private suspend fun fetchArtistAssets(
-        artistId: Long,
-        token: String,
-        country: String,
-        language: String,
-        includeImage: Boolean,
-        includeVideo: Boolean,
-        videoResolution: AnimatedCoverResolution,
-    ): ArtistAssetsFetch {
-        val response =
-            withTimeout(15_000.milliseconds) {
-                httpClient
-                    .prepareGet("https://amp-api.music.apple.com/v1/catalog/$country/artists/$artistId") {
-                        header("Authorization", "Bearer $token")
-                        header("Origin", "https://music.apple.com")
-                        header("Accept", "application/json")
-                        parameter("art[url]", "c,f")
-                        val extendParams =
-                            listOfNotNull(
-                                "editorialArtwork".takeIf { includeImage || includeVideo },
-                                "editorialVideo".takeIf { includeVideo },
-                            )
-                        if (extendParams.isNotEmpty()) {
-                            parameter("extend", extendParams.joinToString(","))
-                        }
-                        parameter("format[resources]", "map")
-                        language.takeIf(String::isNotBlank)?.let { parameter("l", "$it-$country") }
-                        parameter("platform", "web")
-                    }.readTextLimited(MAX_JSON_RESPONSE_BYTES)
-            }
-        if (response.status.value == 401) {
-            tokenMutex.withLock { tokenCache = null }
-        }
-        if (!response.status.isSuccess()) throw ArtistArtworkFetchException("Artist assets HTTP ${response.status.value}")
-
-        val body =
-            response.body ?: throw ArtistArtworkFetchException("Artist assets body unavailable")
-        val root = json.parseToJsonElement(body).jsonObject
-        val attributes =
-            (root["resources"] as? JsonObject)
-                ?.get("artists")
-                ?.let { it as? JsonObject }
-                ?.get(artistId.toString())
-                ?.let { it as? JsonObject }
-                ?.get("attributes")
-                ?.let { it as? JsonObject }
-                ?: (root["data"] as? JsonArray)
-                    ?.firstOrNull()
-                    ?.let { it as? JsonObject }
-                    ?.get("attributes")
-                    ?.let { it as? JsonObject }
-                ?: return ArtistAssetsFetch(null, videoFailed = false)
-
-        val artwork = attributes["artwork"] as? JsonObject
-        val imageUrl = if (includeImage) artwork?.let(::resolveArtistImageUrl) else null
-        val editorialArtwork = attributes["editorialArtwork"] as? JsonObject
-        val logoUrl =
-            if (includeImage || includeVideo) {
-                sequenceOf(
-                    editorialArtwork?.get("musicContentColorLogoTrimmed") as? JsonObject,
-                    editorialArtwork?.get("musicContentColorLogo") as? JsonObject,
-                    editorialArtwork?.get("artistLogo") as? JsonObject,
-                    attributes["artistLogo"] as? JsonObject,
-                ).firstNotNullOfOrNull { obj -> obj?.let(::resolveArtistLogoUrl) }
-            } else {
-                null
-            }
-        val editorialVideo = if (includeVideo) attributes["editorialVideo"] as? JsonObject else null
-        val videoAsset =
-            listOf("motionArtistWide16x9", "motionArtistFullscreen16x9", "motionArtistSquare1x1")
-                .firstNotNullOfOrNull { key ->
-                    (editorialVideo?.get(key) as? JsonObject)?.takeIf {
-                        (it["video"] as? JsonPrimitive)?.content?.isNotBlank() == true
-                    }
-                }
-        val masterUrl = (videoAsset?.get("video") as? JsonPrimitive)?.content
-        var videoFailed = false
-        val videoUrl =
-            masterUrl?.let { url ->
-                try {
-                    resolveBestVariant(url, videoResolution)
-                } catch (e: TimeoutCancellationException) {
-                    currentCoroutineContext().ensureActive()
-                    videoFailed = true
-                    null
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (_: Exception) {
-                    currentCoroutineContext().ensureActive()
-                    videoFailed = true
-                    null
-                }
-            }
-        val resolved =
-            if (imageUrl != null || videoUrl != null || logoUrl != null) {
-                ArtistArtworkResult(imageUrl, videoUrl, logoUrl)
-            } else {
-                null
-            }
-        return ArtistAssetsFetch(resolved, videoFailed)
-    }
-
-    private fun resolveArtistLogoUrl(artwork: JsonObject): String? {
-        val template = (artwork["url"] as? JsonPrimitive)?.content ?: return null
-        val width = (artwork["width"] as? JsonPrimitive)?.content?.toIntOrNull()?.coerceAtLeast(1) ?: return null
-        val height = (artwork["height"] as? JsonPrimitive)?.content?.toIntOrNull()?.coerceAtLeast(1) ?: return null
-        val targetWidth = width.coerceAtMost(1000)
-        val targetHeight = ((height.toLong() * targetWidth) / width).toInt().coerceAtLeast(1)
-        val url =
-            template
-                .replace("{w}", targetWidth.toString())
-                .replace("{h}", targetHeight.toString())
-                .replace("{c}", "bb")
-                .replace("{f}", "png")
-        return url.takeIf { isTrustedArtworkUrl(it) }
-    }
-
-    private fun resolveArtistImageUrl(artwork: JsonObject): String? {
-        val template = (artwork["url"] as? JsonPrimitive)?.content ?: return null
-        val width = (artwork["width"] as? JsonPrimitive)?.content?.toIntOrNull() ?: return null
-        val height = (artwork["height"] as? JsonPrimitive)?.content?.toIntOrNull() ?: return null
-        val url =
-            template
-                .replace("{w}", width.toString())
-                .replace("{h}", height.toString())
-                .replace("{c}", "bb")
-                .replace("{f}", "webp")
-        return url.takeIf { isTrustedArtworkUrl(it) }
-    }
-
     private suspend fun fetchMotionVideo(
         collectionId: Long,
         token: String,
@@ -1522,48 +1260,10 @@ private class MotionVideos(
     val squareIsTallFallback: Boolean,
 )
 
-data class ArtistArtworkResult(
-    val imageUrl: String?,
-    val videoUrl: String?,
-    val logoUrl: String? = null,
-)
-
-private data class ArtistAssetsFetch(
-    val artwork: ArtistArtworkResult?,
-    val videoFailed: Boolean,
-)
-
-sealed interface ArtistArtworkFetchResult {
-    data class Found(
-        val artwork: ArtistArtworkResult,
-        val videoFailed: Boolean = false,
-    ) : ArtistArtworkFetchResult
-
-    data object Missing : ArtistArtworkFetchResult
-
-    data object Unavailable : ArtistArtworkFetchResult
-}
 
 private class ArtistArtworkFetchException(
     message: String,
 ) : Exception(message)
-
-@Serializable
-private data class ArtistCacheEntry(
-    val imageUrl: String? = null,
-    val videoUrl: String? = null,
-    val logoUrl: String? = null,
-    val cachedAt: Long = 0L,
-    val isMissing: Boolean = imageUrl == null && videoUrl == null && logoUrl == null,
-    val shortLived: Boolean = videoUrl == null,
-) {
-    fun toFetchResult(): ArtistArtworkFetchResult =
-        if (isMissing) {
-            ArtistArtworkFetchResult.Missing
-        } else {
-            ArtistArtworkFetchResult.Found(ArtistArtworkResult(imageUrl, videoUrl, logoUrl))
-        }
-}
 
 @Serializable
 private data class CacheEntry(

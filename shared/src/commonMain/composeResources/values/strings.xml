@@ -1138,7 +1138,6 @@
     <!-- Translators: Progress or status message for progress bar in the settings. -->
     <string name="progress_bar">Progress bar</string>
     <!-- Translators: Option or section label for artwork sources in the settings. -->
-    <string name="artwork_sources">Artwork sources</string>
     <!-- Translators: Option or section label for immersive player in the settings. -->
     <string name="immersive_player">Immersive player</string>
     <!-- Translators: Supporting text beneath the immersive player option in the settings. -->
@@ -1175,21 +1174,13 @@
     <!-- Translators: Supporting text beneath the slim bottom nav option in the Appearance settings. -->
     <string name="appearance_slim_bottom_nav_description">Remove labels from the navigation bar</string>
     <!-- Translators: Option label for the floating bottom navigation bar in the Appearance settings. -->
-    <string name="appearance_floating_bottom_nav">Floating navigation bar</string>
     <!-- Translators: Supporting text beneath the floating bottom nav option in the Appearance settings. -->
-    <string name="appearance_floating_bottom_nav_description">Show a floating bar above the system navigation area. It has Home, Library and a separate Search button.</string>
     <!-- Translators: Option label for the floating top app bar in the Appearance settings. -->
-    <string name="appearance_floating_top_bar">Floating top bar</string>
     <!-- Translators: Supporting text beneath the floating top bar option in the Appearance settings. -->
-    <string name="appearance_floating_top_bar_description">Show the top bar as separate floating rounded buttons instead of a bar attached to the top of the screen.</string>
     <!-- Translators: Option or section label for swipe song gesture in the Appearance settings. -->
-    <string name="appearance_swipe_song_gesture">Swipe song gesture</string>
     <!-- Translators: Supporting text beneath the swipe song gesture option in the Appearance settings. -->
-    <string name="appearance_swipe_song_gesture_description">Swipe left on a song to add it to the queue, or right to play it next</string>
     <!-- Translators: Option or section label for swipe song gesture playlists in the Appearance settings. -->
-    <string name="appearance_swipe_song_gesture_playlists">Swipe song gesture in playlists</string>
     <!-- Translators: Supporting text beneath the swipe song gesture playlists option in the Appearance settings. -->
-    <string name="appearance_swipe_song_gesture_playlists_description">Swipe on a song to remove it from a playlist</string>
     <!-- Translators: Option or section label for swipe song gesture in queue in the Appearance settings. -->
     <string name="appearance_swipe_song_gesture_queue">Swipe song gesture in queue</string>
     <!-- Translators: Supporting text beneath the swipe song gesture in queue option in the Appearance settings. The swipe moves toward the start edge (left in LTR layouts, right in RTL layouts). -->
@@ -1887,7 +1878,6 @@
     <!-- Translators: Error shown when the app APK cannot be prepared for sharing. -->
     <string name="updates_share_apk_error">Could not prepare the app APK for sharing.</string>
     <!-- Translators: Option or section label for changelogs in the update settings. -->
-    <string name="updates_changelogs">Changelogs</string>
     <!-- Translators: Option or section label for last check in the update settings. -->
     <string name="updates_last_check">Last successful update check</string>
     <!-- Translators: Heading for pending in the update settings. -->
@@ -1913,7 +1903,6 @@
     <!-- Translators: Option or section label for date in the update settings. -->
     <string name="updates_date">Date</string>
     <!-- Release date and platform-localized relative age; no translatable text. -->
-    <string name="updates_release_date_age" translatable="false">%1$s (%2$s)</string>
     <!-- Translators: Option or section label for changelog in the update settings. -->
     <string name="updates_changelog">Changelog</string>
     <!-- Translators: Option or section label for install in the update settings. -->
@@ -3852,7 +3841,6 @@
     <string name="settings_swap_player_controls_description">Place player controls in the middle and song information on the left</string>
     <!-- Translators: Option or section label for player interface in the settings. -->
     <!-- Translators: Option or section label for artist sources in the settings. -->
-    <string name="settings_artist_sources">Artist artwork sources</string>
     <!-- Translators: Option or section label for artist icon source in the settings. -->
     <string name="settings_artist_icon_source">Artist icon source</string>
     <!-- Translators: Option or section label for artist banner source in the settings. -->
@@ -5171,11 +5159,8 @@
     <!-- Translators: Supporting text for choosing the Canvas animated artwork source priority. -->
     <string name="canvas_content_order_desc">Choose which animated artwork source the app tries first</string>
     <!-- Translators: Spotify brand name; keep untranslated. -->
-    <string name="canvas_source_spotify" translatable="false">Spotify Canvas</string>
     <!-- Translators: Label for YouTube Music video Canvas content. -->
-    <string name="canvas_source_youtube_music_video">YouTube music video</string>
     <!-- Translators: Apple Music brand name; keep untranslated. -->
-    <string name="canvas_source_apple_music" translatable="false">Apple Music</string>
     <string name="tempo_and_pitch">Tempo and pitch</string>
     <string name="playback_pitch">Pitch (semitones)</string>
     <!-- Translators: Option label for linking pitch to playback speed in the settings. -->
@@ -5958,4 +5943,6 @@
     <string name="linux_audio_legacy_fallback">WAV0 uses PipeWire for audio on Linux. PipeWire is unavailable, so playback is using the legacy audio output. PulseAudio users can keep listening or switch to PipeWire.</string>
     <string name="swipe_for_more">Swipe up for more</string>
     <string name="wav0_about_description">WAV0 is a public project run by a single person and AI, based on Metrolist. WAV0 exists only because of its creator\'s own taste.</string>
+    <string name="wav0_recognition_capture_notice_title">How song recognition listens</string>
+    <string name="wav0_recognition_capture_notice_message">To recognize music playing on this phone, Android asks for permission to share the screen. WAV0 only listens to the sound for a few seconds to identify the song; it does not record or see your screen.</string>
 </resources>

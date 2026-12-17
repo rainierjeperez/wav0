@@ -14,29 +14,16 @@ import coil3.request.SuccessResult
 import coil3.request.allowHardware
 import com.metrolist.android.R
 import com.metrolist.android.ui.player.CanvasCache
-import com.metrolist.android.ui.player.canvasCacheIdentity
-import com.metrolist.android.ui.player.prepareCanvasClips
 import com.metrolist.android.ui.theme.PlayerColorExtractor
 import com.metrolist.android.utils.artworkUiVisible
-import com.metrolist.innertubex.extraction.ContentHints
 import com.metrolist.shared.api.artwork.CanvasContentSource
 import com.metrolist.shared.api.artwork.DirectCanvasProvider
 import com.metrolist.shared.api.artwork.animatedCoverCacheQuality
-import com.metrolist.shared.api.artwork.youtubeCanvasSeekPrerollMs
-import com.metrolist.shared.model.SongItem
-import com.metrolist.shared.playback.SeekableMediaSource
 import com.metrolist.shared.settings.AnimatedCoverResolution
-import com.metrolist.shared.settings.MusicVideoQuality
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.settings.YouTubeCanvasMode
-import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.ui.theme.DefaultThemeColor
-import com.metrolist.shared.utils.canonicalArtworkUrl
 import com.metrolist.shared.viewmodels.PlayerArtworkColors
 import com.metrolist.shared.viewmodels.PlayerPlatformServices
-import com.metrolist.shared.viewmodels.PlayerViewModel.MusicVideoCanvas
-import com.metrolist.shared.youtube.extraction.models.automaticVideoMaxHeight
-import com.metrolist.shared.youtube.playback.PlaybackResource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -103,12 +90,6 @@ class AndroidPlayerPlatformServices(
         primaryArtist: String?,
     ): String? = directCanvasProvider.getSpotifyCanvas(title, artist, durationMs, album, primaryArtist)
 
-    override fun musicVideoCanvasHints(song: SongItem): ContentHints =
-        song
-            .toAndroidContentHints(wantVideo = true)
-            .copy(maxVideoHeight = androidVideoMaxHeight(MusicVideoQuality.AUTO, automaticVideoMaxHeight()))
-            .withStreamCapabilities(allowHls = false, allowSabr = true, allowBoundedRange = true)
-
     override suspend fun cachedAnimatedCover(
         songId: String,
         source: CanvasContentSource,
@@ -128,99 +109,6 @@ class AndroidPlayerPlatformServices(
             if (source == CanvasContentSource.APPLE_MUSIC) animatedCoverCacheQuality(resolution, tall) else "",
         )
 
-    override suspend fun cachedMusicVideoCanvas(
-        songId: String,
-        mode: YouTubeCanvasMode,
-        quality: MusicVideoQuality,
-    ): MusicVideoCanvas? {
-        val key = CanvasCache.key(songId, CanvasContentSource.YOUTUBE_MUSIC_VIDEO.name, "${quality.name}:${mode.name}")
-        val entry = CanvasCache.get(context).find(key) ?: return null
-        return localMusicVideoCanvas(songId, entry.url, entry.mimeType, entry.durationMs, key)
-    }
-
-    override suspend fun prepareMusicVideoCanvas(
-        songId: String,
-        canvas: MusicVideoCanvas,
-        mode: YouTubeCanvasMode,
-        quality: MusicVideoQuality,
-        preload: Boolean,
-    ): MusicVideoCanvas {
-        if (preload) cachedMusicVideoCanvas(songId, mode, quality)?.let { return it }
-        val cacheKey = CanvasCache.key(songId, CanvasContentSource.YOUTUBE_MUSIC_VIDEO.name, "${quality.name}:${mode.name}")
-        val streamingKey =
-            if (mode == YouTubeCanvasMode.SHORT_CLIPS) {
-                CanvasCache.key(songId, CanvasContentSource.YOUTUBE_MUSIC_VIDEO.name, "${quality.name}:${mode.name}:stream")
-            } else {
-                cacheKey
-            }
-        if (!preload || Settings.shared.animatedArtworkCacheSize == 0) {
-            return canvas.copy(cacheKey = streamingKey)
-        }
-        val resource = canvas.resource
-        val videoUri = if (resource.hasSabrVideo) "metrolist://sabr-video/${resource.videoId}" else checkNotNull(resource.videoUrl)
-        return coroutineScope {
-            val sources = mutableListOf<SeekableMediaSource>()
-            val factory =
-                checkNotNull(
-                    buildVideoDataSourceFactory(
-                        context,
-                        resource,
-                        GlobalYouTube.client,
-                        onVideoSourceOpened = sources::add,
-                        sabrSeekPrerollMs = checkNotNull(youtubeCanvasSeekPrerollMs(canvas.clips, true)),
-                        deferStart = true,
-                    ),
-                )
-            val closeOnCancellation =
-                launch(start = CoroutineStart.UNDISPATCHED) {
-                    try {
-                        awaitCancellation()
-                    } finally {
-                        sources.forEach(SeekableMediaSource::close)
-                    }
-                }
-            try {
-                if (mode != YouTubeCanvasMode.SHORT_CLIPS || canvas.clips.isEmpty() || resource.hasSabrVideo) {
-                    val entry =
-                        CanvasCache.get(context).preload(
-                            cacheKey,
-                            factory,
-                            resource.canvasCacheIdentity(),
-                            uri = videoUri,
-                            mimeType = resource.videoMimeType,
-                            durationMs = resource.durationSeconds?.times(1000),
-                        )
-                    return@coroutineScope if (entry !=
-                        null
-                    ) {
-                        canvas.copy(cacheKey = cacheKey, cachedUrl = entry.url)
-                    } else {
-                        canvas.copy(cacheKey = cacheKey)
-                    }
-                }
-                val prepared =
-                    prepareCanvasClips(
-                        factory = factory,
-                        uri = videoUri,
-                        clips = canvas.clips,
-                        directory = context.cacheDir,
-                        onSeek = { position -> sources.forEach { it.updatePlaybackPosition(position) } },
-                        cache = CanvasCache.get(context),
-                        cacheKey = cacheKey,
-                    )
-                prepared.temporaryFile?.delete()
-                val cached = prepared.cached
-                if (cached != null) {
-                    canvas.copy(clips = prepared.clips, cacheKey = cacheKey, cachedUrl = cached.url)
-                } else {
-                    canvas.copy(clips = prepared.clips, cacheKey = streamingKey)
-                }
-            } finally {
-                closeOnCancellation.cancel()
-            }
-        }
-    }
-
     override suspend fun preloadAnimatedCover(
         songId: String,
         source: CanvasContentSource,
@@ -237,26 +125,4 @@ class AndroidPlayerPlatformServices(
             url
         }
     }
-
-    private fun localMusicVideoCanvas(
-        songId: String,
-        url: String,
-        mimeType: String?,
-        durationMs: Long?,
-        cacheKey: String,
-    ) = MusicVideoCanvas(
-        resource =
-            PlaybackResource(
-                videoId = songId,
-                url = url,
-                videoUrl = url,
-                headers = emptyMap(),
-                loudnessDb = null,
-                expiresAt = null,
-                videoMimeType = mimeType,
-                durationSeconds = durationMs?.div(1000),
-            ),
-        clips = emptyList(),
-        cacheKey = cacheKey,
-    )
 }

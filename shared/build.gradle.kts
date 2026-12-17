@@ -211,7 +211,6 @@ kotlin {
                 api(libs.components.resources)
                 implementation(libs.ui.tooling.preview)
                 implementation(libs.compose.reorderable)
-                implementation(libs.swipe)
                 api(libs.markdown.renderer)
                 implementation(libs.markdown.renderer.m3)
                 implementation(libs.markdown.renderer.coil3)

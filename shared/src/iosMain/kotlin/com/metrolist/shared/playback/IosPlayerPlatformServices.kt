@@ -5,8 +5,6 @@ import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
-import com.metrolist.innertubex.extraction.ContentHints
-import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.ui.components.clearLiquidBackgroundArtCache
 import com.metrolist.shared.ui.player.clearFullscreenArtworkBleedCache
 import com.metrolist.shared.ui.settings.IosNativeFiles
@@ -15,7 +13,6 @@ import com.metrolist.shared.ui.theme.getGradientColors
 import com.metrolist.shared.utils.artworkColors
 import com.metrolist.shared.viewmodels.PlayerArtworkColors
 import com.metrolist.shared.viewmodels.PlayerPlatformServices
-import com.metrolist.shared.youtube.extraction.models.toContentHints
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import platform.Foundation.NSURLCache
@@ -92,5 +89,4 @@ internal class IosPlayerPlatformServices(
         primaryArtist: String?,
     ): String? = null
 
-    override fun musicVideoCanvasHints(song: SongItem): ContentHints = song.toContentHints()
 }

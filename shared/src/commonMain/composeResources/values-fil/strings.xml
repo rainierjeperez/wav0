@@ -325,7 +325,6 @@
     <string name="appearance_player_style_description">Player, cover, background, slider, kulay ng button</string>
     <string name="layout">Layout</string>
     <string name="background">Background</string>
-    <string name="artwork_sources">Mga source ng artwork</string>
     <string name="immersive_player_description">Itago ang system bars kapag naka-expand ang player</string>
     <string name="song_gestures">Gesture sa kanta</string>
     <string name="appearance_enable_swipe_to_change_track">I-swipe ang artwork para magpalit ng track</string>
@@ -341,10 +340,6 @@
     <string name="mysterious_fourth_tab_description">Nakatago ang Home, Maghanap, at Library. Buksan ang menu ng account, pagkatapos ay ang Mga setting para ipakita ulit ang mga ito.</string>
     <string name="appearance_slim_bottom_nav">Manipis na navigation bar sa ibaba</string>
     <string name="appearance_slim_bottom_nav_description">Alisin ang mga label sa navigation bar</string>
-    <string name="appearance_swipe_song_gesture">Gesture sa pag-swipe ng kanta</string>
-    <string name="appearance_swipe_song_gesture_description">I-swipe ang kanta pakaliwa para idagdag sa pila o pakanan para isunod sa pagpapatugtog</string>
-    <string name="appearance_swipe_song_gesture_playlists">Gesture sa pag-swipe ng kanta sa playlist</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">I-swipe ang kanta para alisin sa playlist</string>
     <string name="appearance_enable_haptic_feedback_description">Mag-vibrate sa pagpindot ng button at mga interaction</string>
     <string name="appearance_show_liked_playlist">Ipakita ang Liked playlist</string>
     <string name="appearance_show_downloaded_playlist">Ipakita ang Downloaded playlist</string>
@@ -530,7 +525,6 @@
     <string name="updates_status_current">Na-update sa WAV0 %1$s</string>
     <string name="updates_auto_check">Awtomatikong suriin ang mga update</string>
     <string name="updates_notifications">Paganahin ang mga notification para sa update</string>
-    <string name="updates_changelogs">Mga pagbabago</string>
     <string name="updates_last_check">Huling matagumpay na pagsusuri para sa update</string>
     <string name="updates_pending_title">Nakabinbing pag-update</string>
     <string name="updates_version">Bersyon ng WAV0</string>
@@ -1066,7 +1060,6 @@
     <string name="play_music_videos">Magpatugtog ng mga bidyong pangmusika</string>
     <string name="canvas_content_order">Pagkakasunod-sunod ng content ng canvas</string>
     <string name="canvas_content_order_desc">Piliin kung aling source ang unang susubukan para sa animated artwork</string>
-    <string name="canvas_source_youtube_music_video">Music video sa YouTube</string>
     <string name="cast_playback_failed">Hindi makumpleto ng casting device ang aksyong iyon sa pag-playback.</string>
     <string name="lyrics_romanize_as_main">Gawing pangunahin ang romanisadong liriko</string>
     <string name="lyrics_romanization_syllable_title">Romanisasyon ng pantig sa ilalim ng mga salita</string>
@@ -1260,7 +1253,6 @@
     <string name="settings_solid">Solid</string>
     <string name="settings_swap_player_controls">Pagpalitin ang mga button ng player at impormasyon ng kanta</string>
     <string name="settings_swap_player_controls_description">Ilagay ang mga control ng player sa gitna at impormasyon ng kanta sa kaliwa</string>
-    <string name="settings_artist_sources">Mga source ng likhang sining ng artist</string>
     <string name="settings_artist_icon_source">Source ng icon ng artist</string>
     <string name="settings_artist_banner_source">Source ng banner ng artist</string>
     <string name="settings_artist_source_custom">Pasadya</string>
@@ -2071,7 +2063,6 @@
     <string name="ai_provider_group_gateways">Mga gateway</string>
     <string name="desktop_minimize_to_tray">I-minimize sa tray</string>
     <string name="switch_to_audio">Lumipat sa audio</string>
-    <string name="appearance_floating_top_bar">Lumulutang na bar sa itaas</string>
     <string name="token_login_saved">Na-verify at na-save ang token.</string>
     <string name="density_huge">Napakalaki (175%)</string>
     <string name="import_from_file">Mag-import mula sa file</string>
@@ -2178,7 +2169,6 @@
     <string name="selected">Napili</string>
     <string name="theme_palette_content">Nilalaman</string>
     <string name="slider_standard">Karaniwan</string>
-    <string name="appearance_floating_bottom_nav">Lumulutang na navigation bar</string>
     <string name="settings_sound">Tunog</string>
     <string name="blocked_artists">Mga naka-block na artista</string>
     <string name="ai_provider_group_services">Mga serbisyo sa pagsasalin</string>
@@ -2392,7 +2382,6 @@
     <string name="lyrics_editor_invalid_timestamp">Di-wasto ang timestamp sa linya %1$d. Gamitin ang [mm:ss.cc]. Mananatili ang draft mo hanggang maitama mo ito.</string>
     <string name="ai_translation_failed_model">Hindi naisalin ng AI: hindi available ang modelo</string>
     <string name="hide_from_home">Itago sa Home</string>
-    <string name="appearance_floating_bottom_nav_description">Magpakita ng lumulutang na bar sa ibabaw ng navigation area ng system. May Home, Library, at hiwalay na button na Maghanap.</string>
     <string name="eq_wizard">Gabay sa AutoEQ</string>
     <string name="ai_provider_group_direct">Mga direktang provider</string>
     <string name="mini_player_shape_motion">Paikutin ang hugis cookie habang nagpapatugtog</string>
@@ -2472,7 +2461,6 @@
     <string name="playlist_removed_from_youtube">Hindi na available sa YouTube Music ang playlist na ito kaya inalis na ito sa library mo. Magagamit mo pa rin ang mga na-download na kanta.</string>
     <string name="sync_playlist">I-sync ang playlist</string>
     <string name="lyrics_share_save_image">I-save ang PNG</string>
-    <string name="appearance_floating_top_bar_description">Ipakita ang bar sa itaas bilang magkakahiwalay na lumulutang na button na may bilugang sulok sa halip na isang bar na nakadikit sa itaas ng screen.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="integration_on">Naka-on</string>
     <string name="ai_setup_sign_in">Mag-sign in sa OpenRouter</string>

@@ -5,8 +5,6 @@ import com.metrolist.shared.constants.AlbumFilterKey
 import com.metrolist.shared.constants.AnimatedArtworkCacheSizeKey
 import com.metrolist.shared.constants.AnimatedCoverCacheSizeKey
 import com.metrolist.shared.constants.AnimatedCoverResolutionKey
-import com.metrolist.shared.constants.AppleMusicArtistVideoResolutionKey
-import com.metrolist.shared.constants.AppleMusicArtistVideosKey
 import com.metrolist.shared.constants.CanvasCacheSizeKey
 import com.metrolist.shared.constants.DensityScaleKey
 import com.metrolist.shared.constants.DownloadedCollectionSortDirectionKey
@@ -15,8 +13,6 @@ import com.metrolist.shared.constants.EnableLandscapeScalingKey
 import com.metrolist.shared.constants.ForceBottomNavBarKey
 import com.metrolist.shared.constants.LoudnessLevelKey
 import com.metrolist.shared.constants.ResumeOnOpenModeKey
-import com.metrolist.shared.constants.YouTubeCanvasModeKey
-import com.metrolist.shared.constants.YouTubeCanvasQualityKey
 import com.metrolist.shared.model.CollectionSort
 import com.metrolist.shared.model.PlaylistSongSort
 import com.metrolist.shared.model.SortDirection
@@ -113,8 +109,6 @@ internal val legacyAliases =
     linkedMapOf(
         "darkMode" to "themeMode",
         "hideYoutubeShorts" to "hideShortSongs",
-        "SwipeToSong" to "swipeToSong",
-        "SwipeToRemoveSong" to "swipeToRemoveSong",
         "show_liked_playlist" to "showLikedPlaylist",
         "show_downloaded_playlist" to "showDownloadedPlaylist",
         "show_top_playlist" to "showTopPlaylist",
@@ -177,9 +171,6 @@ private val enumTypes =
         "keepScreenOnMode" to KeepScreenOnMode.entries.map { it.name },
         ResumeOnOpenModeKey to ResumeOnOpenMode.entries.map { it.name },
         AnimatedCoverResolutionKey to AnimatedCoverResolution.entries.map { it.name },
-        AppleMusicArtistVideoResolutionKey to AnimatedCoverResolution.entries.map { it.name },
-        YouTubeCanvasQualityKey to MusicVideoQuality.entries.map { it.name },
-        YouTubeCanvasModeKey to YouTubeCanvasMode.entries.map { it.name },
         "androidAutoPinnedPlaylistPlaybackMode" to AutomotivePinnedPlaylistPlaybackMode.entries.map { it.name },
     )
 
@@ -271,15 +262,11 @@ private val booleanKeys =
         "listenTogetherSyncHostVolume",
         "deviceConnectEnabled",
         "swipeThumbnail",
-        "swipeToSong",
-        "swipeToRemoveSong",
         "autoLoadMore",
         "disableLoadMoreWhenRepeatAll",
         "preventDuplicateTracksInQueue",
         "isQueueLocked",
         "enableAnimatedCovers",
-        "enableAppleMusicArtistArtwork",
-        AppleMusicArtistVideosKey,
         "libraryGridView",
     )
 

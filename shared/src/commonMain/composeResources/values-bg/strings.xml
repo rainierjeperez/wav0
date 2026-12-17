@@ -209,7 +209,6 @@
     <string name="enable_animated_covers">Активиране на анимирани корици</string>
     <string name="canvas_content_order">Ред на съдържанието в Canvas</string>
     <string name="canvas_content_order_desc">Изберете кой източник на анимирани изображения да се проверява първо</string>
-    <string name="canvas_source_youtube_music_video">Музикален видеоклип в YouTube</string>
     <string name="openrouter_auth_instruction">Поставете кода за упълномощаване, показан от OpenRouter в браузъра ви.</string>
     <string name="openrouter_auth_code">Код за упълномощаване</string>
     <string name="tempo_and_pitch">Темпо и височина на тона</string>
@@ -558,7 +557,6 @@
     <string name="search_placeholder">Търсене на музика…</string>
     <string name="ai_setup_privacy_hint">Правилата ви за данните в OpenRouter изключват крайните точки на този модел. Прегледайте опциите за безплатни модели и доставчици в настройките за поверителност на OpenRouter и опитайте отново.</string>
     <string name="ai_translation">Превод с ИИ</string>
-    <string name="updates_changelogs">Списъци с промени</string>
     <string name="discord_refresh_error">Неуспех при обновяване на подробния статус</string>
     <string name="listen_together_log_host_changed">Домакинът се смени</string>
     <string name="device_connect_sync_conflict">Спрете отдалеченото възпроизвеждане, преди да започнете предаване.</string>
@@ -645,7 +643,6 @@
     <string name="import_provider_deezer_desc">Свържете профила си или поставете връзка от Deezer</string>
     <string name="artist_photo_position">%1$d от %2$d</string>
     <string name="or_choose_existing_playlist">Или изберете съществуващ плейлист</string>
-    <string name="appearance_swipe_song_gesture_playlists">Плъзгане върху песен в плейлист</string>
     <string name="credits_creator_section">Създател</string>
     <string name="ai_connection">Връзка</string>
     <string name="stored_remove_all_message">Това премахва съхранените аудиофайлове от устройството.</string>
@@ -849,7 +846,6 @@
     <string name="settings_artist_source_custom">Персонализиран</string>
     <string name="unable_to_load_podcast">Неуспешно зареждане на подкаста</string>
     <string name="could_not_queue_download">Неуспешно добавяне в опашката за изтегляне</string>
-    <string name="appearance_swipe_song_gesture">Плъзгане върху песен</string>
     <string name="playlist_unavailable">Плейлистът не е наличен</string>
     <string name="tray_show_miniplayer">Покажи миниплейъра</string>
     <string name="menu_show_playing_next">Покажи „Следва“</string>
@@ -889,7 +885,6 @@
     <string name="liquid">Течен</string>
     <string name="shortcut_cycle_repeat">Смяна на режима на повторение</string>
     <string name="deezer_login_failed">Неуспешен вход в Deezer</string>
-    <string name="appearance_floating_top_bar">Плаваща горна лента</string>
     <string name="keyboard_shortcuts">Клавишни комбинации</string>
     <string name="token_login_saved">Токенът е проверен и запазен.</string>
     <string name="updates_download_failed">Актуализацията не можа да се изтегли.</string>
@@ -1073,7 +1068,6 @@
     <string name="action_import">Импортирай</string>
     <string name="listen_together_edit_server">Редактирай данните за сървъра</string>
     <string name="voice_search_setting_desc">Използвайте бутона с микрофон за гласово търсене. Задръжте „Търсене“ в лентата за навигация, за да разпознаете музика, която звучи наблизо.</string>
-    <string name="settings_artist_sources">Източници на изображения на изпълнителите</string>
     <string name="tray_play">Пусни</string>
     <string name="error_with_message">Грешка: %1$s</string>
     <string name="widget_playlists_description">Преки пътища към плейлисти с бутони за управление на миниплейъра</string>
@@ -1186,7 +1180,6 @@
     <string name="density_large">Голяма (125%)</string>
     <string name="listen_together_create_room_title">Създай стая</string>
     <string name="hide_recent_searches">Скрий „От скорошни търсения“</string>
-    <string name="appearance_swipe_song_gesture_description">Плъзнете наляво върху песен, за да я добавите към опашката, или надясно, за да я пуснете след текущата</string>
     <string name="remove_from_saved_episodes">Премахни от запазените епизоди</string>
     <string name="lyrics_plus_lighter">Изсветляване с plus-lighter</string>
     <string name="settings_layouts">Оформления</string>
@@ -1242,7 +1235,6 @@
     <string name="selected">Избрани</string>
     <string name="theme_palette_content">Съдържание</string>
     <string name="slider_standard">Стандартен</string>
-    <string name="appearance_floating_bottom_nav">Плаваща лента за навигация</string>
     <string name="listenbrainz_connect_title">Свържи с ListenBrainz</string>
     <string name="settings_sound">Звук</string>
     <string name="android_auto_youtube_playlist">Плейлист от YouTube</string>
@@ -1470,7 +1462,6 @@
     <string name="ai_provider_group_custom">Персонализирани крайни точки</string>
     <string name="menu_repeat">Повторение</string>
     <string name="discord_button1_text_default">Слушайте в YouTube Music</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Плъзнете върху песен, за да я премахнете от плейлиста</string>
     <string name="updates_changelog_preview">Какво ново</string>
     <string name="app_font_downloads">Бързо изтегляне на шрифтове</string>
     <string name="lyrics_editor_import">Импортирай/постави JSON или LRC</string>
@@ -1512,7 +1503,6 @@
     <string name="compact_rounded">Компактен със заоблени ъгли</string>
     <string name="show_queue">Покажи опашката</string>
     <string name="apple_music_sign_in">Вход в Apple Music</string>
-    <string name="artwork_sources">Източници на обложки</string>
     <string name="listen_together_entry_subtitle">Слушайте музика с приятели в реално време.</string>
     <string name="statistics_choose_dates">Избери дати</string>
     <string name="new_releases">Нови издания</string>
@@ -1909,7 +1899,6 @@
     <string name="hide_from_home">Скрий от „Начало“</string>
     <string name="language_korean">Корейски</string>
     <string name="side_menu_welcome">Добре дошли в WAV0</string>
-    <string name="appearance_floating_bottom_nav_description">Показвай плаваща лента над системната област за навигация. Тя съдържа „Начало“, „Библиотека“ и отделен бутон за търсене.</string>
     <string name="video_stats_video_codec">Видеокодек</string>
     <string name="scrobble_max_delay_description">Максимално време в секунди преди принудително скроблиране</string>
     <string name="theme_mode_light">Светла</string>
@@ -2137,7 +2126,6 @@
     <string name="discord_button1_url">Линк на бутон 1</string>
     <string name="device_connect_title">Свързване на устройства</string>
     <string name="statistics_no_data">Няма данни</string>
-    <string name="appearance_floating_top_bar_description">Показвай горната лента като отделни плаващи заоблени бутони вместо като лента, закрепена в горната част на екрана.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">Профилът за вход в WebView не можа да се премахне.</string>
     <string name="integration_on">Включено</string>

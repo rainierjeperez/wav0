@@ -44,7 +44,6 @@
     <string name="enable_animated_covers_desc">Show animated covers from Spotify and Apple Music when available. Uses more storage and mobile data.</string>
     <string name="canvas_content_order">Canvas content order</string>
     <string name="canvas_content_order_desc">Choose which animated artwork source the app tries first</string>
-    <string name="canvas_source_youtube_music_video">YouTube music video</string>
     <string name="openrouter_auth_instruction">Paste the authorization code shown by OpenRouter in your browser.</string>
     <string name="openrouter_auth_code">Authorization code</string>
     <string name="connected_devices">Connected devices</string>
@@ -395,7 +394,6 @@
     <string name="search_placeholder">Search music…</string>
     <string name="ai_setup_privacy_hint">Your OpenRouter data policy excludes this model's endpoints. Review the free-model and provider options in OpenRouter's privacy settings, then retry.</string>
     <string name="ai_translation">AI translation</string>
-    <string name="updates_changelogs">Changelogs</string>
     <string name="discord_refresh_error">Failed to refresh presence</string>
     <string name="listen_together_log_host_changed">Host changed</string>
     <string name="device_connect_sync_conflict">Stop remote playback before casting.</string>
@@ -502,7 +500,6 @@
     <string name="import_provider_deezer_desc">Connect your account or paste a Deezer link</string>
     <string name="artist_photo_position">%1$d of %2$d</string>
     <string name="or_choose_existing_playlist">Or choose an existing playlist</string>
-    <string name="appearance_swipe_song_gesture_playlists">Song swipe gesture in playlists</string>
     <string name="ai_connection">Connection</string>
     <string name="stored_remove_all_message">This removes the stored audio files from this device.</string>
     <string name="pause_music_when_media_is_muted_desc">Pause playback when the device media volume is muted. The app resumes playback when the volume is restored.</string>
@@ -750,7 +747,6 @@
     <string name="settings_artist_source_custom">Custom</string>
     <string name="unable_to_load_podcast">Unable to load podcast</string>
     <string name="could_not_queue_download">Could not queue download</string>
-    <string name="appearance_swipe_song_gesture">Song swipe gesture</string>
     <string name="playlist_unavailable">Playlist is unavailable</string>
     <string name="tray_show_miniplayer">Show mini-player</string>
     <string name="menu_show_playing_next">Show Up next</string>
@@ -800,7 +796,6 @@
     <string name="liquid">Liquid</string>
     <string name="shortcut_cycle_repeat">Cycle repeat mode</string>
     <string name="deezer_login_failed">Deezer sign-in failed</string>
-    <string name="appearance_floating_top_bar">Floating top bar</string>
     <string name="slim">Slim</string>
     <string name="keyboard_shortcuts">Keyboard shortcuts</string>
     <string name="token_login_saved">Token verified and saved.</string>
@@ -1017,7 +1012,6 @@
     <string name="action_import">Import</string>
     <string name="listen_together_edit_server">Edit server details</string>
     <string name="voice_search_setting_desc">Use the microphone button to search by voice. Hold the Search navigation item to recognize music playing nearby.</string>
-    <string name="settings_artist_sources">Artist artwork sources</string>
     <string name="tray_play">Play</string>
     <string name="error_with_message">Error: %1$s</string>
     <string name="statistics_chart_less">Less</string>
@@ -1145,7 +1139,6 @@
     <string name="hide_recent_searches">Hide “From recent searches”</string>
     <string name="delete">Delete</string>
     <string name="audio_track_playback_params_description">Use Android's AudioTrack for playback speed. For pitch changes, the app switches automatically to software processing. This setting requires an app restart.</string>
-    <string name="appearance_swipe_song_gesture_description">Swipe left on a song to add it to the queue, or right to play it next</string>
     <string name="remove_from_saved_episodes">Remove from saved episodes</string>
     <string name="lyrics_plus_lighter">Plus lighter</string>
     <string name="settings_layouts">Layouts</string>
@@ -1211,7 +1204,6 @@
     <string name="selected">Selected</string>
     <string name="theme_palette_content">Content</string>
     <string name="slider_standard">Standard</string>
-    <string name="appearance_floating_bottom_nav">Floating navigation bar</string>
     <string name="listenbrainz_connect_title">Connect ListenBrainz</string>
     <string name="settings_sound">Sound</string>
     <string name="android_auto_youtube_playlist">YouTube playlist</string>
@@ -1473,7 +1465,6 @@
     <string name="ai_provider_group_custom">Custom endpoints</string>
     <string name="menu_repeat">Repeat</string>
     <string name="discord_button1_text_default">Listen on YouTube Music</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Swipe on a song to remove it from a playlist</string>
     <string name="updates_changelog_preview">What's new</string>
     <string name="app_font_downloads">Quick font downloads</string>
     <string name="lyrics_editor_import">Import or paste JSON or LRC</string>
@@ -1529,7 +1520,6 @@
     <string name="show_queue">Show queue</string>
     <string name="filter_videos">Videos</string>
     <string name="apple_music_sign_in">Apple Music sign-in</string>
-    <string name="artwork_sources">Artwork sources</string>
     <string name="listen_together_entry_subtitle">Listen to music with friends in real time.</string>
     <string name="statistics_choose_dates">Choose dates</string>
     <string name="new_releases">New releases</string>
@@ -2012,7 +2002,6 @@
     <string name="language_korean">Korean</string>
     <string name="side_menu_welcome">Welcome to WAV0</string>
     <string name="keep_listening">Keep listening</string>
-    <string name="appearance_floating_bottom_nav_description">Show a floating bar above the system navigation area. It has Home, Library and a separate Search button.</string>
     <string name="video_stats_video_codec">Video codec</string>
     <string name="play">Play</string>
     <string name="scrobble_max_delay_description">Maximum time in seconds before a forced scrobble</string>
@@ -2283,7 +2272,6 @@
     <string name="discord_button1_url">Button 1 URL</string>
     <string name="device_connect_title">Device Connect</string>
     <string name="statistics_no_data">No data</string>
-    <string name="appearance_floating_top_bar_description">Show the top bar as separate floating rounded buttons instead of a bar attached to the top of the screen.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">The WebView login profile could not be removed.</string>
     <string name="integration_on">On</string>

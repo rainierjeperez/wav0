@@ -89,7 +89,6 @@ import com.metrolist.android.playback.AudioCacheManager
 import com.metrolist.android.playback.LocalPlayerConnection
 import com.metrolist.android.playback.SongDownloadManager
 import com.metrolist.android.ui.component.AdaptiveModalBottomSheet
-import com.metrolist.android.ui.component.SwipeGestureHandler
 import com.metrolist.android.ui.components.CollectionCoverEditor
 import com.metrolist.android.ui.components.SongMetadataRow
 import com.metrolist.android.ui.download.rememberDownloadPermissionGate
@@ -1053,12 +1052,7 @@ fun AutoPlaylistScreen(
                     searchQuery = collectionQuery,
                     onSearchQueryChange = { collectionQuery = it },
                     trackContainer = { song, reordering, content ->
-                        SwipeGestureHandler(
-                            onSwipeLeft = { playerConnection?.addToQueue(song) },
-                            onSwipeRight = { playerConnection?.addToQueue(song, playNext = true) },
-                            enabled = playerConnection != null && false /* WAV0: rows use the built-in queue and star swipes */ && !reordering && !selection.active,
-                            content = content,
-                        )
+                        content()
                     },
                     cover = libraryCover(currentType).takeIf { collectionCovers[currentType] == null },
                     aboveOrderControls =

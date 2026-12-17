@@ -27,11 +27,9 @@ import com.metrolist.shared.settings.MiniPlayerType
 import com.metrolist.shared.settings.MusicVideoQuality
 import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.PlayerThumbnailStyle
-import com.metrolist.shared.settings.PlayerType
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.SliderStyle
 import com.metrolist.shared.settings.ThemeMode
-import com.metrolist.shared.settings.YouTubeCanvasMode
 import com.metrolist.shared.settings.desktopDefaultOpenTab
 import com.metrolist.shared.settings.desktopDefaultOpenTabs
 import com.metrolist.shared.settings.isDesktopMac
@@ -467,27 +465,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     selectedChoiceId = normalized,
                     description = stringResource(Res.string.settings_initial_tab_summary),
                 ) { settings.updateDefaultOpenTab(it) }
-                switch(
-                    id = "slimNavigation",
-                    title = stringResource(Res.string.appearance_slim_bottom_nav),
-                    description = stringResource(Res.string.appearance_slim_bottom_nav_description),
-                    checked = settings.slimNavBar,
-                    enabled = !settings.floatingNavBar,
-                ) { settings.slimNavBar = it }
-                switch(
-                    id = "floatingNavigation",
-                    title = stringResource(Res.string.appearance_floating_bottom_nav),
-                    description = stringResource(Res.string.appearance_floating_bottom_nav_description),
-                    checked = settings.floatingNavBar,
-                ) { settings.floatingNavBar = it }
-                if (host.platform == SettingsPlatform.ANDROID) {
-                    switch(
-                        id = "floatingTopBar",
-                        title = stringResource(Res.string.appearance_floating_top_bar),
-                        description = stringResource(Res.string.appearance_floating_top_bar_description),
-                        checked = settings.floatingTopBar,
-                    ) { settings.floatingTopBar = it }
-                }
                 if (host.platform == SettingsPlatform.ANDROID) {
                     switch(
                         id = "voiceSearch",
@@ -536,18 +513,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     title = stringResource(Res.string.appearance_enable_swipe_to_change_track),
                     checked = settings.swipeThumbnail,
                 ) { settings.swipeThumbnail = it }
-                switch(
-                    id = "swipeToSong",
-                    title = stringResource(Res.string.appearance_swipe_song_gesture),
-                    description = stringResource(Res.string.appearance_swipe_song_gesture_description),
-                    checked = settings.swipeToSong,
-                ) { settings.swipeToSong = it }
-                switch(
-                    id = "swipeToRemoveSong",
-                    title = stringResource(Res.string.appearance_swipe_song_gesture_playlists),
-                    description = stringResource(Res.string.appearance_swipe_song_gesture_playlists_description),
-                    checked = settings.swipeToRemoveSong,
-                ) { settings.swipeToRemoveSong = it }
             }
         }
         if (host.platform != SettingsPlatform.DESKTOP) {
@@ -796,83 +761,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     selectedChoiceId = settings.animatedCoverResolution.name,
                     enabled = settings.enableAnimatedCovers,
                 ) { settings.animatedCoverResolution = AnimatedCoverResolution.valueOf(it) }
-            }
-            group(
-                "sources",
-                stringResource(Res.string.artwork_sources),
-                stringResource(Res.string.canvas_content_order_desc),
-                enabled = canvasEnabled || settings.enableAnimatedCovers,
-            ) {
-                custom(
-                    id = "canvasContentOrder",
-                    title = stringResource(Res.string.canvas_content_order),
-                ) {
-                    CanvasContentOrderSetting(host.platform, canvasEnabled, settings.enableAnimatedCovers)
-                }
-            }
-            if (host.platform != SettingsPlatform.IOS) {
-                group("artistArtwork", stringResource(Res.string.settings_artist_sources)) {
-                    switch(
-                        id = "appleMusicArtistImages",
-                        title = stringResource(Res.string.apple_music_artist_images_title),
-                        description = stringResource(Res.string.apple_music_artist_images_description),
-                        checked = settings.enableAppleMusicArtistImages,
-                    ) { settings.enableAppleMusicArtistImages = it }
-                    switch(
-                        id = "appleMusicArtistVideos",
-                        title = stringResource(Res.string.apple_music_artist_videos_title),
-                        description = stringResource(Res.string.apple_music_artist_videos_description),
-                        checked = settings.enableAppleMusicArtistVideos,
-                    ) { settings.enableAppleMusicArtistVideos = it }
-                    choice(
-                        id = "appleMusicArtistVideoResolution",
-                        title = stringResource(Res.string.apple_music_artist_video_quality_title),
-                        description = stringResource(Res.string.apple_music_artist_video_quality_description),
-                        valueLabel = resolutionChoices.first { it.id == settings.appleMusicArtistVideoResolution.name }.label,
-                        choices = resolutionChoices,
-                        selectedChoiceId = settings.appleMusicArtistVideoResolution.name,
-                    ) { settings.appleMusicArtistVideoResolution = AnimatedCoverResolution.valueOf(it) }
-                }
-            }
-            if (host.platform == SettingsPlatform.ANDROID) {
-                group(
-                    "youtubeCanvas",
-                    stringResource(Res.string.youtube_video_canvas),
-                    enabled = settings.isCanvasEnabled && settings.musicVideoPlaybackEnabled,
-                ) {
-                    val canvasQualityChoices =
-                        MusicVideoQuality.entries.map { quality ->
-                            SettingsChoice(
-                                quality.name,
-                                if (quality == MusicVideoQuality.AUTO) {
-                                    stringResource(Res.string.music_video_quality_auto)
-                                } else {
-                                    stringResource(Res.string.music_video_quality_resolution, quality.name.drop(1))
-                                },
-                            )
-                        }
-                    val canvasModeChoices =
-                        listOf(
-                            SettingsChoice(YouTubeCanvasMode.SHORT_CLIPS.name, stringResource(Res.string.youtube_canvas_mode_short_clips)),
-                            SettingsChoice(YouTubeCanvasMode.FULL_VIDEO.name, stringResource(Res.string.youtube_canvas_mode_full_video)),
-                        )
-                    choice(
-                        id = "youtubeCanvasQuality",
-                        title = stringResource(Res.string.youtube_canvas_quality),
-                        description = stringResource(Res.string.youtube_canvas_quality_desc),
-                        valueLabel = canvasQualityChoices.first { it.id == settings.youtubeCanvasQuality.name }.label,
-                        choices = canvasQualityChoices,
-                        selectedChoiceId = settings.youtubeCanvasQuality.name,
-                    ) { settings.youtubeCanvasQuality = MusicVideoQuality.valueOf(it) }
-                    choice(
-                        id = "youtubeCanvasMode",
-                        title = stringResource(Res.string.youtube_canvas_mode),
-                        valueLabel = canvasModeChoices.first { it.id == settings.youtubeCanvasMode.name }.label,
-                        choices = canvasModeChoices,
-                        selectedChoiceId = settings.youtubeCanvasMode.name,
-                        description = stringResource(Res.string.settings_canvas_playback_summary),
-                    ) { settings.youtubeCanvasMode = YouTubeCanvasMode.valueOf(it) }
-                }
             }
         }
     }

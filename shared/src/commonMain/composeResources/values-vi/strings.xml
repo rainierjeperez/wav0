@@ -202,7 +202,6 @@
     <string name="enable_animated_covers">Bật ảnh bìa động</string>
     <string name="canvas_content_order">Thứ tự nội dung canvas</string>
     <string name="canvas_content_order_desc">Chọn nguồn ảnh động để thử trước</string>
-    <string name="canvas_source_youtube_music_video">Video âm nhạc trên YouTube</string>
     <string name="openrouter_auth_instruction">Dán mã ủy quyền mà OpenRouter hiển thị trong trình duyệt của bạn.</string>
     <string name="openrouter_auth_code">Mã ủy quyền</string>
     <string name="tempo_and_pitch">Nhịp độ và cao độ</string>
@@ -737,7 +736,6 @@
     <string name="layout">Bố cục</string>
     <string name="background">Nền</string>
     <string name="progress_bar">Thanh tiến trình</string>
-    <string name="artwork_sources">Nguồn ảnh bìa</string>
     <string name="immersive_player">Trình phát toàn màn hình</string>
     <string name="immersive_player_description">Ẩn thanh hệ thống khi trình phát được mở rộng</string>
     <string name="song_gestures">Cử chỉ trên bài hát</string>
@@ -753,14 +751,6 @@
     <string name="mysterious_fourth_tab_description">Trang chủ, Tìm kiếm và Thư viện đã bị ẩn. Mở menu tài khoản, rồi chọn Cài đặt để hiện lại.</string>
     <string name="appearance_slim_bottom_nav">Thanh điều hướng dưới mỏng</string>
     <string name="appearance_slim_bottom_nav_description">Bỏ nhãn trên thanh điều hướng</string>
-    <string name="appearance_floating_bottom_nav">Thanh điều hướng nổi</string>
-    <string name="appearance_floating_bottom_nav_description">Hiện thanh nổi phía trên vùng điều hướng của hệ thống. Thanh gồm Trang chủ, Thư viện và nút Tìm kiếm riêng.</string>
-    <string name="appearance_floating_top_bar">Thanh trên cùng nổi</string>
-    <string name="appearance_floating_top_bar_description">Hiện thanh trên cùng dưới dạng các nút bo tròn nổi riêng biệt thay vì thanh gắn liền với đầu màn hình.</string>
-    <string name="appearance_swipe_song_gesture">Cử chỉ vuốt bài hát</string>
-    <string name="appearance_swipe_song_gesture_description">Vuốt trái bài hát để thêm vào hàng đợi, hoặc vuốt phải để phát tiếp theo</string>
-    <string name="appearance_swipe_song_gesture_playlists">Cử chỉ vuốt bài hát trong danh sách phát</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Vuốt bài hát để xóa khỏi danh sách phát</string>
     <string name="appearance_enable_haptic_feedback">Phản hồi rung</string>
     <string name="appearance_enable_haptic_feedback_description">Rung khi nhấn nút và tương tác</string>
     <string name="appearance_auto_playlists">Danh sách phát tự động</string>
@@ -989,7 +979,6 @@
     <string name="updates_share_app">Chia sẻ ứng dụng</string>
     <string name="updates_share_apk">Chia sẻ APK ứng dụng</string>
     <string name="updates_share_apk_error">Không thể chuẩn bị APK ứng dụng để chia sẻ.</string>
-    <string name="updates_changelogs">Nhật ký thay đổi</string>
     <string name="updates_last_check">Lần kiểm tra cập nhật thành công gần nhất</string>
     <string name="updates_pending_title">Bản cập nhật đang chờ</string>
     <string name="updates_installing_title">Đang cài đặt bản cập nhật</string>
@@ -1716,7 +1705,6 @@
     <string name="settings_solid">Màu đặc</string>
     <string name="settings_swap_player_controls">Hoán đổi nút trình phát và thông tin bài hát</string>
     <string name="settings_swap_player_controls_description">Đặt điều khiển trình phát ở giữa và thông tin bài hát bên trái</string>
-    <string name="settings_artist_sources">Nguồn ảnh nghệ sĩ</string>
     <string name="settings_artist_icon_source">Nguồn biểu tượng nghệ sĩ</string>
     <string name="settings_artist_banner_source">Nguồn biểu ngữ nghệ sĩ</string>
     <string name="settings_artist_source_custom">Tùy chỉnh</string>

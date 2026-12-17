@@ -48,23 +48,10 @@ import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.ui.AspectRatioFrameLayout
-import com.metrolist.android.playback.buildVideoDataSourceFactory
-import com.metrolist.android.playback.buildVideoMediaSource
 import com.metrolist.android.playback.createArtworkVideoLoadControl
 import com.metrolist.android.ui.player.CanvasCache
-import com.metrolist.android.ui.player.canvasCacheIdentity
-import com.metrolist.android.ui.player.prepareCanvasClips
 import com.metrolist.shared.api.artwork.CanvasPlaybackWatchdog
-import com.metrolist.shared.api.artwork.YouTubeCanvasClip
-import com.metrolist.shared.api.artwork.runYouTubeCanvasPlaybackClock
-import com.metrolist.shared.api.artwork.youtubeCanvasSeekPrerollMs
-import com.metrolist.shared.playback.SeekableMediaSource
-import com.metrolist.shared.playback.ffmpeg.SabrInputStream
-import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.settings.YouTubeCanvasMode
-import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.youtube.logging.YtLogger
-import com.metrolist.shared.youtube.playback.PlaybackResource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -84,57 +71,15 @@ import kotlin.math.abs
 private const val TAG = "ArtworkVideo"
 
 @OptIn(UnstableApi::class)
-private fun buildCanvasMediaSource(
-    context: Context,
-    url: String,
-    playbackResource: PlaybackResource?,
-    mediaSourceFactory: DefaultMediaSourceFactory,
-    openSources: MutableList<SeekableMediaSource>,
-    cacheKey: String?,
-    clips: List<YouTubeCanvasClip>,
-): MediaSource =
-    if (isPreparedCanvasUrl(url)) {
-        DefaultMediaSourceFactory(context)
-            .setDataSourceFactory(FileDataSource.Factory())
-            .createMediaSource(MediaItem.fromUri(url))
-    } else if (playbackResource != null && !CanvasCache.isCachedUrl(url)) {
-        checkNotNull(
-            buildVideoMediaSource(
-                context,
-                playbackResource,
-                GlobalYouTube.client,
-                onVideoSourceOpened = { openSources += it },
-                sabrSeekPrerollMs = youtubeCanvasSeekPrerollMs(clips, false) ?: SabrInputStream.DEFAULT_SEEK_PREROLL_MS,
-                cacheDataSource =
-                    cacheKey?.let { key ->
-                        { upstream ->
-                            CanvasCache.get(context).factory(
-                                key = key,
-                                upstream = upstream,
-                                identity = playbackResource.canvasCacheIdentity(),
-                                mimeType = playbackResource.videoMimeType,
-                                durationMs = playbackResource.durationSeconds?.times(1000),
-                            )
-                        }
-                    },
-            ),
-        )
-    } else {
-        mediaSourceFactory.createMediaSource(MediaItem.fromUri(url))
-    }
-
-@OptIn(UnstableApi::class)
 @Composable
 fun AnimatedCoverVideo(
     url: String,
     modifier: Modifier = Modifier,
     headers: Map<String, String> = emptyMap(),
-    playbackResource: PlaybackResource? = null,
     onError: (() -> Unit)? = null,
     onReadyChanged: ((Boolean) -> Unit)? = null,
     cacheKey: String? = null,
     playing: Boolean = true,
-    clips: List<YouTubeCanvasClip> = emptyList(),
     dataSourceFactory: DataSource.Factory? = null,
     onFrame: ((ImageBitmap?) -> Unit)? = null,
 ) {
@@ -144,28 +89,19 @@ fun AnimatedCoverVideo(
     val currentOnFrame = rememberUpdatedState(onFrame)
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val active = lifecycleState.isAtLeast(Lifecycle.State.STARTED)
-    val session = remember(url, headers, playbackResource, cacheKey, dataSourceFactory, clips, active) { ArtworkVideoSession() }
+    val session = remember(url, headers, cacheKey, dataSourceFactory, active) { ArtworkVideoSession() }
     val frameSampler = remember(session) { CanvasFrameSampler() }
     var hasRenderedFrame by remember(session) { mutableStateOf(false) }
     var videoAspectRatio by remember(session) { mutableFloatStateOf(1f) }
 
     LaunchedEffect(session) {
         if (!active) return@LaunchedEffect
-        val prepareShortClips =
-            playbackResource != null &&
-                Settings.shared.youtubeCanvasMode == YouTubeCanvasMode.SHORT_CLIPS &&
-                !CanvasCache.isCachedUrl(url) &&
-                clips.isNotEmpty() &&
-                !playbackResource.hasSabrVideo
         session.prepare(
             context,
             url,
             headers,
-            playbackResource,
             cacheKey,
-            clips,
             dataSourceFactory,
-            preparingClips = prepareShortClips,
             onReady = {
                 hasRenderedFrame = true
                 currentOnReadyChanged.value?.invoke(true)
@@ -178,61 +114,6 @@ fun AnimatedCoverVideo(
                 currentOnError.value?.invoke()
             },
         )
-        var temporaryFile: File? = null
-        try {
-            if (prepareShortClips) {
-                try {
-                    withContext(Dispatchers.IO) {
-                        val sources = CopyOnWriteArrayList<SeekableMediaSource>()
-                        try {
-                            val factory =
-                                checkNotNull(
-                                    buildVideoDataSourceFactory(
-                                        context,
-                                        playbackResource,
-                                        GlobalYouTube.client,
-                                        onVideoSourceOpened = sources::add,
-                                        sabrSeekPrerollMs = checkNotNull(youtubeCanvasSeekPrerollMs(clips, true)),
-                                        deferStart = true,
-                                    ),
-                                )
-                            temporaryFile =
-                                prepareCanvasClips(
-                                    factory = factory,
-                                    uri =
-                                        if (playbackResource.hasSabrVideo) {
-                                            "metrolist://sabr-video/${playbackResource.videoId}"
-                                        } else {
-                                            checkNotNull(
-                                                playbackResource.videoUrl,
-                                            )
-                                        },
-                                    clips = clips,
-                                    directory = context.cacheDir,
-                                    onSeek = { position -> sources.forEach { it.updatePlaybackPosition(position) } },
-                                ).temporaryFile
-                        } finally {
-                            sources.forEach(SeekableMediaSource::close)
-                        }
-                    }
-                } catch (error: CancellationException) {
-                    throw error
-                } catch (error: Exception) {
-                    YtLogger.e(TAG, "Canvas clip preparation failed", error)
-                }
-            }
-            if (prepareShortClips) {
-                session.usePreparedClips(temporaryFile) {
-                    hasRenderedFrame = false
-                    frameSampler.reset()
-                    currentOnFrame.value?.invoke(null)
-                    currentOnReadyChanged.value?.invoke(false)
-                }
-                temporaryFile = null
-            }
-        } finally {
-            temporaryFile?.delete()
-        }
     }
     DisposableEffect(session) {
         onDispose {
@@ -320,7 +201,6 @@ private class ArtworkVideoSession {
     private val handler = ArtworkVideoThread.handler
     private val mainHandler = Handler(Looper.getMainLooper())
     private val scope = CoroutineScope(SupervisorJob() + ArtworkVideoThread.dispatcher)
-    private val openSources = CopyOnWriteArrayList<SeekableMediaSource>()
     private val renderedFrames = AtomicLong()
     private val watchdog = CanvasPlaybackWatchdog()
     private var player: ExoPlayer? = null
@@ -328,8 +208,7 @@ private class ArtworkVideoSession {
     private val surfaceAttached = MutableStateFlow(false)
     private var playing = false
     private var released = false
-    private var temporaryFile: File? = null
-    private var recovery: CanvasPlaybackRecovery? = null
+    private var failed = false
 
     @Volatile
     private var disposed = false
@@ -338,11 +217,8 @@ private class ArtworkVideoSession {
         context: Context,
         url: String,
         headers: Map<String, String>,
-        playbackResource: PlaybackResource?,
         cacheKey: String?,
-        clips: List<YouTubeCanvasClip>,
         dataSourceFactory: DataSource.Factory?,
-        preparingClips: Boolean,
         onReady: () -> Unit,
         onAspectRatio: (Float) -> Unit,
         onError: () -> Unit,
@@ -366,7 +242,7 @@ private class ArtworkVideoSession {
                                 CanvasCache.get(context).factory(url, null)
                             }
 
-                            cacheKey != null && playbackResource == null -> {
+                            cacheKey != null -> {
                                 CanvasCache.get(context).factory(
                                     cacheKey,
                                     DefaultHttpDataSource.Factory().setDefaultRequestProperties(headers),
@@ -403,86 +279,27 @@ private class ArtworkVideoSession {
                         .setMediaSourceFactory(factory)
                         .build()
                 player = videoPlayer
-                val sources =
-                    canvasPlaybackSources(
-                        url,
-                        playbackResource,
-                        cacheKey,
-                        clips,
-                        cachedAvailable = !CanvasCache.isCachedUrl(url) || CanvasCache.get(context).find(url) != null,
-                        preparingClips = preparingClips,
-                    )
                 val clockPlaying = MutableStateFlow(videoPlayer.playWhenReady)
-                var clockJob: Job? = null
-                var watchdogJob: Job? = null
 
-                fun prepareSource(source: CanvasPlaybackSource) {
-                    clockJob?.cancel()
-                    watchdogJob?.cancel()
-                    watchdog.reset()
-                    openSources.forEach(SeekableMediaSource::close)
-                    openSources.clear()
-                    videoPlayer.setMediaSource(
-                        buildCanvasMediaSource(context, source.url, playbackResource, factory, openSources, source.cacheKey, source.clips),
-                    )
-                    videoPlayer.prepare()
-                    watchdogJob =
-                        scope.launch {
-                            watchdog.observe(
-                                active = combine(clockPlaying, surfaceAttached) { requested, attached -> requested && attached },
-                                timeMs = SystemClock::elapsedRealtime,
-                                renderedFrames = renderedFrames::get,
-                                onStalled = {
-                                    YtLogger.w(TAG, "Artwork video stopped rendering frames; falling back")
-                                    recovery?.onPlaybackError()
-                                },
-                            )
-                        }
-                    if (!CanvasCache.isCachedUrl(source.url) && !isPreparedCanvasUrl(source.url) &&
-                        (playbackResource?.hasSabrVideo == true || source.clips.isNotEmpty())
-                    ) {
-                        clockJob =
-                            scope.launch {
-                                runYouTubeCanvasPlaybackClock(
-                                    clips = source.clips,
-                                    currentPositionMs = { videoPlayer.currentPosition },
-                                    isPlaying = { videoPlayer.isPlaying },
-                                    playWhenReady = clockPlaying,
-                                    isEnded = { videoPlayer.playbackState == Player.STATE_ENDED },
-                                    updatePlaybackPosition = { position -> openSources.forEach { it.updatePlaybackPosition(position) } },
-                                    seekTo = videoPlayer::seekTo,
-                                )
-                            }
-                    }
+                fun onPlaybackError() {
+                    if (failed) return
+                    failed = true
+                    releasePlayer()
+                    notify(onError)
                 }
-                val playbackRecovery =
-                    CanvasPlaybackRecovery(
-                        initialSource = sources.first,
-                        fallback = sources.second,
-                        preparingClips = preparingClips,
-                        prepareSource = { source ->
-                            try {
-                                prepareSource(source)
-                                true
-                            } catch (error: Exception) {
-                                YtLogger.e(TAG, "Artwork video source preparation failed", error)
-                                false
-                            }
-                        },
-                        stopPlayback = {
-                            clockJob?.cancel()
-                            watchdogJob?.cancel()
-                            videoPlayer.stop()
-                            videoPlayer.clearMediaItems()
-                            openSources.forEach(SeekableMediaSource::close)
-                            openSources.clear()
-                        },
-                        onError = {
-                            releasePlayer()
-                            notify(onError)
+                videoPlayer.setMediaSource(factory.createMediaSource(MediaItem.fromUri(url)))
+                videoPlayer.prepare()
+                scope.launch {
+                    watchdog.observe(
+                        active = combine(clockPlaying, surfaceAttached) { requested, attached -> requested && attached },
+                        timeMs = SystemClock::elapsedRealtime,
+                        renderedFrames = renderedFrames::get,
+                        onStalled = {
+                            YtLogger.w(TAG, "Artwork video stopped rendering frames; falling back")
+                            onPlaybackError()
                         },
                     )
-                recovery = playbackRecovery
+                }
                 videoPlayer.addListener(
                     object : Player.Listener {
                         override fun onPlayWhenReadyChanged(
@@ -493,7 +310,7 @@ private class ArtworkVideoSession {
                         }
 
                         override fun onRenderedFirstFrame() {
-                            if (playbackRecovery.isPlaybackActive) notify(onReady)
+                            if (!failed) notify(onReady)
                         }
 
                         override fun onVideoSizeChanged(videoSize: VideoSize) {
@@ -506,7 +323,7 @@ private class ArtworkVideoSession {
 
                         override fun onPlayerError(error: PlaybackException) {
                             YtLogger.e(TAG, "Artwork video playback failed: ${error.errorCodeName}", error)
-                            playbackRecovery.onPlaybackError()
+                            onPlaybackError()
                         }
                     },
                 )
@@ -514,32 +331,11 @@ private class ArtworkVideoSession {
                 videoPlayer.repeatMode = Player.REPEAT_MODE_ALL
                 videoPlayer.setVideoSurface(surface)
                 videoPlayer.playWhenReady = playing
-                playbackRecovery.start()
             } catch (error: Exception) {
                 YtLogger.e(TAG, "Artwork video preparation failed", error)
                 releasePlayer()
                 notify(onError)
             }
-        }
-    }
-
-    fun usePreparedClips(
-        file: File?,
-        onPreparing: () -> Unit,
-    ) {
-        handler.post {
-            val playbackRecovery = recovery
-            if (disposed || released || playbackRecovery == null || playbackRecovery.failed) {
-                file?.delete()
-                return@post
-            }
-            temporaryFile = file
-            val prepared =
-                file?.let {
-                    mainHandler.post { if (!disposed) onPreparing() }
-                    CanvasPlaybackSource(Uri.fromFile(it).toString(), null, emptyList())
-                }
-            playbackRecovery.onPreparationFinished(prepared)
         }
     }
 
@@ -591,13 +387,8 @@ private class ArtworkVideoSession {
     }
 
     private fun releasePlayer() {
-        recovery = null
         scope.cancel()
         player?.release()
         player = null
-        openSources.forEach(SeekableMediaSource::close)
-        openSources.clear()
-        temporaryFile?.delete()
-        temporaryFile = null
     }
 }

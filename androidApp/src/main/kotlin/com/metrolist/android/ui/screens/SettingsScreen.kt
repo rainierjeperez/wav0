@@ -480,10 +480,6 @@ fun SettingsScreen(
                                 applyAppIcon(AppIcon.fromPreference(selected))
                             }
 
-                            SettingsHostChoice.ARTIST_ICON_SOURCE,
-                            SettingsHostChoice.ARTIST_BANNER_SOURCE,
-                            -> {
-                            }
                         }
                         if (choice == SettingsHostChoice.CONTENT_LANGUAGE || choice == SettingsHostChoice.CONTENT_COUNTRY) {
                             GlobalYouTube.applyContentRegion(

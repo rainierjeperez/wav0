@@ -353,7 +353,6 @@
     <string name="layout">Оформление</string>
     <string name="background">Фон</string>
     <string name="progress_bar">Полоса прогресса</string>
-    <string name="artwork_sources">Источники обложек</string>
     <string name="immersive_player">Иммерсивный плеер</string>
     <string name="immersive_player_description">Скрывает системные панели при развёрнутом плеере</string>
     <string name="song_gestures">Жесты для управления треками</string>
@@ -371,10 +370,6 @@
     <string name="mysterious_fourth_tab_description">Вкладки «Главная», «Поиск» и «Библиотека» скрыты. Откройте меню аккаунта, затем настройки и включите их снова.</string>
     <string name="appearance_slim_bottom_nav">Тонкая нижняя панель навигации</string>
     <string name="appearance_slim_bottom_nav_description">Убрать текст из панели навигации</string>
-    <string name="appearance_swipe_song_gesture">Свайп по треку</string>
-    <string name="appearance_swipe_song_gesture_description">Проведите по треку влево, чтобы добавить его в очередь, или вправо, чтобы воспроизвести следующим</string>
-    <string name="appearance_swipe_song_gesture_playlists">Свайп по треку в плейлистах</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Проведите по треку, чтобы удалить его из плейлиста</string>
     <string name="appearance_enable_haptic_feedback">Тактильная обратная связь</string>
     <string name="appearance_enable_haptic_feedback_description">Вибрирует при нажатии кнопок и взаимодействиях</string>
     <string name="appearance_auto_playlists">Автоматические плейлисты</string>
@@ -584,7 +579,6 @@
     <string name="updates_status_current">Обновлено до WAV0 %1$s</string>
     <string name="updates_auto_check">Автоматически проверять на наличие обновлений</string>
     <string name="updates_notifications">Уведомления об обновлениях</string>
-    <string name="updates_changelogs">Список изменений</string>
     <string name="updates_last_check">Последняя успешная проверка на наличие обновлений</string>
     <string name="updates_pending_title">Ожидающее обновление</string>
     <string name="updates_version">Версия WAV0</string>
@@ -1332,7 +1326,6 @@
     <string name="settings_solid">Однотонный</string>
     <string name="settings_swap_player_controls">Поменять местами кнопки плеера и информацию о песне</string>
     <string name="settings_swap_player_controls_description">Разместить элементы управления плеером в центре, а информацию о песне слева</string>
-    <string name="settings_artist_sources">Источники изображений исполнителя</string>
     <string name="settings_artist_icon_source">Источник иконки исполнителя</string>
     <string name="settings_artist_banner_source">Источник баннера исполнителя</string>
     <string name="settings_artist_source_custom">Пользовательский</string>
@@ -1841,7 +1834,6 @@
     <string name="youtube_canvas_mode_full_video">Полный клип</string>
     <string name="canvas_content_order">Порядок содержимого фона</string>
     <string name="canvas_content_order_desc">Выберите, какой источник анимированной обложки будет использоваться первым</string>
-    <string name="canvas_source_youtube_music_video">Клип YouTube</string>
     <string name="seek_duration_description_android">Количество секунд перемотки при двойном нажатии на обложку или использовании кнопок перемотки</string>
     <string name="seek_duration_description_skip_controls">Количество секунд перемотки при использовании кнопок перемотки</string>
     <string name="seek_feedback_seconds">%1$d с</string>
@@ -2149,8 +2141,6 @@
     <string name="settings_sound">Звук</string>
     <string name="ui_enhancements">Улучшения интерфейса</string>
     <string name="ui_enhancements_description">Более скруглённые обложки, выразительные формы для аватаров исполнителей и индикаторы проигрывания вместо кнопок воспроизведения</string>
-    <string name="appearance_floating_bottom_nav">Плавающая панель навигации</string>
-    <string name="appearance_floating_bottom_nav_description">Отобразить плавающую панель над областью системной навигации. На ней — кнопки «Главная», «Библиотека» и отдельная кнопка «Поиск».</string>
     <string name="lyrics_provider_lrcred_description">База текстов песен с построчными и пословными таймкодами или автоматической синхронизацией</string>
     <string name="lyrics_accessibility">Специальные возможности</string>
     <string name="lyrics_active_by_real_timing">Подсвечивать строки текста по временным меткам</string>
@@ -2549,7 +2539,6 @@
     <string name="devtools_render_backend_software">Программно</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="theme_palette_content">Контент</string>
-    <string name="appearance_floating_top_bar">Плавающая верхняя панель</string>
     <string name="listen_together_host_action">Создать</string>
     <string name="play_oldest_first">Проиграть с самого старого</string>
     <string name="statistics_period_summary_no_time">%1$s: %2$s.</string>
@@ -2600,7 +2589,6 @@
     <string name="ai_setup_sign_in_again">Войти снова</string>
     <string name="ai_setup_key_limits">Проверить лимиты ключа</string>
     <string name="devtools_render_backend_description">Изменения вступят в силу после перезапуска. Настройки API отрисовки, заданные в переменных окружения и параметрах JVM, имеют приоритет. Если выбранный бэкенд не запустится, Skiko может переключиться на другой.</string>
-    <string name="appearance_floating_top_bar_description">Отображать верхнюю панель в виде отдельных круглых плавающих кнопок вместо панели, прикрепленной к верхней части экрана.</string>
     <string name="listen_together_server_maintainer">Ответственный за поддержку</string>
     <string name="prefer_word_synced_lyrics_description">Сначала искать пословную синхронизацию во включённых источниках, прежде чем использовать построчную синхронизацию или обычный текст</string>
     <string name="discord_continue_in_browser">Продолжите вход в Discord в браузере. По завершении вернитесь в WAV0.</string>

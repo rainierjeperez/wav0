@@ -379,17 +379,7 @@ internal fun MobileLibrary(
                             }
                         }
                     }
-                    if (ytItem is SongItem && !isGridView) {
-                        SongSwipeActions(
-                            ytItem,
-                            onSwipeFeedback,
-                            enabled = !guestPlaybackLocked && !ytItem.isUnavailable,
-                            shape = RoundedCornerShape(ThumbnailCornerRadius),
-                            content = libraryItemContent,
-                        )
-                    } else {
-                        libraryItemContent()
-                    }
+                    libraryItemContent()
                 },
                 scrollState = libraryGridState,
                 onPlayAlbum = onPlayAlbum,
@@ -852,22 +842,7 @@ internal fun MobileSongCollectionScreen(
                 isTrackSelected = { selection.isSelected(key(it)) },
                 trackContainer = { song, isSuggestion, content ->
                     val mapping = playlistEntries.firstOrNull { it.second.id == song.playlistLocalMappingId }?.second
-                    SongSwipeActions(
-                        song.fromPlaylist(localPlaylistId.takeUnless { isSuggestion }),
-                        onSwipeFeedback,
-                        enabled = !playlistReorderMode && !selection.active,
-                        onRemoveFromPlaylist =
-                            if (!isSuggestion && playlist.canEdit && mapping != null) {
-                                {
-                                    scope.launch {
-                                        removeSongFromLocalPlaylist(database, mapping).onFailure { onSwipeFeedback(errorText) }
-                                    }
-                                }
-                            } else {
-                                null
-                            },
-                        content = content,
-                    )
+                    content()
                 },
                 playlist = playlist,
                 songs = displayedSongs,

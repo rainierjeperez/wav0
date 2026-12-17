@@ -345,7 +345,6 @@
     <string name="layout">Diseño</string>
     <string name="background">Fondo</string>
     <string name="progress_bar">Barra de progreso</string>
-    <string name="artwork_sources">Fuentes de portada</string>
     <string name="immersive_player">Reproductor inmersivo</string>
     <string name="immersive_player_description">Ocultar las barras del sistema cuando el reproductor está expandido</string>
     <string name="song_gestures">Gestos en canciones</string>
@@ -363,10 +362,6 @@
     <string name="mysterious_fourth_tab_description">Inicio, Buscar y Biblioteca están ocultos. Abre el menú de la cuenta y luego Configuración para volver a mostrarlos.</string>
     <string name="appearance_slim_bottom_nav">Barra de navegación inferior compacta</string>
     <string name="appearance_slim_bottom_nav_description">Eliminar etiquetas de la barra de navegación</string>
-    <string name="appearance_swipe_song_gesture">Gesto de deslizamiento en canciones</string>
-    <string name="appearance_swipe_song_gesture_description">Desliza hacia la izquierda para agregar una canción al final de la fila, o a la derecha para reproducirla a continuación</string>
-    <string name="appearance_swipe_song_gesture_playlists">Gesto de deslizamiento en listas de reproducción</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Desliza sobre una canción para eliminarla de una lista de reproducción</string>
     <string name="appearance_enable_haptic_feedback">Respuesta táctil</string>
     <string name="appearance_enable_haptic_feedback_description">Vibrar al presionar o interactuar con un botón</string>
     <string name="appearance_auto_playlists">Listas de reproducción automáticas</string>
@@ -571,7 +566,6 @@
     <string name="updates_status_current">Actualizado a WAV0 %1$s</string>
     <string name="updates_auto_check">Buscar actualizaciones automáticamente</string>
     <string name="updates_notifications">Activar notificaciones de actualizaciones</string>
-    <string name="updates_changelogs">Registro de cambios</string>
     <string name="updates_last_check">Última búsqueda exitosa de actualizaciones</string>
     <string name="updates_pending_title">Actualización pendiente</string>
     <string name="updates_version">Versión de WAV0</string>
@@ -1297,7 +1291,6 @@
     <string name="settings_solid">Sólido</string>
     <string name="settings_swap_player_controls">Intercambiar botones del reproductor e información de la canción</string>
     <string name="settings_swap_player_controls_description">Coloca los controles del reproductor en el centro y la información de la canción a la izquierda</string>
-    <string name="settings_artist_sources">Fuentes de imágenes de artistas</string>
     <string name="settings_artist_icon_source">Fuente del ícono de artista</string>
     <string name="settings_artist_banner_source">Fuente del banner de artista</string>
     <string name="settings_artist_source_custom">Personalizado</string>
@@ -1815,7 +1808,6 @@
     <string name="youtube_canvas_mode_full_video">Video musical completo</string>
     <string name="canvas_content_order">Orden de contenido de Canvas</string>
     <string name="canvas_content_order_desc">Selecciona qué fuente de arte animado se intenta primero</string>
-    <string name="canvas_source_youtube_music_video">Video musical de YouTube</string>
     <string name="seek_duration_description_android">Segundos que se adelantan o retroceden al tocar dos veces la portada o usar los controles de salto</string>
     <string name="seek_duration_description_skip_controls">Segundos que se adelantan o retroceden con los controles de salto</string>
     <string name="seek_feedback_seconds">%1$d s</string>
@@ -2242,7 +2234,6 @@
     <string name="ai_provider_group_gateways">Pasarelas</string>
     <string name="desktop_minimize_to_tray">Minimizar a la bandeja del sistema</string>
     <string name="switch_to_audio">Cambiar a audio</string>
-    <string name="appearance_floating_top_bar">Barra superior flotante</string>
     <string name="token_login_saved">Token verificado y guardado.</string>
     <string name="density_huge">Enorme (175%)</string>
     <string name="auto_playlist_downloaded_subtitle">Canciones sin conexión</string>
@@ -2325,7 +2316,6 @@
     <string name="selected">Seleccionado</string>
     <string name="theme_palette_content">Contenido</string>
     <string name="slider_standard">Estándar</string>
-    <string name="appearance_floating_bottom_nav">Barra de navegación flotante</string>
     <string name="settings_sound">Sonido</string>
     <string name="ai_provider_group_services">Servicios de traducción</string>
     <string name="artist_monthly_audience">Oyentes mensuales</string>
@@ -2483,7 +2473,6 @@
     <string name="lyrics_editor_invalid_timestamp">Marca de tiempo no válida en la línea %1$d. Utiliza el formato [mm:ss.cc]. Tu borrador se conservará hasta que lo corrijas.</string>
     <string name="ai_translation_failed_model">Error al traducir con IA: modelo no disponible</string>
     <string name="hide_from_home">Ocultar de Inicio</string>
-    <string name="appearance_floating_bottom_nav_description">Muestra una barra flotante encima del área de navegación del sistema. Incluye los botones «Inicio», «Biblioteca» y un botón de «Búsqueda» independiente.</string>
     <string name="ai_provider_group_direct">Proveedores directos</string>
     <string name="mini_player_shape_motion">Girar la portada en forma de galleta durante la reproducción</string>
     <string name="lastfm_profile_hint">Puedes ayudar agregando información a su perfil de Last.fm.</string>
@@ -2548,7 +2537,6 @@
     <string name="privacy_diagnostics">Diagnóstico</string>
     <string name="playlist_removed_from_youtube">Esta lista de reproducción ya no está disponible en YouTube Music y se eliminó de tu biblioteca. Las canciones descargadas siguen disponibles.</string>
     <string name="sync_playlist">Sincronizar lista de reproducción</string>
-    <string name="appearance_floating_top_bar_description">Muestra la barra superior como botones flotantes redondeados y separados en lugar de una barra fija en la parte superior de la pantalla.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="integration_on">Activado</string>
     <string name="ai_setup_sign_in">Iniciar sesión en OpenRouter</string>

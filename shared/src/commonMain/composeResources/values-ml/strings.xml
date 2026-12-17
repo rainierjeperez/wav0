@@ -209,7 +209,6 @@
     <string name="enable_animated_covers">ആനിമേറ്റഡ് കവറുകൾ</string>
     <string name="canvas_content_order">ക്യാൻവാസ് ഉള്ളടക്ക ക്രമം</string>
     <string name="canvas_content_order_desc">ഏത് ആനിമേറ്റഡ് ആർട്ട് വർക്ക് ഉറവിടം ആദ്യം ഉപയോഗിക്കണമെന്ന് തിരഞ്ഞെടുക്കുക</string>
-    <string name="canvas_source_youtube_music_video">YouTube സംഗീത വീഡിയോ</string>
     <string name="openrouter_auth_instruction">നിങ്ങളുടെ ബ്രൗസറിൽ OpenRouter കാണിക്കുന്ന അംഗീകാര കോഡ് ഒട്ടിക്കുക.</string>
     <string name="openrouter_auth_code">അംഗീകാര കോഡ്</string>
     <string name="tempo_and_pitch">ടെമ്പോയും പിച്ചും</string>
@@ -490,7 +489,6 @@
     <string name="search_placeholder">സംഗീതം തിരയുക…</string>
     <string name="ai_setup_privacy_hint">നിങ്ങളുടെ OpenRouter ഡാറ്റാ നയം ഈ മോഡലിന്റെ എൻഡ്‌പോയിന്റുകൾ ഒഴിവാക്കുന്നു. OpenRouter സ്വകാര്യതാ ക്രമീകരണങ്ങളിൽ സൗജന്യ മോഡലുകൾക്കും ദാതാക്കൾക്കുമുള്ള ഓപ്ഷനുകൾ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="ai_translation">AI വിവർത്തനം</string>
-    <string name="updates_changelogs">മാറ്റങ്ങളുടെ പട്ടികകൾ</string>
     <string name="discord_refresh_error">പ്രസൻസ് പുതുക്കാനായില്ല</string>
     <string name="listen_together_log_host_changed">ഹോസ്റ്റ് മാറി</string>
     <string name="device_connect_sync_conflict">കാസ്റ്റ് ചെയ്യുന്നതിന് മുമ്പ് വിദൂര പ്ലേബാക്ക് നിർത്തുക.</string>
@@ -589,7 +587,6 @@
     <string name="import_provider_deezer_desc">അക്കൗണ്ട് ബന്ധിപ്പിക്കുക അല്ലെങ്കിൽ Deezer ലിങ്ക് ഒട്ടിക്കുക</string>
     <string name="artist_photo_position">%2$d-ൽ %1$d</string>
     <string name="or_choose_existing_playlist">അല്ലെങ്കിൽ നിലവിലുള്ള ഒരു പ്ലേലിസ്റ്റ് തിരഞ്ഞെടുക്കുക</string>
-    <string name="appearance_swipe_song_gesture_playlists">പ്ലേലിസ്റ്റുകളിൽ പാട്ടിൽ സ്വൈപ്പ് ചെയ്യൽ</string>
     <string name="credits_creator_section">സ്രഷ്ടാവ്</string>
     <string name="ai_connection">കണക്ഷൻ</string>
     <string name="stored_remove_all_message">ഈ ഉപകരണത്തിൽ സൂക്ഷിച്ച ഓഡിയോ ഫയലുകൾ നീക്കം ചെയ്യും.</string>
@@ -828,7 +825,6 @@
     <string name="settings_artist_source_custom">ഇഷ്ടാനുസൃതം</string>
     <string name="unable_to_load_podcast">പോഡ്‌കാസ്റ്റ് ലോഡ് ചെയ്യാനാകുന്നില്ല</string>
     <string name="could_not_queue_download">ഡൗൺലോഡ് ക്യൂവിൽ ചേർക്കാനായില്ല</string>
-    <string name="appearance_swipe_song_gesture">പാട്ടിൽ സ്വൈപ്പ് ചെയ്യൽ</string>
     <string name="playlist_unavailable">പ്ലേലിസ്റ്റ് ലഭ്യമല്ല</string>
     <string name="tray_show_miniplayer">മിനി പ്ലെയർ കാണിക്കുക</string>
     <string name="menu_show_playing_next">അടുത്തതായി പ്ലേ ചെയ്യുന്നവ കാണിക്കുക</string>
@@ -877,7 +873,6 @@
     <string name="liquid">ദ്രാവകം</string>
     <string name="shortcut_cycle_repeat">ആവർത്തന മോഡ് ക്രമത്തിൽ മാറ്റുക</string>
     <string name="deezer_login_failed">Deezer സൈൻ ഇൻ പരാജയപ്പെട്ടു</string>
-    <string name="appearance_floating_top_bar">മുകളിലെ ഫ്ലോട്ടിങ് ബാർ</string>
     <string name="slim">നേർത്തത്</string>
     <string name="keyboard_shortcuts">കീബോർഡ് കുറുക്കുവഴികൾ</string>
     <string name="token_login_saved">ടോക്കൺ സ്ഥിരീകരിച്ച് സേവ് ചെയ്തു.</string>
@@ -1083,7 +1078,6 @@
     <string name="action_import">ഇറക്കുമതി ചെയ്യുക</string>
     <string name="listen_together_edit_server">സെർവർ വിവരങ്ങൾ എഡിറ്റ് ചെയ്യുക</string>
     <string name="voice_search_setting_desc">ശബ്ദം ഉപയോഗിച്ച് തിരയാൻ മൈക്രോഫോൺ ബട്ടൺ അമർത്തുക. സമീപത്ത് കേൾക്കുന്ന സംഗീതം തിരിച്ചറിയാൻ നാവിഗേഷൻ ബാറിലെ തിരയൽ ബട്ടൺ അമർത്തിപ്പിടിക്കുക.</string>
-    <string name="settings_artist_sources">കലാകാരന്റെ ചിത്രങ്ങളുടെ ഉറവിടങ്ങൾ</string>
     <string name="tray_play">പ്ലേ ചെയ്യുക</string>
     <string name="error_with_message">പിശക്: %1$s</string>
     <string name="widget_playlists_description">മിനി പ്ലെയർ നിയന്ത്രണങ്ങളുള്ള പ്ലേലിസ്റ്റ് കുറുക്കുവഴികൾ</string>
@@ -1213,7 +1207,6 @@
     <string name="listen_together_create_room_title">റൂം സൃഷ്ടിക്കുക</string>
     <string name="hide_recent_searches">“സമീപകാല തിരയലുകളിൽ നിന്ന്” മറയ്ക്കുക</string>
     <string name="audio_track_playback_params_description">പ്ലേബാക്ക് വേഗത്തിന് Android-ന്റെ AudioTrack ഉപയോഗിക്കുക. ശ്രുതി മാറ്റുമ്പോൾ ആപ്പ് സ്വയമേവ സോഫ്റ്റ്‌വെയർ പ്രോസസ്സിങ്ങിലേക്ക് മാറും. ഈ ക്രമീകരണത്തിന് ആപ്പ് പുനരാരംഭിക്കണം.</string>
-    <string name="appearance_swipe_song_gesture_description">ക്യൂവിൽ ചേർക്കാൻ പാട്ടിൽ ഇടത്തോട്ടോ അടുത്തതായി പ്ലേ ചെയ്യാൻ വലത്തോട്ടോ സ്വൈപ്പ് ചെയ്യുക</string>
     <string name="remove_from_saved_episodes">സേവ് ചെയ്ത എപ്പിസോഡുകളിൽ നിന്ന് നീക്കുക</string>
     <string name="lyrics_plus_lighter">പ്ലസ് ലൈറ്റർ</string>
     <string name="settings_layouts">ലേഔട്ടുകൾ</string>
@@ -1278,7 +1271,6 @@
     <string name="selected">തിരഞ്ഞെടുത്തത്</string>
     <string name="theme_palette_content">ഉള്ളടക്കം</string>
     <string name="slider_standard">സാധാരണം</string>
-    <string name="appearance_floating_bottom_nav">ഫ്ലോട്ടിങ് നാവിഗേഷൻ ബാർ</string>
     <string name="settings_filter_q_summary">തിരഞ്ഞെടുത്ത ഫിൽട്ടറിന്റെ വീതിയോ അനുനാദമോ Q നിയന്ത്രിക്കുന്നു</string>
     <string name="listenbrainz_connect_title">ListenBrainz ബന്ധിപ്പിക്കുക</string>
     <string name="settings_sound">ശബ്ദം</string>
@@ -1538,7 +1530,6 @@
     <string name="ai_provider_group_custom">ഇഷ്ടാനുസൃത എൻഡ്‌പോയിന്റുകൾ</string>
     <string name="menu_repeat">ആവർത്തിക്കുക</string>
     <string name="discord_button1_text_default">YouTube Music-ൽ കേൾക്കുക</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">പ്ലേലിസ്റ്റിൽ നിന്ന് നീക്കാൻ പാട്ടിൽ സ്വൈപ്പ് ചെയ്യുക</string>
     <string name="updates_changelog_preview">പുതിയ മാറ്റങ്ങൾ</string>
     <string name="app_font_downloads">വേഗത്തിൽ ഡൗൺലോഡ് ചെയ്യാവുന്ന ഫോണ്ടുകൾ</string>
     <string name="lyrics_editor_import">JSON അല്ലെങ്കിൽ LRC ഇറക്കുമതി ചെയ്യുക/ഒട്ടിക്കുക</string>
@@ -1587,7 +1578,6 @@
     <string name="discord_error_invalid_scope">അനുമതിയുടെ പരിധി അസാധുവാണ്. വീണ്ടും ലോഗിൻ ചെയ്യുക.</string>
     <string name="show_queue">ക്യൂ കാണിക്കുക</string>
     <string name="apple_music_sign_in">Apple Music സൈൻ ഇൻ</string>
-    <string name="artwork_sources">ചിത്രങ്ങളുടെ ഉറവിടങ്ങൾ</string>
     <string name="listen_together_entry_subtitle">സുഹൃത്തുക്കൾക്കൊപ്പം ഒരേ സമയം സംഗീതം കേൾക്കൂ.</string>
     <string name="statistics_choose_dates">തീയതികൾ തിരഞ്ഞെടുക്കുക</string>
     <string name="new_releases">പുതിയ റിലീസുകൾ</string>
@@ -2048,7 +2038,6 @@
     <string name="hide_from_home">ഹോമിൽ നിന്ന് മറയ്ക്കുക</string>
     <string name="language_korean">കൊറിയൻ</string>
     <string name="side_menu_welcome">WAV0-ലേക്ക് സ്വാഗതം</string>
-    <string name="appearance_floating_bottom_nav_description">സിസ്റ്റം നാവിഗേഷൻ ഭാഗത്തിന് മുകളിൽ ഒരു ഫ്ലോട്ടിങ് ബാർ കാണിക്കുക. അതിൽ ഹോം, ലൈബ്രറി എന്നിവയും തിരയാൻ പ്രത്യേക ബട്ടണുമുണ്ട്.</string>
     <string name="settings_auto_playlist_summary">സ്വയമേവ സൃഷ്ടിച്ച ഈ പ്ലേലിസ്റ്റ് ലൈബ്രറിയിൽ കാണിക്കുക</string>
     <string name="video_stats_video_codec">വീഡിയോ കോഡെക്</string>
     <string name="scrobble_max_delay_description">നിർബന്ധമായി സ്ക്രോബിൾ ചെയ്യുന്നതിന് മുമ്പ് കാത്തിരിക്കേണ്ട പരമാവധി സെക്കൻഡുകൾ</string>
@@ -2312,7 +2301,6 @@
     <string name="discord_button1_url">ബട്ടൺ 1-ന്റെ URL</string>
     <string name="device_connect_title">ഉപകരണങ്ങൾ ബന്ധിപ്പിക്കുക</string>
     <string name="statistics_no_data">ഡാറ്റയില്ല</string>
-    <string name="appearance_floating_top_bar_description">സ്ക്രീനിന്റെ മുകൾഭാഗത്ത് ചേർന്നിരിക്കുന്ന ബാറിന് പകരം വെവ്വേറെ വൃത്താകൃതിയിലുള്ള ഫ്ലോട്ടിങ് ബട്ടണുകൾ കാണിക്കുക.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">WebView ലോഗിൻ പ്രൊഫൈൽ നീക്കാനായില്ല.</string>
     <string name="integration_on">ഓൺ</string>

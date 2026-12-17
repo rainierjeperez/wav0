@@ -26,8 +26,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.playback.LocalPlayerConnection
-import com.metrolist.android.ui.component.SwipeGestureHandler
-import com.metrolist.android.ui.components.AnimatedCoverVideo
 import com.metrolist.android.ui.components.handleItemClick
 import com.metrolist.android.ui.menu.AlbumMenu
 import com.metrolist.android.ui.menu.ArtistMenu
@@ -59,7 +57,6 @@ import com.metrolist.shared.ui.components.PopupContent
 import com.metrolist.shared.ui.components.isLikedAsState
 import com.metrolist.shared.ui.screens.ArtistScreen
 import com.metrolist.shared.utils.ShareUrls
-import com.metrolist.shared.youtube.playback.PlaybackNetworkStateStore
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.androidx.compose.koinViewModel
@@ -92,8 +89,6 @@ fun ArtistScreenHost(
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val uiState by viewModel.shared.uiState.collectAsState()
-    val playbackNetwork by PlaybackNetworkStateStore.state.collectAsState()
-    val artworkAllowedOnNetwork = Settings.shared.isAnimatedArtworkAllowedOnNetwork(playbackNetwork)
     val info = uiState.artistInfo
     val sections = uiState.sections
     val sectionBrowseIds = uiState.sectionBrowseIds
@@ -102,30 +97,17 @@ fun ArtistScreenHost(
     var selectedMenuPlaylist by remember { mutableStateOf<PlaylistItem?>(null) }
     var selectedMenuArtist by remember { mutableStateOf<ArtistItem?>(null) }
     var showArtistMenu by remember(artistId) { mutableStateOf(false) }
-    val appleMusicImage = uiState.appleMusicArtworkUrl
-    val showYouTubeImage =
-        !Settings.shared.enableAppleMusicArtistImages ||
-            (uiState.isAppleMusicImageLookupComplete && appleMusicImage == null)
-    val displayArtist =
-        remember(info, appleMusicImage, showYouTubeImage) {
-            info?.copy(
-                banner = appleMusicImage ?: info.banner.takeIf { showYouTubeImage },
-                thumbnail = appleMusicImage ?: info.thumbnail.takeIf { showYouTubeImage },
-            )
-        }
+    // WAV0: artist pictures come only from YouTube Music.
+    val displayArtist = info
 
     val initialArtist = remember(artistId) { CollectionPreviews.artist(artistId) ?: ArtistItem(artistId, "", null) }
     val menuArtist = displayArtist ?: initialArtist
 
     LaunchedEffect(
         info?.title,
-        Settings.shared.enableAppleMusicArtistImages,
-        Settings.shared.enableAppleMusicArtistVideos,
-        Settings.shared.appleMusicArtistVideoResolution,
         Settings.shared.lastResolvedContentCountry,
         Settings.shared.lastResolvedContentLanguage,
     ) {
-        viewModel.shared.refreshAppleMusicArtwork()
         viewModel.shared.refreshLastFmForLanguage()
     }
 
@@ -191,12 +173,7 @@ fun ArtistScreenHost(
         isPlaying = isPlaying,
         sections = sections,
         songContainer = { song, content ->
-            SwipeGestureHandler(
-                onSwipeLeft = { playerConnection?.addToQueue(song) },
-                onSwipeRight = { playerConnection?.addToQueue(song, playNext = true) },
-                enabled = playerConnection != null && Settings.shared.swipeToSong,
-                content = content,
-            )
+            content()
         },
         sectionBrowseIds = sectionBrowseIds,
         loadableSections = uiState.loadableSections,
@@ -279,15 +256,9 @@ fun ArtistScreenHost(
         onUnblockClick = { displayArtist?.let { BlockedContent.unblockArtist(it.id) } },
         description = displayArtist?.description?.takeIf(String::isNotBlank) ?: uiState.lastFmBio,
         aboutImageUrl = uiState.lastFmPhotoUrl ?: info?.thumbnail ?: info?.banner,
-        artistLogoUrl =
-            uiState.appleMusicLogoUrl.takeIf {
-                Settings.shared.enableAppleMusicArtistImages || Settings.shared.enableAppleMusicArtistVideos
-            },
+        artistLogoUrl = null,
         onAboutClick = { info?.let { onNavigateToAboutArtist(it) } },
-        headerVideoLayer =
-            uiState.appleMusicVideoUrl
-                ?.takeIf { Settings.shared.enableAppleMusicArtistVideos && artworkAllowedOnNetwork }
-                ?.let { url -> { modifier -> AnimatedCoverVideo(url = url, modifier = modifier) } },
+        headerVideoLayer = null,
         contentPadding = PaddingValues(bottom = LocalMiniPlayerBottomInset.current),
         onAppBarVisibleChange = { appBarVisible = it },
         overlay = {

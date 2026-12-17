@@ -362,7 +362,6 @@
     <string name="youtube_canvas_mode_full_video">完整音樂影片</string>
     <string name="canvas_content_order">Canvas 內容順序</string>
     <string name="canvas_content_order_desc">選擇優先嘗試的動態封面來源</string>
-    <string name="canvas_source_youtube_music_video">YouTube 音樂影片</string>
     <string name="openrouter_auth_instruction">貼上 OpenRouter 在瀏覽器中顯示的授權碼。</string>
     <string name="openrouter_auth_code">授權碼</string>
     <string name="tempo_and_pitch">速度與音高</string>
@@ -732,7 +731,6 @@
     <string name="layout">版面配置</string>
     <string name="background">背景</string>
     <string name="progress_bar">進度列</string>
-    <string name="artwork_sources">封面來源</string>
     <string name="immersive_player">沈浸式播放器</string>
     <string name="immersive_player_description">播放器擴大時隱藏系統資訊列</string>
     <string name="lyrics_curated_by">（由 %1$s 提交）</string>
@@ -818,7 +816,6 @@
     <string name="search_placeholder">搜尋音樂…</string>
     <string name="ai_setup_privacy_hint">您在 OpenRouter 設定的資料政策排除了此模型的所有端點。請檢查 OpenRouter 隱私權設定中的免費模型和供應商選項，然後重試。</string>
     <string name="ai_translation">AI 翻譯</string>
-    <string name="updates_changelogs">更新記錄</string>
     <string name="listen_together_log_host_changed">主持人已更換</string>
     <string name="device_connect_sync_conflict">請在投放前停止遠端播放。</string>
     <string name="song_already_in_named_playlist">%1$s 已在 %2$s 中。</string>
@@ -895,7 +892,6 @@
     <string name="import_provider_deezer_desc">連結您的帳戶或貼上 Deezer 連結</string>
     <string name="artist_photo_position">第 %1$d 張，共 %2$d 張</string>
     <string name="or_choose_existing_playlist">或選擇現有播放清單</string>
-    <string name="appearance_swipe_song_gesture_playlists">播放清單中的歌曲滑動手勢</string>
     <string name="ai_connection">連線</string>
     <string name="stored_remove_all_message">這將從該裝置中刪除已儲存的音訊檔案。</string>
     <string name="pause_music_when_media_is_muted_desc">裝置的媒體音量靜音時暫停播放。音量恢復後，應用程式會自動繼續播放。</string>
@@ -1074,7 +1070,6 @@
     <string name="settings_artist_source_custom">自訂</string>
     <string name="unable_to_load_podcast">無法載入播客</string>
     <string name="could_not_queue_download">無法將下載加入佇列</string>
-    <string name="appearance_swipe_song_gesture">歌曲滑動手勢</string>
     <string name="tray_show_miniplayer">顯示迷你播放器</string>
     <string name="menu_show_playing_next">顯示接下來播放的曲目</string>
     <string name="auto_approve_suggestions">自動核准歌曲建議</string>
@@ -1105,7 +1100,6 @@
     <string name="liquid">液態</string>
     <string name="shortcut_cycle_repeat">切換循環播放模式</string>
     <string name="deezer_login_failed">Deezer 登入失敗</string>
-    <string name="appearance_floating_top_bar">浮動頂部列</string>
     <string name="slim">纖細</string>
     <string name="keyboard_shortcuts">鍵盤快速鍵</string>
     <string name="token_login_saved">已驗證並儲存權杖。</string>
@@ -1274,7 +1268,6 @@
     <string name="action_import">匯入</string>
     <string name="listen_together_edit_server">編輯伺服器詳情</string>
     <string name="voice_search_setting_desc">使用麥克風按鈕進行語音搜尋。長按搜尋導覽項可辨識附近正在播放的音樂。</string>
-    <string name="settings_artist_sources">藝人圖片來源</string>
     <string name="tray_play">播放</string>
     <string name="error_with_message">錯誤：%1$s</string>
     <string name="video_viewer">影片檢視器</string>
@@ -1378,7 +1371,6 @@
         <item quantity="other">從此裝置中移除 %1$d 首歌曲？</item>
     </plurals>
     <string name="listen_together_create_room_title">建立一個房間</string>
-    <string name="appearance_swipe_song_gesture_description">向左滑以把歌曲加入播放佇列或向右滑以接著播放</string>
     <string name="remove_from_saved_episodes">從已儲存的單集中移除</string>
     <string name="lyrics_plus_lighter">加亮混合</string>
     <string name="settings_layouts">版面配置</string>
@@ -1436,7 +1428,6 @@
     <string name="rename_playlist_description">變更播放清單名稱</string>
     <string name="selected">已選擇</string>
     <string name="slider_standard">標準</string>
-    <string name="appearance_floating_bottom_nav">浮動導覽列</string>
     <string name="listenbrainz_connect_title">連線 ListenBrainz</string>
     <string name="android_auto_youtube_playlist">YouTube 播放清單</string>
     <string name="restore_backup_confirm">還原備份？</string>
@@ -1644,7 +1635,6 @@
     <string name="account_keyring_required">WAV0 需要存取您的系統金鑰環才能還原您的帳戶。請解鎖金鑰環。WAV0 將自動重試。</string>
     <string name="ai_provider_group_custom">自訂端點</string>
     <string name="menu_repeat">循環播放</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">滑動歌曲即可將其從播放清單刪除</string>
     <string name="updates_changelog_preview">新功能</string>
     <string name="lyrics_editor_import">匯入或貼上 JSON 或 LRC</string>
     <plurals name="history_days_ago">
@@ -2038,7 +2028,6 @@
     <string name="ai_translation_failed_model">AI 翻譯失敗：模型不可用</string>
     <string name="clear_collection_confirm">清除 %1$s？</string>
     <string name="side_menu_welcome">歡迎使用 WAV0</string>
-    <string name="appearance_floating_bottom_nav_description">在系統導覽區上顯示浮動導覽列。導覽列上有首頁，媒體庫分頁以及獨立的搜尋按鈕。</string>
     <string name="video_stats_video_codec">影片編解碼器</string>
     <string name="scrobble_max_delay_description">強制記錄前的最大延遲時間（以秒為單位）</string>
     <string name="theme_mode_light">淺色</string>
@@ -2465,7 +2454,6 @@
     <string name="app_icon_gradient_dark">漸層深色</string>
     <string name="app_icon_gradient_light">漸層淺色</string>
     <string name="app_icon_train_white">列車純白</string>
-    <string name="appearance_floating_top_bar_description">將頂部列顯示為獨立的懸浮圓角按鈕，而非貼齊螢幕頂端的橫列。</string>
     <string name="appearance_swipe_song_gesture_queue">在佇列中滑動歌曲的手勢</string>
     <string name="appearance_swipe_song_gesture_queue_description">將歌曲滑向起始側即可從佇列中移除，即使已鎖定也適用</string>
     <string name="open_lyrics_settings">歌詞設定</string>

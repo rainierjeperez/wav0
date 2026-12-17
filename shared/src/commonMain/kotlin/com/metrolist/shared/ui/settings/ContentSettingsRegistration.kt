@@ -217,32 +217,6 @@ internal fun SettingsUiRegistryBuilder.registerContentSettings(host: SharedSetti
                 settings.hidePlaylistRecommendations = it
             }
         }
-        val artistIconSourceChoices = host.hostChoices[SettingsHostChoice.ARTIST_ICON_SOURCE].orEmpty()
-        val artistBannerSourceChoices = host.hostChoices[SettingsHostChoice.ARTIST_BANNER_SOURCE].orEmpty()
-        if (artistIconSourceChoices.isNotEmpty() || artistBannerSourceChoices.isNotEmpty()) {
-            group("artistSources", stringResource(Res.string.settings_artist_sources)) {
-                if (artistIconSourceChoices.isNotEmpty()) {
-                    choice(
-                        id = "artistIconSource",
-                        title = stringResource(Res.string.settings_artist_icon_source),
-                        valueLabel = artistIconSourceChoices.firstOrNull { it.id == settings.artistIconSource }?.label,
-                        choices = artistIconSourceChoices,
-                        selectedChoiceId = settings.artistIconSource,
-                        description = stringResource(Res.string.settings_artist_icon_summary),
-                    ) { host.onHostChoiceSelected(SettingsHostChoice.ARTIST_ICON_SOURCE, it) }
-                }
-                if (artistBannerSourceChoices.isNotEmpty()) {
-                    choice(
-                        id = "artistBannerSource",
-                        title = stringResource(Res.string.settings_artist_banner_source),
-                        valueLabel = artistBannerSourceChoices.firstOrNull { it.id == settings.artistBannerSource }?.label,
-                        choices = artistBannerSourceChoices,
-                        selectedChoiceId = settings.artistBannerSource,
-                        description = stringResource(Res.string.settings_artist_banner_summary),
-                    ) { host.onHostChoiceSelected(SettingsHostChoice.ARTIST_BANNER_SOURCE, it) }
-                }
-            }
-        }
         val songShareLinkChoices =
             listOf(
                 SettingsChoice(SongShareLink.YOUTUBE_MUSIC.name, stringResource(Res.string.youtube_music)),

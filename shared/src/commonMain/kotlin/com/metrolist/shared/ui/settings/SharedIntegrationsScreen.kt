@@ -780,29 +780,7 @@ private fun buildIntegrationsRegistry(
     }
 
     host.deviceConnect?.let { builder.deviceConnectPage(it) }
-    if (host.listenTogetherManager != null || host.onOpenListenTogether != null) {
-        builder.customPage(
-            SettingsPageId.LISTEN_TOGETHER,
-            stringResource(Res.string.listen_together),
-            settingsPageSubtitle(
-                stringResource(Res.string.settings_listen_together_overview),
-                integrationStatus(settings.listenTogetherEnabled, settings.listenTogetherUsername, requiresAccount = true),
-            ),
-            MetrolistIcons.Outlined.Headphones,
-            SettingsTone.BLUE,
-            searchTerms =
-                listOf(
-                    stringResource(Res.string.listen_together_description),
-                    stringResource(Res.string.username),
-                    stringResource(Res.string.listen_together_server),
-                    stringResource(Res.string.listen_together_blocked_users),
-                    stringResource(Res.string.listen_together_auto_approval_joins),
-                    stringResource(Res.string.listen_together_auto_approval_suggestions),
-                    stringResource(Res.string.listen_together_sync_volume),
-                    stringResource(Res.string.server_logs),
-                ),
-        )
-    }
+    // WAV0: Listen Together is opened from Home and the player, not from Integrations.
     // WAV0: the car lights integration is not offered.
     builder.rootGroup(
         stringResource(Res.string.integrations),
@@ -810,7 +788,6 @@ private fun buildIntegrationsRegistry(
             SettingsPageId.DISCORD,
             SettingsPageId.SCROBBLING,
             SettingsPageId.DEVICE_CONNECT.takeIf { host.deviceConnect != null },
-            SettingsPageId.LISTEN_TOGETHER.takeIf { host.listenTogetherManager != null || host.onOpenListenTogether != null },
         ).toTypedArray(),
     )
     return builder.build()

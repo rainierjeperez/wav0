@@ -249,7 +249,6 @@
     <string name="enable_animated_covers">অ্যানিমেটেড কভার</string>
     <string name="canvas_content_order">ক্যানভাসে কনটেন্টের ক্রম</string>
     <string name="canvas_content_order_desc">কোন অ্যানিমেটেড আর্টওয়ার্ক উৎসটি আগে ব্যবহার করা হবে তা বেছে নিন</string>
-    <string name="canvas_source_youtube_music_video">YouTube মিউজিক ভিডিও</string>
     <string name="openrouter_auth_instruction">ব্রাউজারে OpenRouter যে অনুমোদন কোড দেখাচ্ছে সেটি পেস্ট করুন।</string>
     <string name="openrouter_auth_code">অনুমোদন কোড</string>
     <string name="tempo_and_pitch">টেম্পো এবং পিচ</string>
@@ -535,7 +534,6 @@
     <string name="search_placeholder">গান খুঁজুন…</string>
     <string name="ai_setup_privacy_hint">আপনার OpenRouter ডেটা নীতিতে এই মডেলের এন্ডপয়েন্ট বাদ দেওয়া আছে। OpenRouter-এর গোপনীয়তা সেটিংসে বিনামূল্যের মডেল ও পরিষেবাদাতার বিকল্পগুলো দেখে আবার চেষ্টা করুন।</string>
     <string name="ai_translation">AI অনুবাদ</string>
-    <string name="updates_changelogs">পরিবর্তনের তালিকা</string>
     <string name="discord_refresh_error">প্রেজেন্স রিফ্রেশ করা যায়নি</string>
     <string name="listen_together_log_host_changed">হোস্ট বদলেছে</string>
     <string name="device_connect_sync_conflict">কাস্ট করার আগে দূরবর্তী প্লেব্যাক বন্ধ করুন।</string>
@@ -626,7 +624,6 @@
     <string name="import_provider_deezer_desc">অ্যাকাউন্ট যুক্ত করুন বা Deezer লিঙ্ক পেস্ট করুন</string>
     <string name="artist_photo_position">%2$dটির মধ্যে %1$d নম্বর</string>
     <string name="or_choose_existing_playlist">অথবা আগে থেকে থাকা প্লেলিস্ট বাছুন</string>
-    <string name="appearance_swipe_song_gesture_playlists">প্লেলিস্টের গানে সোয়াইপ</string>
     <string name="credits_creator_section">স্রষ্টা</string>
     <string name="ai_connection">সংযোগ</string>
     <string name="stored_remove_all_message">এই ডিভাইস থেকে সংরক্ষিত অডিও ফাইলগুলো সরানো হবে।</string>
@@ -833,7 +830,6 @@
     <string name="settings_artist_source_custom">কাস্টম</string>
     <string name="unable_to_load_podcast">পডকাস্ট লোড করা যায়নি</string>
     <string name="could_not_queue_download">ডাউনলোড কিউতে যোগ করা যায়নি</string>
-    <string name="appearance_swipe_song_gesture">গানে সোয়াইপ</string>
     <string name="tray_show_miniplayer">মিনি প্লেয়ার দেখান</string>
     <string name="menu_show_playing_next">এরপর কী বাজবে দেখান</string>
     <string name="credits_leads_section">দলনেতা</string>
@@ -873,7 +869,6 @@
     <string name="liquid">তরল</string>
     <string name="shortcut_cycle_repeat">রিপিট মোড পাল্টান</string>
     <string name="deezer_login_failed">Deezer-এ সাইন ইন ব্যর্থ হয়েছে</string>
-    <string name="appearance_floating_top_bar">উপরে ভাসমান বার</string>
     <string name="keyboard_shortcuts">কিবোর্ড শর্টকাট</string>
     <string name="token_login_saved">টোকেন যাচাই করে সংরক্ষণ করা হয়েছে।</string>
     <string name="updates_download_failed">আপডেট ডাউনলোড করা যায়নি।</string>
@@ -1054,7 +1049,6 @@
     <string name="action_import">আমদানি করুন</string>
     <string name="listen_together_edit_server">সার্ভারের বিবরণ সম্পাদনা করুন</string>
     <string name="voice_search_setting_desc">মুখে বলে খুঁজতে মাইক্রোফোন বোতাম ব্যবহার করুন। আশেপাশে বাজতে থাকা গান চিনতে নেভিগেশন বারে সার্চ চেপে ধরুন।</string>
-    <string name="settings_artist_sources">শিল্পীর ছবির উৎস</string>
     <string name="tray_play">প্লে</string>
     <string name="error_with_message">ত্রুটি: %1$s</string>
     <string name="widget_playlists_description">মিনি প্লেয়ারের নিয়ন্ত্রণসহ প্লেলিস্টের শর্টকাট</string>
@@ -1167,7 +1161,6 @@
     <string name="density_large">বড় (১২৫%)</string>
     <string name="listen_together_create_room_title">রুম তৈরি করুন</string>
     <string name="hide_recent_searches">“সাম্প্রতিক সার্চ থেকে” লুকান</string>
-    <string name="appearance_swipe_song_gesture_description">গান কিউতে যোগ করতে বাঁ দিকে, এরপর বাজাতে ডান দিকে সোয়াইপ করুন</string>
     <string name="remove_from_saved_episodes">সংরক্ষিত পর্ব থেকে সরান</string>
     <string name="lyrics_plus_lighter">প্লাস লাইটার</string>
     <string name="settings_layouts">বিন্যাস</string>
@@ -1225,7 +1218,6 @@
     <string name="selected">নির্বাচিত</string>
     <string name="theme_palette_content">কনটেন্ট</string>
     <string name="slider_standard">সাধারণ</string>
-    <string name="appearance_floating_bottom_nav">ভাসমান নেভিগেশন বার</string>
     <string name="settings_filter_q_summary">Q দিয়ে নির্বাচিত ফিল্টারের প্রস্থ বা অনুরণন নিয়ন্ত্রণ করা হয়</string>
     <string name="listenbrainz_connect_title">ListenBrainz যুক্ত করুন</string>
     <string name="settings_sound">শব্দ</string>
@@ -1460,7 +1452,6 @@
     <string name="ai_provider_group_custom">কাস্টম এন্ডপয়েন্ট</string>
     <string name="menu_repeat">রিপিট</string>
     <string name="discord_button1_text_default">YouTube Music-এ শুনুন</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">প্লেলিস্ট থেকে সরাতে গানে সোয়াইপ করুন</string>
     <string name="updates_changelog_preview">নতুন কী আছে</string>
     <string name="app_font_downloads">দ্রুত ফন্ট ডাউনলোড</string>
     <string name="lyrics_editor_import">JSON বা LRC আমদানি/পেস্ট করুন</string>
@@ -1501,7 +1492,6 @@
     <string name="discord_error_invalid_scope">অনুমতির পরিধি ভুল। আবার লগ ইন করুন।</string>
     <string name="show_queue">কিউ দেখান</string>
     <string name="apple_music_sign_in">Apple Music-এ সাইন ইন</string>
-    <string name="artwork_sources">ছবির উৎস</string>
     <string name="listen_together_entry_subtitle">বন্ধুদের সঙ্গে একই সময়ে গান শুনুন।</string>
     <string name="statistics_choose_dates">তারিখ বাছুন</string>
     <string name="updates_notification_title">WAV0 %1$s প্রস্তুত</string>
@@ -1898,7 +1888,6 @@
     <string name="hide_from_home">হোম থেকে লুকান</string>
     <string name="language_korean">কোরীয়</string>
     <string name="side_menu_welcome">WAV0-এ স্বাগতম</string>
-    <string name="appearance_floating_bottom_nav_description">সিস্টেমের নেভিগেশন অংশের উপরে ভাসমান বার দেখান। এতে হোম, লাইব্রেরি ও আলাদা সার্চ বোতাম আছে।</string>
     <string name="settings_auto_playlist_summary">লাইব্রেরিতে এই স্বয়ংক্রিয় প্লেলিস্ট দেখান</string>
     <string name="video_stats_video_codec">ভিডিও কোডেক</string>
     <string name="scrobble_max_delay_description">সর্বোচ্চ যত সেকেন্ড পর স্ক্রবল করা হবেই</string>
@@ -2133,7 +2122,6 @@
     <string name="discord_button1_url">বোতাম ১-এর URL</string>
     <string name="device_connect_title">Device Connect</string>
     <string name="statistics_no_data">তথ্য নেই</string>
-    <string name="appearance_floating_top_bar_description">স্ক্রিনের উপরে আটকানো বারের বদলে আলাদা ভাসমান গোলাকার বোতাম দেখান।</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">WebView-এর লগইন প্রোফাইল সরানো যায়নি।</string>
     <string name="integration_on">চালু</string>

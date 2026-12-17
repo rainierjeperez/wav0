@@ -308,7 +308,6 @@
     <string name="appearance_player">Prehrávač</string>
     <string name="layout">Rozloženie</string>
     <string name="background">Pozadie</string>
-    <string name="artwork_sources">Zdroje obalov</string>
     <string name="song_gestures">Gestá pre skladby</string>
     <string name="appearance_mini_player_swipe_sensitivity">Citlivosť posúvania</string>
     <string name="appearance_misc">Rôzne</string>
@@ -442,11 +441,7 @@
     <string name="appearance_mini_player_type">Typ miniprehrávača</string>
     <string name="immersive_player">Imerzívny prehrávač</string>
     <string name="appearance_slim_bottom_nav">Úzky spodný navigačný panel</string>
-    <string name="appearance_swipe_song_gesture_playlists">Gesto potiahnutia skladby v playlistoch</string>
     <string name="appearance_enable_haptic_feedback_description">Vibrácie pri stlačení tlačidiel a interakciách</string>
-    <string name="appearance_swipe_song_gesture">Gesto potiahnutia skladby</string>
-    <string name="appearance_swipe_song_gesture_description">Potiahnutím skladby doľava ju pridáte do poradia, potiahnutím doprava ju prehráte ako ďalšiu</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Potiahnutím odstránite skladbu z playlistu</string>
     <string name="appearance_auto_playlists">Automatické playlisty</string>
     <string name="appearance_show_liked_playlist">Zobraziť playlist obľúbených skladieb</string>
     <string name="lyrics_change_on_tap">Posunúť prehrávanie ťuknutím na text</string>
@@ -589,7 +584,6 @@
     <string name="youtube_canvas_mode_full_video">Kompletné hudobné video</string>
     <string name="canvas_content_order">Poradie obsahu Canvas</string>
     <string name="canvas_content_order_desc">Vyberte, ktorý zdroj animovaných obrázkov sa vyskúša ako prvý</string>
-    <string name="canvas_source_youtube_music_video">Hudobné video na YouTube</string>
     <string name="queue_youtube_history_when_offline_desc">Aplikácia ukladá údaje o počúvaní do tohto zariadenia a po obnovení pripojenia ich skúsi znova odoslať, ak je spustená. Počas pozastavenia histórie prehratia nezaznamenáva.</string>
     <string name="theme_palette_style">Štýl palety</string>
     <string name="theme_palette_vibrant">Sýta</string>
@@ -615,7 +609,6 @@
     <string name="updates_status_current">Aktualizované na WAV0 %1$s</string>
     <string name="updates_auto_check">Automaticky kontrolovať aktualizácie</string>
     <string name="updates_notifications">Povoliť upozornenia na aktualizácie</string>
-    <string name="updates_changelogs">Zoznamy zmien</string>
     <string name="updates_last_check">Posledná úspešná kontrola aktualizácií</string>
     <string name="updates_pending_title">Čaká sa na aktualizáciu</string>
     <string name="updates_version">Verzia aplikácie WAV0</string>
@@ -1446,7 +1439,6 @@
     <string name="switch_to_audio">Prepnúť na zvuk</string>
     <string name="shortcut_cycle_repeat">Prepínať režimy opakovania</string>
     <string name="deezer_login_failed">Prihlásenie do Deezeru zlyhalo</string>
-    <string name="appearance_floating_top_bar">Plávajúci horný panel</string>
     <string name="keyboard_shortcuts">Klávesové skratky</string>
     <string name="ai_deepl_formality_less">Menej formálne</string>
     <string name="density_huge">Mimoriadne veľké (175 %)</string>
@@ -1570,7 +1562,6 @@
     <string name="spotify_import_selected_count">Počet vybratých: %1$d</string>
     <string name="action_import">Importovať</string>
     <string name="listen_together_edit_server">Upraviť údaje servera</string>
-    <string name="settings_artist_sources">Zdroje obrázkov interpretov</string>
     <string name="tray_play">Prehrať</string>
     <string name="video_viewer">Prehliadač videa</string>
     <string name="edit_sidebar">Upraviť bočný panel</string>
@@ -1694,7 +1685,6 @@
     <string name="rename_playlist_description">Zmeniť názov playlistu</string>
     <string name="selected">Vybraté</string>
     <string name="theme_palette_content">Obsah</string>
-    <string name="appearance_floating_bottom_nav">Plávajúci navigačný panel</string>
     <string name="listenbrainz_connect_title">Pripojiť ListenBrainz</string>
     <string name="settings_sound">Zvuk</string>
     <string name="restore_backup_confirm">Obnoviť zálohu?</string>
@@ -2152,7 +2142,6 @@
     <string name="export_failed">Playlist sa nepodarilo exportovať</string>
     <string name="clear_collection_confirm">Vymazať %1$s?</string>
     <string name="hide_from_home">Skryť na domovskej stránke</string>
-    <string name="appearance_floating_bottom_nav_description">Zobraziť nad oblasťou systémovej navigácie plávajúci panel s položkami Domov a Knižnica a samostatným tlačidlom vyhľadávania.</string>
     <string name="video_stats_video_codec">Videokodek</string>
     <string name="eq_wizard">Sprievodca AutoEQ</string>
     <string name="ai_provider_group_direct">Priami poskytovatelia</string>
@@ -2317,7 +2306,6 @@
     <string name="lyrics_share_save_image">Uložiť ako PNG</string>
     <string name="discord_button1_url">Adresa URL tlačidla 1</string>
     <string name="statistics_no_data">Žiadne údaje</string>
-    <string name="appearance_floating_top_bar_description">Namiesto panela pripevneného k hornému okraju obrazovky zobraziť samostatné plávajúce zaoblené tlačidlá.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">Prihlasovací profil WebView sa nepodarilo odstrániť.</string>
     <string name="integration_on">Zapnuté</string>

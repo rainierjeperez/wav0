@@ -86,7 +86,6 @@ import com.metrolist.android.LocalPlaylistAdder
 import com.metrolist.android.playback.LocalPlayerConnection
 import com.metrolist.android.playback.SongDownloadManager
 import com.metrolist.android.ui.component.AdaptiveModalBottomSheet
-import com.metrolist.android.ui.component.SwipeGestureHandler
 import com.metrolist.android.ui.components.SongMetadataRow
 import com.metrolist.android.ui.download.rememberDownloadPermissionGate
 import com.metrolist.android.ui.menu.CollectionExportDialog
@@ -1031,23 +1030,7 @@ fun PlaylistScreen(
                         },
                     trackContainer = { song, isSuggestion, content ->
                         val queuePlaylistId = playlistId.takeUnless { isSuggestion }
-                        val canRemove =
-                            !isSuggestion && isEditablePlaylist && !reorderMode && false /* WAV0: swipe left gives the star */
-                        SwipeGestureHandler(
-                            onSwipeLeft = {
-                                if (canRemove) {
-                                    viewModel.removeSong(song)
-                                } else {
-                                    playerConnection?.addToQueue(song.fromPlaylist(queuePlaylistId))
-                                }
-                            },
-                            onSwipeRight = { playerConnection?.addToQueue(song.fromPlaylist(queuePlaylistId), playNext = true) },
-                            enabled =
-                                playerConnection != null && !reorderMode && !selection.active && (canRemove || false /* WAV0: rows use the built-in queue and star swipes */),
-                            removeOnSwipeLeft = canRemove,
-                            enableSwipeRight = false /* WAV0: rows use the built-in queue and star swipes */,
-                            content = content,
-                        )
+                        content()
                     },
                 )
             }

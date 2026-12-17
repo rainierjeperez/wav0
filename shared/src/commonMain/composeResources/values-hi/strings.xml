@@ -337,7 +337,6 @@
     <string name="layout">लेआउट</string>
     <string name="background">बैकग्राउंड</string>
     <string name="progress_bar">प्रगति बार</string>
-    <string name="artwork_sources">कवर के स्रोत</string>
     <string name="immersive_player">इमर्सिव प्लेयर</string>
     <string name="immersive_player_description">जब प्लेयर विस्तारित हो तो सिस्टम बार छिपाएं</string>
     <string name="song_gestures">गानों के लिए जेस्चर</string>
@@ -354,10 +353,6 @@
     <string name="mysterious_fourth_tab_description">मुख्य पेज, सर्च और लाइब्रेरी छिपे हुए हैं। इन्हें फिर दिखाने के लिए अकाउंट मेन्यू खोलें, फिर सेटिंग खोलें।</string>
     <string name="appearance_slim_bottom_nav">नीचे की पतली नेविगेशन बार</string>
     <string name="appearance_slim_bottom_nav_description">नेविगेशन बार से लेबल हटाएं</string>
-    <string name="appearance_swipe_song_gesture">गाने पर स्वाइप करें</string>
-    <string name="appearance_swipe_song_gesture_description">गाने को कतार में जोड़ने के लिए बाईं ओर स्वाइप करें, या अगला बजाने के लिए दाईं ओर</string>
-    <string name="appearance_swipe_song_gesture_playlists">प्लेलिस्ट में गाने पर स्वाइप करें</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">प्लेलिस्ट से गाना हटाने के लिए गाने पर स्वाइप करें</string>
     <string name="appearance_enable_haptic_feedback">स्पर्श प्रतिक्रिया</string>
     <string name="appearance_enable_haptic_feedback_description">बटन दबाने और अंतर्क्रिया पर कंपन करें</string>
     <string name="appearance_auto_playlists">अपने आप बनने वाली प्लेलिस्ट</string>
@@ -555,7 +550,6 @@
     <string name="updates_status_current">WAV0 %1$s पर अपडेट किया गया</string>
     <string name="updates_auto_check">स्वतः अपडेट्स की जाँच करें</string>
     <string name="updates_notifications">अपडेट की सूचनाएँ</string>
-    <string name="updates_changelogs">परिवर्तन सूची</string>
     <string name="updates_last_check">अंतिम सफल अपडेट जांच</string>
     <string name="updates_pending_title">लंबित अपडेट</string>
     <string name="updates_version">WAV0 संस्करण</string>
@@ -792,7 +786,6 @@
     <string name="spotify_import_canceled">%2$d में से %1$d प्लेलिस्ट के बाद Spotify आयात रद्द कर दिया गया</string>
     <string name="spotify_import_all_already_in_destination">मेल खाने वाले सभी गाने पहले से ही चुनी गई प्लेलिस्ट में थे।</string>
     <string name="settings_crop_album_art_description">प्लेयर इंटरफ़ेस में फिट करने के लिए एल्बम कलाकृति को क्रॉप करें</string>
-    <string name="settings_artist_sources">कलाकार की तस्वीरों के स्रोत</string>
     <string name="menu_keyboard_shortcuts">कीबोर्ड शॉर्टकट्स</string>
     <string name="menu_new_playlist">नई प्लेलिस्ट</string>
     <string name="menu_add_to_playlist">प्लेलिस्ट में जोड़ें</string>
@@ -882,7 +875,6 @@
     <string name="youtube_canvas_mode_full_video">पूरा संगीत वीडियो</string>
     <string name="canvas_content_order">Canvas के कॉन्टेंट का क्रम</string>
     <string name="canvas_content_order_desc">चुनें कि एनिमेटेड आर्टवर्क का कौन-सा स्रोत पहले आज़माया जाए</string>
-    <string name="canvas_source_youtube_music_video">YouTube संगीत वीडियो</string>
     <string name="openrouter_auth_instruction">अपने ब्राउज़र में OpenRouter द्वारा दिखाया गया प्राधिकरण कोड चिपकाएँ।</string>
     <string name="openrouter_auth_code">प्राधिकरण कोड</string>
     <string name="tempo_and_pitch">गति व स्वरमान</string>
@@ -1500,7 +1492,6 @@
     <string name="switch_to_audio">ऑडियो पर जाएँ</string>
     <string name="shortcut_cycle_repeat">दोहराने का मोड बदलें</string>
     <string name="deezer_login_failed">Deezer में साइन इन नहीं हो सका</string>
-    <string name="appearance_floating_top_bar">फ़्लोटिंग टॉप बार</string>
     <string name="token_login_saved">टोकन सत्यापित करके सेव कर लिया गया।</string>
     <string name="ai_deepl_formality_less">कम औपचारिक</string>
     <string name="beta_tag">[बीटा]</string>
@@ -1741,7 +1732,6 @@
     <string name="selected">चुना गया</string>
     <string name="theme_palette_content">कॉन्टेंट</string>
     <string name="slider_standard">मानक</string>
-    <string name="appearance_floating_bottom_nav">फ़्लोटिंग नेविगेशन बार</string>
     <string name="settings_sound">ध्वनि</string>
     <string name="restore_backup_confirm">बैकअप बहाल करें?</string>
     <string name="could_not_open_file_picker">फ़ाइल चुनने की विंडो नहीं खुल सकी: %1$s</string>
@@ -2207,7 +2197,6 @@
     <string name="ai_translation_failed_model">AI अनुवाद विफल रहा: मॉडल उपलब्ध नहीं है</string>
     <string name="clear_collection_confirm">%1$s साफ़ करें?</string>
     <string name="hide_from_home">मुख्य पेज से छिपाएँ</string>
-    <string name="appearance_floating_bottom_nav_description">सिस्टम के नेविगेशन क्षेत्र के ऊपर फ़्लोटिंग बार दिखाएँ। इसमें मुख्य पेज, लाइब्रेरी और सर्च के लिए अलग बटन हैं।</string>
     <string name="video_stats_video_codec">वीडियो कोडेक</string>
     <string name="crossfade">क्रॉसफ़ेड</string>
     <string name="theme_mode_light">लाइट</string>
@@ -2373,7 +2362,6 @@
     <string name="update_available_title">अपडेट उपलब्ध है</string>
     <string name="lyrics_share_save_image">PNG सेव करें</string>
     <string name="statistics_no_data">कोई डेटा नहीं है</string>
-    <string name="appearance_floating_top_bar_description">स्क्रीन के ऊपरी किनारे से जुड़े बार की जगह अलग-अलग गोल फ़्लोटिंग बटन दिखाएँ।</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">WebView की लॉगिन प्रोफ़ाइल नहीं हट सकी।</string>
     <string name="integration_on">चालू</string>

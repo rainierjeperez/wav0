@@ -223,7 +223,10 @@ internal suspend fun animateLyricsItemAppearance(
 
 @Composable
 internal fun resolveLyricsTextColor(textColor: Color): Color =
-    if (Settings.shared.lyricsNeutralColor) {
+    // WAV0: dark lyrics are plain black so they stay readable in light mode.
+    if (textColor.luminance() <= 0.5f) {
+        Color.Black
+    } else if (Settings.shared.lyricsNeutralColor) {
         if (textColor.luminance() > 0.5f) Color.White else Color.Black
     } else {
         lyricsPaletteTextColor(MaterialTheme.colorScheme, textColor.luminance() > 0.5f)

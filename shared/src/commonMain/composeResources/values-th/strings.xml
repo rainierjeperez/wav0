@@ -202,7 +202,6 @@
     <string name="enable_animated_covers">ปกแบบเคลื่อนไหว</string>
     <string name="canvas_content_order">ลำดับเนื้อหาแคนวาส</string>
     <string name="canvas_content_order_desc">เลือกว่าจะลองแหล่งอาร์ตเวิร์กเคลื่อนไหวใดก่อน</string>
-    <string name="canvas_source_youtube_music_video">มิวสิกวิดีโอ YouTube</string>
     <string name="openrouter_auth_instruction">วางรหัสอนุญาตที่ OpenRouter แสดงในเบราว์เซอร์ของคุณ</string>
     <string name="openrouter_auth_code">รหัสอนุญาต</string>
     <string name="tempo_and_pitch">ความเร็วและคีย์เสียง</string>
@@ -554,7 +553,6 @@
     <string name="search_placeholder">ค้นหาเพลง…</string>
     <string name="ai_setup_privacy_hint">นโยบายข้อมูล OpenRouter ของคุณไม่อนุญาตให้ใช้ปลายทางของโมเดลนี้ ตรวจสอบตัวเลือกโมเดลฟรีและผู้ให้บริการในการตั้งค่าความเป็นส่วนตัวของ OpenRouter แล้วลองอีกครั้ง</string>
     <string name="ai_translation">แปลด้วย AI</string>
-    <string name="updates_changelogs">บันทึกการเปลี่ยนแปลง</string>
     <string name="discord_refresh_error">รีเฟรชสถานะไม่สำเร็จ</string>
     <string name="listen_together_log_host_changed">เปลี่ยนเจ้าของห้องแล้ว</string>
     <string name="device_connect_sync_conflict">หยุดการเล่นระยะไกลก่อนแคสต์</string>
@@ -643,7 +641,6 @@
     <string name="import_provider_deezer_desc">เชื่อมต่อบัญชีของคุณหรือวางลิงก์ Deezer</string>
     <string name="artist_photo_position">%1$d จาก %2$d</string>
     <string name="or_choose_existing_playlist">หรือเลือกเพลย์ลิสต์ที่มีอยู่</string>
-    <string name="appearance_swipe_song_gesture_playlists">การปัดเพลงในเพลย์ลิสต์</string>
     <string name="credits_creator_section">ผู้สร้าง</string>
     <string name="ai_connection">การเชื่อมต่อ</string>
     <string name="stored_remove_all_message">ระบบจะลบไฟล์เสียงที่จัดเก็บไว้ในอุปกรณ์นี้</string>
@@ -850,7 +847,6 @@
     <string name="settings_artist_source_custom">กำหนดเอง</string>
     <string name="unable_to_load_podcast">โหลดพอดแคสต์ไม่ได้</string>
     <string name="could_not_queue_download">เพิ่มลงในคิวดาวน์โหลดไม่ได้</string>
-    <string name="appearance_swipe_song_gesture">การปัดเพลง</string>
     <string name="tray_show_miniplayer">แสดงเครื่องเล่นขนาดเล็ก</string>
     <string name="menu_show_playing_next">แสดงเพลงที่จะเล่นถัดไป</string>
     <string name="credits_leads_section">หัวหน้าทีม</string>
@@ -887,7 +883,6 @@
     <string name="liquid">ของเหลว</string>
     <string name="shortcut_cycle_repeat">วนเปลี่ยนโหมดเล่นซ้ำ</string>
     <string name="deezer_login_failed">เข้าสู่ระบบ Deezer ไม่สำเร็จ</string>
-    <string name="appearance_floating_top_bar">แถบด้านบนแบบลอย</string>
     <string name="keyboard_shortcuts">แป้นพิมพ์ลัด</string>
     <string name="token_login_saved">ตรวจสอบและบันทึกโทเค็นแล้ว</string>
     <string name="updates_download_failed">ดาวน์โหลดอัปเดตไม่ได้</string>
@@ -1069,7 +1064,6 @@
     <string name="action_import">นำเข้า</string>
     <string name="listen_together_edit_server">แก้ไขรายละเอียดเซิร์ฟเวอร์</string>
     <string name="voice_search_setting_desc">ใช้ปุ่มไมโครโฟนเพื่อค้นหาด้วยเสียง กดปุ่มค้นหาในแถบนำทางค้างไว้เพื่อระบุเพลงที่เล่นอยู่ใกล้ ๆ</string>
-    <string name="settings_artist_sources">แหล่งภาพศิลปิน</string>
     <string name="tray_play">เล่น</string>
     <string name="error_with_message">ข้อผิดพลาด: %1$s</string>
     <string name="video_viewer">ตัวเล่นวิดีโอ</string>
@@ -1186,7 +1180,6 @@
     </plurals>
     <string name="listen_together_create_room_title">สร้างห้อง</string>
     <string name="hide_recent_searches">ซ่อน “จากการค้นหาล่าสุด”</string>
-    <string name="appearance_swipe_song_gesture_description">ปัดเพลงไปทางซ้ายเพื่อเพิ่มลงในคิว หรือปัดไปทางขวาเพื่อเล่นเป็นเพลงถัดไป</string>
     <string name="remove_from_saved_episodes">นำออกจากตอนที่บันทึกไว้</string>
     <string name="lyrics_plus_lighter">เพิ่มความสว่าง</string>
     <string name="settings_layouts">เค้าโครง</string>
@@ -1250,7 +1243,6 @@
     <string name="selected">เลือกแล้ว</string>
     <string name="theme_palette_content">เนื้อหา</string>
     <string name="slider_standard">มาตรฐาน</string>
-    <string name="appearance_floating_bottom_nav">แถบนำทางแบบลอย</string>
     <string name="listenbrainz_connect_title">เชื่อมต่อ ListenBrainz</string>
     <string name="settings_sound">เสียง</string>
     <string name="android_auto_youtube_playlist">เพลย์ลิสต์ YouTube</string>
@@ -1477,7 +1469,6 @@
     <string name="ai_provider_group_custom">ปลายทางที่กำหนดเอง</string>
     <string name="menu_repeat">เล่นซ้ำ</string>
     <string name="discord_button1_text_default">ฟังใน YouTube Music</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">ปัดเพลงเพื่อนำออกจากเพลย์ลิสต์</string>
     <string name="updates_changelog_preview">มีอะไรใหม่</string>
     <string name="app_font_downloads">ดาวน์โหลดแบบอักษรด่วน</string>
     <string name="lyrics_editor_import">นำเข้า/วาง JSON หรือ LRC</string>
@@ -1519,7 +1510,6 @@
     <string name="compact_rounded">กะทัดรัดมุมมน</string>
     <string name="show_queue">แสดงคิวเพลง</string>
     <string name="apple_music_sign_in">การเข้าสู่ระบบ Apple Music</string>
-    <string name="artwork_sources">แหล่งภาพปก</string>
     <string name="listen_together_entry_subtitle">ฟังเพลงพร้อมเพื่อนแบบเรียลไทม์</string>
     <string name="statistics_choose_dates">เลือกวันที่</string>
     <string name="updates_notification_title">WAV0 %1$s พร้อมแล้ว</string>
@@ -1918,7 +1908,6 @@
     <string name="hide_from_home">ซ่อนจากหน้าแรก</string>
     <string name="language_korean">เกาหลี</string>
     <string name="side_menu_welcome">ยินดีต้อนรับสู่ WAV0</string>
-    <string name="appearance_floating_bottom_nav_description">แสดงแถบลอยเหนือพื้นที่นำทางของระบบ ประกอบด้วยหน้าแรก คลังเพลง และปุ่มค้นหาแยกต่างหาก</string>
     <string name="video_stats_video_codec">ตัวแปลงสัญญาณวิดีโอ</string>
     <string name="scrobble_max_delay_description">จำนวนวินาทีสูงสุดก่อนบังคับส่งประวัติการฟัง</string>
     <string name="theme_mode_light">สว่าง</string>
@@ -2146,7 +2135,6 @@
     <string name="discord_button1_url">URL ปุ่มที่ 1</string>
     <string name="device_connect_title">การเชื่อมต่ออุปกรณ์</string>
     <string name="statistics_no_data">ไม่มีข้อมูล</string>
-    <string name="appearance_floating_top_bar_description">แสดงแถบด้านบนเป็นปุ่มลอยขอบมนแยกกันแทนแถบที่ติดกับขอบบนของหน้าจอ</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">ลบโปรไฟล์เข้าสู่ระบบของ WebView ไม่ได้</string>
     <string name="integration_on">เปิด</string>

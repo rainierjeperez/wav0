@@ -354,7 +354,6 @@
     <string name="layout">Rozvržení</string>
     <string name="background">Pozadí</string>
     <string name="progress_bar">Ukazatel průběhu</string>
-    <string name="artwork_sources">Zdroje obalů</string>
     <string name="immersive_player">Imerzivní přehrávač</string>
     <string name="immersive_player_description">Skrýt systémové lišty, když je přehrávač rozšířený</string>
     <string name="song_gestures">Gesta skladby</string>
@@ -372,10 +371,6 @@
     <string name="mysterious_fourth_tab_description">Ostatní karty jsou skryté. Otevřete menu účtu, přejděte do Nastavení a povolte je zpět.</string>
     <string name="appearance_slim_bottom_nav">Štíhlá spodní navigační lišta</string>
     <string name="appearance_slim_bottom_nav_description">Odstranit názvy z navigační lišty</string>
-    <string name="appearance_swipe_song_gesture">Gesto přejetí po skladbě</string>
-    <string name="appearance_swipe_song_gesture_description">Přejetím doleva po skladbě ji přidáte do fronty, přejetím doprava se přehraje jako další</string>
-    <string name="appearance_swipe_song_gesture_playlists">Gesto přejetí po skladbě v playlistu</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Přejetím po skladbě ji odstraníte z playlistu</string>
     <string name="appearance_enable_haptic_feedback">Haptická odezva</string>
     <string name="appearance_enable_haptic_feedback_description">Vibrovat při stisknutí tlačítek a interakcích</string>
     <string name="appearance_auto_playlists">Automatické playlisty</string>
@@ -584,7 +579,6 @@
     <string name="updates_status_current">Aktualizováno na WAV0 %1$s</string>
     <string name="updates_auto_check">Automaticky kontrolovat aktualizace</string>
     <string name="updates_notifications">Povolit notifikace aktualizací</string>
-    <string name="updates_changelogs">Seznamy změn</string>
     <string name="updates_last_check">Poslední úspěšná kontrola aktualizací</string>
     <string name="updates_pending_title">Čekající aktualizace</string>
     <string name="updates_version">Verze WAV0u</string>
@@ -1327,7 +1321,6 @@
     <string name="settings_solid">Plný</string>
     <string name="settings_swap_player_controls">Prohodit tlačítka přehrávače a informace o skladbě</string>
     <string name="settings_swap_player_controls_description">Umístit ovládací prvky doprostřed a informace o skladbě nalevo</string>
-    <string name="settings_artist_sources">Zdroje obrázku umělce</string>
     <string name="settings_artist_icon_source">Zdroj ikony umělce</string>
     <string name="settings_artist_banner_source">Zdroj banneru umělce</string>
     <string name="settings_artist_source_custom">Vlastní</string>
@@ -1682,7 +1675,6 @@
     <string name="youtube_canvas_mode_full_video">Kompletní hudební video</string>
     <string name="canvas_content_order">Pořadí obsahu plátna</string>
     <string name="canvas_content_order_desc">Vyberte, který zdroj animovaných obrázků se zkusí jako první</string>
-    <string name="canvas_source_youtube_music_video">Hudební video na YouTube</string>
     <string name="shortcut_reload_app">Znovu načíst aplikaci</string>
     <string name="tray_pause">Pozastavit</string>
     <string name="tray_play">Přehrát</string>
@@ -2311,10 +2303,6 @@
     <string name="devtools_render_backend_software">Software</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="theme_palette_content">Obsah</string>
-    <string name="appearance_floating_bottom_nav">Plovoucí navigační lišta</string>
-    <string name="appearance_floating_bottom_nav_description">Zobrazí plovoucí lištu nad systémovou navigační oblastí. Obsahuje tlačítka Domů, Knihovna a samostatné tlačítko Hledat.</string>
-    <string name="appearance_floating_top_bar">Plovoucí horní lišta</string>
-    <string name="appearance_floating_top_bar_description">Zobrazí horní lištu jako samostatná plovoucí zaoblená tlačítka místo lišty připnuté k hornímu okraji obrazovky.</string>
     <string name="active_lyrics_alignment">Zarovnání aktivního řádku textu skladby</string>
     <string name="lyrics_accessibility">Přístupnost</string>
     <string name="duration_three_units">%1$s %2$s %3$s</string>

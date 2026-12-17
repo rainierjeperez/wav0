@@ -194,7 +194,6 @@
     <string name="enable_animated_covers">Анімаваныя вокладкі</string>
     <string name="canvas_content_order">Парадак змесціва Canvas</string>
     <string name="canvas_content_order_desc">Выберыце, якую крыніцу анімаваных выяў правяраць першай</string>
-    <string name="canvas_source_youtube_music_video">Музычнае відэа YouTube</string>
     <string name="openrouter_auth_instruction">Устаўце код аўтарызацыі, паказаны OpenRouter у вашым браўзеры.</string>
     <string name="openrouter_auth_code">Код аўтарызацыі</string>
     <string name="tempo_and_pitch">Тэмп і вышыня тону</string>
@@ -477,7 +476,6 @@
     <string name="search_placeholder">Пошук музыкі…</string>
     <string name="ai_setup_privacy_hint">Ваша палітыка выкарыстання даных у OpenRouter выключае канечныя пункты гэтай мадэлі. Праверце параметры бясплатных мадэляў і пастаўшчыкоў у наладах прыватнасці OpenRouter і паўтарыце спробу.</string>
     <string name="ai_translation">Пераклад з дапамогай ШІ</string>
-    <string name="updates_changelogs">Спісы змен</string>
     <string name="discord_refresh_error">Не ўдалося абнавіць статус</string>
     <string name="listen_together_log_host_changed">Вядоўца змяніўся</string>
     <string name="device_connect_sync_conflict">Перад трансляцыяй спыніце аддаленае прайграванне.</string>
@@ -575,7 +573,6 @@
     <string name="import_provider_deezer_desc">Падключыце ўліковы запіс або ўстаўце спасылку Deezer</string>
     <string name="artist_photo_position">%1$d з %2$d</string>
     <string name="or_choose_existing_playlist">Або выберыце наяўны плэй-ліст</string>
-    <string name="appearance_swipe_song_gesture_playlists">Жэст правядзення па песні ў плэй-лістах</string>
     <string name="credits_creator_section">Стваральнік</string>
     <string name="ai_connection">Злучэнне</string>
     <string name="stored_remove_all_message">Захаваныя аўдыяфайлы будуць выдалены з гэтай прылады.</string>
@@ -812,7 +809,6 @@
     <string name="settings_artist_source_custom">Уласны</string>
     <string name="unable_to_load_podcast">Не ўдалося загрузіць падкаст</string>
     <string name="could_not_queue_download">Не ўдалося дадаць спампоўку ў чаргу</string>
-    <string name="appearance_swipe_song_gesture">Жэст правядзення па песні</string>
     <string name="playlist_unavailable">Плэй-ліст недаступны</string>
     <string name="tray_show_miniplayer">Паказаць міні-прайгравальнік</string>
     <string name="menu_show_playing_next">Паказаць наступныя песні</string>
@@ -860,7 +856,6 @@
     <string name="liquid">Вадкі</string>
     <string name="shortcut_cycle_repeat">Пераключыць рэжым паўтору</string>
     <string name="deezer_login_failed">Не ўдалося ўвайсці ў Deezer</string>
-    <string name="appearance_floating_top_bar">Плавальная верхняя панэль</string>
     <string name="keyboard_shortcuts">Спалучэнні клавіш</string>
     <string name="token_login_saved">Токен правераны і захаваны.</string>
     <string name="updates_download_failed">Не ўдалося спампаваць абнаўленне.</string>
@@ -1059,7 +1054,6 @@
     <string name="action_import">Імпартаваць</string>
     <string name="listen_together_edit_server">Змяніць звесткі пра сервер</string>
     <string name="voice_search_setting_desc">Націсніце кнопку мікрафона для галасавога пошуку. Утрымлівайце кнопку «Пошук» на панэлі навігацыі, каб распазнаць музыку, якая гучыць побач.</string>
-    <string name="settings_artist_sources">Крыніцы выяў выканаўцаў</string>
     <string name="tray_play">Прайграць</string>
     <string name="error_with_message">Памылка: %1$s</string>
     <string name="widget_playlists_description">Ярлыкі плэй-лістоў з элементамі кіравання міні-прайгравальнікам</string>
@@ -1184,7 +1178,6 @@
     <string name="density_large">Буйны (125%)</string>
     <string name="listen_together_create_room_title">Стварыць пакой</string>
     <string name="hide_recent_searches">Схаваць «З нядаўніх пошукаў»</string>
-    <string name="appearance_swipe_song_gesture_description">Правядзіце па песні ўлева, каб дадаць яе ў чаргу, або ўправа, каб прайграць яе наступнай</string>
     <string name="remove_from_saved_episodes">Выдаліць з захаваных выпускаў</string>
     <string name="lyrics_plus_lighter">Асвятленне складаннем</string>
     <string name="settings_layouts">Макеты</string>
@@ -1246,7 +1239,6 @@
     <string name="selected">Выбрана</string>
     <string name="theme_palette_content">Змесціва</string>
     <string name="slider_standard">Стандартны</string>
-    <string name="appearance_floating_bottom_nav">Плавальная панэль навігацыі</string>
     <string name="settings_filter_q_summary">Q вызначае шырыню паласы або рэзананс выбранага фільтра</string>
     <string name="listenbrainz_connect_title">Падключыць ListenBrainz</string>
     <string name="settings_sound">Гук</string>
@@ -1504,7 +1496,6 @@
     <string name="ai_provider_group_custom">Уласныя канечныя пункты</string>
     <string name="menu_repeat">Паўтор</string>
     <string name="discord_button1_text_default">Слухаць у YouTube Music</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Правядзіце па песні, каб выдаліць яе з плэй-ліста</string>
     <string name="updates_changelog_preview">Што новага</string>
     <string name="app_font_downloads">Хуткае спампоўванне шрыфтоў</string>
     <string name="lyrics_editor_import">Імпартаваць або ўставіць JSON ці LRC</string>
@@ -1550,7 +1541,6 @@
     <string name="discord_error_invalid_scope">Няправільная вобласць доступу. Увайдзіце зноў.</string>
     <string name="show_queue">Паказаць чаргу</string>
     <string name="apple_music_sign_in">Уваход у Apple Music</string>
-    <string name="artwork_sources">Крыніцы вокладак</string>
     <string name="listen_together_entry_subtitle">Слухайце музыку з сябрамі ў рэальным часе.</string>
     <string name="statistics_choose_dates">Выбраць даты</string>
     <string name="new_releases">Навінкі</string>
@@ -1996,7 +1986,6 @@
     <string name="language_korean">Карэйская</string>
     <string name="side_menu_welcome">Вітаем у WAV0</string>
     <string name="keep_listening">Працягнуць праслухоўванне</string>
-    <string name="appearance_floating_bottom_nav_description">Паказваць над вобласцю сістэмнай навігацыі плавальную панэль з укладкамі «Галоўнае», «Бібліятэка» і асобнай кнопкай пошуку.</string>
     <string name="settings_auto_playlist_summary">Паказваць гэты аўтаматычны плэй-ліст у бібліятэцы</string>
     <string name="video_stats_video_codec">Відэакодэк</string>
     <string name="scrobble_max_delay_description">Максімальны час у секундах да прымусовага скроблінгу</string>
@@ -2257,7 +2246,6 @@
     <string name="discord_button1_url">URL кнопкі 1</string>
     <string name="device_connect_title">Падключэнне прылад</string>
     <string name="statistics_no_data">Няма даных</string>
-    <string name="appearance_floating_top_bar_description">Замест панэлі, прымацаванай да верхняга краю экрана, паказваць асобныя закругленыя плавальныя кнопкі.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">Не ўдалося выдаліць профіль уваходу WebView.</string>
     <string name="integration_on">Уключана</string>

@@ -336,7 +336,6 @@
     <string name="layout">Layout</string>
     <string name="background">Achtergrond</string>
     <string name="progress_bar">Voortgangsbalk</string>
-    <string name="artwork_sources">Bronnen voor afbeeldingen</string>
     <string name="immersive_player_description">Verberg systeembalken als de speler is uitgeklapt</string>
     <string name="song_gestures">Gebaren voor nummers</string>
     <string name="appearance_enable_swipe_to_change_track">Veeg over de hoes om van nummer te wisselen</string>
@@ -353,10 +352,6 @@
     <string name="mysterious_fourth_tab_description">Thuis, Zoeken en Bibliotheek zijn verborgen. Open het accountmenu en ga naar Instellingen om ze weer te tonen.</string>
     <string name="appearance_slim_bottom_nav">Smalle navigatiebalk onderaan</string>
     <string name="appearance_slim_bottom_nav_description">Verwijder labels van de navigatiebalk</string>
-    <string name="appearance_swipe_song_gesture">Veeggebaar voor nummers</string>
-    <string name="appearance_swipe_song_gesture_description">Veeg een nummer naar links om het achteraan de wachtrij toe te voegen, of naar rechts om het als volgende af te spelen</string>
-    <string name="appearance_swipe_song_gesture_playlists">Veeggebaren voor nummers in afspeellijsten</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Veeg over een nummer om het uit een afspeellijst te verwijderen</string>
     <string name="appearance_enable_haptic_feedback">Trillen</string>
     <string name="appearance_enable_haptic_feedback_description">Trilt bij knopdrukken en interacties</string>
     <string name="appearance_auto_playlists">Automatische afspeellijsten</string>
@@ -428,7 +423,6 @@
     <string name="lyrics_timing_line_synced">Gesynchroniseerde songtekst</string>
     <string name="lyrics_timing_word_synced">Lettergreep</string>
     <string name="artwork">Hoes</string>
-    <string name="updates_changelogs">Wijzigingslijsten</string>
     <string name="updates_date">Datum</string>
     <string name="updates_changelog">Veranderingenlijst</string>
     <string name="updates_install">Installeer</string>
@@ -1066,7 +1060,6 @@
     <string name="youtube_canvas_mode_full_video">Volledige muziekvideo</string>
     <string name="canvas_content_order">Volgorde canvasinhoud</string>
     <string name="canvas_content_order_desc">Kies welke bron van geanimeerde illustraties als eerste wordt geprobeerd.</string>
-    <string name="canvas_source_youtube_music_video">YouTube-muziekvideo</string>
     <string name="openrouter_auth_instruction">Plak de autorisatiecode die OpenRouter in je browser toont.</string>
     <string name="openrouter_auth_code">Autorisatiecode</string>
     <string name="tempo_and_pitch">Tempo en toonhoogte</string>
@@ -1654,7 +1647,6 @@
     <string name="listen_together_copy_link">Link kopiëren</string>
     <string name="listen_together_server_maintainer">Beheerder</string>
     <string name="listen_together_edit_server">Servergegevens bewerken</string>
-    <string name="settings_artist_sources">Bronnen voor artiestenafbeeldingen</string>
     <string name="tray_play">Afspelen</string>
     <string name="error_with_message">Fout: %1$s</string>
     <string name="widget_playlists_description">Snelkoppelingen naar afspeellijsten met bediening voor de minispeler</string>
@@ -2459,10 +2451,6 @@
     <string name="app_icon_gradient_light">Kleurverloop licht</string>
     <string name="app_icon_train_black">Trein zwart</string>
     <string name="app_icon_train_white">Trein wit</string>
-    <string name="appearance_floating_bottom_nav">Zwevende navigatiebalk</string>
-    <string name="appearance_floating_bottom_nav_description">Toon een zwevende balk boven de systeemnavigatie met Thuis, Bibliotheek en een aparte zoekknop.</string>
-    <string name="appearance_floating_top_bar">Zwevende bovenbalk</string>
-    <string name="appearance_floating_top_bar_description">Toon losse, zwevende, afgeronde knoppen in plaats van een vaste balk bovenaan het scherm.</string>
     <string name="appearance_swipe_song_gesture_queue">Veeggebaar voor nummers in de wachtrij</string>
     <string name="appearance_swipe_song_gesture_queue_description">Veeg een nummer naar het begin van de regel om het uit de wachtrij te verwijderen, ook als de wachtrij vergrendeld is</string>
     <string name="open_lyrics_settings">Instellingen voor songteksten</string>

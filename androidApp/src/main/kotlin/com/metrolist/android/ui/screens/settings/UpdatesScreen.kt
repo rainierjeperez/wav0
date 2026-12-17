@@ -65,7 +65,6 @@ import com.metrolist.android.update.GitHubRelease
 import com.metrolist.android.update.PrivilegedAccess
 import com.metrolist.android.update.UpdateFailure
 import com.metrolist.android.update.UpdateInstallMethod
-import com.metrolist.android.update.formatReleaseAge
 import com.metrolist.android.utils.startActivitySafely
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_download
@@ -109,7 +108,6 @@ import com.metrolist.shared.generated.resources.updates_auto_check
 import com.metrolist.shared.generated.resources.updates_auto_install
 import com.metrolist.shared.generated.resources.updates_auto_install_desc
 import com.metrolist.shared.generated.resources.updates_changelog
-import com.metrolist.shared.generated.resources.updates_changelogs
 import com.metrolist.shared.generated.resources.updates_check
 import com.metrolist.shared.generated.resources.updates_checking
 import com.metrolist.shared.generated.resources.updates_date
@@ -135,7 +133,6 @@ import com.metrolist.shared.generated.resources.updates_no_updates
 import com.metrolist.shared.generated.resources.updates_notification_settings
 import com.metrolist.shared.generated.resources.updates_notifications
 import com.metrolist.shared.generated.resources.updates_pending_title
-import com.metrolist.shared.generated.resources.updates_release_date_age
 import com.metrolist.shared.generated.resources.updates_release_unavailable
 import com.metrolist.shared.generated.resources.updates_retry
 import com.metrolist.shared.generated.resources.updates_root_unavailable
@@ -182,10 +179,8 @@ fun UpdatesScreen(
 ) {
     val context = LocalContext.current
     val state by AppUpdateManager.state.collectAsState()
-    val releases by AppUpdateManager.releases.collectAsState()
     val scope = rememberCoroutineScope()
     val shareApkError = stringResource(Res.string.updates_share_apk_error)
-    var expandedRelease by remember { mutableStateOf<GitHubRelease?>(null) }
 
     var notificationsAllowed by remember { mutableStateOf(NotificationManagerCompat.from(context).areNotificationsEnabled()) }
     var installMethod by remember { mutableStateOf(AppUpdateManager.installMethod()) }
@@ -333,44 +328,6 @@ fun UpdatesScreen(
                     ),
                 ),
         )
-
-        if (releases.isNotEmpty()) {
-            val locale = LocalConfiguration.current.locales[0]
-            val formatter = remember(locale) { RelativeDateTimeFormatter.getInstance(locale) }
-            val dateFormatter = remember(locale) { DateTimeFormatter.ofPattern("dd/MM/yyyy", locale) }
-            val now by produceState(Instant.now()) {
-                while (true) {
-                    delay(60_000)
-                    value = Instant.now()
-                }
-            }
-            SettingsSubScreenGroup(
-                title = stringResource(Res.string.updates_changelogs),
-                items =
-                    releases.map { release ->
-                        SettingsSubScreenItem(
-                            title = release.version,
-                            description =
-                                release.publishedAt?.let { publishedAt ->
-                                    val rawDate = publishedAt.substringBefore('T')
-                                    val date =
-                                        try {
-                                            LocalDate.parse(rawDate).format(dateFormatter)
-                                        } catch (_: DateTimeParseException) {
-                                            rawDate
-                                        }
-                                    val age = formatReleaseAge(publishedAt, now, formatter)
-                                    if (age == null) date else stringResource(Res.string.updates_release_date_age, date, age)
-                                },
-                            onClick = { expandedRelease = release },
-                        )
-                    },
-            )
-        }
-    }
-
-    expandedRelease?.let { release ->
-        ReleaseNotesSheet(release = release, onDismiss = { expandedRelease = null })
     }
 }
 

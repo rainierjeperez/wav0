@@ -460,7 +460,6 @@
     <string name="layout">Tata letak</string>
     <string name="background">Latar</string>
     <string name="progress_bar">Garis kemajuan</string>
-    <string name="artwork_sources">Sumber gambar</string>
     <string name="immersive_player">Pamuter layar kebak</string>
     <string name="immersive_player_description">Dhelikaké bilah sistem nalika pamuter digedhèkaké</string>
     <string name="song_gestures">Obahing driji kanggo lagu</string>
@@ -478,14 +477,6 @@
     <string name="mysterious_fourth_tab_description">Kaca ngarep, Panggolèkan, lan Koleksi didhelikaké. Bukak ménu akun, banjur Setèlan kanggo nampilaké manèh.</string>
     <string name="appearance_slim_bottom_nav">Bilah navigasi ngisor sing tipis</string>
     <string name="appearance_slim_bottom_nav_description">Busak labèl saka bilah navigasi</string>
-    <string name="appearance_floating_bottom_nav">Bilah navigasi ngambang</string>
-    <string name="appearance_floating_bottom_nav_description">Tampilaké bilah ngambang ing ndhuwur wewengkon navigasi sistem. Isiné Kaca ngarep, Koleksi lan tombol Golèk dhéwé.</string>
-    <string name="appearance_floating_top_bar">Bilah ndhuwur ngambang</string>
-    <string name="appearance_floating_top_bar_description">Tampilaké bilah ndhuwur dadi tombol bunder ngambang sing kapisah tanpa nèmpèl ing sisih ndhuwur layar.</string>
-    <string name="appearance_swipe_song_gesture">Usapan ing lagu</string>
-    <string name="appearance_swipe_song_gesture_description">Usap lagu ngiwa kanggo nambahaké menyang antrèan, utawa nengen kanggo muter sakbanjuré</string>
-    <string name="appearance_swipe_song_gesture_playlists">Usapan ing lagu ing dhaptar lagu</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Usap lagu kanggo mbusak saka dhaptar lagu</string>
     <string name="appearance_swipe_song_gesture_queue">Usapan ing lagu ing antrèan</string>
     <string name="appearance_swipe_song_gesture_queue_description">Usap lagu menyang pinggir wiwitan kanggo mbusak saka antrèan senajan dikunci</string>
     <string name="appearance_enable_haptic_feedback">Geter nalika ditutul</string>
@@ -808,7 +799,6 @@
     <string name="updates_share_app">Bagèkaké aplikasi</string>
     <string name="updates_share_apk">Bagèkaké APK aplikasi</string>
     <string name="updates_share_apk_error">Ora bisa nyiyapaké APK aplikasi kanggo dibagèkaké.</string>
-    <string name="updates_changelogs">Cathetan owah-owahan</string>
     <string name="updates_last_check">Pungkasan kasil mriksa panganyaran</string>
     <string name="updates_pending_title">Panganyaran sing isih ngentèni</string>
     <string name="updates_installing_title">Lagi masang panganyaran</string>
@@ -1666,7 +1656,6 @@
     <string name="settings_solid">Polos</string>
     <string name="settings_swap_player_controls">Ijol panggonané tombol pamuter lan katrangan lagu</string>
     <string name="settings_swap_player_controls_description">Pasang kontrol pamuter ing tengah lan katrangan lagu ing kiwa</string>
-    <string name="settings_artist_sources">Sumber gambar artis</string>
     <string name="settings_artist_icon_source">Sumber ikon artis</string>
     <string name="settings_artist_banner_source">Sumber spanduk artis</string>
     <string name="settings_artist_source_custom">Pilihanmu</string>
@@ -2168,7 +2157,6 @@
     <string name="device_connect_unshareable_queue">Antrèan iki ngemot berkas lokal lan ora bisa dibagèkaké.</string>
     <string name="canvas_content_order">Urutan kontèn kanvas</string>
     <string name="canvas_content_order_desc">Pilih sumber gambar animasi sing dicoba aplikasi dhisik</string>
-    <string name="canvas_source_youtube_music_video">Video musik YouTube</string>
     <string name="tempo_and_pitch">Tempo lan dhuwuré nada</string>
     <string name="playback_pitch">Dhuwuré nada (setengah nada)</string>
     <string name="varispeed">Varispeed</string>

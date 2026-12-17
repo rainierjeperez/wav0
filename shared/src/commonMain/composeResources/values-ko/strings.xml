@@ -202,7 +202,6 @@
     <string name="enable_animated_covers">움직이는 커버 사용</string>
     <string name="canvas_content_order">Canvas 콘텐츠 순서</string>
     <string name="canvas_content_order_desc">먼저 시도할 움직이는 아트워크 소스를 선택합니다</string>
-    <string name="canvas_source_youtube_music_video">YouTube 뮤직비디오</string>
     <string name="openrouter_auth_instruction">브라우저에서 OpenRouter가 표시한 인증 코드를 붙여넣으세요.</string>
     <string name="openrouter_auth_code">인증 코드</string>
     <string name="tempo_and_pitch">템포와 피치</string>
@@ -555,7 +554,6 @@
     <string name="search_placeholder">음악 검색…</string>
     <string name="ai_setup_privacy_hint">OpenRouter 데이터 정책이 이 모델의 엔드포인트를 제외하고 있습니다. OpenRouter 개인정보 설정에서 무료 모델 및 제공업체 옵션을 검토한 뒤 다시 시도하세요.</string>
     <string name="ai_translation">AI 번역</string>
-    <string name="updates_changelogs">변경 내역</string>
     <string name="discord_refresh_error">활동 상태를 새로고침하지 못했습니다</string>
     <string name="listen_together_log_host_changed">호스트 변경됨</string>
     <string name="device_connect_sync_conflict">전송하기 전에 원격 재생을 중지하세요.</string>
@@ -647,7 +645,6 @@
     <string name="import_provider_deezer_desc">계정을 연결하거나 Deezer 링크를 붙여넣으세요</string>
     <string name="artist_photo_position">%1$d / %2$d</string>
     <string name="or_choose_existing_playlist">또는 기존 재생목록 선택</string>
-    <string name="appearance_swipe_song_gesture_playlists">재생목록에서 노래 스와이프 제스처</string>
     <string name="credits_creator_section">제작자</string>
     <string name="ai_connection">연결</string>
     <string name="stored_remove_all_message">이 기기에 저장된 오디오 파일을 제거합니다.</string>
@@ -863,7 +860,6 @@
     <string name="settings_artist_source_custom">사용자 지정</string>
     <string name="unable_to_load_podcast">팟캐스트를 불러올 수 없습니다</string>
     <string name="could_not_queue_download">다운로드를 대기열에 추가하지 못했습니다</string>
-    <string name="appearance_swipe_song_gesture">노래 스와이프 제스처</string>
     <string name="tray_show_miniplayer">미니 플레이어 표시</string>
     <string name="menu_show_playing_next">다음 곡 표시</string>
     <string name="credits_leads_section">수석 개발자</string>
@@ -903,7 +899,6 @@
     <string name="liquid">리퀴드</string>
     <string name="shortcut_cycle_repeat">반복 모드 전환</string>
     <string name="deezer_login_failed">Deezer 로그인 실패</string>
-    <string name="appearance_floating_top_bar">플로팅 상단 바</string>
     <string name="keyboard_shortcuts">키보드 단축키</string>
     <string name="token_login_saved">토큰을 확인하고 저장했습니다.</string>
     <string name="updates_download_failed">업데이트를 다운로드하지 못했습니다.</string>
@@ -1097,7 +1092,6 @@
     <string name="action_import">가져오기</string>
     <string name="listen_together_edit_server">서버 정보 편집</string>
     <string name="voice_search_setting_desc">마이크 버튼을 눌러 음성으로 검색하세요. 탐색 바의 검색 탭을 길게 누르면 주변에서 재생 중인 음악을 인식합니다.</string>
-    <string name="settings_artist_sources">아티스트 아트워크 출처</string>
     <string name="tray_play">재생</string>
     <string name="error_with_message">오류: %1$s</string>
     <string name="widget_playlists_description">미니 플레이어 컨트롤이 있는 재생목록 바로가기</string>
@@ -1222,7 +1216,6 @@
     </plurals>
     <string name="listen_together_create_room_title">방 만들기</string>
     <string name="hide_recent_searches">“최근 검색에서” 숨기기</string>
-    <string name="appearance_swipe_song_gesture_description">노래를 왼쪽으로 밀면 대기열에 추가하고, 오른쪽으로 밀면 다음에 재생합니다</string>
     <string name="remove_from_saved_episodes">저장한 에피소드에서 삭제</string>
     <string name="lyrics_plus_lighter">Plus Lighter 블렌딩</string>
     <string name="settings_layouts">레이아웃</string>
@@ -1289,7 +1282,6 @@
     <string name="selected">선택됨</string>
     <string name="theme_palette_content">콘텐츠</string>
     <string name="slider_standard">기본</string>
-    <string name="appearance_floating_bottom_nav">플로팅 탐색 바</string>
     <string name="listenbrainz_connect_title">ListenBrainz 연결</string>
     <string name="settings_sound">사운드</string>
     <string name="android_auto_youtube_playlist">YouTube 재생목록</string>
@@ -1530,7 +1522,6 @@
     <string name="ai_provider_group_custom">사용자 지정 엔드포인트</string>
     <string name="menu_repeat">반복</string>
     <string name="discord_button1_text_default">YouTube Music에서 듣기</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">노래를 밀어서 재생목록에서 제거</string>
     <string name="updates_changelog_preview">새로운 기능</string>
     <string name="app_font_downloads">빠른 글꼴 다운로드</string>
     <string name="lyrics_editor_import">JSON 또는 LRC 가져오기/붙여넣기</string>
@@ -1579,7 +1570,6 @@
     <string name="discord_error_invalid_scope">권한 범위가 잘못되었습니다. 다시 로그인하세요.</string>
     <string name="show_queue">대기열 표시</string>
     <string name="apple_music_sign_in">Apple Music 로그인</string>
-    <string name="artwork_sources">아트워크 소스</string>
     <string name="listen_together_entry_subtitle">친구와 실시간으로 음악을 들어 보세요.</string>
     <string name="statistics_choose_dates">날짜 선택</string>
     <string name="new_releases">최신 발매</string>
@@ -2024,7 +2014,6 @@
     <string name="hide_from_home">홈에서 숨기기</string>
     <string name="language_korean">한국어</string>
     <string name="side_menu_welcome">WAV0에 오신 것을 환영합니다</string>
-    <string name="appearance_floating_bottom_nav_description">시스템 탐색 영역 위에 떠 있는 바를 표시합니다. 홈, 보관함과 별도의 검색 버튼이 있습니다.</string>
     <string name="video_stats_video_codec">동영상 코덱</string>
     <string name="scrobble_max_delay_description">강제로 스크로블하기 전까지의 최대 대기 시간(초)</string>
     <string name="theme_mode_light">밝게</string>
@@ -2276,7 +2265,6 @@
     <string name="discord_button1_url">버튼 1 URL</string>
     <string name="device_connect_title">기기 연결</string>
     <string name="statistics_no_data">데이터 없음</string>
-    <string name="appearance_floating_top_bar_description">화면 위쪽에 붙은 바 대신 따로 떠 있는 둥근 버튼으로 상단 바를 표시합니다.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">WebView 로그인 프로필을 제거하지 못했습니다.</string>
     <string name="integration_on">켜짐</string>

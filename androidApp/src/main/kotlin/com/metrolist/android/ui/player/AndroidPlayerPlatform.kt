@@ -53,7 +53,6 @@ import com.metrolist.android.ui.screens.PlayerDeviceConnectSheet
 import com.metrolist.android.ui.theme.SystemBarAppearance
 import com.metrolist.android.utils.shareImage
 import com.metrolist.shared.api.artwork.CanvasContentSource
-import com.metrolist.shared.api.artwork.YouTubeCanvasClip
 import com.metrolist.shared.api.lyrics.LyricsUtils
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.entities.KIND_DOWNLOAD
@@ -77,7 +76,6 @@ import com.metrolist.shared.ui.player.PlayerArtworkCrossfade
 import com.metrolist.shared.ui.player.PlayerPlatform
 import com.metrolist.shared.viewmodels.LyricsUiState
 import com.metrolist.shared.viewmodels.PlayerViewModel
-import com.metrolist.shared.youtube.playback.PlaybackResource
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.stringResource
@@ -252,10 +250,7 @@ class AndroidPlayerPlatform(
     override fun AnimatedCoverVideo(
         url: String,
         headers: Map<String, String>,
-        playbackResource: PlaybackResource?,
         cacheKey: String?,
-        videoBytes: ByteArray?,
-        clips: List<YouTubeCanvasClip>,
         playing: Boolean,
         onError: (() -> Unit)?,
         onReadyChanged: ((Boolean) -> Unit)?,
@@ -265,11 +260,8 @@ class AndroidPlayerPlatform(
         url = url,
         modifier = modifier,
         headers = headers,
-        playbackResource = playbackResource,
         cacheKey = cacheKey,
         playing = playing,
-        clips = clips,
-        dataSourceFactory = remember(videoBytes) { videoBytes?.let { bytes -> DataSource.Factory { ByteArrayDataSource(bytes) } } },
         onError = onError,
         onReadyChanged = onReadyChanged,
         onFrame = onFrame,

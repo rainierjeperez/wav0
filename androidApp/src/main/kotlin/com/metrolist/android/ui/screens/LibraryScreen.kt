@@ -89,7 +89,6 @@ import com.metrolist.android.extensions.isInternetConnected
 import com.metrolist.android.listentogether.AndroidListenTogetherManager
 import com.metrolist.android.playback.LocalPlayerConnection
 import com.metrolist.android.ui.component.AdaptiveModalBottomSheet
-import com.metrolist.android.ui.component.SwipeGestureHandler
 import com.metrolist.android.ui.component.tabContentTopPadding
 import com.metrolist.android.ui.components.handleItemClick
 import com.metrolist.android.ui.menu.AlbumMenu
@@ -601,21 +600,7 @@ fun LibraryScreen(
                                 content = itemContent,
                             )
                         }
-                        if (item is SongItem || item is AlbumItem || item is ArtistItem || item is PlaylistItem) {
-                            SwipeGestureHandler(
-                                onSwipeLeft = { queue(item, playNext = false) },
-                                onSwipeRight = { queue(item, playNext = true) },
-                                enabled =
-                                    playerConnection != null &&
-                                        Settings.shared.swipeToSong &&
-                                        ((item is SongItem && !item.isUnavailable && !isGridView) || searchQuery.isNotBlank()) &&
-                                        !isGuestPlaybackLocked,
-                                shape = gridCellShape(),
-                                content = content,
-                            )
-                        } else {
-                            content()
-                        }
+                        content()
                     },
                     bottomPadding = miniPlayerInset,
                     extraBottomPadding = 0.dp,

@@ -333,7 +333,6 @@
     <string name="layout">అమరిక</string>
     <string name="background">నేపథ్యం</string>
     <string name="progress_bar">ప్రగతి చూపించే సూచిక</string>
-    <string name="artwork_sources">చిత్రాల మూలాధారాలు</string>
     <string name="immersive_player">ఇమ్మర్సివ్ ప్లేయర్</string>
     <string name="immersive_player_description">ప్లేయర్‌ను విస్తరించినప్పుడు సిస్టమ్ బార్‌లను దాచండి</string>
     <string name="song_gestures">పాటల కోసం సంజ్ఞలు</string>
@@ -386,14 +385,10 @@
     </plurals>
     <string name="appearance_slim_bottom_nav">కింద సన్నని నావిగేషన్ బార్</string>
     <string name="appearance_slim_bottom_nav_description">నావిగేషన్ బార్ నుండి లేబుల్‌లను తీసివేయండి</string>
-    <string name="appearance_swipe_song_gesture_description">పాటను ఎడమ వైపుకు స్వైప్ చేసి క్యూలో జోడించండి, లేదా వింటున్న పాట తర్వాత వినడానికి కుడి వైపుకు స్వైప్ చేయండి</string>
-    <string name="appearance_swipe_song_gesture_playlists">ప్లేలిస్ట్‌లలో పాట స్వైప్ జెస్చర్</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">ప్లేలిస్ట్ నుండి పాటను తొలగించడానికి దానిని స్వైప్ చేయండి</string>
     <string name="appearance_enable_haptic_feedback">స్పర్శాత్మక స్పందన</string>
     <string name="appearance_enable_haptic_feedback_description">బటన్‌లు నొక్కినప్పుడు, ఇతర చర్యలు చేసినప్పుడు వైబ్రేట్ చేయండి</string>
     <string name="appearance_auto_playlists">స్వయంచాలక ప్లేలిస్ట్‌లు</string>
     <string name="appearance_show_liked_playlist">నచ్చిన పాటల ప్లేలిస్ట్</string>
-    <string name="appearance_swipe_song_gesture">పాట స్వైప్ జెస్చర్</string>
     <string name="appearance_show_downloaded_playlist">డౌన్‌లోడ్ చేసిన పాటల ప్లేలిస్ట్</string>
     <string name="appearance_show_top_playlist">అగ్ర పాటల ప్లేలిస్ట్</string>
     <string name="appearance_show_uploaded_playlist">అప్‌లోడ్ చేసిన పాటల ప్లేలిస్ట్</string>
@@ -417,7 +412,6 @@
     <string name="youtube_canvas_mode_full_video">పూర్తి మ్యూజిక్ వీడియో</string>
     <string name="canvas_content_order">కాన్వాస్ కంటెంట్ ఆర్డర్</string>
     <string name="canvas_content_order_desc">ముందుగా ఏ యానిమేటెడ్ ఆర్ట్‌వర్క్ సోర్స్‌ని ప్రయత్నించాలో ఎంచుకోండి</string>
-    <string name="canvas_source_youtube_music_video">YouTube మ్యూజిక్ వీడియో</string>
     <string name="lyrics_change_on_tap">పాటలో ఆ స్థానానికి వెళ్లడానికి సాహిత్యంపై నొక్కండి</string>
     <string name="lyrics_change_on_tap_desc">ఆన్‌లో ఉంటే మీరు నొక్కిన పంక్తి మొదటికి ప్లేబ్యాక్ వెళ్తుంది. ఆఫ్‌లో ఉంటే నొక్కినా ఏమీ జరగదు.</string>
     <string name="lyrics_auto_scroll">సాహిత్యాన్ని స్వయంచాలకంగా స్క్రోల్ చేయండి</string>
@@ -699,10 +693,6 @@
     <string name="ui_enhancements_description">మరింత గుండ్రని ముఖచిత్రాలు, కళాకారులకు ప్రత్యేక ఆకారాలు, ప్లే బటన్‌ల బదులు పాట ప్లే అవుతోందని చూపించే సూచికలు</string>
     <string name="mysterious_fourth_tab_description">హోమ్, శోధన, లైబ్రరీ ట్యాబ్‌లు దాగి ఉన్నాయి. వాటిని మళ్లీ చూపించడానికి ఖాతా మెనూ తెరిచి సెట్టింగ్‌లకు వెళ్లండి.</string>
     <string name="theme_palette_content">కంటెంట్</string>
-    <string name="appearance_floating_bottom_nav">తేలియాడే నావిగేషన్ బార్</string>
-    <string name="appearance_floating_bottom_nav_description">సిస్టమ్ నావిగేషన్ ప్రాంతం పైన తేలియాడే బార్‌ను చూపించండి. ఇందులో హోమ్, లైబ్రరీతో పాటు శోధనకు ప్రత్యేక బటన్ ఉంటుంది.</string>
-    <string name="appearance_floating_top_bar">తేలియాడే పై బార్</string>
-    <string name="appearance_floating_top_bar_description">స్క్రీన్ పైభాగానికి అతుక్కున్న బార్‌కు బదులు విడివిడిగా తేలియాడే గుండ్రని బటన్‌లను చూపించండి.</string>
     <string name="lyrics_provider_unison_description">కమ్యూనిటీ అందించే ఈ మూలం YouTube ID లేదా మెటాడేటాతో సరిపోలుస్తుంది. పదాలు లేదా పంక్తుల వారీగా సమకాలీకరించిన సాహిత్యాన్ని లేదా సాధారణ సాహిత్యాన్ని అందించగలదు.</string>
     <string name="lyrics_provider_lrclib_description">పంక్తుల వారీగా సమకాలీకరించిన లేదా సాధారణ సాహిత్యం ఉన్న కమ్యూనిటీ డేటాబేస్</string>
     <string name="credits_leads_section">నాయకులు</string>
@@ -914,7 +904,6 @@
     <string name="search_placeholder">సంగీతాన్ని వెతకండి…</string>
     <string name="ai_setup_privacy_hint">మీ OpenRouter డేటా విధానం ఈ మోడల్ ఎండ్‌పాయింట్‌లను అనుమతించదు. OpenRouter గోప్యతా సెట్టింగ్‌లలో ఉచిత మోడల్, ప్రొవైడర్ ఎంపికలను సమీక్షించి మళ్లీ ప్రయత్నించండి.</string>
     <string name="ai_translation">AI అనువాదం</string>
-    <string name="updates_changelogs">మార్పుల జాబితాలు</string>
     <string name="listen_together_log_host_changed">హోస్ట్ మారారు</string>
     <string name="device_connect_sync_conflict">కాస్ట్ చేసే ముందు రిమోట్ ప్లేబ్యాక్ ఆపండి.</string>
     <string name="song_already_in_named_playlist">%1$s ఇప్పటికే %2$sలో ఉంది.</string>
@@ -1377,7 +1366,6 @@
     <string name="spotify_import_selected_count">%1$d ఎంచుకున్నారు</string>
     <string name="action_import">దిగుమతి చేయండి</string>
     <string name="listen_together_edit_server">సర్వర్ వివరాలను సవరించండి</string>
-    <string name="settings_artist_sources">కళాకారుడి చిత్రాల మూలాలు</string>
     <string name="tray_play">ప్లే చేయండి</string>
     <string name="error_with_message">లోపం: %1$s</string>
     <string name="video_viewer">వీడియో వ్యూయర్</string>

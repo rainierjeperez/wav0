@@ -37,10 +37,6 @@ import com.metrolist.shared.constants.AnimatedCoverCacheSizeKey
 import com.metrolist.shared.constants.AnimatedCoverResolutionKey
 import com.metrolist.shared.constants.AppIconKey
 import com.metrolist.shared.constants.AppLanguageKey
-import com.metrolist.shared.constants.AppleMusicArtistCacheJsonKey
-import com.metrolist.shared.constants.AppleMusicArtistImagesKey
-import com.metrolist.shared.constants.AppleMusicArtistVideoResolutionKey
-import com.metrolist.shared.constants.AppleMusicArtistVideosKey
 import com.metrolist.shared.constants.ArtistNameAliasesJsonKey
 import com.metrolist.shared.constants.AudioBoostDbKey
 import com.metrolist.shared.constants.AudioOffloadFailedBuildKey
@@ -58,8 +54,6 @@ import com.metrolist.shared.constants.CachedCollectionSortDirectionKey
 import com.metrolist.shared.constants.CachedCollectionSortKey
 import com.metrolist.shared.constants.CachedSongsCustomOrderKey
 import com.metrolist.shared.constants.CanvasCacheSizeKey
-import com.metrolist.shared.constants.CanvasContentOrderKey
-import com.metrolist.shared.constants.CanvasEnabledSourcesKey
 import com.metrolist.shared.constants.CarLightsAutoConnectKey
 import com.metrolist.shared.constants.CarLightsCentralRoleKey
 import com.metrolist.shared.constants.CarLightsDeviceAddressKey
@@ -106,8 +100,6 @@ import com.metrolist.shared.constants.ExplicitOnlyKey
 import com.metrolist.shared.constants.ExpressiveMiniPlayerArtworkPlaybackKey
 import com.metrolist.shared.constants.ExpressiveMiniPlayerCookieArtworkKey
 import com.metrolist.shared.constants.ExpressiveMiniPlayerShapeMotionKey
-import com.metrolist.shared.constants.FloatingNavBarKey
-import com.metrolist.shared.constants.FloatingTopBarKey
 import com.metrolist.shared.constants.ForceBottomNavBarKey
 import com.metrolist.shared.constants.GitHubNTransformConfigUrlKey
 import com.metrolist.shared.constants.GitHubNTransformEnabledKey
@@ -228,8 +220,6 @@ import com.metrolist.shared.constants.SupportPromptDismissedKey
 import com.metrolist.shared.constants.SupportPromptLaunchThresholdKey
 import com.metrolist.shared.constants.SupportPromptLaunchesKey
 import com.metrolist.shared.constants.SwipeToRemoveFromQueueKey
-import com.metrolist.shared.constants.SwipeToRemoveSongKey
-import com.metrolist.shared.constants.SwipeToSongKey
 import com.metrolist.shared.constants.TealAppPasswordKey
 import com.metrolist.shared.constants.TealDidKey
 import com.metrolist.shared.constants.TealEnabledKey
@@ -245,8 +235,6 @@ import com.metrolist.shared.constants.VideoViewerVisibleKey
 import com.metrolist.shared.constants.VoiceSearchEnabledKey
 import com.metrolist.shared.constants.WrappedCardDismissedYearKey
 import com.metrolist.shared.constants.WrappedCardV141ResetKey
-import com.metrolist.shared.constants.YouTubeCanvasModeKey
-import com.metrolist.shared.constants.YouTubeCanvasQualityKey
 import com.metrolist.shared.discord.DiscordDefaults
 import com.metrolist.shared.model.CollectionSort
 import com.metrolist.shared.model.LyricsProvider
@@ -364,6 +352,19 @@ class Settings(
 
     // WAV0: set once the old auto-filled playlist descriptions have been cleared.
     var wav0PlaylistDescriptionsCleared by preference(false)
+
+    // WAV0: the notice about the screen-sharing prompt in song recognition was accepted once.
+    var wav0RecognitionCaptureNoticeSeen by preference(false)
+
+    // WAV0: Canvas starts off; set once Canvas was switched off for everyone after 1.4.9.
+    var wav0CanvasResetDone by preference(false)
+
+    /** WAV0: turns Canvas off once for everyone; afterwards the user's choice stays. */
+    fun wav0ResetCanvasOnce() {
+        if (wav0CanvasResetDone) return
+        playerCanvasEnabled = false
+        wav0CanvasResetDone = true
+    }
     var explicitOnly by preference(ExplicitOnlyKey, false)
     var hideVideoSongs by preference(false)
     var hideNonMusicalVideos by preference(HideNonMusicalVideosKey, false)
@@ -474,8 +475,6 @@ class Settings(
     var multilineSongTitles by preference(MultilineSongTitlesKey, false)
     var forceBottomNavBar by preference(ForceBottomNavBarKey, false)
     var slimNavBar by preference(SlimNavBarKey, false)
-    var floatingNavBar by preference(FloatingNavBarKey, true)
-    var floatingTopBar by preference(FloatingTopBarKey, false)
     var floatingSearch by preference(false)
     var voiceSearchEnabled by preference(VoiceSearchEnabledKey, true)
 
@@ -577,8 +576,6 @@ class Settings(
     var lyricsEnabledProviders by preference("")
     var lyricsYoutubeCaptionsEnabled by preference(LyricsYoutubeCaptionsEnabledKey, true)
     var preferWordSyncedLyrics by preference(PreferWordSyncedLyricsKey, true)
-    var canvasContentOrder by preference(CanvasContentOrderKey, "YOUTUBE_MUSIC_VIDEO,SPOTIFY_CANVAS,APPLE_MUSIC")
-    var canvasEnabledSources by preference(CanvasEnabledSourcesKey, "")
     // WAV0 removed translations, AI translation and romanization; they stay off.
     var lyricsShowTranslations: Boolean
         get() = false
@@ -756,8 +753,6 @@ class Settings(
     var lastFmDelayPercent by preference(0.5f)
     var lastFmMinDuration by preference(30)
     var lastFmMaxDelay by preference(180)
-    var artistBannerSource by preference("YOUTUBE")
-    var artistIconSource by preference("YOUTUBE")
     var artistCustomBannersJson by preference("{}")
     var lastFmArtistCacheJson by preference(LastFmArtistCacheJsonKey, "{}")
     var lastFmPhotoCacheJson by preference(LastFmPhotoCacheJsonKey, "{}")
@@ -801,8 +796,6 @@ class Settings(
 
     var swipeThumbnail by preference(true)
     var swipeSensitivity by preference(73f)
-    var swipeToSong by preference(SwipeToSongKey, false)
-    var swipeToRemoveSong by preference(SwipeToRemoveSongKey, false)
     var swipeToRemoveFromQueue by preference(SwipeToRemoveFromQueueKey, false)
     var autoLoadMore by preference(true)
     var classicRecommendations by preference(ClassicRecommendationsKey, false)
@@ -840,19 +833,13 @@ class Settings(
     fun isAnimatedArtworkAllowedOnNetwork(network: PlaybackNetworkState = PlaybackNetworkStateStore.current): Boolean =
         !disableAnimatedArtworkOnMobileData || !network.isCellular
 
-    var enableAppleMusicArtistImages by preference(AppleMusicArtistImagesKey, false)
-    var enableAppleMusicArtistVideos by preference(AppleMusicArtistVideosKey, enableAppleMusicArtistImages)
     var animatedCoverResolution by preference(AnimatedCoverResolutionKey, AnimatedCoverResolution.MEDIUM_720)
-    var appleMusicArtistVideoResolution by preference(AppleMusicArtistVideoResolutionKey, AnimatedCoverResolution.MEDIUM_720)
     var animatedCoverCacheJson by preference(AnimatedCoverCacheJsonKey, "{}")
-    var appleMusicArtistCacheJson by preference(AppleMusicArtistCacheJsonKey, "{}")
     var animatedArtworkCacheSize by preference(AnimatedArtworkCacheSizeKey, 2048)
 
     var musicVideoCacheJson by preference(MusicVideoCacheJsonKey, "{}")
     var musicVideoPlaybackEnabled by preference(MusicVideoPlaybackEnabledKey, true)
     var musicVideoQuality by preference(MusicVideoQualityKey, MusicVideoQuality.AUTO)
-    var youtubeCanvasQuality by preference(YouTubeCanvasQualityKey, MusicVideoQuality.P480)
-    var youtubeCanvasMode by preference(YouTubeCanvasModeKey, YouTubeCanvasMode.SHORT_CLIPS)
 
     var libraryViewType by preference(LibraryViewType.LIST)
     var libraryFilter by preference(

@@ -239,7 +239,6 @@
     <string name="enable_animated_covers">جلدهای متحرک</string>
     <string name="canvas_content_order">ترتیب محتوای بوم</string>
     <string name="canvas_content_order_desc">انتخاب کنید کدام منبع اثر هنری متحرک ابتدا امتحان شود</string>
-    <string name="canvas_source_youtube_music_video">موزیک‌ویدیوی YouTube</string>
     <string name="stop_music_on_task_clear">توقف موسیقی هنگام بستن برنامه از فهرست برنامه‌های اخیر</string>
     <string name="music_video_quality" tools:ignore="MissingTranslation">کیفیت موزیک‌ویدیو</string>
     <string name="settings_clear_search_history_description">پاک کردن تاریخچه جستجوهای ذخیره‌شده از این دستگاه و یوتیوب</string>
@@ -647,7 +646,6 @@
     <string name="search_placeholder">جستجوی موسیقی…</string>
     <string name="ai_setup_privacy_hint">سیاست دادهٔ شما در OpenRouter اجازهٔ استفاده از نقاط پایانی این مدل را نمی‌دهد. گزینه‌های مدل‌های رایگان و ارائه‌دهندگان را در تنظیمات حریم خصوصی OpenRouter بررسی و دوباره تلاش کنید.</string>
     <string name="ai_translation">ترجمه با هوش مصنوعی</string>
-    <string name="updates_changelogs">فهرست تغییرات</string>
     <string name="listen_together_log_host_changed">میزبان تغییر کرد</string>
     <string name="device_connect_sync_conflict">پیش از ارسال به دستگاه دیگر، پخش از راه دور را متوقف کنید.</string>
     <string name="song_already_in_named_playlist">%1$s از قبل در %2$s است.</string>
@@ -734,7 +732,6 @@
     <string name="import_provider_deezer_desc">حسابتان را متصل کنید یا پیوند Deezer را جای‌گذاری کنید</string>
     <string name="artist_photo_position">%1$d از %2$d</string>
     <string name="or_choose_existing_playlist">یا فهرست‌پخشی موجود را انتخاب کنید</string>
-    <string name="appearance_swipe_song_gesture_playlists">کشیدن انگشت روی آهنگ در فهرست‌پخش‌ها</string>
     <string name="credits_creator_section">سازنده</string>
     <string name="ai_connection">اتصال</string>
     <string name="stored_remove_all_message">با این کار فایل‌های صوتی ذخیره‌شده از این دستگاه حذف می‌شوند.</string>
@@ -955,7 +952,6 @@
     <string name="settings_artist_source_custom">سفارشی</string>
     <string name="unable_to_load_podcast">بارگذاری پادکست ممکن نیست</string>
     <string name="could_not_queue_download">افزودن دانلود به صف ممکن نبود</string>
-    <string name="appearance_swipe_song_gesture">کشیدن انگشت روی آهنگ</string>
     <string name="playlist_unavailable">فهرست‌پخش در دسترس نیست</string>
     <string name="tray_show_miniplayer">نمایش پخش‌کنندهٔ کوچک</string>
     <string name="menu_show_playing_next">نمایش آهنگ‌های بعدی</string>
@@ -1002,7 +998,6 @@
     <string name="liquid">مایع</string>
     <string name="shortcut_cycle_repeat">گردش بین حالت‌های تکرار</string>
     <string name="deezer_login_failed">ورود به Deezer ناموفق بود</string>
-    <string name="appearance_floating_top_bar">نوار بالای شناور</string>
     <string name="slim">باریک</string>
     <string name="keyboard_shortcuts">میان‌برهای صفحه‌کلید</string>
     <string name="token_login_saved">توکن تأیید و ذخیره شد.</string>
@@ -1199,7 +1194,6 @@
     <string name="action_import">وارد کردن</string>
     <string name="listen_together_edit_server">ویرایش جزئیات سرور</string>
     <string name="voice_search_setting_desc">برای جستجوی صوتی از دکمهٔ میکروفون استفاده کنید. برای شناسایی موسیقی در حال پخش در اطراف، گزینهٔ جستجو را در نوار پیمایش نگه دارید.</string>
-    <string name="settings_artist_sources">منابع تصاویر هنرمند</string>
     <string name="tray_play">پخش</string>
     <string name="error_with_message">خطا: %1$s</string>
     <string name="widget_playlists_description">میان‌برهای فهرست‌پخش با کنترل‌های پخش‌کنندهٔ کوچک</string>
@@ -1319,7 +1313,6 @@
     <string name="listen_together_create_room_title">ایجاد اتاق</string>
     <string name="hide_recent_searches">پنهان کردن «از جستجوهای اخیر»</string>
     <string name="audio_track_playback_params_description">برای سرعت پخش از AudioTrack اندروید استفاده کن. برای تغییر زیر و بمی صدا، برنامه خودکار به پردازش نرم‌افزاری تغییر می‌کند. این تنظیم به راه‌اندازی مجدد برنامه نیاز دارد.</string>
-    <string name="appearance_swipe_song_gesture_description">برای افزودن آهنگ به صف، آن را به چپ و برای پخش در نوبت بعدی، آن را به راست بکشید</string>
     <string name="remove_from_saved_episodes">حذف از قسمت‌های ذخیره‌شده</string>
     <string name="lyrics_plus_lighter">ترکیب روشن‌تر</string>
     <string name="settings_layouts">چیدمان‌ها</string>
@@ -1379,7 +1372,6 @@
     <string name="selected">انتخاب‌شده</string>
     <string name="theme_palette_content">محتوا</string>
     <string name="slider_standard">استاندارد</string>
-    <string name="appearance_floating_bottom_nav">نوار پیمایش شناور</string>
     <string name="listenbrainz_connect_title">اتصال به ListenBrainz</string>
     <string name="settings_sound">صدا</string>
     <string name="android_auto_youtube_playlist">فهرست‌پخش YouTube</string>
@@ -1615,7 +1607,6 @@
     <string name="language_chinese">چینی</string>
     <string name="ai_provider_group_custom">نقاط پایانی سفارشی</string>
     <string name="menu_repeat">تکرار</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">برای حذف آهنگ از فهرست‌پخش، انگشتتان را روی آن بکشید</string>
     <string name="updates_changelog_preview">تازه‌ها</string>
     <string name="app_font_downloads">دانلود سریع قلم‌ها</string>
     <string name="lyrics_editor_import">وارد کردن/جای‌گذاری JSON یا LRC</string>
@@ -1660,7 +1651,6 @@
     <string name="compact_rounded">فشرده با گوشه‌های گرد</string>
     <string name="show_queue">نمایش صف</string>
     <string name="apple_music_sign_in">ورود به Apple Music</string>
-    <string name="artwork_sources">منابع تصاویر</string>
     <string name="listen_together_entry_subtitle">هم‌زمان با دوستانتان به موسیقی گوش دهید.</string>
     <string name="statistics_choose_dates">انتخاب تاریخ‌ها</string>
     <string name="updates_notification_title">WAV0 %1$s آماده است</string>
@@ -2072,7 +2062,6 @@
     <string name="hide_from_home">پنهان کردن از صفحهٔ اصلی</string>
     <string name="language_korean">کره‌ای</string>
     <string name="side_menu_welcome">به WAV0 خوش آمدید</string>
-    <string name="appearance_floating_bottom_nav_description">بالای ناحیهٔ پیمایش سیستم نواری شناور با صفحهٔ اصلی، مجموعه و دکمهٔ جداگانهٔ جستجو نمایش بده.</string>
     <string name="video_stats_video_codec">کدک ویدیو</string>
     <string name="scrobble_max_delay_description">حداکثر زمان انتظار به ثانیه پیش از ثبت اجباری پخش</string>
     <string name="crossfade">گذار تدریجی بین آهنگ‌ها</string>
@@ -2308,7 +2297,6 @@
     <string name="lyrics_share_save_image">ذخیرهٔ PNG</string>
     <string name="device_connect_title">اتصال دستگاه‌ها</string>
     <string name="statistics_no_data">داده‌ای نیست</string>
-    <string name="appearance_floating_top_bar_description">به‌جای نوار چسبیده به بالای صفحه، دکمه‌های گرد و شناور جداگانه نمایش بده.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">حذف نمایهٔ ورود WebView ممکن نبود.</string>
     <string name="integration_on">روشن</string>

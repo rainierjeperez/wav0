@@ -345,7 +345,6 @@
     <string name="layout">Aranjament</string>
     <string name="background">Fundal</string>
     <string name="progress_bar">Bară de progres</string>
-    <string name="artwork_sources">Surse pentru artă</string>
     <string name="immersive_player">Player imersiv</string>
     <string name="immersive_player_description">Ascunde barele de sistem atunci când playerul este extins</string>
     <string name="song_gestures">Gesturi pentru melodii</string>
@@ -363,10 +362,6 @@
     <string name="mysterious_fourth_tab_description">Acasă, Caută și Bibliotecă sunt ascunse. Deschide meniul contului, apoi mergi la Setări pentru a le afișa din nou.</string>
     <string name="appearance_slim_bottom_nav">Bară de navigare subțire</string>
     <string name="appearance_slim_bottom_nav_description">Elimină etichetele din bara de navigare</string>
-    <string name="appearance_swipe_song_gesture">Gest de glisare pentru melodii</string>
-    <string name="appearance_swipe_song_gesture_description">Glisează o melodie la stânga pentru a o adăuga la coadă sau la dreapta pentru a o reda următoarea</string>
-    <string name="appearance_swipe_song_gesture_playlists">Gest de glisare pentru melodii în playlisturi</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Glisează o melodie pentru a o elimina dintr-un playlist</string>
     <string name="appearance_enable_haptic_feedback">Feedback haptic</string>
     <string name="appearance_enable_haptic_feedback_description">Vibrează la apăsarea butoanelor și interacțiuni</string>
     <string name="appearance_auto_playlists">Playlisturi automate</string>
@@ -571,7 +566,6 @@
     <string name="updates_status_current">S-a actualizat la WAV0 %1$s</string>
     <string name="updates_auto_check">Verifică automat pentru actualizări</string>
     <string name="updates_notifications">Notificări pentru actualizări</string>
-    <string name="updates_changelogs">Jurnal de modificări</string>
     <string name="updates_last_check">Ultima verificare pentru actualizări reușită</string>
     <string name="updates_pending_title">Actualizare în așteptare</string>
     <string name="updates_version">Versiune WAV0</string>
@@ -1293,7 +1287,6 @@
     <string name="settings_solid">Solid</string>
     <string name="settings_swap_player_controls">Inversează butoanele playerului și informațiile melodiei</string>
     <string name="settings_swap_player_controls_description">Poziționează comenzile playerului la mijloc și informațiile despre melodie la stânga</string>
-    <string name="settings_artist_sources">Surse pentru copertele de album ale artistului</string>
     <string name="settings_artist_icon_source">Sursa pentru pictograma artistului</string>
     <string name="settings_artist_banner_source">Sursa pentru bannerul artistului</string>
     <string name="settings_artist_source_custom">Personalizată</string>
@@ -1816,7 +1809,6 @@
     <string name="youtube_canvas_mode_full_video">Videoclip muzical complet</string>
     <string name="canvas_content_order">Ordinea conținutului Canvas</string>
     <string name="canvas_content_order_desc">Alege sursa de conținut animat pe care aplicația o încearcă mai întâi</string>
-    <string name="canvas_source_youtube_music_video">Videoclip muzical YouTube</string>
     <string name="openrouter_auth_instruction">Lipește codul de autorizare afișat de OpenRouter în browser.</string>
     <string name="openrouter_auth_code">Cod de autorizare</string>
     <string name="seek_duration_description_android">Secunde de omis prin atingerea dublă a copertei de album sau folosind butoanele pentru omitere</string>
@@ -2451,8 +2443,6 @@
     <string name="lyrics_capability_unsynced">Nesincronizate</string>
     <string name="lyrics_youtube_captions">Subtitrări YouTube</string>
     <string name="player_canvas_desc">Redă videoclipurile Canvas de pe Spotify și YouTube în fundalul playerului extins, atunci când sunt disponibile. Utilizează mai mult spațiu de stocare și trafic de date mobile.</string>
-    <string name="appearance_floating_bottom_nav">Bară de navigare flotantă</string>
-    <string name="appearance_floating_bottom_nav_description">Afișează o bară flotantă deasupra zonei de navigare a sistemului. Aceasta include butoanele Acasă și Bibliotecă și un buton Căutare separat.</string>
     <string name="lyrics_active_by_real_timing">Evidențiază versurile în funcție de marcajele temporale</string>
     <string name="lyrics_active_by_real_timing_description">Evidențiază fiecare vers doar în intervalul său de timp, chiar și atunci când intervalele se suprapun</string>
     <string name="lyrics_progressive_blur">Estompare progresivă a versurilor</string>
@@ -2513,8 +2503,6 @@
     <string name="unblock_artist_title">Deblochezi artistul?</string>
     <string name="unblock_artist_message">Permiți ca artistul „%1$s” să fie afișat în cozi, recomandări și statistici din nou?</string>
     <string name="theme_palette_content">Conținut</string>
-    <string name="appearance_floating_top_bar">Bară superioară flotantă</string>
-    <string name="appearance_floating_top_bar_description">Afișează bara superioară ca și butoane cu colțuri rotunjite separate flotante în loc de o bară atașată în partea de sus a ecranului.</string>
     <string name="active_lyrics_alignment">Alinierea versului activ</string>
     <string name="listen_together_host_action">Găzduiește</string>
     <string name="play_oldest_first">Redă de la cele mai vechi</string>

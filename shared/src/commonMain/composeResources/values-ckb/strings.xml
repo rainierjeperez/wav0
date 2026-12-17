@@ -430,7 +430,6 @@
     <string name="layout">ڕێکخستن</string>
     <string name="background">پاشبنەما</string>
     <string name="progress_bar">هێڵی پێشکەوتن</string>
-    <string name="artwork_sources">سەرچاوەکانی وێنە</string>
     <string name="immersive_player">پەخشکەری پڕشاشە</string>
     <string name="immersive_player_description">کاتێک پەخشکەر فراوان کراوەتەوە شریتەکانی سیستەم بشارەوە</string>
     <string name="song_gestures">ئاماژەکانی گۆرانی</string>
@@ -448,14 +447,6 @@
     <string name="mysterious_fourth_tab_description">سەرەکی، گەڕان و کتێبخانە شاراونەتەوە. بۆ پیشاندانیان منیوی هەژمار بکەرەوە و پاشان بچۆ بۆ ڕێکخستنەکان.</string>
     <string name="appearance_slim_bottom_nav">شریتی باریکی گەشتکردنی خوارەوە</string>
     <string name="appearance_slim_bottom_nav_description">ناونیشانەکان لە شریتی گەشتکردن لاببە</string>
-    <string name="appearance_floating_bottom_nav">شریتی سەرئاوی گەشتکردن</string>
-    <string name="appearance_floating_bottom_nav_description">شریتێکی سەرئاو لە سەرووی ناوچەی گەشتکردنی سیستەم پیشان بدە. سەرەکی و کتێبخانە و دوگمەیەکی جیاوازی گەڕانی تێدایە.</string>
-    <string name="appearance_floating_top_bar">شریتی سەرئاوی سەرەوە</string>
-    <string name="appearance_floating_top_bar_description">شریتی سەرەوە وەک دوگمەی خڕی سەرئاو و جیاواز پیشان بدە لە جیاتی شریتێکی لکاو بە سەرەوەی شاشە.</string>
-    <string name="appearance_swipe_song_gesture">ڕاکێشانی پەنجە بەسەر گۆرانیدا</string>
-    <string name="appearance_swipe_song_gesture_description">پەنجە بەسەر گۆرانییەکدا بۆ چەپ ڕابکێشە تا بچێتە ناو ڕیز، یان بۆ ڕاست تا دواتر پەخش بکرێت</string>
-    <string name="appearance_swipe_song_gesture_playlists">ڕاکێشانی پەنجە بەسەر گۆرانی لە لیستەکانی پەخشدا</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">بۆ لابردنی گۆرانییەک لە لیستی پەخش پەنجە بەسەریدا ڕابکێشە</string>
     <string name="appearance_swipe_song_gesture_queue">ڕاکێشانی پەنجە بەسەر گۆرانی لە ڕیزدا</string>
     <string name="appearance_swipe_song_gesture_queue_description">گۆرانییەک بەرەو لێواری سەرەتا ڕابکێشە تا لە ڕیز لابچێت تەنانەت ئەگەر قفڵ کرابێت</string>
     <string name="appearance_enable_haptic_feedback">وەڵامی لەرزین</string>
@@ -760,7 +751,6 @@
     <string name="updates_share_app">بەرنامە هاوبەش بکە</string>
     <string name="updates_share_apk">پەڕگەی APKی بەرنامە هاوبەش بکە</string>
     <string name="updates_share_apk_error">پەڕگەی APKی بەرنامە بۆ هاوبەشکردن ئامادە نەکرا.</string>
-    <string name="updates_changelogs">تۆمارەکانی گۆڕانکاری</string>
     <string name="updates_last_check">دوا پشکنینی سەرکەوتوو بۆ نوێکردنەوە</string>
     <string name="updates_pending_title">نوێکردنەوەی چاوەڕوان</string>
     <string name="updates_installing_title">نوێکردنەوەکە دادەمەزرێت</string>
@@ -1546,7 +1536,6 @@
     <string name="settings_solid">یەکدەست</string>
     <string name="settings_swap_player_controls">شوێنی دوگمەکانی پەخشکەر و زانیاریی گۆرانی بگۆڕەوە</string>
     <string name="settings_swap_player_controls_description">کۆنترۆڵەکانی پەخشکەر لە ناوەڕاست و زانیاریی گۆرانی لە چەپ دابنێ</string>
-    <string name="settings_artist_sources">سەرچاوەکانی وێنەی هونەرمەند</string>
     <string name="settings_artist_icon_source">سەرچاوەی هێمای هونەرمەند</string>
     <string name="settings_artist_banner_source">سەرچاوەی بانەری هونەرمەند</string>
     <string name="settings_artist_source_custom">تایبەت</string>
@@ -2033,7 +2022,6 @@
     <string name="device_connect_unshareable_queue">ئەم ڕیزە پەڕگەی ناوخۆیی تێدایە و هاوبەش ناکرێت.</string>
     <string name="canvas_content_order">ڕیزبەندیی ناوەڕۆکی Canvas</string>
     <string name="canvas_content_order_desc">دیاری بکە بەرنامە سەرەتا کام سەرچاوەی وێنەی جووڵاو تاقی بکاتەوە</string>
-    <string name="canvas_source_youtube_music_video">ڤیدیۆکلیپی YouTube</string>
     <string name="tempo_and_pitch">خێرایی ڕیتم و پلەی دەنگ</string>
     <string name="playback_pitch">پلەی دەنگ (نیوە تۆن)</string>
     <string name="varispeed">خێرایی گۆڕاو</string>

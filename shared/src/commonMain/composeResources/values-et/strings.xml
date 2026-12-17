@@ -341,7 +341,6 @@
     <string name="youtube_canvas_mode_full_video">Täielik muusikavideo</string>
     <string name="canvas_content_order">Lõuendi sisu järjekord</string>
     <string name="canvas_content_order_desc">Vali, millist animeeritud piltide allikat rakendus esimesena proovib</string>
-    <string name="canvas_source_youtube_music_video">YouTube'i muusikavideo</string>
     <string name="openrouter_auth_instruction">Kleebi brauseris OpenRouteri kuvatud autoriseerimiskood siia.</string>
     <string name="openrouter_auth_code">Autoriseerimiskood</string>
     <string name="tempo_and_pitch">Tempo ja helikõrgus</string>
@@ -652,7 +651,6 @@
     <string name="search_placeholder">Otsi muusikat…</string>
     <string name="ai_setup_privacy_hint">Sinu OpenRouteri andmekäitlusreeglid välistavad selle mudeli lõpp-punktid. Vaata OpenRouteri privaatsusseadetes üle tasuta mudelite ja teenusepakkujate valikud ning proovi uuesti.</string>
     <string name="ai_translation">Tehisarutõlge</string>
-    <string name="updates_changelogs">Muudatuste logid</string>
     <string name="listen_together_log_host_changed">Võõrustaja vahetus</string>
     <string name="device_connect_sync_conflict">Enne ülekande alustamist peata kaugesitus.</string>
     <string name="song_already_in_named_playlist">„%1$s“ on juba loendis „%2$s“.</string>
@@ -738,7 +736,6 @@
     <string name="import_provider_deezer_desc">Ühenda oma konto või kleebi Deezeri link</string>
     <string name="artist_photo_position">%1$d/%2$d</string>
     <string name="or_choose_existing_playlist">Või vali olemasolev esitusloend</string>
-    <string name="appearance_swipe_song_gesture_playlists">Loo nipsamine esitusloendis</string>
     <string name="ai_connection">Ühendus</string>
     <string name="stored_remove_all_message">See eemaldab seadmest salvestatud helifailid.</string>
     <string name="pause_music_when_media_is_muted_desc">Peata esitus, kui seadme meediaheli vaigistatakse. Helitugevuse taastamisel jätkab rakendus esitamist.</string>
@@ -946,7 +943,6 @@
     <string name="settings_artist_source_custom">Kohandatud</string>
     <string name="unable_to_load_podcast">Taskuhäälingut ei saanud laadida</string>
     <string name="could_not_queue_download">Allalaadimist ei saanud järjekorda lisada</string>
-    <string name="appearance_swipe_song_gesture">Loo nipsamine</string>
     <string name="playlist_unavailable">Esitusloend pole saadaval</string>
     <string name="tray_show_miniplayer">Kuva minimängija</string>
     <string name="menu_show_playing_next">Kuva järgmised lood</string>
@@ -990,7 +986,6 @@
     <string name="liquid">Voolav</string>
     <string name="shortcut_cycle_repeat">Vaheta kordusrežiimi</string>
     <string name="deezer_login_failed">Deezerisse sisselogimine nurjus</string>
-    <string name="appearance_floating_top_bar">Hõljuv ülariba</string>
     <string name="keyboard_shortcuts">Kiirklahvid</string>
     <string name="token_login_saved">Pääsmik on kontrollitud ja salvestatud.</string>
     <string name="updates_download_failed">Uuendust ei saanud alla laadida.</string>
@@ -1174,7 +1169,6 @@
     <string name="action_import">Impordi</string>
     <string name="listen_together_edit_server">Muuda serveri andmeid</string>
     <string name="voice_search_setting_desc">Häälega otsimiseks kasuta mikrofoninuppu. Läheduses mängiva muusika tuvastamiseks hoia navigeerimisribal otsingunuppu all.</string>
-    <string name="settings_artist_sources">Esitaja piltide allikad</string>
     <string name="tray_play">Esita</string>
     <string name="error_with_message">Viga: %1$s</string>
     <string name="widget_playlists_description">Esitusloendite otseteed minimängija juhtnuppudega</string>
@@ -1288,7 +1282,6 @@
     <string name="skip_silence_desc">Keri loo vaiksed osad kiiresti edasi</string>
     <string name="listen_together_create_room_title">Loo ruum</string>
     <string name="audio_track_playback_params_description">Kasuta esituskiiruse muutmiseks Androidi AudioTracki. Helikõrguse muutmisel lülitub rakendus automaatselt tarkvaralisele töötlusele. Muudatuse rakendamiseks taaskäivita rakendus.</string>
-    <string name="appearance_swipe_song_gesture_description">Nipsa lool vasakule, et lisada see esitusjärjekorda, või paremale, et esitada see järgmisena</string>
     <string name="remove_from_saved_episodes">Eemalda salvestatud osade hulgast</string>
     <string name="lyrics_plus_lighter">Liitev helendamine</string>
     <string name="settings_layouts">Paigutused</string>
@@ -1346,7 +1339,6 @@
     <string name="selected">Valitud</string>
     <string name="theme_palette_content">Sisu</string>
     <string name="slider_standard">Tavaline</string>
-    <string name="appearance_floating_bottom_nav">Hõljuv navigeerimisriba</string>
     <string name="settings_filter_q_summary">Q määrab valitud filtri laiuse või resonantsi</string>
     <string name="listenbrainz_connect_title">Ühenda ListenBrainz</string>
     <string name="android_auto_youtube_playlist">YouTube'i esitusloend</string>
@@ -1577,7 +1569,6 @@
     <string name="settings_quick_add_summary">Android Auto nupu „Lisa esitusloendisse“ sihtloend</string>
     <string name="ai_provider_group_custom">Kohandatud lõpp-punktid</string>
     <string name="menu_repeat">Korda</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Loo eemaldamiseks esitusloendist nipsa sellel</string>
     <string name="updates_changelog_preview">Mis on uut?</string>
     <string name="app_font_downloads">Fontide kiire allalaadimine</string>
     <string name="lyrics_editor_import">Impordi või kleebi JSON- või LRC-vormingus tekst</string>
@@ -1619,7 +1610,6 @@
     <string name="compact_rounded">Kompaktne ja ümar</string>
     <string name="show_queue">Kuva esitusjärjekord</string>
     <string name="apple_music_sign_in">Apple Musicusse sisselogimine</string>
-    <string name="artwork_sources">Kaanepiltide allikad</string>
     <string name="listen_together_entry_subtitle">Kuula sõpradega muusikat reaalajas.</string>
     <string name="statistics_choose_dates">Vali kuupäevad</string>
     <string name="updates_notification_title">WAV0 %1$s on valmis</string>
@@ -2019,7 +2009,6 @@
     <string name="clear_collection_confirm">Kas tühjendada „%1$s“?</string>
     <string name="language_korean">Korea</string>
     <string name="side_menu_welcome">Tere tulemast WAV0i!</string>
-    <string name="appearance_floating_bottom_nav_description">Kuva süsteemi navigeerimisala kohal hõljuv riba avalehe, muusikakogu ja eraldi otsingunupuga.</string>
     <string name="settings_auto_playlist_summary">Kuva see automaatne esitusloend oma muusikakogus</string>
     <string name="video_stats_video_codec">Videokoodek</string>
     <string name="scrobble_max_delay_description">Pärast mitut sekundit registreeritakse kuulamine igal juhul</string>
@@ -2252,7 +2241,6 @@
     <string name="lyrics_share_save_image">Salvesta PNG-fail</string>
     <string name="device_connect_title">Seadmete ühendamine</string>
     <string name="statistics_no_data">Andmed puuduvad</string>
-    <string name="appearance_floating_top_bar_description">Kuva ekraani ülaserva kinnitatud riba asemel eraldi hõljuvad ümarad nupud.</string>
     <string name="webview_cleanup_failed">WebView' sisselogimisprofiili ei saanud eemaldada.</string>
     <string name="ai_setup_sign_in">Logi OpenRouterisse sisse</string>
     <string name="subtitles">Subtiitrid</string>

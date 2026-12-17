@@ -1990,6 +1990,7 @@ internal fun PlayerActionRow(
     onAltShareClick: ((onCopied: () -> Unit) -> Unit)? = null,
     shareIcon: ImageVector = MetrolistIcons.Outlined.Share,
     shareLabel: String? = null,
+    shareDimmed: Boolean = false,
 ) {
     if (isLyricsVisible) {
         // WAV0: on phones the first button closes the lyrics (it is the same lyrics button,
@@ -2118,6 +2119,7 @@ internal fun PlayerActionRow(
             modifier = modifier,
             shareIcon = shareIcon,
             shareLabel = shareLabel,
+            shareDimmed = shareDimmed,
         )
     }
 }

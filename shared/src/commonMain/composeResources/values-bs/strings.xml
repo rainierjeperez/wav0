@@ -216,7 +216,6 @@
     <string name="enable_animated_covers">Animirane naslovnice</string>
     <string name="canvas_content_order">Redoslijed sadržaja za Canvas</string>
     <string name="canvas_content_order_desc">Odaberite koji izvor animiranih slika prvo provjeriti</string>
-    <string name="canvas_source_youtube_music_video">Muzički spot s YouTubea</string>
     <string name="openrouter_auth_instruction">Zalijepite autorizacijski kod koji OpenRouter prikazuje u pregledniku.</string>
     <string name="openrouter_auth_code">Autorizacijski kod</string>
     <string name="tempo_and_pitch">Tempo i visina tona</string>
@@ -499,7 +498,6 @@
     <string name="search_placeholder">Pretraži muziku…</string>
     <string name="ai_setup_privacy_hint">Vaša pravila o podacima na OpenRouteru isključuju krajnje tačke ovog modela. Provjerite opcije besplatnih modela i pružalaca u podešavanjima privatnosti OpenRoutera pa pokušajte ponovo.</string>
     <string name="ai_translation">Prijevod pomoću umjetne inteligencije</string>
-    <string name="updates_changelogs">Liste promjena</string>
     <string name="discord_refresh_error">Osvježavanje statusa nije uspjelo</string>
     <string name="listen_together_log_host_changed">Domaćin se promijenio</string>
     <string name="device_connect_sync_conflict">Prije emitiranja zaustavite udaljenu reprodukciju.</string>
@@ -598,7 +596,6 @@
     <string name="import_provider_deezer_desc">Povežite račun ili zalijepite link s Deezera</string>
     <string name="artist_photo_position">%1$d od %2$d</string>
     <string name="or_choose_existing_playlist">Ili odaberite postojeću playlistu</string>
-    <string name="appearance_swipe_song_gesture_playlists">Povlačenje pjesme na playlistama</string>
     <string name="credits_creator_section">Autor</string>
     <string name="ai_connection">Veza</string>
     <string name="stored_remove_all_message">Time se s ovog uređaja uklanjaju sačuvane audiodatoteke.</string>
@@ -835,7 +832,6 @@
     <string name="settings_artist_source_custom">Prilagođeno</string>
     <string name="unable_to_load_podcast">Učitavanje podcasta nije uspjelo</string>
     <string name="could_not_queue_download">Dodavanje u red za preuzimanje nije uspjelo</string>
-    <string name="appearance_swipe_song_gesture">Povlačenje pjesme</string>
     <string name="playlist_unavailable">Playlista nije dostupna</string>
     <string name="tray_show_miniplayer">Prikaži mali plejer</string>
     <string name="menu_show_playing_next">Prikaži šta slijedi</string>
@@ -884,7 +880,6 @@
     <string name="liquid">Tekuće</string>
     <string name="shortcut_cycle_repeat">Promijeni način ponavljanja</string>
     <string name="deezer_login_failed">Prijava na Deezer nije uspjela</string>
-    <string name="appearance_floating_top_bar">Plutajuća gornja traka</string>
     <string name="keyboard_shortcuts">Prečice na tastaturi</string>
     <string name="token_login_saved">Token je provjeren i sačuvan.</string>
     <string name="updates_download_failed">Preuzimanje ažuriranja nije uspjelo.</string>
@@ -1084,7 +1079,6 @@
     <string name="action_import">Uvezi</string>
     <string name="listen_together_edit_server">Uredi podatke servera</string>
     <string name="voice_search_setting_desc">Za glasovno pretraživanje dodirnite dugme mikrofona. Za prepoznavanje muzike u blizini držite pritisnutu stavku Pretraživanje na navigacijskoj traci.</string>
-    <string name="settings_artist_sources">Izvori slika izvođača</string>
     <string name="tray_play">Reproduciraj</string>
     <string name="error_with_message">Greška: %1$s</string>
     <string name="widget_playlists_description">Prečice za playliste s kontrolama malog plejera</string>
@@ -1212,7 +1206,6 @@
     <string name="listen_together_create_room_title">Napravi sobu</string>
     <string name="hide_recent_searches">Sakrij „Iz nedavnih pretraživanja”</string>
     <string name="audio_track_playback_params_description">Za brzinu reprodukcije koristi Androidov AudioTrack. Pri promjeni visine tona aplikacija automatski prelazi na softversku obradu. Ovo podešavanje zahtijeva ponovno pokretanje aplikacije.</string>
-    <string name="appearance_swipe_song_gesture_description">Povucite pjesmu ulijevo da je dodate u red čekanja ili udesno da je reproducirate sljedeću</string>
     <string name="remove_from_saved_episodes">Ukloni iz sačuvanih epizoda</string>
     <string name="lyrics_plus_lighter">Plus lighter</string>
     <string name="settings_layouts">Rasporedi</string>
@@ -1277,7 +1270,6 @@
     <string name="selected">Odabrano</string>
     <string name="theme_palette_content">Sadržaj</string>
     <string name="slider_standard">Standardni</string>
-    <string name="appearance_floating_bottom_nav">Plutajuća navigacijska traka</string>
     <string name="settings_filter_q_summary">Q određuje širinu ili rezonancu odabranog filtera</string>
     <string name="listenbrainz_connect_title">Poveži ListenBrainz</string>
     <string name="settings_sound">Zvuk</string>
@@ -1534,7 +1526,6 @@
     <string name="ai_provider_group_custom">Prilagođene krajnje tačke</string>
     <string name="menu_repeat">Ponavljanje</string>
     <string name="discord_button1_text_default">Slušaj na YouTube Musicu</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Povucite pjesmu da je uklonite s playliste</string>
     <string name="updates_changelog_preview">Novosti</string>
     <string name="app_font_downloads">Brzo preuzimanje fontova</string>
     <string name="lyrics_editor_import">Uvezi ili zalijepi JSON ili LRC</string>
@@ -1582,7 +1573,6 @@
     <string name="discord_error_invalid_scope">Nevažeći opseg dozvola. Ponovo se prijavite.</string>
     <string name="show_queue">Prikaži red</string>
     <string name="apple_music_sign_in">Prijava na Apple Music</string>
-    <string name="artwork_sources">Izvori naslovnica</string>
     <string name="listen_together_entry_subtitle">Slušajte muziku s prijateljima u stvarnom vremenu.</string>
     <string name="statistics_choose_dates">Odaberi datume</string>
     <string name="new_releases">Nova izdanja</string>
@@ -2036,7 +2026,6 @@
     <string name="hide_from_home">Sakrij s početne stranice</string>
     <string name="language_korean">Korejski</string>
     <string name="side_menu_welcome">Dobro došli u WAV0</string>
-    <string name="appearance_floating_bottom_nav_description">Prikaži plutajuću traku iznad područja navigacije sistema s karticama Početna i Biblioteka te zasebnim dugmetom za pretraživanje.</string>
     <string name="settings_auto_playlist_summary">Prikaži ovu automatsku playlistu u biblioteci</string>
     <string name="video_stats_video_codec">Videokodek</string>
     <string name="scrobble_max_delay_description">Najviše sekundi prije prisilnog bilježenja slušanja</string>
@@ -2299,7 +2288,6 @@
     <string name="discord_button1_url">URL dugmeta 1</string>
     <string name="device_connect_title">Device Connect</string>
     <string name="statistics_no_data">Nema podataka</string>
-    <string name="appearance_floating_top_bar_description">Umjesto trake pričvršćene uz vrh ekrana prikaži odvojenu plutajuću zaobljenu dugmad.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">Uklanjanje profila za prijavu u WebViewu nije uspjelo.</string>
     <string name="integration_on">Uključeno</string>

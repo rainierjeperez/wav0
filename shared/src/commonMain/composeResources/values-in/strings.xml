@@ -311,7 +311,6 @@
     <string name="appearance_player_style_description">Pemutar, sampul, latar belakang, slider, warna tombol</string>
     <string name="layout">Tata letak</string>
     <string name="background">Latar belakang</string>
-    <string name="artwork_sources">Sumber artwork</string>
     <string name="immersive_player">Pemutar imersif</string>
     <string name="song_gestures">Gestur lagu</string>
     <string name="appearance_enable_swipe_to_change_track">Geser artwork untuk mengganti lagu</string>
@@ -325,10 +324,6 @@
     <string name="appearance_show_library_tab">Tab Koleksi</string>
     <string name="appearance_slim_bottom_nav">Bar navigasi bawah ramping</string>
     <string name="appearance_slim_bottom_nav_description">Hapus label dari bar navigasi</string>
-    <string name="appearance_swipe_song_gesture">Gestur geser lagu</string>
-    <string name="appearance_swipe_song_gesture_description">Geser lagu ke kiri untuk menambahkan ke antrean, atau ke kanan untuk putar berikutnya</string>
-    <string name="appearance_swipe_song_gesture_playlists">Gestur usap lagu di playlist</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Geser lagu untuk menghapusnya dari playlist</string>
     <string name="appearance_enable_haptic_feedback">Umpan balik haptik</string>
     <string name="appearance_enable_haptic_feedback_description">Bergetar saat tombol ditekan dan saat berinteraksi</string>
     <string name="appearance_auto_playlists">Playlist otomatis</string>
@@ -483,7 +478,6 @@
     <string name="updates_status_current">Diperbarui ke WAV0 %1$s</string>
     <string name="updates_auto_check">Otomatis memeriksa pembaruan</string>
     <string name="updates_notifications">Notifikasi pembaruan</string>
-    <string name="updates_changelogs">Catatan perubahan</string>
     <string name="updates_last_check">Pemeriksaan pembaruan terakhir yang berhasil</string>
     <string name="updates_pending_title">Pembaruan tertunda</string>
     <string name="updates_version">Versi WAV0</string>
@@ -1074,7 +1068,6 @@
     <string name="uploaded_songs_title">Lagu yang diunggah</string>
     <string name="uploaded_songs_subtitle">Lagu yang Anda unggah ke YouTube Music</string>
     <string name="uploaded_songs_empty">Tidak ada lagu yang diunggah</string>
-    <string name="canvas_source_youtube_music_video">Video musik YouTube</string>
     <string name="animated_cover_resolution_desc">Klip resolusi tunggal menggunakan resolusi aslinya</string>
     <string name="apple_music_artist_images_title">Gambar artis Apple Music</string>
     <string name="apple_music_artist_images_description">Gunakan gambar profil Apple Music resolusi tinggi di halaman artis</string>
@@ -1730,7 +1723,6 @@
     <string name="seek_duration_description_android">Jumlah detik yang dilewati saat mengetuk sampul dua kali atau menggunakan kontrol lompat</string>
     <string name="turntable_widget_description">Widget artwork melingkar dengan kontrol pemutaran</string>
     <string name="settings_crop_album_art_description">Potong artwork album agar sesuai dengan antarmuka pemutar</string>
-    <string name="settings_artist_sources">Sumber artwork artis</string>
     <string name="lyrics_share_artwork_failed">Artwork tidak dapat dimuat. Anda masih dapat berbagi dengan latar belakang polos.</string>
     <string name="ai_test_detection_result">Deteksi: perlu diterjemahkan = %1$s</string>
     <string name="ai_test_translation_result">Contoh terjemahan: %1$s</string>
@@ -2288,8 +2280,6 @@
     <string name="credits_leads_section">Pemimpin</string>
     <string name="credits_creator_section">Kreator</string>
     <string name="settings_sound">Suara</string>
-    <string name="appearance_floating_bottom_nav">Bar navigasi mengambang</string>
-    <string name="appearance_floating_bottom_nav_description">Tampilkan navigasi sebagai bar mengambang di atas area navigasi sistem, dengan tombol Beranda, Koleksi, dan tombol Penelusuran terpisah.</string>
     <string name="lyrics_accessibility">Aksesibilitas</string>
     <string name="privacy_diagnostics">Diagnostik</string>
     <string name="foreign_import_title">Impor dari aplikasi lain</string>
@@ -2403,8 +2393,6 @@
     <string name="unblock_artist_title">Buka blokir artis?</string>
     <string name="unblock_artist_message">Izinkan “%1$s” di antrean, rekomendasi, dan statistik lagi?</string>
     <string name="theme_palette_content">Konten</string>
-    <string name="appearance_floating_top_bar">Bar atas mengambang</string>
-    <string name="appearance_floating_top_bar_description">Tampilkan bar atas sebagai tombol-tombol membulat yang mengambang, bukan bilah yang menempel di bagian atas layar.</string>
     <string name="ai_setup_configure">Pilih model dan bahasa Anda</string>
     <string name="youtube_sync_failed">Tidak dapat menyinkronkan dengan YouTube Music. Periksa koneksi Anda atau masuk lagi.</string>
     <string name="playlist_picker_library_order">Urutan koleksi</string>

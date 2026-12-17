@@ -340,7 +340,6 @@
     <string name="layout">Disseny</string>
     <string name="background">Fons</string>
     <string name="progress_bar">Barra de progrés</string>
-    <string name="artwork_sources">Fonts de portades</string>
     <string name="immersive_player">Reproductor immersiu</string>
     <string name="immersive_player_description">Amaga les barres del sistema mentre el reproductor està expandit</string>
     <string name="song_gestures">Gestos de cançó</string>
@@ -358,10 +357,6 @@
     <string name="mysterious_fourth_tab_description">Inici, Cerca i Biblioteca estan amagades. Obre el menú del compte i, després, els paràmetres per tornar-les a mostrar.</string>
     <string name="appearance_slim_bottom_nav">Barra de navegació inferior prima</string>
     <string name="appearance_slim_bottom_nav_description">Elimina les etiquetes de la barra de navegació</string>
-    <string name="appearance_swipe_song_gesture">Gest de lliscament de cançons</string>
-    <string name="appearance_swipe_song_gesture_description">Llisca una cançó cap a l’esquerra per afegir-la a la cua, o cap a la dreta per reproduir-la a continuació</string>
-    <string name="appearance_swipe_song_gesture_playlists">Gest de lliscament de cançons a les llistes de reproducció</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Llisca una cançó per eliminar-la de la llista de reproducció</string>
     <string name="appearance_enable_haptic_feedback">Resposta hàptica</string>
     <string name="appearance_enable_haptic_feedback_description">Vibra en prémer botons i interactuar</string>
     <string name="appearance_auto_playlists">Llistes automàtiques</string>
@@ -563,7 +558,6 @@
     <string name="updates_status_current">Actualitzat a WAV0 %1$s</string>
     <string name="updates_auto_check">Comprova actualitzacions automàticament</string>
     <string name="updates_notifications">Activa les notificacions d’actualització</string>
-    <string name="updates_changelogs">Registres de canvis</string>
     <string name="updates_last_check">Darrera cerca d’actualitzacions completada</string>
     <string name="updates_pending_title">Actualització pendent</string>
     <string name="updates_version">Versió de WAV0</string>
@@ -1283,7 +1277,6 @@
     <string name="settings_solid">Sòlid</string>
     <string name="settings_swap_player_controls">Intercanvia els botons del reproductor i la informació de la cançó</string>
     <string name="settings_swap_player_controls_description">Col·loca els controls del reproductor al mig i la informació de la cançó a l’esquerra</string>
-    <string name="settings_artist_sources">Fonts d’imatges de l’artista</string>
     <string name="settings_artist_icon_source">Font de la icona de l’artista</string>
     <string name="settings_artist_banner_source">Font de la capçalera de l’artista</string>
     <string name="settings_artist_source_custom">Personalitzat</string>
@@ -1793,7 +1786,6 @@
     <string name="youtube_canvas_mode_full_video">Vídeo musical complet</string>
     <string name="canvas_content_order">Ordre de les fonts de contingut de Canvas</string>
     <string name="canvas_content_order_desc">Tria quina font de portades animades ha de provar primer l’aplicació</string>
-    <string name="canvas_source_youtube_music_video">Vídeo musical de YouTube</string>
     <string name="seek_duration_description_android">Segons a saltar amb doble toc a la portada o mitjançant els controls de salt</string>
     <string name="seek_duration_description_skip_controls">Segons a saltar amb els controls de salt</string>
     <string name="seek_feedback_seconds">%1$d s</string>
@@ -2239,8 +2231,6 @@
     <string name="device_connect_peer_details">%1$s\n%2$s</string>
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="settings_sound">So</string>
-    <string name="appearance_floating_bottom_nav">Barra de navegació flotant</string>
-    <string name="appearance_floating_bottom_nav_description">Mostra una barra flotant damunt de la zona de navegació del sistema, amb Inici, Biblioteca i un botó de Cerca separat.</string>
     <string name="lyrics_accessibility">Accessibilitat</string>
     <string name="lyrics_active_by_real_timing">Ressalta la lletra segons les marques de temps</string>
     <string name="lyrics_active_by_real_timing_description">Ressalta cada línia només durant el temps que li correspon, encara que les línies se superposin</string>
@@ -2502,8 +2492,6 @@
     <string name="devtools_render_backend_software">Programari</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="theme_palette_content">Contingut</string>
-    <string name="appearance_floating_top_bar">Barra superior flotant</string>
-    <string name="appearance_floating_top_bar_description">Mostra la barra superior com a botons flotants arrodonits i separats en lloc d’una barra fixada a la part superior de la pantalla.</string>
     <string name="active_lyrics_alignment">Alineació de la línia activa de la lletra</string>
     <string name="listen_together_host_action">Crea una sala</string>
     <string name="play_oldest_first">Reprodueix des de les més antigues</string>

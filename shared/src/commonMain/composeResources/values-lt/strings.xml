@@ -41,7 +41,6 @@
     <string name="enable_animated_covers">Įgalinti animuotus viršelius</string>
     <string name="canvas_content_order">Drobės turinio tvarka</string>
     <string name="canvas_content_order_desc">Pasirinkite, kurį animuotų vaizdų šaltinį išbandyti pirmiausia</string>
-    <string name="canvas_source_youtube_music_video">YouTube muzikinis vaizdo įrašas</string>
     <string name="openrouter_auth_instruction">Įklijuokite „OpenRouter“ naršyklėje rodomą autorizavimo kodą.</string>
     <string name="openrouter_auth_code">Autorizavimo kodas</string>
     <string name="tempo_and_pitch">Tempas ir garso aukštis</string>
@@ -336,7 +335,6 @@
     <string name="search_placeholder">Ieškoti muzikos…</string>
     <string name="ai_setup_privacy_hint">Jūsų „OpenRouter“ duomenų politika neleidžia naudoti šio modelio galinių taškų. Peržiūrėkite nemokamų modelių ir teikėjų parinktis „OpenRouter“ privatumo nustatymuose ir bandykite dar kartą.</string>
     <string name="ai_translation">DI vertimas</string>
-    <string name="updates_changelogs">Pakeitimų žurnalai</string>
     <string name="discord_refresh_error">Nepavyko atnaujinti būsenos</string>
     <string name="listen_together_log_host_changed">Pasikeitė šeimininkas</string>
     <string name="device_connect_sync_conflict">Prieš perduodami sustabdykite nuotolinį atkūrimą.</string>
@@ -445,7 +443,6 @@
     <string name="import_provider_deezer_desc">Susiekite paskyrą arba įklijuokite „Deezer“ nuorodą</string>
     <string name="artist_photo_position">%1$d iš %2$d</string>
     <string name="or_choose_existing_playlist">Arba pasirinkite esamą grojaraštį</string>
-    <string name="appearance_swipe_song_gesture_playlists">Braukimas per dainą grojaraščiuose</string>
     <string name="credits_creator_section">Autorius</string>
     <string name="ai_connection">Ryšys</string>
     <string name="stored_remove_all_message">Iš šio įrenginio bus pašalinti saugomi garso failai.</string>
@@ -691,7 +688,6 @@
     <string name="settings_artist_source_custom">Pasirinktinis</string>
     <string name="unable_to_load_podcast">Nepavyko įkelti tinklalaidės</string>
     <string name="could_not_queue_download">Nepavyko įtraukti atsisiuntimo į eilę</string>
-    <string name="appearance_swipe_song_gesture">Braukimas per dainą</string>
     <string name="playlist_unavailable">Grojaraštis nepasiekiamas</string>
     <string name="tray_show_miniplayer">Rodyti mažąjį grotuvą</string>
     <string name="menu_show_playing_next">Rodyti, kas gros toliau</string>
@@ -743,7 +739,6 @@
     <string name="liquid">Takusis</string>
     <string name="shortcut_cycle_repeat">Perjungti kartojimo režimą</string>
     <string name="deezer_login_failed">Nepavyko prisijungti prie „Deezer“</string>
-    <string name="appearance_floating_top_bar">Slankioji viršutinė juosta</string>
     <string name="keyboard_shortcuts">Spartieji klavišai</string>
     <string name="token_login_saved">Prieigos raktas patikrintas ir išsaugotas.</string>
     <string name="updates_download_failed">Nepavyko atsisiųsti atnaujinimo.</string>
@@ -952,7 +947,6 @@
     <string name="action_import">Importuoti</string>
     <string name="listen_together_edit_server">Redaguoti serverio duomenis</string>
     <string name="voice_search_setting_desc">Norėdami ieškoti balsu, spauskite mikrofono mygtuką. Norėdami atpažinti šalia grojančią muziką, palaikykite nuspaudę paieškos mygtuką naršymo juostoje.</string>
-    <string name="settings_artist_sources">Atlikėjų vaizdų šaltiniai</string>
     <string name="tray_play">Leisti</string>
     <string name="error_with_message">Klaida: %1$s</string>
     <string name="widget_playlists_description">Grojaraščių nuorodos su mažojo grotuvo valdikliais</string>
@@ -1084,7 +1078,6 @@
     <string name="hide_recent_searches">Slėpti skiltį „Iš naujausių paieškų“</string>
     <string name="delete">Ištrinti</string>
     <string name="audio_track_playback_params_description">Atkūrimo greičiui valdyti naudoti „Android“ funkciją „AudioTrack“. Keičiant garso aukštį programa automatiškai perjungia programinį apdorojimą. Pakeitus šį nustatymą reikia iš naujo paleisti programą.</string>
-    <string name="appearance_swipe_song_gesture_description">Braukite per dainą į kairę, kad pridėtumėte ją į eilę, arba į dešinę, kad ji grotų po dabartinės</string>
     <string name="remove_from_saved_episodes">Pašalinti iš išsaugotų epizodų</string>
     <string name="lyrics_plus_lighter">Šviesinimas sudedant</string>
     <string name="settings_layouts">Išdėstymai</string>
@@ -1150,7 +1143,6 @@
     <string name="selected">Pasirinkta</string>
     <string name="theme_palette_content">Turinys</string>
     <string name="slider_standard">Standartinis</string>
-    <string name="appearance_floating_bottom_nav">Slankioji naršymo juosta</string>
     <string name="settings_filter_q_summary">Q reguliuoja pasirinkto filtro plotį arba rezonansą</string>
     <string name="listenbrainz_connect_title">Susieti su „ListenBrainz“</string>
     <string name="settings_sound">Garsas</string>
@@ -1420,7 +1412,6 @@
     <string name="ai_provider_group_custom">Pasirinktiniai galiniai taškai</string>
     <string name="menu_repeat">Kartoti</string>
     <string name="discord_button1_text_default">Klausytis per „YouTube Music“</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Braukite per dainą, kad pašalintumėte ją iš grojaraščio</string>
     <string name="updates_changelog_preview">Kas naujo</string>
     <string name="app_font_downloads">Greitas šriftų atsisiuntimas</string>
     <string name="lyrics_editor_import">Importuoti arba įklijuoti JSON arba LRC tekstą</string>
@@ -1475,7 +1466,6 @@
     <string name="show_queue">Rodyti eilę</string>
     <string name="filter_videos">Vaizdo įrašai</string>
     <string name="apple_music_sign_in">Prisijungimas prie „Apple Music“</string>
-    <string name="artwork_sources">Viršelių šaltiniai</string>
     <string name="listen_together_entry_subtitle">Klausykitės muzikos su draugais realiuoju laiku.</string>
     <string name="statistics_choose_dates">Pasirinkti datas</string>
     <string name="new_releases">Naujienos</string>
@@ -1951,7 +1941,6 @@
     <string name="language_korean">Korėjiečių</string>
     <string name="side_menu_welcome">Sveiki atvykę į „WAV0“</string>
     <string name="keep_listening">Klausytis toliau</string>
-    <string name="appearance_floating_bottom_nav_description">Virš sistemos naršymo srities rodyti slankiąją juostą su pradžios, bibliotekos ir atskiru paieškos mygtuku.</string>
     <string name="settings_auto_playlist_summary">Rodyti šį automatinį grojaraštį bibliotekoje</string>
     <string name="video_stats_video_codec">Vaizdo kodekas</string>
     <string name="play">Leisti</string>
@@ -2225,7 +2214,6 @@
     <string name="discord_button1_url">1-ojo mygtuko URL</string>
     <string name="device_connect_title">Įrenginių susiejimas</string>
     <string name="statistics_no_data">Duomenų nėra</string>
-    <string name="appearance_floating_top_bar_description">Vietoj ekrano viršuje pritvirtintos juostos rodyti atskirus apvalius slankiuosius mygtukus.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">Nepavyko pašalinti „WebView“ prisijungimo profilio.</string>
     <string name="integration_on">Įjungta</string>

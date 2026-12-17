@@ -219,7 +219,6 @@ import com.metrolist.shared.ui.components.BottomSheet
 import com.metrolist.shared.ui.components.BottomSheetState
 import com.metrolist.shared.ui.components.COLLAPSED_ANCHOR
 import com.metrolist.shared.ui.components.CrossfadeArtwork
-import com.metrolist.shared.ui.components.EXPANDED_ANCHOR
 import com.metrolist.shared.ui.components.ExplicitBadge
 import com.metrolist.shared.ui.components.LiquidBackground
 import com.metrolist.shared.ui.components.LoadingScreen
@@ -230,7 +229,6 @@ import com.metrolist.shared.ui.components.LocalPlayerBackdropIsDark
 import com.metrolist.shared.ui.components.LocalPlayerControlBlendMode
 import com.metrolist.shared.ui.components.PlayerControlColors
 import com.metrolist.shared.ui.components.PlayerMenuAction
-import com.metrolist.shared.ui.components.PlayerPrimaryControls
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.components.TopRoundedSurfaceShape
 import com.metrolist.shared.ui.components.VintageAudioVideoModeSwitcher
@@ -1025,13 +1023,8 @@ fun PlayerScreen(
         playerThumbnailStyle,
         Settings.shared.enableAnimatedCovers,
         Settings.shared.isCanvasEnabled,
-        Settings.shared.canvasEnabledSources,
-        Settings.shared.canvasContentOrder,
-        Settings.shared.youtubeCanvasMode,
-        Settings.shared.youtubeCanvasQuality,
         Settings.shared.animatedCoverResolution,
     ) { canvasLayers.failed = emptySet() }
-    LaunchedEffect(currentSong?.musicVideoCanvas) { canvasLayers.failed = emptySet() }
     val currentCanvasLayer =
         remember(
             currentSong,
@@ -1040,8 +1033,6 @@ fun PlayerScreen(
             artworkAllowedOnNetwork,
             Settings.shared.isCanvasEnabled,
             Settings.shared.enableAnimatedCovers,
-            Settings.shared.canvasContentOrder,
-            Settings.shared.canvasEnabledSources,
             Settings.shared.musicVideoPlaybackEnabled,
             Settings.shared.animatedCoverResolution,
             prefersTallCover,
@@ -1055,7 +1046,6 @@ fun PlayerScreen(
             canvasLayers.Render(
                 current = currentCanvasLayer,
                 playing = isPlaying && !uiState.isLyricsVisible,
-                onError = { layer -> viewModel.retryMusicVideoCanvas(layer.songId, layer.url) },
                 modifier = artworkModifier,
             )
         }
@@ -1659,7 +1649,6 @@ fun PlayerScreen(
                                                         canvasLayers.Render(
                                                             current = currentCanvasLayer,
                                                             playing = true,
-                                                            onError = { layer -> viewModel.retryMusicVideoCanvas(layer.songId, layer.url) },
                                                             modifier = modifier,
                                                             onFrame = onFrame,
                                                         )
@@ -1715,7 +1704,6 @@ fun PlayerScreen(
                                         canvasLayers.Render(
                                             current = currentCanvasLayer,
                                             playing = true,
-                                            onError = { layer -> viewModel.retryMusicVideoCanvas(layer.songId, layer.url) },
                                             modifier = Modifier.fillMaxSize(),
                                         )
                                         // Overlay controls sit along the bottom edge, so they use the vertical scrim instead.
@@ -2860,6 +2848,7 @@ fun PlayerScreen(
                                                 },
                                                 shareIcon = MetrolistIcons.Outlined.Lyrics,
                                                 shareLabel = stringResource(Res.string.lyrics),
+                                                shareDimmed = !uiState.isLyricsLoading && uiState.lyrics.isEmpty(),
                                             )
                                         }
                                     }

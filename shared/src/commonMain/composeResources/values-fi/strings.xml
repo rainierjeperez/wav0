@@ -337,7 +337,6 @@
     <string name="layout">Asettelu</string>
     <string name="background">Tausta</string>
     <string name="progress_bar">Edistymispalkki</string>
-    <string name="artwork_sources">Kansikuvien lähteet</string>
     <string name="immersive_player">Koko näytön soitin</string>
     <string name="immersive_player_description">Piilota järjestelmän palkit, kun soitin on laajennettu</string>
     <string name="song_gestures">Kappale-eleet</string>
@@ -355,10 +354,6 @@
     <string name="mysterious_fourth_tab_description">Koti-, Haku- ja Kirjasto-välilehdet on piilotettu. Avaa tilivalikosta Asetukset, niin voit näyttää välilehdet uudelleen.</string>
     <string name="appearance_slim_bottom_nav">Ohut alanavigointipalkki</string>
     <string name="appearance_slim_bottom_nav_description">Poista navigointipalkin tekstit</string>
-    <string name="appearance_swipe_song_gesture">Kappaleiden pyyhkäisyeleet</string>
-    <string name="appearance_swipe_song_gesture_description">Lisää kappale jonoon pyyhkäisemällä sitä vasemmalle tai toista se seuraavaksi pyyhkäisemällä oikealle</string>
-    <string name="appearance_swipe_song_gesture_playlists">Kappaleiden pyyhkäisyeleet soittolistoissa</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Poista kappale soittolistalta pyyhkäisemällä sitä</string>
     <string name="appearance_enable_haptic_feedback">Värinäpalaute</string>
     <string name="appearance_enable_haptic_feedback_description">Käytä värinäpalautetta painikkeita painettaessa ja muissa toiminnoissa</string>
     <string name="appearance_auto_playlists">Automaattiset soittolistat</string>
@@ -557,7 +552,6 @@
     <string name="updates_status_current">Päivitetty WAV0in versioon %1$s</string>
     <string name="updates_auto_check">Hae päivityksiä automaattisesti</string>
     <string name="updates_notifications">Päivitysilmoitukset</string>
-    <string name="updates_changelogs">Muutoslokit</string>
     <string name="updates_last_check">Viimeisin onnistunut päivitystarkistus</string>
     <string name="updates_pending_title">Odottava päivitys</string>
     <string name="updates_version">WAV0in versio</string>
@@ -1295,7 +1289,6 @@
     <string name="settings_solid">Kiinteä</string>
     <string name="settings_swap_player_controls">Vaihda soittimen painikkeiden ja kappaleen tietojen paikkaa</string>
     <string name="settings_swap_player_controls_description">Laita soittimen ohjaimet keskelle ja siirrä kappaleen tiedot vasemmalle</string>
-    <string name="settings_artist_sources">Artistien kuvien lähteet</string>
     <string name="settings_artist_icon_source">Artistikuvakkeen lähde</string>
     <string name="settings_artist_banner_source">Artistibannerin lähde</string>
     <string name="settings_artist_source_custom">Mukautettu</string>
@@ -1359,7 +1352,6 @@
     <string name="apple_music_artist_video_quality_description">Valitse maksimiresoluutio animoiduille artistiprofiilivideoille</string>
     <string name="canvas_content_order">Taustavideoiden lähteiden järjestys</string>
     <string name="canvas_content_order_desc">Valitse, mitä animoitujen taustakuvien lähdettä kokeillaan ensin</string>
-    <string name="canvas_source_youtube_music_video">YouTube-musiikkivideo</string>
     <string name="menu_sign_in">Kirjaudu sisään…</string>
     <string name="menu_show_lyrics">Näytä sanoitukset</string>
     <string name="menu_hide_lyrics">Piilota sanoitukset</string>
@@ -2220,7 +2212,6 @@
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="theme_palette_content">Sisältö</string>
     <string name="settings_more_options">Muut asetukset</string>
-    <string name="appearance_floating_bottom_nav">Kelluva navigointipalkki</string>
     <string name="ai_setup_busy_hint">Käytettävissä olevat maksuttomat mallit ovat tilapäisesti ruuhkautuneet. Yritä myöhemmin uudelleen.</string>
     <string name="album_saved_to_account">Albumi tallennettiin valitulle YouTube Music -tilille.</string>
     <string name="auto_playlist_top_title">Oma top 100</string>
@@ -2284,7 +2275,6 @@
     <string name="all">Kaikki</string>
     <string name="desktop_minimize_to_tray">Pienennä ilmoitusalueelle</string>
     <string name="switch_to_audio">Vaihda audioon</string>
-    <string name="appearance_floating_top_bar">Kelluva yläpalkki</string>
     <string name="token_login_saved">Tokeni vahvistettiin ja tallennettiin.</string>
     <string name="density_huge">Jättimäinen (175 %)</string>
     <string name="auto_playlist_downloaded_subtitle">Offline-kappaleet</string>
@@ -2482,7 +2472,6 @@
     <string name="offset">Poikkeama</string>
     <string name="lyrics_editor_invalid_timestamp">Virheellinen aikaleima rivillä %1$d. Käytä muotoa [mm:ss.cc]. Luonnoksesi säilyy, kunnes korjaat virheen.</string>
     <string name="ai_translation_failed_model">Tekoälykäännös epäonnistui: malli ei ole käytettävissä</string>
-    <string name="appearance_floating_bottom_nav_description">Näytä kelluva navigointipalkki järjestelmän navigoinnin päällä. Siinä on Koti, Kirjasto ja erillinen hakupainike.</string>
     <string name="mini_player_shape_motion">Pyöritä keksikuviota toiston aikana</string>
     <string name="lastfm_profile_hint">Voit auttaa lisäämällä tietoja artistin Last.fm-profiiliin.</string>
     <string name="artist_photo_view_author">Näytä kuvan lataajan Last.fm-profiili</string>
@@ -2526,7 +2515,6 @@
     <string name="privacy_diagnostics">Vianmääritys</string>
     <string name="playlist_removed_from_youtube">Tämä soittolista ei ole enää saatavilla YouTube Musicissa, joten se poistettiin kirjastostasi. Ladatut kappaleet ovat edelleen käytettävissä.</string>
     <string name="sync_playlist">Synkronoi soittolista</string>
-    <string name="appearance_floating_top_bar_description">Näytä yläpalkki erillisinä kelluvina, pyöristettyinä painikkeina näytön yläreunaan kiinnitetyn palkin sijaan.</string>
     <string name="ai_setup_sign_in">Kirjaudu OpenRouteriin</string>
     <string name="ai_translation_failed_privacy">Tietosuoja-asetukset estivät tekoälykäännöksen</string>
     <string name="credits">Tekijät</string>

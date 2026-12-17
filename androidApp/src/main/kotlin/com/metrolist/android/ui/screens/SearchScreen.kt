@@ -78,7 +78,6 @@ import com.metrolist.android.LocalPlaylistAdder
 import com.metrolist.android.extensions.findActivity
 import com.metrolist.android.playback.LocalPlayerConnection
 import com.metrolist.android.ui.component.AdaptiveModalBottomSheet
-import com.metrolist.android.ui.component.SwipeGestureHandler
 import com.metrolist.android.ui.menu.AlbumMenu
 import com.metrolist.android.ui.menu.ArtistMenu
 import com.metrolist.android.ui.menu.PodcastMenu
@@ -175,16 +174,7 @@ fun SearchScreen(
     val currentSong by playerConnection?.currentSong?.collectAsState() ?: remember { mutableStateOf(null) }
     val isPlaying by playerConnection?.isPlaying?.collectAsState() ?: remember { mutableStateOf(false) }
     val itemContainer: @Composable (YTItem, @Composable () -> Unit) -> Unit = { item, content ->
-        if (item is SongItem) {
-            SwipeGestureHandler(
-                onSwipeLeft = { playerConnection?.addToQueue(item) },
-                onSwipeRight = { playerConnection?.addToQueue(item, playNext = true) },
-                enabled = playerConnection != null && Settings.shared.swipeToSong,
-                content = content,
-            )
-        } else {
-            content()
-        }
+        content()
     }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current

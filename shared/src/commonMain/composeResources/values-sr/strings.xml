@@ -279,7 +279,6 @@
     <string name="layout">Raspored</string>
     <string name="background">Pozadina</string>
     <string name="progress_bar">Traka napretka</string>
-    <string name="artwork_sources">Izvori omota</string>
     <string name="immersive_player">Imerzivni plejer</string>
     <string name="song_gestures">Gestovi pesme</string>
     <string name="appearance_mini_player_swipe_sensitivity">Osetljivost prevlačenja</string>
@@ -355,7 +354,6 @@
     <string name="lyrics_timing_word_synced">Tekst sinhronizovan po slogovima</string>
     <string name="artwork">Omot</string>
     <string name="updates_title">Ažuriranje aplikacije</string>
-    <string name="updates_changelogs">Dnevnici promena</string>
     <string name="updates_pending_title">Ažuriranje na čekanju</string>
     <string name="updates_version">Verzija WAV0-a</string>
     <string name="updates_size">Veličina ažuriranja</string>
@@ -843,7 +841,6 @@
     <string name="youtube_canvas_mode_full_video">Ceo spot</string>
     <string name="canvas_content_order">Redosled sadržaja platna</string>
     <string name="canvas_content_order_desc">Izaberi koji će izvor animiranih slika aplikacija prvo isprobati</string>
-    <string name="canvas_source_youtube_music_video">YouTube spot</string>
     <string name="openrouter_auth_instruction">Nalepi kôd za autorizaciju koji OpenRouter prikazuje u pregledaču.</string>
     <string name="openrouter_auth_code">Kôd za autorizaciju</string>
     <string name="tempo_and_pitch">Tempo i visina tona</string>
@@ -1273,7 +1270,6 @@
     <string name="import_provider_deezer_desc">Poveži nalog ili nalepi Deezer link</string>
     <string name="artist_photo_position">%1$d od %2$d</string>
     <string name="or_choose_existing_playlist">Ili izaberi postojeću plejlistu</string>
-    <string name="appearance_swipe_song_gesture_playlists">Prevlačenje pesme na plejlistama</string>
     <string name="ai_connection">Veza</string>
     <string name="stored_remove_all_message">Ovim se uklanjaju sačuvane audio-datoteke sa ovog uređaja.</string>
     <string name="pause_music_when_media_is_muted_desc">Pauziraj reprodukciju kada se isključi zvuk medija na uređaju. Aplikacija nastavlja reprodukciju kada se zvuk ponovo uključi.</string>
@@ -1420,7 +1416,6 @@
     <string name="detail_in_library">U biblioteci</string>
     <string name="unable_to_load_podcast">Učitavanje podkasta nije uspelo</string>
     <string name="could_not_queue_download">Dodavanje u red za preuzimanje nije uspelo</string>
-    <string name="appearance_swipe_song_gesture">Prevlačenje pesme</string>
     <string name="playlist_unavailable">Plejlista nije dostupna</string>
     <string name="tray_show_miniplayer">Prikaži miniplejer</string>
     <string name="menu_show_playing_next">Prikaži šta sledi</string>
@@ -1450,7 +1445,6 @@
     <string name="switch_to_audio">Pređi na zvuk</string>
     <string name="shortcut_cycle_repeat">Promeni režim ponavljanja</string>
     <string name="deezer_login_failed">Prijava na Deezer nije uspela</string>
-    <string name="appearance_floating_top_bar">Plutajuća gornja traka</string>
     <string name="keyboard_shortcuts">Prečice na tastaturi</string>
     <string name="token_login_saved">Token je proveren i sačuvan.</string>
     <string name="updates_download_failed">Preuzimanje ažuriranja nije uspelo.</string>
@@ -1580,7 +1574,6 @@
     <string name="listen_together_server_maintainer">Održavalac</string>
     <string name="listen_together_edit_server">Uredi detalje servera</string>
     <string name="voice_search_setting_desc">Pretražuj glasom pomoću dugmeta mikrofona. Zadrži prst na stavci Pretraga u navigaciji da prepoznaš muziku koja svira u blizini.</string>
-    <string name="settings_artist_sources">Izvori slika izvođača</string>
     <string name="error_with_message">Greška: %1$s</string>
     <string name="widget_playlists_description">Prečice do plejlista sa kontrolama mini plejera</string>
     <string name="download_filter_unavailable">Učitavanje cele plejliste nije uspelo. Prikazana su sva preuzimanja. Pokušaj ponovo da primeniš filter plejliste.</string>
@@ -1665,7 +1658,6 @@
     <string name="listen_together_create_room_title">Napravi sobu</string>
     <string name="hide_recent_searches">Sakrij „Iz nedavnih pretraga“</string>
     <string name="audio_track_playback_params_description">Koristi Android AudioTrack za brzinu reprodukcije. Pri promeni visine tona aplikacija automatski prelazi na softversku obradu. Ovo podešavanje zahteva ponovno pokretanje aplikacije.</string>
-    <string name="appearance_swipe_song_gesture_description">Prevuci pesmu ulevo da je dodaš u red ili udesno da je pustiš sledeću</string>
     <string name="remove_from_saved_episodes">Ukloni iz sačuvanih epizoda</string>
     <string name="lyrics_plus_lighter">Posvetljivanje sabiranjem</string>
     <string name="add_to_top_of_queue">Dodaj na početak reda</string>
@@ -1708,7 +1700,6 @@
     <string name="selected">Izabrano</string>
     <string name="theme_palette_content">Sadržaj</string>
     <string name="slider_standard">Standardno</string>
-    <string name="appearance_floating_bottom_nav">Plutajuća traka za navigaciju</string>
     <string name="settings_sound">Zvuk</string>
     <string name="restore_backup_confirm">Vratiti rezervnu kopiju?</string>
     <string name="could_not_open_file_picker">Otvaranje birača datoteka nije uspelo: %1$s</string>
@@ -1869,7 +1860,6 @@
     <string name="ai_setup_verify_description">Dugme „Završeno“ šalje kratak primer izabranom besplatnom modelu. Prevođenje se uključuje tek nakon uspešne provere.</string>
     <string name="account_keyring_required">Aplikaciji WAV0 je za vraćanje naloga potreban pristup sistemskom privesku ključeva. Otključaj privezak. WAV0 će automatski pokušati ponovo.</string>
     <string name="ai_provider_group_custom">Prilagođene krajnje tačke</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Prevuci pesmu da je ukloniš sa plejliste</string>
     <string name="app_font_downloads">Brzo preuzimanje fontova</string>
     <string name="lyrics_editor_import">Uvezi/nalepi JSON ili LRC</string>
     <string name="ai_test_connection_success">Povezivanje je uspelo.</string>
@@ -2188,7 +2178,6 @@
     <string name="export_failed">Izvoz plejliste nije uspeo</string>
     <string name="hide_from_home">Sakrij sa početne</string>
     <string name="side_menu_welcome">Dobro došli u WAV0</string>
-    <string name="appearance_floating_bottom_nav_description">Prikaži plutajuću traku iznad oblasti za sistemsku navigaciju. Sadrži kartice Početna i Biblioteka i zasebno dugme za pretragu.</string>
     <string name="scrobble_max_delay_description">Maksimalan broj sekundi pre prinudnog skroblovanja</string>
     <string name="eq_wizard">AutoEQ čarobnjak</string>
     <string name="ai_provider_group_direct">Direktni pružaoci usluga</string>
@@ -2357,7 +2346,6 @@
     <string name="update_available_title">Dostupno je ažuriranje</string>
     <string name="lyrics_share_save_image">Sačuvaj PNG</string>
     <string name="discord_button1_url">URL prvog dugmeta</string>
-    <string name="appearance_floating_top_bar_description">Prikaži gornju traku kao zasebnu plutajuću zaobljenu dugmad umesto trake pričvršćene za vrh ekrana.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">Uklanjanje WebView profila za prijavu nije uspelo.</string>
     <string name="integration_on">Uključeno</string>

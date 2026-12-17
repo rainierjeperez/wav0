@@ -353,7 +353,6 @@
     <string name="layout">Układ</string>
     <string name="background">Tło</string>
     <string name="progress_bar">Pasek postępu</string>
-    <string name="artwork_sources">Źródła okładek</string>
     <string name="immersive_player">Odtwarzacz immersyjny</string>
     <string name="immersive_player_description">Ukryj paski systemowe, gdy odtwarzacz jest rozwinięty</string>
     <string name="song_gestures">Gesty utworów</string>
@@ -371,10 +370,6 @@
     <string name="mysterious_fourth_tab_description">Karty Główna, Szukaj i Biblioteka są ukryte. Otwórz menu konta, a następnie Ustawienia, aby wyświetlić je ponownie.</string>
     <string name="appearance_slim_bottom_nav">Wąski pasek nawigacyjny</string>
     <string name="appearance_slim_bottom_nav_description">Usuń etykiety z paska nawigacyjnego</string>
-    <string name="appearance_swipe_song_gesture">Gest przesunięcia utworu</string>
-    <string name="appearance_swipe_song_gesture_description">Przesuń utwór w lewo, aby dodać go do kolejki, lub w prawo, aby odtworzyć jako następny</string>
-    <string name="appearance_swipe_song_gesture_playlists">Gest przesunięcia utworu w playlistach</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Przesuń utwór, aby usunąć go z playlisty</string>
     <string name="appearance_enable_haptic_feedback">Wibracje</string>
     <string name="appearance_enable_haptic_feedback_description">Wibracje przy stuknięciach w przyciski i interakcjach</string>
     <string name="appearance_auto_playlists">Playlisty automatyczne</string>
@@ -584,7 +579,6 @@
     <string name="updates_status_current">Zaktualizowano do WAV0 %1$s</string>
     <string name="updates_auto_check">Automatyczne sprawdzanie aktualizacji</string>
     <string name="updates_notifications">Powiadomienia o aktualizacjach</string>
-    <string name="updates_changelogs">Listy zmian</string>
     <string name="updates_last_check">Ostatnie udane sprawdzenie dostępności aktualizacji</string>
     <string name="updates_pending_title">Oczekująca aktualizacja</string>
     <string name="updates_version">Wersja WAV0</string>
@@ -1333,7 +1327,6 @@
     <string name="settings_solid">Jednolity</string>
     <string name="settings_swap_player_controls">Zamień miejscami przyciski odtwarzacza i informacje o utworze</string>
     <string name="settings_swap_player_controls_description">Umieść przyciski odtwarzacza na środku, a informacje o utworze po lewej</string>
-    <string name="settings_artist_sources">Źródła grafik wykonawców</string>
     <string name="settings_artist_icon_source">Źródło ikon wykonawców</string>
     <string name="settings_artist_banner_source">Źródło banerów wykonawców</string>
     <string name="settings_artist_source_custom">Niestandardowy</string>
@@ -1842,7 +1835,6 @@
     <string name="youtube_canvas_mode_full_video">Pełny teledysk</string>
     <string name="canvas_content_order">Kolejność treści animowanego tła</string>
     <string name="canvas_content_order_desc">Wybierz, z którego źródła animowanych grafik aplikacja ma skorzystać w pierwszej kolejności</string>
-    <string name="canvas_source_youtube_music_video">Teledyski z YouTube</string>
     <string name="seek_duration_description_android">Liczba sekund przewijania po dwukrotnym stuknięciu okładki lub użyciu przycisków przewijania</string>
     <string name="seek_duration_description_skip_controls">Liczba sekund przewijania za pomocą przycisków przewijania</string>
     <string name="seek_feedback_seconds">%1$d s</string>
@@ -2475,8 +2467,6 @@
     <string name="lyrics_capability_line">Wersy</string>
     <string name="lyrics_capability_unsynced">Niesynchronizowany</string>
     <string name="lyrics_youtube_captions">Napisy YouTube</string>
-    <string name="appearance_floating_bottom_nav">Pływający pasek nawigacyjny</string>
-    <string name="appearance_floating_bottom_nav_description">Wyświetla pływający pasek nad systemowym obszarem nawigacji. Zawiera sekcje Strona główna, Biblioteka oraz osobny przycisk Szukaj.</string>
     <string name="lyrics_active_by_real_timing">Wyróżniaj tekst według znaczników czasu</string>
     <string name="lyrics_active_by_real_timing_description">Podświetla każdy wers tylko w czasie jego trwania, nawet gdy linie tekstu na siebie nachodzą</string>
     <string name="lyrics_progressive_blur">Stopniowe rozmywanie tekstu</string>
@@ -2565,7 +2555,6 @@
     <string name="desktop_tray_toggle_on_click">Ukryj lub pokaż po kliknięciu ikony w zasobniku</string>
     <string name="desktop_minimize_to_tray">Minimalizuj do zasobnika</string>
     <string name="switch_to_audio">Przełącz na dźwięk</string>
-    <string name="appearance_floating_top_bar">Pływający górny pasek</string>
     <string name="density_huge">Gigantyczna (175%)</string>
     <string name="desktop_minimize_to_tray_desc">Zamknięcie okna zminimalizuje aplikację WAV0 do zasobnika systemowego</string>
     <string name="learn_more">Dowiedz się więcej</string>
@@ -2646,7 +2635,6 @@
     <string name="discord_open_browser_again">Otwórz ponownie</string>
     <string name="updates_nightly_builds">Kompilacje rozwojowe (Nightly)</string>
     <string name="sync_playlist">Synchronizuj playlistę</string>
-    <string name="appearance_floating_top_bar_description">Wyświetla górny pasek jako oddzielne, zaokrąglone przyciski zamiast paska przylegającego do górnej krawędzi ekranu.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="ai_setup_sign_in">Zaloguj się do OpenRouter</string>
     <string name="ai_translation_failed_privacy">Ustawienia prywatności blokują tłumaczenie przez AI</string>

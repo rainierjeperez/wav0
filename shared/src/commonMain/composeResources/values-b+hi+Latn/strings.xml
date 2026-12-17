@@ -337,7 +337,6 @@
     <string name="layout">Vyavastha</string>
     <string name="background">Background</string>
     <string name="progress_bar">Progress bar</string>
-    <string name="artwork_sources">Artwork ke srot</string>
     <string name="immersive_player">Immersive player</string>
     <string name="immersive_player_description">Player bada hone par system bars chhupayein</string>
     <string name="song_gestures">Gaanon ke gestures</string>
@@ -355,10 +354,6 @@
     <string name="mysterious_fourth_tab_description">Home, Search aur Library chhupe hue hain. Inhe phir dikhane ke liye account menu kholein aur phir Settings mein jaayein.</string>
     <string name="appearance_slim_bottom_nav">Neeche patli navigation bar</string>
     <string name="appearance_slim_bottom_nav_description">Navigation bar se naam hatayein</string>
-    <string name="appearance_swipe_song_gesture">Gaane par swipe karein</string>
-    <string name="appearance_swipe_song_gesture_description">Kataar mein jodne ke liye gaane par baayein swipe karein, ya ise agla chalane ke liye daayein swipe karein</string>
-    <string name="appearance_swipe_song_gesture_playlists">Playlist mein gaane par swipe karein</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Playlist se gaana hatane ke liye us par swipe karein</string>
     <string name="appearance_enable_haptic_feedback">Chhoone par vibration</string>
     <string name="appearance_enable_haptic_feedback_description">Button dabane aur doosre controls istemal karne par vibrate karein</string>
     <string name="appearance_auto_playlists">Apne aap banne wali playlists</string>
@@ -555,7 +550,6 @@
     <string name="updates_status_current">WAV0 %1$s par update kar diya gaya</string>
     <string name="updates_auto_check">Updates apne aap check karein</string>
     <string name="updates_notifications">Updates ki notifications</string>
-    <string name="updates_changelogs">Badlaavon ki soochiyan</string>
     <string name="updates_last_check">Aakhri baar updates ki safal jaanch</string>
     <string name="updates_pending_title">Update baaki hai</string>
     <string name="updates_version">WAV0 ka version</string>
@@ -635,7 +629,6 @@
     <string name="youtube_canvas_mode_full_video">Pura music video</string>
     <string name="canvas_content_order">Canvas content ka kram</string>
     <string name="canvas_content_order_desc">Chunein ki animated artwork ka kaunsa source pehle aazmaya jaye</string>
-    <string name="canvas_source_youtube_music_video">YouTube music video</string>
     <string name="openrouter_auth_instruction">Apne browser mein OpenRouter ka dikhaya hua anumati code yahan chipkaaye.</string>
     <string name="openrouter_auth_code">Anumati code</string>
     <string name="tempo_and_pitch">Gati aur sur</string>
@@ -1254,7 +1247,6 @@
     <string name="liquid">Liquid</string>
     <string name="shortcut_cycle_repeat">Repeat mode badlein</string>
     <string name="deezer_login_failed">Deezer mein sign in nahi ho paya</string>
-    <string name="appearance_floating_top_bar">Upar floating bar</string>
     <string name="keyboard_shortcuts">Keyboard shortcuts</string>
     <string name="token_login_saved">Token verify karke save kar liya gaya.</string>
     <string name="ai_deepl_formality_less">Kam aupchaarik</string>
@@ -1412,7 +1404,6 @@
     <string name="spotify_import_selected_count">%1$d chune gaye</string>
     <string name="action_import">Import karein</string>
     <string name="listen_together_edit_server">Server ki jaankari edit karein</string>
-    <string name="settings_artist_sources">Kalakar ke artwork ke srot</string>
     <string name="tray_play">Chalayein</string>
     <string name="error_with_message">Error: %1$s</string>
     <string name="video_viewer">Video viewer</string>
@@ -1563,7 +1554,6 @@
     <string name="selected">Chuna hua</string>
     <string name="theme_palette_content">Content</string>
     <string name="slider_standard">Standard</string>
-    <string name="appearance_floating_bottom_nav">Floating navigation bar</string>
     <string name="settings_sound">Awaaz</string>
     <string name="restore_backup_confirm">Backup restore karein?</string>
     <string name="could_not_open_file_picker">File chunne ka vikalp nahi khul paya: %1$s</string>
@@ -2153,7 +2143,6 @@
     <string name="clear_collection_confirm">%1$s saaf karein?</string>
     <string name="hide_from_home">Home se chhupayein</string>
     <string name="language_korean">Koriyai</string>
-    <string name="appearance_floating_bottom_nav_description">System ke navigation area ke upar ek floating bar dikhayein. Ismein Home, Library aur Search ka alag button hai.</string>
     <string name="video_stats_video_codec">Video ka codec</string>
     <string name="crossfade">Crossfade</string>
     <string name="theme_mode_light">Halka</string>
@@ -2358,7 +2347,6 @@
     <string name="update_available_title">Update uplabdh hai</string>
     <string name="lyrics_share_save_image">PNG save karein</string>
     <string name="statistics_no_data">Koi data nahi hai</string>
-    <string name="appearance_floating_top_bar_description">Screen ke upar judi bar ki jagah alag-alag gol floating buttons dikhayein.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">WebView ki login profile nahi hat payi.</string>
     <string name="integration_on">Chalu</string>

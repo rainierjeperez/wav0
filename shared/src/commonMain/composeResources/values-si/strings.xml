@@ -40,7 +40,6 @@
     <string name="enable_animated_covers">සජීවිකරණ ආවරණ සබල කරන්න</string>
     <string name="canvas_content_order">කැන්වස් අන්තර්ගත අනුපිළිවෙළ</string>
     <string name="canvas_content_order_desc">පළමුව උත්සාහ කරන්නේ කුමන සජීවිකරණ කලා කෘති මූලාශ්‍රයද යන්න තෝරන්න</string>
-    <string name="canvas_source_youtube_music_video">YouTube සංගීත වීඩියෝව</string>
     <string name="openrouter_auth_instruction">ඔබේ බ්‍රවුසරයේ OpenRouter පෙන්වන අවසර කේතය අලවන්න.</string>
     <string name="openrouter_auth_code">අවසර කේතය</string>
     <string name="tempo_and_pitch">වේගය සහ ස්වර උස</string>
@@ -334,7 +333,6 @@
     <string name="search_placeholder">සංගීතය සොයන්න…</string>
     <string name="ai_setup_privacy_hint">ඔබේ OpenRouter දත්ත ප්‍රතිපත්තිය මෙම මාදිලියේ අන්ත ලක්ෂ්‍ය බැහැර කරයි. OpenRouter පෞද්ගලිකත්ව සැකසීම් තුළ නොමිලේ ලැබෙන මාදිලි සහ සැපයුම්කරු විකල්ප පරීක්ෂා කර යළි උත්සාහ කරන්න.</string>
     <string name="ai_translation">AI පරිවර්තනය</string>
-    <string name="updates_changelogs">වෙනස්කම් සටහන්</string>
     <string name="discord_refresh_error">ක්‍රියාකාරකම නැවුම් කිරීම අසාර්ථකයි</string>
     <string name="listen_together_log_host_changed">සත්කාරකයා වෙනස් විය</string>
     <string name="device_connect_sync_conflict">විකාශනයට පෙර දුරස්ථ වාදනය නවත්වන්න.</string>
@@ -446,7 +444,6 @@
     <string name="import_provider_deezer_desc">ඔබේ ගිණුම සම්බන්ධ කරන්න හෝ Deezer සබැඳියක් අලවන්න</string>
     <string name="artist_photo_position">%2$dන් %1$d</string>
     <string name="or_choose_existing_playlist">නැතහොත් පවතින ධාවන ලැයිස්තුවක් තෝරන්න</string>
-    <string name="appearance_swipe_song_gesture_playlists">ධාවන ලැයිස්තුවල ගීතය මත ඇඟිල්ලෙන් ඇදීම</string>
     <string name="credits_creator_section">නිර්මාතෘ</string>
     <string name="ai_connection">සම්බන්ධතාව</string>
     <string name="stored_remove_all_message">මෙයින් ගබඩා කළ ශ්‍රව්‍ය ගොනු මෙම උපාංගයෙන් ඉවත් කෙරේ.</string>
@@ -702,7 +699,6 @@
     <string name="settings_artist_source_custom">අභිරුචි</string>
     <string name="unable_to_load_podcast">පොඩ්කාස්ට් එක පූරණය කළ නොහැක</string>
     <string name="could_not_queue_download">බාගැනීම පෝලිමට එක් කළ නොහැකි විය</string>
-    <string name="appearance_swipe_song_gesture">ගීතය මත ඇඟිල්ලෙන් ඇදීම</string>
     <string name="playlist_unavailable">ධාවන ලැයිස්තුව ලබාගත නොහැක</string>
     <string name="tray_show_miniplayer">කුඩා වාදකය පෙන්වන්න</string>
     <string name="menu_show_playing_next">ඊළඟට වාදනය වන දේ පෙන්වන්න</string>
@@ -755,7 +751,6 @@
     <string name="liquid">ද්‍රව</string>
     <string name="shortcut_cycle_repeat">නැවත වාදන ප්‍රකාරය මාරු කරන්න</string>
     <string name="deezer_login_failed">Deezer පිවිසීම අසාර්ථකයි</string>
-    <string name="appearance_floating_top_bar">පාවෙන ඉහළ තීරුව</string>
     <string name="slim">සිහින්</string>
     <string name="keyboard_shortcuts">යතුරුපුවරු කෙටිමං</string>
     <string name="token_login_saved">ටෝකනය සත්‍යාපනය කර සුරැකිණි.</string>
@@ -974,7 +969,6 @@
     <string name="action_import">ආයාත කරන්න</string>
     <string name="listen_together_edit_server">සේවාදායක විස්තර සංස්කරණය කරන්න</string>
     <string name="voice_search_setting_desc">හඬින් සෙවීමට මයික්‍රෆෝන බොත්තම භාවිත කරන්න. අවට වාදනය වන සංගීතය හඳුනා ගැනීමට සංචාලන තීරුවේ සෙවුම් බොත්තම ඔබාගෙන සිටින්න.</string>
-    <string name="settings_artist_sources">කලාකරු රූප මූලාශ්‍ර</string>
     <string name="tray_play">වාදනය කරන්න</string>
     <string name="error_with_message">දෝෂය: %1$s</string>
     <string name="widget_playlists_description">කුඩා වාදකයේ පාලක සහිත ධාවන ලැයිස්තු කෙටිමං</string>
@@ -1109,7 +1103,6 @@
     <string name="hide_recent_searches">“මෑත සෙවුම්වලින්” සඟවන්න</string>
     <string name="delete">මකන්න</string>
     <string name="audio_track_playback_params_description">වාදන වේගය සඳහා Android හි AudioTrack භාවිත කරන්න. ස්වර උස වෙනස් කරන විට යෙදුම ස්වයංක්‍රීයව මෘදුකාංග සැකසීමට මාරු වේ. මෙම සැකසුම සඳහා යෙදුම නැවත ආරම්භ කළ යුතුය.</string>
-    <string name="appearance_swipe_song_gesture_description">ගීතයක් පෝලිමට එක් කිරීමට එය මත වමට හෝ ඊළඟට වාදනය කිරීමට දකුණට හෝ අදින්න</string>
     <string name="remove_from_saved_episodes">සුරැකි කථාංගවලින් ඉවත් කරන්න</string>
     <string name="lyrics_plus_lighter">ප්ලස් ලයිටර්</string>
     <string name="settings_layouts">පිරිසැලසුම්</string>
@@ -1177,7 +1170,6 @@
     <string name="selected">තෝරාගත්</string>
     <string name="theme_palette_content">අන්තර්ගතය</string>
     <string name="slider_standard">සම්මත</string>
-    <string name="appearance_floating_bottom_nav">පාවෙන සංචාලන තීරුව</string>
     <string name="settings_filter_q_summary">Q මඟින් තෝරාගත් පෙරහනේ පළල හෝ අනුනාදය පාලනය කරයි</string>
     <string name="listenbrainz_connect_title">ListenBrainz සම්බන්ධ කරන්න</string>
     <string name="settings_sound">ශබ්දය</string>
@@ -1453,7 +1445,6 @@
     <string name="ai_provider_group_custom">අභිරුචි අන්ත ලක්ෂ්‍ය</string>
     <string name="menu_repeat">නැවත වාදනය කරන්න</string>
     <string name="discord_button1_text_default">YouTube Music හි සවන් දෙන්න</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">ධාවන ලැයිස්තුවකින් ගීතයක් ඉවත් කිරීමට එය මත ඇඟිල්ලෙන් අදින්න</string>
     <string name="updates_changelog_preview">අලුත් දේ</string>
     <string name="app_font_downloads">ඉක්මන් අකුරු බාගැනීම්</string>
     <string name="lyrics_editor_import">JSON හෝ LRC ආයාත කරන්න/අලවන්න</string>
@@ -1510,7 +1501,6 @@
     <string name="show_queue">පෝලිම පෙන්වන්න</string>
     <string name="filter_videos">වීඩියෝ</string>
     <string name="apple_music_sign_in">Apple Music පිවිසුම</string>
-    <string name="artwork_sources">රූප මූලාශ්‍ර</string>
     <string name="listen_together_entry_subtitle">මිතුරන් සමඟ එකම මොහොතේ සංගීතයට සවන් දෙන්න.</string>
     <string name="statistics_choose_dates">දින තෝරන්න</string>
     <string name="new_releases">නව නිකුතු</string>
@@ -2005,7 +1995,6 @@
     <string name="language_korean">කොරියානු</string>
     <string name="side_menu_welcome">WAV0 වෙත සාදරයෙන් පිළිගනිමු</string>
     <string name="keep_listening">දිගටම සවන් දෙන්න</string>
-    <string name="appearance_floating_bottom_nav_description">පද්ධති සංචාලන ප්‍රදේශයට උඩින් පාවෙන තීරුවක් පෙන්වන්න. එහි මුල් පිටුව, පුස්තකාලය සහ වෙනම සෙවුම් බොත්තමක් ඇත.</string>
     <string name="settings_auto_playlist_summary">මෙම ස්වයංක්‍රීය ධාවන ලැයිස්තුව ඔබේ පුස්තකාලයේ පෙන්වන්න</string>
     <string name="video_stats_video_codec">වීඩියෝ කෝඩෙක්</string>
     <string name="play">වාදනය කරන්න</string>
@@ -2286,7 +2275,6 @@
     <string name="discord_button1_url">1 වන බොත්තමේ URL ලිපිනය</string>
     <string name="device_connect_title">Device Connect</string>
     <string name="statistics_no_data">දත්ත නැත</string>
-    <string name="appearance_floating_top_bar_description">තිරයේ ඉහළට සවි කළ තීරුවක් වෙනුවට ඉහළ තීරුව වෙන වෙනම පාවෙන වටකුරු බොත්තම් ලෙස පෙන්වන්න.</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="webview_cleanup_failed">WebView පිවිසුම් පැතිකඩ ඉවත් කළ නොහැකි විය.</string>
     <string name="integration_on">සක්‍රියයි</string>

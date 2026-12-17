@@ -116,7 +116,6 @@ fun rememberMetrolistSettingsRegistry(
                         listOf(
                             Res.string.updates_auto_check,
                             Res.string.updates_notifications,
-                            Res.string.updates_changelogs,
                             Res.string.updates_check,
                         )
                     }

@@ -469,8 +469,6 @@ class LegacySettingsMigrationTest {
             MapSettings(
                 "darkMode" to "ON",
                 "appLanguage" to "SYSTEM_DEFAULT",
-                "SwipeToSong" to true,
-                "SwipeToRemoveSong" to false,
                 "show_liked_playlist" to false,
                 "show_downloaded_playlist" to true,
                 "show_top_playlist" to false,
@@ -511,8 +509,6 @@ class LegacySettingsMigrationTest {
 
         assertEquals(ThemeMode.DARK, settings.themeMode)
         assertEquals("SYSTEM", settings.appLanguage)
-        assertTrue(settings.swipeToSong)
-        assertFalse(settings.swipeToRemoveSong)
         assertFalse(settings.showLikedPlaylist)
         assertTrue(settings.showDownloadedPlaylist)
         assertFalse(settings.showTopPlaylist)
@@ -655,9 +651,6 @@ class LegacySettingsMigrationTest {
                 "resumeOnBluetoothConnect" to true,
                 "enableAppleMusicArtwork" to true,
                 "canvasContentOrder" to "APPLE_MUSIC,YOUTUBE_MUSIC_VIDEO",
-                "youtubeCanvasMode" to "FULL_VIDEO",
-                "youtubeCanvasQuality" to "P720",
-                "appleMusicArtistVideoResolution" to "HIGH_1080",
                 "appleMusicArtistCacheJson" to "{}",
                 "swipeSensitivity" to 0.5f,
                 "autoLoadMore" to true,
@@ -678,9 +671,6 @@ class LegacySettingsMigrationTest {
         )
         assertTrue(backing.getBoolean("resumeOnBluetoothConnect", false))
         assertEquals("APPLE_MUSIC,YOUTUBE_MUSIC_VIDEO", backing.getString("canvasContentOrder", ""))
-        assertEquals(YouTubeCanvasMode.FULL_VIDEO.ordinal, backing.getInt("youtubeCanvasMode", -1))
-        assertEquals(MusicVideoQuality.P720.ordinal, backing.getInt("youtubeCanvasQuality", -1))
-        assertEquals(AnimatedCoverResolution.HIGH_1080.ordinal, backing.getInt("appleMusicArtistVideoResolution", -1))
         assertEquals("{}", backing.getString("appleMusicArtistCacheJson", ""))
         assertEquals(0.5f, backing.getFloat("swipeSensitivity", 0f))
         assertTrue(backing.getBoolean("autoLoadMore", false))

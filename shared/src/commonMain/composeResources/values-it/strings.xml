@@ -344,7 +344,6 @@
     <string name="layout">Layout</string>
     <string name="background">Sfondo</string>
     <string name="progress_bar">Barra di avanzamento</string>
-    <string name="artwork_sources">Fonti copertine</string>
     <string name="immersive_player">Lettore immersivo</string>
     <string name="immersive_player_description">Nascondi le barre di sistema quando il lettore è espanso</string>
     <string name="song_gestures">Gesti sui brani</string>
@@ -362,10 +361,6 @@
     <string name="mysterious_fourth_tab_description">Home, Cerca e Libreria sono nascoste. Apri il menu dell'account, quindi Impostazioni per mostrarle di nuovo.</string>
     <string name="appearance_slim_bottom_nav">Barra di navigazione inferiore compatta</string>
     <string name="appearance_slim_bottom_nav_description">Nascondi le etichette dalla barra di navigazione</string>
-    <string name="appearance_swipe_song_gesture">Gesti di scorrimento sui brani</string>
-    <string name="appearance_swipe_song_gesture_description">Scorri verso sinistra su un brano per aggiungerlo alla coda oppure verso destra per riprodurlo come successivo</string>
-    <string name="appearance_swipe_song_gesture_playlists">Gesto di scorrimento sui brani nelle playlist</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Scorri su un brano per rimuoverlo dalla playlist</string>
     <string name="appearance_enable_haptic_feedback">Feedback aptico</string>
     <string name="appearance_enable_haptic_feedback_description">Vibra alla pressione dei pulsanti e durante le interazioni</string>
     <string name="appearance_auto_playlists">Playlist automatiche</string>
@@ -567,7 +562,6 @@
     <string name="updates_status_current">Aggiornato a WAV0 %1$s</string>
     <string name="updates_auto_check">Controlla automaticamente gli aggiornamenti</string>
     <string name="updates_notifications">Notifiche d'aggiornamento</string>
-    <string name="updates_changelogs">Registri delle modifiche</string>
     <string name="updates_last_check">Ultimo controllo</string>
     <string name="updates_pending_title">Aggiornamento in attesa</string>
     <string name="updates_version">Versione WAV0</string>
@@ -1347,7 +1341,6 @@
     <string name="settings_crop_album_art_description">Ritaglia la copertina dell'album per adattarla all'interfaccia del lettore</string>
     <string name="settings_swap_player_controls">Inverti i pulsanti del lettore e le informazioni del brano</string>
     <string name="settings_swap_player_controls_description">Posiziona i controlli del lettore al centro e le informazioni del brano a sinistra</string>
-    <string name="settings_artist_sources">Fonte immagini artista</string>
     <string name="settings_artist_icon_source">Fonte icona artista</string>
     <string name="settings_artist_banner_source">Fonte banner artisti</string>
     <string name="settings_artist_source_custom">Personalizzata</string>
@@ -1797,7 +1790,6 @@
     <string name="youtube_canvas_mode_full_video">Video musicale completo</string>
     <string name="canvas_content_order">Ordine fonti Canvas</string>
     <string name="canvas_content_order_desc">Scegli la priorità delle fonti per le copertine animate</string>
-    <string name="canvas_source_youtube_music_video">Video musicale da YouTube</string>
     <string name="seek_duration_description_android">Secondi da saltare toccando due volte sulla copertina o usando i comandi di salto</string>
     <string name="seek_duration_description_skip_controls">Secondi da saltare con i comandi di salto</string>
     <string name="seek_feedback_seconds">%1$d s</string>
@@ -2354,8 +2346,6 @@
     <string name="artist_photo_uploaded">%1$s caricato</string>
     <string name="artist_photo_view_author">Vedi il profilo Last.fm dell'autore</string>
     <string name="artist_photo_details_unavailable">Dettagli immagine non disponibili</string>
-    <string name="appearance_floating_bottom_nav">Barra di navigazione fluttuante</string>
-    <string name="appearance_floating_bottom_nav_description">Mostra una barra fluttuante sopra l'area di navigazione di sistema. Include Home, Libreria e un pulsante Cerca separato.</string>
     <string name="lyrics_song_artist">Artista brano</string>
     <string name="lyrics_capability_line_syllable">Riga e sillaba</string>
     <string name="lyrics_capability_line_syllable_unsynced">Riga, sillaba e non sincronizzato</string>
@@ -2493,8 +2483,6 @@
     <string name="unblock_artist_title">Sbloccare artista?</string>
     <string name="unblock_artist_message">Vuoi consentire di nuovo %1$s nelle code, nei consigli e nelle statistiche?</string>
     <string name="theme_palette_content">Contenuto</string>
-    <string name="appearance_floating_top_bar">Barra superiore fluttuante</string>
-    <string name="appearance_floating_top_bar_description">Mostra la barra superiore come pulsanti arrotondati fluttuanti separati anziché una barra ancorata nella parte superiore dello schermo.</string>
     <string name="active_lyrics_alignment">Allineamento riga attiva del testo</string>
     <string name="listen_together_host_action">Host</string>
     <string name="play_oldest_first">Riproduci dal più vecchio</string>

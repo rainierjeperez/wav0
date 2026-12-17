@@ -470,7 +470,6 @@
     <string name="layout">Düzüm</string>
     <string name="background">Fon</string>
     <string name="progress_bar">İrəliləyiş zolağı</string>
-    <string name="artwork_sources">Şəkil mənbələri</string>
     <string name="immersive_player">Tam ekranlı pleyer</string>
     <string name="immersive_player_description">Pleyer genişləndirildikdə sistem zolaqlarını gizlət</string>
     <string name="song_gestures">Mahnı jestləri</string>
@@ -488,14 +487,6 @@
     <string name="mysterious_fourth_tab_description">Ana səhifə, Axtarış və Kitabxana gizlədilib. Onları yenidən göstərmək üçün hesab menyusunu, sonra Ayarları açın.</string>
     <string name="appearance_slim_bottom_nav">Nazik alt naviqasiya zolağı</string>
     <string name="appearance_slim_bottom_nav_description">Naviqasiya zolağındakı yazıları sil</string>
-    <string name="appearance_floating_bottom_nav">Üzən naviqasiya zolağı</string>
-    <string name="appearance_floating_bottom_nav_description">Sistemin naviqasiya sahəsinin üstündə üzən zolaq göstər. Burada Ana səhifə, Kitabxana və ayrıca Axtarış düyməsi var.</string>
-    <string name="appearance_floating_top_bar">Üzən üst zolaq</string>
-    <string name="appearance_floating_top_bar_description">Ekranın yuxarısına bərkidilmiş zolağın yerinə ayrı-ayrı üzən dairəvi düymələr göstər.</string>
-    <string name="appearance_swipe_song_gesture">Mahnını sürüşdürmə jesti</string>
-    <string name="appearance_swipe_song_gesture_description">Mahnını növbəyə əlavə etmək üçün sola, növbəti olaraq oxutmaq üçün sağa sürüşdürün</string>
-    <string name="appearance_swipe_song_gesture_playlists">Pleylistlərdə mahnını sürüşdürmə jesti</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Mahnını pleylistdən silmək üçün sürüşdürün</string>
     <string name="appearance_swipe_song_gesture_queue">Növbədə mahnını sürüşdürmə jesti</string>
     <string name="appearance_swipe_song_gesture_queue_description">Növbə kilidli olsa belə, mahnını silmək üçün onu sətrin başlanğıcına doğru sürüşdürün</string>
     <string name="appearance_enable_haptic_feedback">Toxunuşa titrəyişlə cavab</string>
@@ -824,7 +815,6 @@
     <string name="updates_share_app">Tətbiqi paylaş</string>
     <string name="updates_share_apk">Tətbiqin APK faylını paylaş</string>
     <string name="updates_share_apk_error">Tətbiqin APK faylını paylaşmaq üçün hazırlamaq mümkün olmadı.</string>
-    <string name="updates_changelogs">Dəyişiklik siyahıları</string>
     <string name="updates_last_check">Yeniləmələrin son uğurlu yoxlanışı</string>
     <string name="updates_pending_title">Gözləyən yeniləmə</string>
     <string name="updates_installing_title">Yeniləmə quraşdırılır</string>
@@ -1706,7 +1696,6 @@
     <string name="settings_solid">Tək rəng</string>
     <string name="settings_swap_player_controls">Pleyer düymələri ilə mahnı məlumatlarının yerini dəyiş</string>
     <string name="settings_swap_player_controls_description">Pleyer düymələrini ortada, mahnı məlumatlarını solda yerləşdir</string>
-    <string name="settings_artist_sources">İfaçı şəkillərinin mənbələri</string>
     <string name="settings_artist_icon_source">İfaçı ikonunun mənbəyi</string>
     <string name="settings_artist_banner_source">İfaçı bannerinin mənbəyi</string>
     <string name="settings_artist_source_custom">Fərdi</string>
@@ -2213,7 +2202,6 @@
     <string name="device_connect_unshareable_queue">Bu növbədə yerli fayllar var və onu paylaşmaq mümkün deyil.</string>
     <string name="canvas_content_order">Canvas məzmununun sırası</string>
     <string name="canvas_content_order_desc">Tətbiqin əvvəlcə hansı animasiyalı şəkil mənbəyini yoxlayacağını seçin</string>
-    <string name="canvas_source_youtube_music_video">YouTube musiqi videosu</string>
     <string name="tempo_and_pitch">Temp və səs yüksəkliyi</string>
     <string name="playback_pitch">Səs yüksəkliyi (yarım tonlarla)</string>
     <string name="varispeed">Dəyişən sürət</string>
