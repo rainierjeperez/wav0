@@ -514,6 +514,7 @@ fun SearchScreen(
                         onRemoveRecentItem = searchViewModel.shared::removeRecentPlayedSearchSong,
                         onClearRecentItems = searchViewModel.shared::clearRecentPlayedSearchSongs,
                         pinnedIds = pinnedIds,
+                        onOpenChartCountries = { navigator.navigate(Screen.ChartCountries) },
                         onFilterSelected = { filter ->
                             if (filter == null) searchViewModel.shared.clearFilter() else searchViewModel.shared.searchFiltered(filter)
                         },

@@ -56,6 +56,7 @@ internal val navigationSavedStateConfiguration =
                     subclass(Screen.Statistics::class, Screen.Statistics.serializer())
                     subclass(Screen.StatisticsDetail::class, Screen.StatisticsDetail.serializer())
                     subclass(Screen.Recognition::class, Screen.Recognition.serializer())
+                    subclass(Screen.ChartCountries::class, Screen.ChartCountries.serializer())
                     subclass(Screen.RecognitionHistory::class, Screen.RecognitionHistory.serializer())
                     subclass(Screen.Login::class, Screen.Login.serializer())
                     subclass(Screen.TokenLogin::class, Screen.TokenLogin.serializer())

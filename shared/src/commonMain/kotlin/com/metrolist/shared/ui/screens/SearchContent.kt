@@ -106,6 +106,7 @@ import com.metrolist.shared.generated.resources.retry
 import com.metrolist.shared.generated.resources.saved
 import com.metrolist.shared.generated.resources.search_load_more_failed
 import com.metrolist.shared.generated.resources.search_online_failed
+import com.metrolist.shared.generated.resources.see_all
 import com.metrolist.shared.generated.resources.song_type
 import com.metrolist.shared.generated.resources.youtube_request_failed
 import com.metrolist.shared.model.AlbumItem
@@ -175,6 +176,7 @@ import com.metrolist.shared.ui.utils.supportsNativeBlur
 import com.metrolist.shared.utils.formatDuration
 import com.metrolist.shared.utils.monthlyAudienceText
 import com.metrolist.shared.utils.withoutPlaybackCountLabel
+import com.metrolist.shared.viewmodels.COUNTRY_CHARTS_SECTION_ID
 import com.metrolist.shared.viewmodels.SearchPresentation
 import com.metrolist.shared.viewmodels.SearchViewModel.SearchUiState
 import com.metrolist.shared.viewmodels.searchPresentation
@@ -265,6 +267,7 @@ fun SearchContent(
     onAlbumPlay: ((AlbumItem) -> Unit)? = null,
     isSearchFieldFocused: Boolean = true,
     pinnedIds: List<String> = emptyList(),
+    onOpenChartCountries: (() -> Unit)? = null,
 ) {
     val query = uiState.query
     val isQuerySubmitted = uiState.isQuerySubmitted
@@ -311,6 +314,7 @@ fun SearchContent(
                                     recentItems = recentItems,
                                     browseSections = uiState.browseSections,
                                     pinnedIds = pinnedIds,
+                                    onOpenChartCountries = onOpenChartCountries,
                                     onItemClick = onItemClick,
                                     onVideoItemClick = onVideoItemClick,
                                     onItemLongClick = onItemLongClick,
@@ -611,6 +615,7 @@ private fun SearchStartPage(
     recentItems: List<YTItem>,
     browseSections: List<HomeSection>,
     pinnedIds: List<String>,
+    onOpenChartCountries: (() -> Unit)?,
     onItemClick: (YTItem) -> Unit,
     onVideoItemClick: (YTItem) -> Unit,
     onItemLongClick: (YTItem) -> Unit,
@@ -650,6 +655,7 @@ private fun SearchStartPage(
                 SearchStartRow(
                     title = section.title,
                     items = pinnedFirst(section.items),
+                    onSeeAll = onOpenChartCountries.takeIf { section.browseId == COUNTRY_CHARTS_SECTION_ID },
                     onItemClick = onItemClick,
                     onItemLongClick = onItemLongClick,
                     longClickLabel = text.moreOptions,
@@ -670,18 +676,27 @@ private fun SearchStartRow(
     longClickLabel: String,
     text: SearchContentText,
     isWide: Boolean,
+    onSeeAll: (() -> Unit)? = null,
 ) {
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth()) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(horizontal = 16.dp),
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                if (onSeeAll != null) {
+                    TextButton(onClick = onSeeAll) { Text(stringResource(Res.string.see_all)) }
+                }
+            }
             Spacer(Modifier.height(12.dp))
             val rowState = rememberLazyListState()
             val rowFling = rememberGalleryFlingBehavior()
@@ -777,7 +792,7 @@ private fun ConfirmDeleteDialog(
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun RecentSearchItemCard(
+internal fun RecentSearchItemCard(
     item: YTItem,
     text: SearchContentText,
     onClick: () -> Unit,

@@ -157,6 +157,7 @@ import androidx.navigation3.ui.NavDisplay
 import androidx.navigationevent.NavigationEventTransitionState
 import androidx.navigationevent.compose.NavigationEventDispatcherOwnerHostDefaultKey
 import androidx.navigationevent.compose.rememberNavigationEventDispatcherOwner
+import coil3.compose.AsyncImage as CoilAsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.metrolist.android.App
@@ -210,6 +211,7 @@ import com.metrolist.android.ui.screens.SettingsScreen
 import com.metrolist.android.ui.screens.settings.AndroidAboutScreen
 import com.metrolist.android.ui.screens.settings.BackupRestoreScreen
 import com.metrolist.android.ui.screens.settings.DevtoolsSettingsScreen
+import com.metrolist.android.ui.screens.settings.IntegrationsScreen as SettingsIntegrationsScreen
 import com.metrolist.android.ui.screens.settings.ListenTogetherBlockedUsersScreen
 import com.metrolist.android.ui.screens.settings.ListenTogetherLogsScreen
 import com.metrolist.android.ui.screens.settings.ListenTogetherScreen
@@ -347,6 +349,7 @@ import com.metrolist.shared.ui.navigation.toEntries
 import com.metrolist.shared.ui.playback.LocalPlaybackController
 import com.metrolist.shared.ui.player.LocalPlayerPlatform
 import com.metrolist.shared.ui.player.PlayerScreen
+import com.metrolist.shared.ui.screens.ChartCountriesScreen
 import com.metrolist.shared.ui.screens.pageKey
 import com.metrolist.shared.ui.screens.toHomeSection
 import com.metrolist.shared.ui.settings.SettingsPageId
@@ -357,6 +360,7 @@ import com.metrolist.shared.utils.extractListenTogetherRoomCode
 import com.metrolist.shared.utils.parseYouTubePodcastId
 import com.metrolist.shared.utils.parseYouTubeStartPositionMs
 import com.metrolist.shared.utils.parseYouTubeUrl
+import com.metrolist.shared.viewmodels.ChartPlaylists
 import com.metrolist.shared.viewmodels.PlayerViewModel
 import com.metrolist.shared.youtube.playback.PlaybackNetworkStateStore
 import kotlinx.coroutines.CoroutineScope
@@ -377,8 +381,6 @@ import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
-import coil3.compose.AsyncImage as CoilAsyncImage
-import com.metrolist.android.ui.screens.settings.IntegrationsScreen as SettingsIntegrationsScreen
 
 private const val NAVIGATION_ROUTE_METADATA_KEY = "metrolist:route"
 
@@ -2475,6 +2477,25 @@ fun getEntryProvider(
                 initialQuery = pendingSearchQuery(),
                 onInitialQueryConsumed = onSearchQueryConsumed,
                 onSearchResultsVisible = onSearchResultsVisible,
+            )
+        }
+
+        entry<Screen.ChartCountries>(metadata = navTabMetadata) {
+            val charts by ChartPlaylists.state.collectAsState()
+            val chartsLoading by ChartPlaylists.loading.collectAsState()
+            val chartDatabase = koinInject<MusicDatabase>()
+            val pinnedIds by remember(chartDatabase) {
+                chartDatabase.speedDialDao().getAll().map { pinned -> pinned.map { it.id } }
+            }.collectAsState(initial = emptyList())
+            LaunchedEffect(Unit) { ChartPlaylists.refresh(GlobalYouTubeRepository.instance) }
+            ChartCountriesScreen(
+                countries = charts.countries,
+                loading = chartsLoading,
+                pinnedIds = pinnedIds,
+                database = chartDatabase,
+                onNavigateBack = { navigator.goBack() },
+                onItemClick = { item -> navigator.navigate(Screen.Playlist(item.id, thumbnailHint = item.thumbnail)) },
+                bottomPadding = LocalMiniPlayerBottomInset.current,
             )
         }
 

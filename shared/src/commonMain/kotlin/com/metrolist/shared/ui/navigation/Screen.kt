@@ -51,6 +51,9 @@ sealed class Screen : NavKey {
     ) : Screen()
 
     @Serializable
+    data object ChartCountries : Screen()
+
+    @Serializable
     data object Recognition : Screen()
 
     @Serializable

@@ -138,6 +138,7 @@ fun SearchScreen(
     searchBarEndPadding: Dp = 0.dp,
     onAlbumPlay: ((AlbumItem) -> Unit)? = null,
     pinnedIds: List<String> = emptyList(),
+    onOpenChartCountries: (() -> Unit)? = null,
 ) {
     val query = uiState.query
     val isQuerySubmitted = uiState.isQuerySubmitted
@@ -245,6 +246,7 @@ fun SearchScreen(
                     onAlbumPlay = onAlbumPlay,
                     isSearchFieldFocused = searchFieldFocused,
                     pinnedIds = pinnedIds,
+                    onOpenChartCountries = onOpenChartCountries,
                 )
             }
         }

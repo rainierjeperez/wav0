@@ -637,6 +637,8 @@ class Settings(
     var pauseSearchHistory by preference(false)
     var hideRecentSearches by preference(HideRecentSearchesKey, false)
     var searchHistory by preference("")
+    var searchBrowseCacheJson by preference("")
+    var chartPlaylistsCacheJson by preference("")
     var recentPlayedSearchSongsJson by preference(RecentPlayedSearchSongsJsonKey, "")
     var historyDuration by preference(30f)
     var historyPlaylistsEnabled by preference(HistoryPlaylistsEnabledKey, false)

@@ -20,15 +20,12 @@ import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.model.filterAvailableSearchFilters
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.state.GlobalYouTubeRepository
-import com.metrolist.shared.utils.systemCountryCode
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -110,90 +107,68 @@ class SearchViewModel(
 
     private var browseJob: Job? = null
     private var browseCountry: String? = null
+    private var chartPollJob: Job? = null
+
+    // The charts of the content country, saved so Search shows them at once next time.
+    private var countryChartSections: List<HomeSection> =
+        Settings.shared.searchBrowseCacheJson
+            .takeIf { it.isNotBlank() }
+            ?.let { runCatching { json.decodeFromString<List<HomeSection>>(it) }.getOrNull() }
+            .orEmpty()
 
     /**
-     * Loads the YouTube Music playlists shown on the search start page: the charts for the
-     * content country (top songs, top videos, trending) and new releases.
+     * Loads the YouTube Music playlists shown on the search start page: the global top, the top of
+     * every country, the charts for the content country and new releases. What was saved last time
+     * shows at once, and each part replaces it as soon as it arrives.
      */
     fun loadBrowseSections() {
+        if (chartPollJob == null) {
+            chartPollJob = scope.launch { ChartPlaylists.state.collect { publishBrowseSections() } }
+        }
+        scope.launch { publishBrowseSections() }
+        ChartPlaylists.refresh(repository)
         val country = Settings.shared.contentCountry
         if (browseJob?.isActive == true) return
-        if (browseCountry == country && _uiState.value.browseSections.isNotEmpty()) return
+        if (browseCountry == country) return
         browseJob =
             scope.launch {
-                val chartSections =
-                    async {
-                        BROWSE_PAGES.flatMap { browseId ->
-                            try {
-                                repository.getHomePageData(browseId = browseId).sections.searchBrowseSections()
-                            } catch (cancelled: CancellationException) {
-                                throw cancelled
-                            } catch (_: Exception) {
-                                emptyList()
-                            }
-                        }
-                    }
-                val globalTop = async { globalChartPlaylists() }
-                val countryTops =
-                    async { countryChartPlaylists(country.takeUnless { it == GlobalYouTube.SYSTEM } ?: systemCountryCode()) }
                 val sections =
-                    listOfNotNull(
-                        globalTop.await().takeIf { it.size >= 2 }?.let {
-                            HomeSection(title = getString(Res.string.wav0_search_top_global), items = it)
-                        },
-                        countryTops.await().takeIf { it.size >= 2 }?.let {
-                            HomeSection(title = getString(Res.string.wav0_search_top_countries), items = it)
-                        },
-                    ) + chartSections.await().take(MAX_BROWSE_SECTIONS)
+                    BROWSE_PAGES
+                        .map { browseId ->
+                            async {
+                                try {
+                                    repository.getHomePageData(browseId = browseId).sections.searchBrowseSections()
+                                } catch (cancelled: CancellationException) {
+                                    throw cancelled
+                                } catch (_: Exception) {
+                                    emptyList()
+                                }
+                            }
+                        }.awaitAll()
+                        .flatten()
+                        .take(MAX_BROWSE_SECTIONS)
                 if (sections.isNotEmpty()) {
                     browseCountry = country
-                    _uiState.update { it.copy(browseSections = sections) }
+                    countryChartSections = sections
+                    Settings.shared.searchBrowseCacheJson = json.encodeToString(sections)
+                    publishBrowseSections()
                 }
             }
     }
 
-    // The library can only ask for the charts of the content country, so the other charts are found by their
-    // YouTube Charts titles and only lists published by YouTube are kept.
-    private suspend fun chartPlaylist(
-        query: String,
-        names: List<String>,
-    ): List<PlaylistItem> =
-        try {
-            repository
-                .searchFiltered(query, SearchFilter.FEATURED_PLAYLIST, allowOfflineFallback = true)
-                .items
-                .filterIsInstance<PlaylistItem>()
-                .filter { item ->
-                    // Titles come in the app language ("Mexico" is "Mexico" in Spanish), so any known name counts.
-                    item.author?.contains("YouTube", ignoreCase = true) == true &&
-                        item.title.foldAccents().let { title -> names.any { title.contains(it.foldAccents(), ignoreCase = true) } }
-                }
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (_: Exception) {
-            emptyList()
-        }
-
-    private suspend fun globalChartPlaylists(): List<YTItem> =
-        coroutineScope {
-            GLOBAL_CHART_QUERIES
-                .map { query -> async { chartPlaylist(query, GLOBAL_NAMES).take(2) } }
-                .awaitAll()
-                .flatten()
-                .distinctBy { it.id }
-                .let(BlockedContent::filterItems)
-        }
-
-    private suspend fun countryChartPlaylists(contentCountry: String): List<YTItem> =
-        coroutineScope {
-            CHART_COUNTRIES
-                .filterNot { (code, _) -> code.equals(contentCountry, ignoreCase = true) }
-                .map { (_, names) -> async { chartPlaylist("Top 100 Songs ${names.first()}", names).firstOrNull() } }
-                .awaitAll()
-                .filterNotNull()
-                .distinctBy { it.id }
-                .let(BlockedContent::filterItems)
-        }
+    private suspend fun publishBrowseSections() {
+        val charts = ChartPlaylists.state.value
+        val sections =
+            listOfNotNull(
+                charts.global.takeIf { it.isNotEmpty() }?.let {
+                    HomeSection(title = getString(Res.string.wav0_search_top_global), items = it, browseId = GLOBAL_CHARTS_SECTION_ID)
+                },
+                charts.countries.takeIf { it.isNotEmpty() }?.let {
+                    HomeSection(title = getString(Res.string.wav0_search_top_countries), items = it, browseId = COUNTRY_CHARTS_SECTION_ID)
+                },
+            ) + countryChartSections.map { it.copy(items = BlockedContent.filterItems(it.items)) }
+        _uiState.update { it.copy(browseSections = sections) }
+    }
 
     private fun List<HomeSection>.searchBrowseSections(): List<HomeSection> =
         filter { section -> !section.isCategoryComponent && section.hasTitle }
@@ -769,47 +744,6 @@ class SearchViewModel(
     private companion object {
         val BROWSE_PAGES = listOf("FEmusic_charts", "FEmusic_explore")
         const val MAX_BROWSE_SECTIONS = 5
-        val GLOBAL_CHART_QUERIES = listOf("Top 100 Songs Global", "Top 100 Music Videos Global", "Trending 20 Global")
-        val GLOBAL_NAMES = listOf("Global", "mundial", "mundo", "world")
-
-        // English name first (used in the query), then the names YouTube may use in the title.
-        val CHART_COUNTRIES =
-            listOf(
-                "US" to listOf("United States", "Estados Unidos", "EE. UU.", "EE.UU."),
-                "MX" to listOf("Mexico"),
-                "ES" to listOf("Spain", "Espana"),
-                "CO" to listOf("Colombia"),
-                "AR" to listOf("Argentina"),
-                "DO" to listOf("Dominican Republic", "Republica Dominicana"),
-                "PR" to listOf("Puerto Rico"),
-                "CL" to listOf("Chile"),
-                "PE" to listOf("Peru"),
-                "VE" to listOf("Venezuela"),
-                "EC" to listOf("Ecuador"),
-                "GT" to listOf("Guatemala"),
-                "BR" to listOf("Brazil", "Brasil"),
-                "GB" to listOf("United Kingdom", "Reino Unido"),
-                "CA" to listOf("Canada"),
-                "FR" to listOf("France", "Francia"),
-                "DE" to listOf("Germany", "Alemania"),
-                "IT" to listOf("Italy", "Italia"),
-                "JP" to listOf("Japan", "Japon"),
-                "KR" to listOf("South Korea", "Corea del Sur"),
-            )
-
-        private val ACCENTS =
-            mapOf(
-                'a' to "\u00e1\u00e0\u00e4\u00e2",
-                'e' to "\u00e9\u00e8\u00eb\u00ea",
-                'i' to "\u00ed\u00ec\u00ef\u00ee",
-                'o' to "\u00f3\u00f2\u00f6\u00f4",
-                'u' to "\u00fa\u00f9\u00fc\u00fb",
-                'n' to "\u00f1",
-                'c' to "\u00e7",
-            )
-
-        internal fun String.foldAccents(): String =
-            lowercase().map { ch -> ACCENTS.entries.firstOrNull { ch in it.value }?.key ?: ch }.joinToString("")
     }
 
     data class SearchUiState(
@@ -940,3 +874,6 @@ internal fun shouldAddSearchHistory(
     query: String,
     paused: Boolean,
 ): Boolean = !paused && !YouTubeUrlParser.isYouTubeUrl(query)
+
+const val GLOBAL_CHARTS_SECTION_ID = "wav0:charts_global"
+const val COUNTRY_CHARTS_SECTION_ID = "wav0:charts_countries"
