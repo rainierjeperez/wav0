@@ -18,7 +18,6 @@ import com.metrolist.shared.generated.resources.tempo_and_pitch
 import com.metrolist.shared.generated.resources.view_album
 import com.metrolist.shared.generated.resources.view_podcast
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
@@ -36,7 +35,7 @@ fun songPrimaryActions(
         onAddToPlaylist?.let {
             PlayerMenuAction(MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd, stringResource(Res.string.add_to_playlist), onClick = it)
         },
-        onShare?.takeUnless { LocalIsTv.current }?.let {
+        onShare?.takeUnless { false }?.let {
             action(MetrolistIcons.Outlined.Share, stringResource(Res.string.share), onDismiss, it, onLongClick = onAltShare)
         },
     )

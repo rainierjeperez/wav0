@@ -87,12 +87,10 @@ import com.metrolist.shared.generated.resources.loading
 import com.metrolist.shared.generated.resources.next
 import com.metrolist.shared.generated.resources.pause
 import com.metrolist.shared.generated.resources.play
-import com.metrolist.shared.generated.resources.previous
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.isLive
 import com.metrolist.shared.model.isVideoSong
 import com.metrolist.shared.model.previewThumbnailUrl
-import com.metrolist.shared.settings.MiniPlayerType
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.ui.components.images.AsyncImage
@@ -137,37 +135,35 @@ fun MiniPlayer(
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val active = isActive && lifecycleState == Lifecycle.State.RESUMED
     val marqueeModifier = rememberTrackMarquee(song.id, active, 3_000L)
-    if (Settings.shared.miniPlayerType == MiniPlayerType.EXPRESSIVE) {
-        val pixelSensitivity = (173f - Settings.shared.swipeSensitivity.coerceIn(0f, 100f)) / 100f
-        ExpressiveMiniPlayer(
-            song = song,
-            isPlaying = isPlaying,
-            isLoading = isLoading,
-            active = active,
-            onTogglePlay = {
-                haptics.toggle(!isPlaying)
-                onTogglePlay()
-            },
-            onSkipNext = onSkipNext,
-            onSkipPrevious = onSkipPrevious,
-            onExpand = onExpand,
-            canSkipNext = canSkipNext,
-            canSkipPrevious = canSkipPrevious,
-            playbackEnabled = playbackEnabled,
-            swipeThresholdPx = with(LocalDensity.current) { 80.dp.toPx() } * pixelSensitivity,
-            isVisible = true,
-            modifier = modifier.padding(horizontal = 12.dp),
-            progress = { if (durationMs > 0L) (positionMs().toFloat() / durationMs).coerceIn(0f, 1f) else 0f },
-            progressAvailable = !song.isLive && durationMs > 0L,
-            isLiked = isLiked,
-            isArtistSubscribed = isArtistSubscribed,
-            onLike = onLike,
-            onSubscribeToggle = onSubscribeToggle.takeIf { !artistId.isNullOrBlank() },
-            onAddToPlaylist = onAddToPlaylist,
-        )
-        return
-    }
-    val isModern = Settings.shared.miniPlayerType == MiniPlayerType.MODERN
+    val pixelSensitivity = (173f - Settings.shared.swipeSensitivity.coerceIn(0f, 100f)) / 100f
+    ExpressiveMiniPlayer(
+        song = song,
+        isPlaying = isPlaying,
+        isLoading = isLoading,
+        active = active,
+        onTogglePlay = {
+            haptics.toggle(!isPlaying)
+            onTogglePlay()
+        },
+        onSkipNext = onSkipNext,
+        onSkipPrevious = onSkipPrevious,
+        onExpand = onExpand,
+        canSkipNext = canSkipNext,
+        canSkipPrevious = canSkipPrevious,
+        playbackEnabled = playbackEnabled,
+        swipeThresholdPx = with(LocalDensity.current) { 80.dp.toPx() } * pixelSensitivity,
+        isVisible = true,
+        modifier = modifier.padding(horizontal = 12.dp),
+        progress = { if (durationMs > 0L) (positionMs().toFloat() / durationMs).coerceIn(0f, 1f) else 0f },
+        progressAvailable = !song.isLive && durationMs > 0L,
+        isLiked = isLiked,
+        isArtistSubscribed = isArtistSubscribed,
+        onLike = onLike,
+        onSubscribeToggle = onSubscribeToggle.takeIf { !artistId.isNullOrBlank() },
+        onAddToPlaylist = onAddToPlaylist,
+    )
+    return
+    val isModern = false
     val isVideoSong = song.isVideoSong
     val cornerRadius = if (isModern) modernMiniPlayerHeight(LocalDensity.current) / 2 else 16.dp
 

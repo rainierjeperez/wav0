@@ -47,7 +47,6 @@ import com.metrolist.shared.model.TopPlaylistPeriod
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
 import com.metrolist.shared.ui.menu.trackPressPosition
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import org.jetbrains.compose.resources.stringResource
 
 data class TopPlaylistOrderControlsText(
@@ -102,10 +101,7 @@ fun TopPlaylistOrderControls(
                         },
                         modifier =
                             Modifier
-                                .focusRequester(leadingFocusRequester)
-                                .tvFocusHighlight(
-                                    RoundedCornerShape(topStart = 24.dp, bottomStart = 24.dp, topEnd = 4.dp, bottomEnd = 4.dp),
-                                ).menuAnchorSemantics(menuExpanded)
+                                .focusRequester(leadingFocusRequester).menuAnchorSemantics(menuExpanded)
                                 .semantics { contentDescription = text.sortOptions },
                     ) {
                         Text(text.periodLabels.getValue(period), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
@@ -123,10 +119,7 @@ fun TopPlaylistOrderControls(
                         },
                         modifier =
                             Modifier
-                                .focusRequester(trailingFocusRequester)
-                                .tvFocusHighlight(
-                                    RoundedCornerShape(topStart = 4.dp, bottomStart = 4.dp, topEnd = 24.dp, bottomEnd = 24.dp),
-                                ).clip(
+                                .focusRequester(trailingFocusRequester).clip(
                                     RoundedCornerShape(
                                         topStart = 4.dp,
                                         bottomStart = 4.dp,

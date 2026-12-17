@@ -85,7 +85,6 @@ import com.metrolist.shared.generated.resources.pin_to_speed_dial
 import com.metrolist.shared.generated.resources.player_not_ready
 import com.metrolist.shared.generated.resources.recognize_music
 import com.metrolist.shared.generated.resources.refresh
-import com.metrolist.shared.generated.resources.refreshing
 import com.metrolist.shared.generated.resources.shuffle
 import com.metrolist.shared.generated.resources.try_again
 import com.metrolist.shared.generated.resources.unpin_from_speed_dial
@@ -95,8 +94,6 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.model.isAvailableOffline
 import com.metrolist.shared.settings.LibraryFilterType
-import com.metrolist.shared.ui.LocalIsTv
-import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.HomeLoadingPlaceholder
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.components.RefreshIndicator
@@ -106,8 +103,6 @@ import com.metrolist.shared.ui.navigation.LocalRootContentActive
 import com.metrolist.shared.ui.screens.HomeContent
 import com.metrolist.shared.ui.screens.HomeShelf
 import com.metrolist.shared.ui.screens.homeContentText
-import com.metrolist.shared.ui.tv.RequestTvFocus
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.youtube.playback.PlaybackNetworkStateStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -191,7 +186,6 @@ fun HomeScreen(
     var showSpeedDialSurpriseMenu by remember { mutableStateOf(false) }
     var isRefreshing by remember { mutableStateOf(false) }
     val showTopRefreshIndicator = isRefreshing || uiState.isRefreshing
-    val isTv = LocalIsTv.current
     val showFloatingActions = remember { mutableStateOf(true) }
     val fabNestedScrollConnection =
         remember {
@@ -214,11 +208,9 @@ fun HomeScreen(
     val selectedChip = uiState.selectedChip
 
     val miniPlayerInset = LocalMiniPlayerBottomInset.current
-    val enablePullToRefresh = !isTv
     val topPadding = tabContentTopPadding()
 
     val initialTvFocusRequester = remember { FocusRequester() }
-    RequestTvFocus(initialTvFocusRequester, enabled = rootActive && !showTopRefreshIndicator)
 
     fun shuffleHomeContent() {
         if (playerConnection == null) {
@@ -337,25 +329,6 @@ fun HomeScreen(
                     .focusGroup()
                     .focusRestorer(),
             header = { horizontalShelves ->
-                if (isTv) {
-                    item(key = "tv_refresh") {
-                        Button(
-                            onClick = {
-                                isRefreshing = true
-                                viewModel.shared.refresh { isRefreshing = false }
-                            },
-                            enabled = rootActive && !showTopRefreshIndicator,
-                            modifier =
-                                Modifier
-                                    .padding(horizontal = 16.dp, vertical = 8.dp)
-                                    .focusRequester(initialTvFocusRequester)
-                                    .tvFocusHighlight(),
-                            shapes = ButtonDefaults.shapes(),
-                        ) {
-                            Text(stringResource(if (showTopRefreshIndicator) Res.string.refreshing else Res.string.refresh))
-                        }
-                    }
-                }
                 when {
                     uiState.showLoadingPlaceholder -> {
                         item(key = "home_loading") {
@@ -396,42 +369,36 @@ fun HomeScreen(
     Box(
         modifier = Modifier.fillMaxSize().nestedScroll(fabNestedScrollConnection),
     ) {
-        if (enablePullToRefresh) {
-            val pullToRefreshState = rememberPullToRefreshState()
-            PullToRefreshBox(
-                isRefreshing = isRefreshing,
-                onRefresh = {
-                    isRefreshing = true
-                    viewModel.shared.refresh { isRefreshing = false }
-                },
-                state = pullToRefreshState,
-                indicator = {
-                    RefreshIndicator(
-                        state = pullToRefreshState,
-                        isRefreshing = isRefreshing,
-                        modifier =
-                            Modifier
-                                .align(Alignment.TopCenter)
-                                .padding(top = topPadding),
-                    )
-                },
-                modifier = Modifier.fillMaxSize(),
-            ) {
-                homeContent()
-            }
-        } else {
+        val pullToRefreshState = rememberPullToRefreshState()
+        PullToRefreshBox(
+            isRefreshing = isRefreshing,
+            onRefresh = {
+                isRefreshing = true
+                viewModel.shared.refresh { isRefreshing = false }
+            },
+            state = pullToRefreshState,
+            indicator = {
+                RefreshIndicator(
+                    state = pullToRefreshState,
+                    isRefreshing = isRefreshing,
+                    modifier =
+                        Modifier
+                            .align(Alignment.TopCenter)
+                            .padding(top = topPadding),
+                )
+            },
+            modifier = Modifier.fillMaxSize(),
+        ) {
             homeContent()
         }
 
-        if (!isTv) {
-            HomeFloatingActions(
-                visibleState = showFloatingActions,
-                bottomInsetState = floatingActionsBottomInset,
-                onRecognizeMusic = onNavigateToRecognition,
-                onShuffle = ::shuffleHomeContent,
-                modifier = Modifier.align(Alignment.BottomEnd),
-            )
-        }
+        HomeFloatingActions(
+            visibleState = showFloatingActions,
+            bottomInsetState = floatingActionsBottomInset,
+            onRecognizeMusic = onNavigateToRecognition,
+            onShuffle = ::shuffleHomeContent,
+            modifier = Modifier.align(Alignment.BottomEnd),
+        )
     }
 
     HomeItemMenu(

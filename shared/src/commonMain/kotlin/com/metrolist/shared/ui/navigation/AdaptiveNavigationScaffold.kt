@@ -113,11 +113,6 @@ class AdaptiveNavigationItem<T>(
 
 enum class AdaptiveFormFactor {
     TOUCH,
-
-    DESKTOP,
-    TELEVISION,
-
-    AUTOMOTIVE,
 }
 
 enum class AdaptiveWidthBreakpoint {
@@ -257,19 +252,6 @@ internal fun calculateAdaptiveLayout(
                 NavigationSuiteType.ShortNavigationBarMedium
             }
 
-            formFactor == AdaptiveFormFactor.TELEVISION -> {
-                NavigationSuiteType.WideNavigationRailCollapsed
-            }
-
-            // Car screens are often short and wide, and an expanded rail would clip its items there.
-            formFactor == AdaptiveFormFactor.AUTOMOTIVE && heightBreakpoint == AdaptiveHeightBreakpoint.COMPACT -> {
-                NavigationSuiteType.ShortNavigationBarMedium
-            }
-
-            formFactor == AdaptiveFormFactor.AUTOMOTIVE && !automaticNavigationType.isNavigationBar -> {
-                NavigationSuiteType.WideNavigationRailExpanded
-            }
-
             else -> {
                 automaticNavigationType
             }
@@ -356,11 +338,7 @@ fun <T> AdaptiveNavigationScaffold(
     }
 
     val desktopRail =
-        layout.formFactor == AdaptiveFormFactor.DESKTOP &&
-            (
-                navigationSuiteType == NavigationSuiteType.WideNavigationRailExpanded ||
-                    navigationSuiteType == NavigationSuiteType.WideNavigationRailCollapsed
-            )
+        false
     val floatingBar = floatingNavigation && navigationSuiteType.isNavigationBar
     val slimBar = !floatingBar && navigationSuiteType.isShortNavigationBar
     val customNavigation = desktopRail || floatingBar || slimBar

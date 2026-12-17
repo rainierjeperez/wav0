@@ -151,18 +151,15 @@ fun StoredPlaylistContent(
     trackContainer: @Composable (SongItem, Boolean, @Composable () -> Unit) -> Unit = { _, _, content -> content() },
 ) {
     val isDownloadedCollection = id == "local:downloaded"
-    val isCachedCollection = id == "local:cached"
     val playlistSortingKey = "special:${id.removePrefix("local:")}"
     val defaultCollectionSort =
         when {
             isDownloadedCollection -> Settings.shared.downloadedCollectionSort
-            isCachedCollection -> Settings.shared.cachedCollectionSort
             else -> CollectionSort.NEWEST
         }
     val defaultCollectionDirection =
         when {
             isDownloadedCollection -> Settings.shared.downloadedCollectionSortDirection
-            isCachedCollection -> Settings.shared.cachedCollectionSortDirection
             else -> SortDirection.DESCENDING
         }
     val defaultPlaylistSorting =
@@ -193,7 +190,7 @@ fun StoredPlaylistContent(
                     defaultCollectionDirection,
                 ).sort
                 .let { saved ->
-                    if (isCachedCollection || saved != CollectionSort.MANUAL) saved else CollectionSort.NEWEST
+                    if (saved != CollectionSort.MANUAL) saved else CollectionSort.NEWEST
                 },
         )
     }
@@ -210,10 +207,6 @@ fun StoredPlaylistContent(
     val metadataRevision by SongMetadataState.revision.collectAsState()
     val playbackValues = SongMetadataState.playbackValues(playlistSort.takeIf { onReorderSongs != null })
     val likedSongRecency by SongLikeState.likedSongRecency.collectAsState()
-    val cachedCustomOrder =
-        remember(isCachedCollection, Settings.shared.cachedSongsCustomOrder) {
-            if (isCachedCollection) Settings.shared.cachedSongsOrder() else emptyList()
-        }
     val artistAliases = if (collectionMetadata != null && collectionSort == CollectionSort.ARTIST) ArtistNameAliases.aliases else emptyMap()
     val preparedSongs =
         remember(
@@ -227,9 +220,7 @@ fun StoredPlaylistContent(
             playCounts,
             collectionDirection,
             collectionSort,
-            cachedCustomOrder,
             artistAliases,
-            isCachedCollection,
             playlistSort,
             playlistSortDirection,
             reorderMode,
@@ -247,7 +238,6 @@ fun StoredPlaylistContent(
                             "",
                             collectionSort,
                             collectionDirection,
-                            customOrder = if (isCachedCollection) cachedCustomOrder else emptyList(),
                             artistAliases = artistAliases,
                         ) { song ->
                             collectionMetadata[song.id]?.copy(playCount = playCounts[song.id] ?: 0)
@@ -455,7 +445,6 @@ fun StoredPlaylistContent(
                                 text =
                                     collectionFilterBarText(
                                         includeClear = true,
-                                        includeManual = isCachedCollection,
                                     ),
                                 query = query,
                                 onQueryChange = { query = it },

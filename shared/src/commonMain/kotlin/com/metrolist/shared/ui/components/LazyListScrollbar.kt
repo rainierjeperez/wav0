@@ -23,7 +23,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import com.metrolist.shared.utils.isDesktop
 import kotlin.math.roundToInt
 
 @Composable
@@ -60,8 +59,8 @@ private fun Scrollbar(
 ) {
     var isDragging by remember(state) { mutableStateOf(false) }
     val alpha by animateFloatAsState(
-        targetValue = if (isDesktop || state.isScrollInProgress || isDragging) 1f else 0f,
-        animationSpec = tween(durationMillis = if (isDesktop) 0 else 400),
+        targetValue = if (state.isScrollInProgress || isDragging) 1f else 0f,
+        animationSpec = tween(durationMillis = 400),
         label = "Scrollbar visibility",
     )
     val minThumbLength = with(LocalDensity.current) { 32.dp.toPx() }

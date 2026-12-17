@@ -1,12 +1,10 @@
 package com.metrolist.android.widget
 
-import com.metrolist.android.viewmodels.loadOrderedCachedSongs
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.entities.toSongItem
 import com.metrolist.shared.db.historySong
 import com.metrolist.shared.db.recentVisibleHistory
 import com.metrolist.shared.db.refreshHistoryPlaylist
-import com.metrolist.shared.db.refreshUploadedSongs
 import com.metrolist.shared.model.BuiltinPlaylist
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.toSongItem
@@ -68,20 +66,6 @@ internal suspend fun MusicDatabase.widgetBuiltinSongs(builtin: BuiltinPlaylist):
 
         BuiltinPlaylist.TOP -> {
             dao.mostPlayedSongs(0L, limit = 100).first().map { it.toSongItem() }
-        }
-
-        BuiltinPlaylist.CACHED -> {
-            loadOrderedCachedSongs(this)
-        }
-
-        BuiltinPlaylist.UPLOADED -> {
-            try {
-                refreshUploadedSongs(GlobalYouTubeRepository.instance)
-            } catch (error: CancellationException) {
-                throw error
-            } catch (_: Exception) {
-                dao.uploadedSongsByNameAsc().first().map { it.toSongItem() }
-            }
         }
 
         BuiltinPlaylist.NEW_EPISODES, BuiltinPlaylist.SAVED_EPISODES -> {

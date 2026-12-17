@@ -275,7 +275,6 @@ import com.metrolist.shared.ui.settings.SettingsTone
 import com.metrolist.shared.ui.settings.SettingsUiRegistryBuilder
 import com.metrolist.shared.ui.settings.integrationStatus
 import com.metrolist.shared.ui.settings.settingsPageSubtitle
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.ui.utils.carouselScroll
 import com.metrolist.shared.ui.utils.toPolygonShape
@@ -1134,7 +1133,7 @@ private fun ExpressiveButton(
 ) {
     Button(
         onClick = onClick,
-        modifier = modifier.heightIn(min = ButtonDefaults.MediumContainerHeight).tvFocusHighlight(CircleShape),
+        modifier = modifier.heightIn(min = ButtonDefaults.MediumContainerHeight),
         enabled = enabled,
         shapes = ButtonDefaults.shapes(),
         colors = colors,
@@ -1153,7 +1152,7 @@ private fun ExpressiveOutlinedButton(
 ) {
     OutlinedButton(
         onClick = onClick,
-        modifier = modifier.heightIn(min = 48.dp).tvFocusHighlight(CircleShape),
+        modifier = modifier.heightIn(min = 48.dp),
         enabled = enabled,
         shapes = ButtonDefaults.shapes(),
     ) {
@@ -1272,7 +1271,7 @@ private fun UsernameRow(
                 }
                 OutlinedButton(
                     onClick = onEdit,
-                    modifier = Modifier.heightIn(min = ButtonDefaults.MinHeight).tvFocusHighlight(CircleShape),
+                    modifier = Modifier.heightIn(min = ButtonDefaults.MinHeight),
                     shapes = ButtonDefaults.shapes(),
                     contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
                 ) {
@@ -1385,7 +1384,7 @@ private fun ExpressiveTab(
             modifier
                 .heightIn(
                     min = ButtonDefaults.MediumContainerHeight,
-                ).tvFocusHighlight(CircleShape)
+                )
                 .clip(ToggleButtonDefaults.shape),
     ) {
         Text(
@@ -1585,7 +1584,6 @@ private fun ListenTogetherRoomScreen(
                 shapes = IconButtonDefaults.shapes(),
                 modifier =
                     Modifier
-                        .tvFocusHighlight(CircleShape)
                         .pointerInput(Unit) {
                             awaitPointerEventScope {
                                 while (true) {
@@ -1893,7 +1891,7 @@ private fun ListenTogetherScaffold(
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val navigationIcon: @Composable () -> Unit = {
         if (onNavigateBack != null) {
-            IconButton(onClick = onNavigateBack, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = IconButtonDefaults.shapes()) {
+            IconButton(onClick = onNavigateBack, modifier = Modifier, shapes = IconButtonDefaults.shapes()) {
                 Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.back))
             }
         }

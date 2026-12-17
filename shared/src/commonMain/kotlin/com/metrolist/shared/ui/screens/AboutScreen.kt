@@ -87,7 +87,6 @@ import com.metrolist.shared.generated.resources.metro_easter_egg_enabled
 import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.stands_with_palestine
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.settings.SliderStyle
 import com.metrolist.shared.ui.components.CollapsingTopAppBar
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -150,14 +149,6 @@ fun AboutScreen(
     fun handleShowProfileClick(): Boolean {
         if (++showClickCount >= 7) {
             showClickCount = 0
-            val enableMetro = Settings.shared.sliderStyle != SliderStyle.METRO
-            Settings.shared.sliderStyle = if (enableMetro) SliderStyle.METRO else SliderStyle.DEFAULT
-            Settings.shared.metroEasterEggUnlocked = true
-            selectedContributor = null
-            coroutineScope.launch {
-                snackbarHostState.currentSnackbarData?.dismiss()
-                snackbarHostState.showSnackbar(if (enableMetro) metroEnabledMessage else metroDisabledMessage)
-            }
             return true
         }
         return false

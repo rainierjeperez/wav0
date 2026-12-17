@@ -106,7 +106,6 @@ import com.metrolist.shared.generated.resources.unable_to_load_podcast
 import com.metrolist.shared.model.EpisodeItem
 import com.metrolist.shared.model.PodcastPage
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.DropdownMenuPopup
@@ -119,8 +118,6 @@ import com.metrolist.shared.ui.components.episodeProgressFraction
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.components.loadingShimmer
 import com.metrolist.shared.ui.icons.MetrolistIcons
-import com.metrolist.shared.ui.menu.CursorDropdownMenu
-import com.metrolist.shared.ui.menu.contextMenuAnchor
 import com.metrolist.shared.ui.menu.groupedMenuItemShapes
 import com.metrolist.shared.ui.menu.onSecondaryClick
 import com.metrolist.shared.ui.menu.rememberCursorContextMenuState
@@ -135,7 +132,6 @@ import com.metrolist.shared.ui.utils.desktopArrowScroll
 import com.metrolist.shared.ui.utils.segmentedGroupShape
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
 import com.metrolist.shared.utils.containsNormalized
-import com.metrolist.shared.utils.isDesktop
 import com.metrolist.shared.utils.normalizeForSearch
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -210,9 +206,8 @@ fun PodcastContent(
             },
         )
     }
-    val isTv = LocalIsTv.current
     val contentFocusRequester = remember { FocusRequester() }
-    val contentFocus = if (isTv) Modifier.focusRequester(contentFocusRequester).focusGroup() else Modifier
+    val contentFocus = Modifier
     Scaffold(
         modifier = modifier,
         containerColor = MaterialTheme.colorScheme.surface,
@@ -231,7 +226,7 @@ fun PodcastContent(
                             onClick = onBackClick,
                             // The list starts behind this bar, so D-pad focus search never treats it as below.
                             // The loading placeholder has nothing to focus, so Down keeps the default search until the page arrives.
-                            modifier = Modifier.focusProperties { if (isTv && !(isLoading && page == null)) down = contentFocusRequester },
+                            modifier = Modifier,
                             shapes = IconButtonDefaults.shapes(),
                         ) {
                             Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.back))
@@ -565,7 +560,7 @@ private fun EpisodeRow(
                     indication = LocalIndication.current,
                     enabled = !episode.isUnavailable,
                     onClick = onClick,
-                ).then(if (isDesktop) Modifier.contextMenuAnchor(menuAnchor) else Modifier)
+                )
                 .onSecondaryClick { showMenu = true },
         colors =
             CardDefaults.cardColors(
@@ -638,11 +633,7 @@ private fun EpisodeRow(
                             }
                         }
                     }
-                    if (isDesktop) {
-                        CursorDropdownMenu(showMenu, menuAnchor.offset, { showMenu = false }, content = menuContent)
-                    } else {
-                        DropdownMenuPopup(expanded = showMenu, onDismissRequest = { showMenu = false }, content = menuContent)
-                    }
+                    DropdownMenuPopup(expanded = showMenu, onDismissRequest = { showMenu = false }, content = menuContent)
                 }
             }
             Column(Modifier.padding(end = 8.dp, top = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {

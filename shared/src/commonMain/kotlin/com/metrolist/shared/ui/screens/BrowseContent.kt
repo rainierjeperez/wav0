@@ -73,7 +73,6 @@ import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.model.canonicalHomeItemId
 import com.metrolist.shared.model.homeSectionLayout
 import com.metrolist.shared.model.toSongItem
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.GenreCard
 import com.metrolist.shared.ui.components.SectionTitle
@@ -82,10 +81,8 @@ import com.metrolist.shared.ui.components.YTListItem
 import com.metrolist.shared.ui.components.images.ImageLoadingPlaceholder
 import com.metrolist.shared.ui.components.rememberItemPlayback
 import com.metrolist.shared.ui.icons.MetrolistIcons
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.ui.utils.DragScrollableGrid
 import com.metrolist.shared.ui.utils.desktopArrowScroll
-import com.metrolist.shared.utils.isDesktop
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -119,11 +116,9 @@ fun BrowseContent(
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val layoutDirection = LocalLayoutDirection.current
-    val isTv = LocalIsTv.current
     val contentFocusRequester = remember { FocusRequester() }
-    val contentFocus = if (isTv) Modifier.focusRequester(contentFocusRequester).focusGroup() else Modifier
+    val contentFocus = Modifier
     // Phones keep two category cards per row; desktop and TV fit as many as the width allows.
-    val fitCategories = isDesktop || isTv
     // Loading and empty states have nothing to focus, so Down keeps the default search (for example to the mini player).
     // Retry buttons for the first page and for a failed next page count as content.
     val hasFocusableContent =
@@ -163,7 +158,7 @@ fun BrowseContent(
                         IconButton(
                             onClick = onBackClick,
                             // The grid starts behind this bar, so D-pad focus search never treats it as below.
-                            modifier = Modifier.focusProperties { if (isTv && hasFocusableContent) down = contentFocusRequester },
+                            modifier = Modifier,
                             shapes = IconButtonDefaults.shapes(),
                         ) {
                             Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.back))
@@ -265,7 +260,7 @@ fun BrowseContent(
                         maxWidth - padding.calculateLeftPadding(layoutDirection) - padding.calculateRightPadding(layoutDirection) -
                             categoryInset * 2
                     val categoryColumns =
-                        if (fitCategories) ((categoryWidth + GridTileSpacing) / (240.dp + GridTileSpacing)).toInt().coerceAtLeast(1) else 2
+                        2
                     val gridState = rememberLazyGridState()
                     DragScrollableGrid(
                         state = gridState,
@@ -284,7 +279,7 @@ fun BrowseContent(
                                 bottom = padding.calculateBottomPadding(),
                             ),
                         horizontalArrangement = Arrangement.spacedBy(GridTileSpacing),
-                        verticalArrangement = Arrangement.spacedBy(if (isDesktop && categoriesOnly) GridTileSpacing else GridRowSpacing),
+                        verticalArrangement = Arrangement.spacedBy(GridRowSpacing),
                     ) {
                         if (headerContent != null) {
                             item(key = "section_actions", span = { GridItemSpan(maxLineSpan) }) { headerContent() }
@@ -317,8 +312,8 @@ fun BrowseContent(
                                             .fillMaxWidth()
                                             .padding(
                                                 horizontal = if (categoriesOnly) 6.dp else 22.dp,
-                                            ).padding(bottom = if (isDesktop) 0.dp else 3.dp),
-                                        horizontalArrangement = Arrangement.spacedBy(if (isDesktop) GridTileSpacing else 3.dp),
+                                            ).padding(bottom = 3.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(3.dp),
                                     ) {
                                         items.forEachIndexed { column, item ->
                                             val lastRow = row == categoryRows.lastIndex
@@ -337,7 +332,7 @@ fun BrowseContent(
                                         }
                                         // Hold the empty columns of a short last row so its cards keep the grid width.
                                         val emptyColumns = categoryColumns - items.size
-                                        if (!isDesktop && emptyColumns > 0) Spacer(Modifier.weight(emptyColumns.toFloat()))
+                                        if (emptyColumns > 0) Spacer(Modifier.weight(emptyColumns.toFloat()))
                                     }
                                 }
                             } else {
@@ -381,7 +376,7 @@ fun BrowseContent(
                                                 isPlaying = playback.isPlaying,
                                                 enabled = enabled,
                                                 clickableMetadata = !sectionPage,
-                                                modifier = if (sectionPage) Modifier.tvFocusHighlight() else Modifier,
+                                                modifier = if (sectionPage) Modifier else Modifier,
                                             )
                                         }
                                         if (item is SongItem && enabled) songContainer(item, row) else row()
@@ -400,7 +395,7 @@ fun BrowseContent(
                                             clickableMetadata = !sectionPage,
                                             modifier =
                                                 Modifier.fillMaxWidth().then(
-                                                    if (sectionPage) Modifier.tvFocusHighlight() else Modifier,
+                                                    if (sectionPage) Modifier else Modifier,
                                                 ),
                                             fillWidth = true,
                                             artworkAspectRatio = if (isVideo) 16f / 9f else null,

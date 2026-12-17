@@ -69,10 +69,8 @@ import com.metrolist.shared.generated.resources.lyrics_offset_increase
 import com.metrolist.shared.generated.resources.lyrics_offset_later
 import com.metrolist.shared.generated.resources.milliseconds_unit
 import com.metrolist.shared.generated.resources.settings_reset_to_default
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.playback.retainPlaybackKeyFocus
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -92,9 +90,7 @@ fun LyricsOffsetEditor(
     var input by remember(offsetMs) { mutableStateOf(offsetMs.toString()) }
     val textFieldState = remember { TextFieldState(offsetMs.toString(), TextRange.Zero) }
     val focusManager = LocalFocusManager.current
-    val isTv = LocalIsTv.current
     val keyboardController = LocalSoftwareKeyboardController.current
-    var tvKeyboardRequested by remember { mutableStateOf(false) }
     val latestOffsetChange by rememberUpdatedState(onOffsetChange)
 
     fun syncInput() {
@@ -190,57 +186,17 @@ fun LyricsOffsetEditor(
                             KeyboardOptions(
                                 keyboardType = KeyboardType.Number,
                                 imeAction = ImeAction.Done,
-                                showKeyboardOnFocus = !isTv || tvKeyboardRequested,
+                                showKeyboardOnFocus = true,
                             ),
                         onKeyboardAction = {
                             syncInput()
-                            if (isTv) {
-                                keyboardController?.hide()
-                                tvKeyboardRequested = false
-                            } else {
-                                focusManager.clearFocus()
-                            }
+                            focusManager.clearFocus()
                         },
                         modifier =
                             Modifier
                                 .weight(1f, fill = false)
                                 .semantics { contentDescription = title }
-                                .tvFocusHighlight()
-                                .onFocusChanged { if (!it.isFocused) tvKeyboardRequested = false }
-                                .onInterceptKeyBeforeSoftKeyboard { event ->
-                                    if (isTv && tvKeyboardRequested && event.key == Key.Back) {
-                                        if (event.type == KeyEventType.KeyUp) {
-                                            keyboardController?.hide()
-                                            tvKeyboardRequested = false
-                                        }
-                                        true
-                                    } else {
-                                        false
-                                    }
-                                }.onPreviewKeyEvent { event ->
-                                    if (isTv && (event.key == Key.DirectionCenter || event.key == Key.Enter)) {
-                                        if (event.type == KeyEventType.KeyUp) {
-                                            tvKeyboardRequested = true
-                                            keyboardController?.show()
-                                        }
-                                        true
-                                    } else if (isTv && (event.key == Key.DirectionUp || event.key == Key.DirectionDown)) {
-                                        if (event.type == KeyEventType.KeyDown) {
-                                            focusManager.moveFocus(
-                                                if (event.key ==
-                                                    Key.DirectionUp
-                                                ) {
-                                                    FocusDirection.Up
-                                                } else {
-                                                    FocusDirection.Down
-                                                },
-                                            )
-                                        }
-                                        true
-                                    } else {
-                                        false
-                                    }
-                                },
+                                ,
                     )
                     Text(
                         text = stringResource(Res.string.milliseconds_unit),

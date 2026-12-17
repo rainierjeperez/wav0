@@ -42,7 +42,6 @@
     <string name="mix">Mix</string>
     <string name="details">Mga detalye</string>
     <string name="edit">I-edit</string>
-    <string name="start_radio">Simulan ang radyo</string>
     <string name="play">Play</string>
     <string name="pause">Pause</string>
     <string name="play_next">Isunod sa pagpapatugtog</string>
@@ -138,7 +137,6 @@
     <string name="pure_black">Purong itim</string>
     <string name="lyrics_provided_by">Liriko mula sa %1$s</string>
     <string name="lyrics_written_by">Isinulat ni/nina: %1$s</string>
-    <string name="squiggly">Alun-alon</string>
     <string name="action_logout">Mag-log out</string>
     <string name="action_login">Mag-log in</string>
     <string name="action_not_now">Huwag muna</string>
@@ -189,7 +187,6 @@
     <string name="size_used">%1$s ang nagamit</string>
     <string name="storage_in_total">%1$s sa kabuuan</string>
     <string name="downloads">Mga download</string>
-    <string name="youtube_playlists">Mga YouTube playlist</string>
     <string name="podcasts">Mga podcast</string>
     <string name="download_location">Lokasyon ng download</string>
     <string name="animated_cover_resolution">Kalidad ng animated na cover</string>
@@ -319,18 +316,14 @@
     <string name="app_font_download_error">Hindi ma-download ang %1$s. Suriin ang iyong koneksyon at subukan muli.</string>
     <string name="app_font_import_custom">Mag-import ng TTF o OTF file</string>
     <string name="appearance_mini_player">Mini player</string>
-    <string name="appearance_mini_player_type">Uri ng mini player</string>
     <string name="appearance_player">Player</string>
     <string name="appearance_player_style">Style ng player</string>
     <string name="appearance_player_style_description">Player, cover, background, slider, kulay ng button</string>
     <string name="layout">Layout</string>
     <string name="background">Background</string>
     <string name="immersive_player_description">Itago ang system bars kapag naka-expand ang player</string>
-    <string name="song_gestures">Gesture sa kanta</string>
-    <string name="appearance_enable_swipe_to_change_track">I-swipe ang artwork para magpalit ng track</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Magpatugtog ng video sa mini-player</string>
     <string name="appearance_play_videos_in_mini_player_desc" tools:ignore="MissingTranslation">Ipakita ang music video kapag naka-collapse ang mini-player</string>
-    <string name="appearance_mini_player_swipe_sensitivity">Sensitivity ng swipe</string>
     <string name="appearance_misc">Iba pa</string>
     <string name="appearance_default_open_tab">Default na nakabukas na tab</string>
     <string name="appearance_show_home_tab">Ipakita ang Home tab</string>
@@ -344,8 +337,6 @@
     <string name="appearance_show_liked_playlist">Ipakita ang Liked playlist</string>
     <string name="appearance_show_downloaded_playlist">Ipakita ang Downloaded playlist</string>
     <string name="appearance_show_top_playlist">Ipakita ang Top playlist</string>
-    <string name="appearance_show_uploaded_playlist">Ipakita ang Uploaded playlist</string>
-    <string name="appearance_show_cached_playlist">Ipakita ang Cached playlist</string>
     <string name="player_settings_title">Player at tunog</string>
     <string name="lyrics_settings_title">Liriko</string>
     <string name="sources">Mga pinagmulan</string>
@@ -384,17 +375,8 @@
         <item quantity="one">%1$d na artista ang naka-block</item>
         <item quantity="other">%1$d na artista ang naka-block</item>
     </plurals>
-    <string name="android_auto_pinned_playlists">Mga naka-pin na driving playlist</string>
-    <string name="android_auto_pinned_playlists_desc">Pumili ng hanggang anim na playlist na unang ipapakita sa home screen ng kotse para mapatugtog sa isang tap. Mananatili ang pagkakasunod-sunod ng pagpili mo.</string>
-    <string name="android_auto_pinned_playlists_count">Naka-pin: %1$d sa %2$d</string>
-    <string name="android_auto_choose_pinned_playlists">Pumili ng mga driving playlist</string>
-    <string name="android_auto_pinned_playlist_mode_desc">Pumili kung paano magsisimula ang mga naka-pin na driving playlist</string>
-    <string name="android_auto_play_in_order">I-play nang sunod-sunod</string>
-    <string name="android_auto_no_playlists">Walang available na playlist.</string>
-    <string name="android_auto_local_playlist">Naka-save na playlist</string>
     <string name="android_auto_youtube_playlist">YouTube playlist</string>
     <string name="my_top_100">Top 100 ko</string>
-    <string name="uploaded_playlist_name">Na-upload</string>
     <string name="prompt_continue_playback">Magtanong bago magpatuloy sa playback</string>
     <string name="continue_playback_title">Ituloy ang playback?</string>
     <string name="continue_playback_message">Ituloy ang playback ng “%1$s”?</string>
@@ -497,15 +479,9 @@
     <string name="listen_together_waiting_for_approval">Naghihintay na aprubahan ng host ang iyong kahilingan…</string>
     <string name="listen_together_host">Tagapangasiwa</string>
     <string name="player_type">Uri ng player</string>
-    <string name="player_type_modern">Moderno</string>
-    <string name="player_type_vintage">Vintage</string>
     <string name="player_thumbnail_style">Thumbnail</string>
     <string name="player_background_style">Background</string>
     <string name="themed">May tema</string>
-    <string name="slider_style">Estilo ng slider</string>
-    <string name="wavy">Alun-alon</string>
-    <string name="slim">Manipis</string>
-    <string name="slider_track_thickness">Kapal ng slider</string>
     <string name="playback_speed">Bilis ng playback</string>
     <string name="equalizer">Equalizer</string>
     <string name="adjust_audio_equalizer">Ayusin ang audio equalizer</string>
@@ -606,13 +582,10 @@
     <string name="clear_section">I-clear ang %1$s</string>
     <string name="clear_selection">I-clear ang napili</string>
     <string name="client">Kliyente</string>
-    <string name="collection_sort_newest">Pinakabago</string>
-    <string name="collection_sort_oldest">Pinakaluma</string>
     <string name="configured">Naka-configure</string>
     <string name="could_not_add_to_playlist">Hindi maidagdag sa %1$s: %2$s</string>
     <string name="could_not_finish_adding_song">Hindi matapos ang pagdaragdag ng %1$s: %2$s</string>
     <string name="could_not_finish_removing_songs">Hindi matapos ang pag-alis ng mga kanta: %1$s</string>
-    <string name="could_not_queue_download">Hindi ma-queue ang pag-download</string>
     <string name="deepl_api_key">DeepL API key</string>
     <string name="delete_all_recent_from_searches_question">Burahin ang lahat ng kanta mula sa mga kamakailang paghahanap?</string>
     <string name="delete_all_recent_searches_question">Burahin ang lahat ng kamakailang paghahanap?</string>
@@ -629,7 +602,6 @@
     <string name="disliked_song">Kantang na-dislike</string>
     <string name="dislike_song">I-dislike ang kanta</string>
     <string name="done">Tapos</string>
-    <string name="download_not_found">Hindi nahanap ang download</string>
     <string name="drag_to_reorder">I-drag para ma-reorder</string>
     <string name="duplicate_song">Duplikadong kanta</string>
     <string name="duration">Tagal</string>
@@ -679,11 +651,9 @@
     <string name="language_thai">Thai</string>
     <string name="language_ukrainian">Ukrainian</string>
     <string name="less_than_one_minute">Wala pang isang minuto</string>
-    <string name="library_cached_songs">Mga naka-cache na kanta</string>
     <string name="library_favorite_songs">Mga paboritong kanta</string>
     <string name="library_offline_songs">Mga offline na kanta</string>
     <string name="library_top_songs">Mga nangungunang kanta mo</string>
-    <string name="library_uploaded_songs">Mga na-upload mong kanta</string>
     <string name="listen_together_add_custom_server">Magdagdag ng pasadyang server</string>
     <string name="listen_together_add_queue_title">Idagdag ang %1$s?</string>
     <string name="listen_together_server">Server</string>
@@ -703,7 +673,6 @@
     <string name="listen_together_you_are_blocked">Naka-block ka</string>
     <string name="local">Lokal</string>
     <string name="local_file">Lokal na file</string>
-    <string name="lock_queue">I-lock ang pila</string>
     <string name="login_failed_with_error">Nabigo ang pag-login: %1$s</string>
     <string name="lyrics_romanization_as_main_description">Ipinapakita ang orihinal na linya sa ilalim. Mananatili ang pag-highlight ng bawat salita sa orihinal na teksto lamang.</string>
     <string name="lyrics_romanization_detect_cyrillic_per_line">Tukuyin ang Cyrillic sa bawat linya</string>
@@ -743,7 +712,6 @@
     <string name="podcast">Podcast</string>
     <string name="profile">Profile</string>
     <string name="profiles">Mga profile</string>
-    <string name="queued_song">Idinagdag sa pila ang %1$s</string>
     <string name="recent_from_searches">Mula sa mga kamakailang paghahanap</string>
     <string name="recent_searches">Mga kamakailang paghahanap</string>
     <string name="recognition_failed">Hindi matukoy ang kanta</string>
@@ -758,10 +726,8 @@
     <string name="remove">Alisin</string>
     <string name="remove_all">Alisin lahat</string>
     <string name="removed_dislike">Inalis ang dislike</string>
-    <string name="removed_download">Inalis ang download</string>
     <string name="removed_from_library">Tinanggal sa library</string>
     <string name="remove_dislike">Alisin ang dislike</string>
-    <string name="remove_from_device">Alisin sa device</string>
     <string name="remove_from_favorites">Alisin sa mga paborito</string>
     <string name="remove_from_recent_question">Alisin sa kamakailan?</string>
     <string name="remove_from_saved_episodes">Alisin sa mga naka-save na episode</string>
@@ -792,7 +758,6 @@
     <string name="share_podcast">Ibahagi ang podcast</string>
     <string name="share_song">Ibahagi ang kanta</string>
     <string name="shuffle_playlist">I-shuffle ang playlist</string>
-    <string name="sign_in_on_tv">Mag-sign in sa TV</string>
     <string name="sign_in_to_youtube_music">Mag-sign in sa YouTube Music</string>
     <string name="choose_youtube_channel">Pumili ng channel sa YouTube</string>
     <string name="choose_youtube_channel_description">Maraming channel ang Google account na ito. Piliin ang gusto mong gamitin.</string>
@@ -843,15 +808,12 @@
     <string name="tracks">Mga track</string>
     <string name="theme_mode_dark">Madilim</string>
     <string name="theme_mode_light">Maliwanag</string>
-    <string name="tv_sign_in_warning">Maaaring mahirap gamitin ang mga Google sign-in page gamit ang remote. Ikonekta ang keyboard o mouse kung hindi maabot ng D-pad navigation ang isang field.</string>
     <string name="unable_to_load_podcast">Hindi ma-load ang podcast</string>
     <string name="unable_to_update_podcast">Hindi ma-update ang podcast</string>
     <string name="unavailable">Hindi available</string>
     <string name="unknown_artist">Hindi kilalang artist</string>
     <string name="unlike">I-unlike</string>
-    <string name="unlock_queue">I-unlock ang pila</string>
     <string name="upload">I-upload</string>
-    <string name="uploaded_song_to_youtube_music">Na-upload ang kanta sa YouTube Music</string>
     <string name="use_search_text">Gamitin ang text ng paghahanap</string>
     <string name="use_suggestion">Gamitin ang mungkahi</string>
     <string name="song">Kanta</string>
@@ -860,7 +822,6 @@
     <string name="library_sort_updated">Na-update</string>
     <string name="library_empty">Walang laman ang iyong library</string>
     <string name="new_playlist">Bagong playlist</string>
-    <string name="new_label">Bago</string>
     <string name="sort_options">Mga opsyon sa pag-aayos</string>
     <string name="grid_view">Grid</string>
     <string name="list_view">Listahan</string>
@@ -936,7 +897,6 @@
     <string name="fonts">Mga font</string>
     <string name="liked">Na-like</string>
     <string name="my_top">Mga nangunguna ko</string>
-    <string name="cached_playlist">Naka-cache</string>
     <string name="cancel">Kanselahin</string>
     <string name="show_more">Magpakita pa</string>
     <string name="show_less">Ipakita nang mas kaunti</string>
@@ -945,7 +905,6 @@
         <item quantity="one">%1$d na beses</item>
         <item quantity="other">%1$d na beses</item>
     </plurals>
-    <string name="seek_duration_description">Bilang ng segundong lalaktawan gamit ang mga arrow key</string>
     <string name="gradient">Gradient</string>
     <string name="prevent_duplicate_tracks_in_queue">Pigilan ang duplicate na track sa pila</string>
     <string name="ai_deepl_formality_default">Default</string>
@@ -1011,7 +970,6 @@
     <string name="persistent_shuffle_desc">Panatilihing naka-enable ang shuffle kapag nag-uumpisa ng bagong kanta o playlist</string>
     <string name="remember_shuffle_and_repeat">Tandaan ang shuffle at repeat</string>
     <string name="remember_shuffle_and_repeat_desc">Tandaan ang shuffle at repeat mode kapag ni-restart ang app</string>
-    <string name="export_playlist">I-export ang playlist</string>
     <string name="export_failed">Nabigo ang pag-export ng playlist</string>
     <string name="auto_download_on_like">Auto-download kapag na-like</string>
     <string name="clear_song_cache_dialog">Sigurado ka bang gusto mong i-clear ang lahat ng naka-cache na kanta?</string>
@@ -1147,7 +1105,6 @@
     <string name="restore_confirm_title">Ibalik ang backup?</string>
     <string name="restore_confirm_message">Ibabalik nito ang data ng app mula sa backup.</string>
     <string name="uploading">Nag-a-upload…</string>
-    <string name="upload_failed">Nabigo ang pag-upload</string>
     <string name="onboarding_welcome_description">I-set up ang privacy at mga pahintulot ng system bago ang iyong unang pakikinig.</string>
     <string name="onboarding_migration_title">Narito na ang iyong v13 library</string>
     <string name="onboarding_migration_description">Nakakita kami ng hiwalay na database ng WAV0. Ilipat ang mga playlist, history, like, at data ng library sa bagong format sa kasalukuyang lokasyon. Maaari mong mabawi ang orihinal na database kung hindi magtagumpay ang paglipat.</string>
@@ -1221,7 +1178,6 @@
     <string name="spotify_import_loading_library">Nilo-load ang iyong Spotify library</string>
     <string name="spotify_import_loading_playlists">Nilo-load ang mga Spotify playlist</string>
     <string name="spotify_import_error_no_playlists">Walang nakitang Spotify playlist.</string>
-    <string name="spotify_import_error_sign_in_failed">Nabigo ang Spotify sign-in.</string>
     <string name="spotify_import_error_load_playlists">Hindi ma-load ang mga napiling playlist sa Spotify.</string>
     <string name="spotify_import_error_no_matched_songs">Walang kantang maitugma mula sa playlist na ito.</string>
     <string name="spotify_import_error_import_failed">Nabigo ang pag-import ng Spotify playlist.</string>
@@ -1238,21 +1194,7 @@
     <string name="settings_localization">Wika at rehiyon</string>
     <string name="settings_content_language">Default na wika ng content</string>
     <string name="settings_content_country">Default na bansa ng content</string>
-    <string name="settings_layouts">Mga layout</string>
-    <string name="settings_app_layout">Layout ng app</string>
-    <string name="settings_layout_canvas">Canvas</string>
-    <string name="settings_layout_stage">Stage</string>
-    <string name="settings_floating_search">Lumulutang na paghahanap</string>
-    <string name="settings_floating_search_description">Buksan ang paghahanap sa isang spotlight popup</string>
-    <string name="settings_system_window_frame">Frame ng system window</string>
-    <string name="settings_system_window_frame_description">Gamitin ang system window frame sa halip na custom na decorations. Kailangang i-restart ang app.</string>
-    <string name="settings_disable_wayland_fix">I-disable ang Wayland scale fix</string>
-    <string name="settings_disable_wayland_fix_description">I-off ang awtomatikong pagtukoy ng scaling para sa mga Wayland session. Kailangang i-restart ang app.</string>
-    <string name="settings_crop_album_art">I-crop ang album art</string>
-    <string name="settings_crop_album_art_description">I-crop ang album art para magkasya sa interface ng player</string>
     <string name="settings_solid">Solid</string>
-    <string name="settings_swap_player_controls">Pagpalitin ang mga button ng player at impormasyon ng kanta</string>
-    <string name="settings_swap_player_controls_description">Ilagay ang mga control ng player sa gitna at impormasyon ng kanta sa kaliwa</string>
     <string name="settings_artist_icon_source">Source ng icon ng artist</string>
     <string name="settings_artist_banner_source">Source ng banner ng artist</string>
     <string name="settings_artist_source_custom">Pasadya</string>
@@ -1391,7 +1333,6 @@
     <string name="exit_fullscreen">Lumabas sa fullscreen</string>
     <string name="fullscreen">Fullscreen</string>
     <string name="go_back">Balik</string>
-    <string name="search_music">Maghanap ng musika</string>
     <string name="clear_search">Burahin ang paghahanap</string>
     <string name="remove_from_search_history">Alisin ang %1$s sa kasaysayan ng paghahanap</string>
     <string name="downloading_count">Nagda-download (%1$d)</string>
@@ -1745,14 +1686,6 @@
     <string name="playlist_add_progress">Naproseso na ang %1$d sa %2$d na track</string>
     <string name="playlist_add_stopped">Naidagdag na o naroon na ang %1$d na track; hindi pa kumpirmado ang pagdagdag ng %2$d na track. Napanatili ang mga naidagdag na track.</string>
     <string name="playlist_add_uncertain">Maaaring nagtagumpay ang huling kahilingan. Tingnan ang playlist bago subukang muli.</string>
-    <string name="upload_sign_in_required">Mag-sign in sa YouTube Music bago mag-upload ng mga kanta.</string>
-    <string name="upload_unsupported_type">Hindi sinusuportahan ng YouTube Music ang format ng file na ito. I-convert ito sa MP3, M4A, WMA, FLAC, o OGG bago i-upload. Sinusuportahan din ang mga Ogg Opus file (.opus).</string>
-    <string name="upload_empty_file">Walang laman ang napiling file o hindi makuha ang laki nito.</string>
-    <string name="upload_too_large">Dapat mas maliit sa 300 MB ang mga file na ia-upload sa YouTube Music.</string>
-    <string name="upload_http_error">Nabigo ang pag-upload (%1$d).</string>
-    <string name="upload_already_exists">Nasa mga upload mo na sa YouTube Music ang kantang ito.</string>
-    <string name="delete_upload">I-delete ang upload</string>
-    <string name="delete_upload_question">I-delete ang upload na ito mula sa YouTube Music?</string>
     <string name="like_all">I-like lahat</string>
     <string name="dislike_all">I-dislike lahat</string>
     <string name="downloads_empty">Walang kasalukuyang pag-download</string>
@@ -1792,7 +1725,6 @@
     <string name="library_load_failed">Hindi ma-load ang library mo. Suriin ang koneksyon mo at subukan muli.</string>
     <string name="recognition_microphone_permission_description">Payagan ang paggamit ng mikropono para makilala ang musika. Kung hindi na lumalabas ang kahilingan ng pahintulot, payagan ito sa mga setting ng app.</string>
     <string name="app_font_reset_confirm">Alisin ang na-import na font at gamitin ang font ng system?</string>
-    <string name="android_auto_playlists_load_failed">Hindi ma-load ang lahat ng playlist sa YouTube.</string>
     <string name="import_choose_single_playlist">Pumili ng playlist o mga ni-like na kanta para i-import sa sarili nitong patutunguhan.</string>
     <string name="import_error_track_limit">Pumili ng mas kaunting playlist. Hanggang %1$d kanta lang ang puwede sa isang pag-import.</string>
     <string name="updates_notification_settings">Mga setting ng abiso sa Android</string>
@@ -1880,7 +1812,6 @@
     <string name="episode_played">Napakinggan</string>
     <string name="lastfm_service_error">Hindi available ang pag-sign in sa Last.fm. Pakisubukan muli mamaya.</string>
     <string name="settings_appearance_overview">Tema, mga font, at hitsura ng player</string>
-    <string name="settings_android_auto_overview">Mga playlist sa pagmamaneho at patutunguhan ng mabilisang pagdaragdag</string>
     <string name="settings_about_overview">Mga nag-ambag, link ng komunidad, at lisensya</string>
     <string name="settings_supported_links_overview">Piliin kung aling mga link ng YouTube ang bubukas sa WAV0</string>
     <string name="settings_equalizer_overview">Mga preset ng tunog, frequency band, at profile</string>
@@ -1906,12 +1837,9 @@
     <string name="settings_artist_banner_summary">Pumili ng larawan sa banner mula sa YouTube, Apple Music, Last.fm, o sariling larawan</string>
     <string name="settings_auto_playlist_summary">Ipakita ang awtomatikong playlist na ito sa iyong library</string>
     <string name="settings_palette_style_summary">Baguhin kung paano pinagsasama ng app ang mga nabuong kulay ng tema</string>
-    <string name="settings_library_density_summary">Bilang ng mga column sa grid ng library</string>
     <string name="settings_interface_density_summary">Laki ng teksto, mga icon, at kontrol sa buong app</string>
     <string name="settings_initial_tab_summary">Piliin kung aling tab ang bubukas kapag sinimulan ang app</string>
     <string name="settings_bottom_navigation_summary">Panatilihin sa ibaba ang navigation sa malalapad na screen</string>
-    <string name="settings_app_layout_summary">Piliin kung paano paghahatian ng content at player ang window</string>
-    <string name="settings_swipe_sensitivity_summary">Ayusin kung gaano kadaling magpalit ng kanta sa pag-swipe</string>
     <string name="settings_player_control_summary">Ipakita ang kontrol na ito sa pinalaking player</string>
     <string name="settings_mini_player_control_summary">Ipakita ang kontrol na ito sa mini player</string>
     <string name="settings_mini_player_progress_summary">Ipakita ang progreso ng playback sa paligid ng cover ng mini player</string>
@@ -1928,7 +1856,6 @@
     <string name="settings_discord_activity_type_summary">Piliin kung paano inilalarawan ng Discord ang iyong aktibidad sa musika</string>
     <string name="settings_discord_activity_name_summary">Pangalang ipinapakita sa tabi ng uri ng aktibidad sa Discord</string>
     <string name="settings_discord_link_button_summary">Magpakita ng button na may link sa iyong profile sa Discord</string>
-    <string name="settings_quick_add_summary">Playlist para sa button na Idagdag sa playlist sa Android Auto</string>
     <string name="settings_room_server_summary">Piliin ang server na nag-uugnay sa mga miyembro ng kuwarto</string>
     <string name="settings_room_blocks_summary">Mga taong hinaharangan mong sumali sa iyong mga kuwarto</string>
     <string name="settings_room_help_summary">Mga code ng kuwarto, kontrol ng host, at mungkahing kanta</string>
@@ -1943,7 +1870,6 @@
     <string name="settings_thumbnail_shape_summary">Piliin ang hugis ng mga cover sa pinalaking player</string>
     <string name="settings_audio_quality_summary">Mas maraming data at storage ang gamit ng mas mataas na kalidad</string>
     <string name="settings_resume_prompt_summary">Nalalapat lang kung may tumutugtog noong isinara ang app</string>
-    <string name="settings_player_layout_summary">Baguhin ang ayos ng mga cover at kontrol sa playback</string>
     <string name="settings_filter_q_summary">Kinokontrol ng Q ang lapad o resonance ng napiling filter</string>
     <string name="skip_silence_instant">Agarang paglaktaw ng katahimikan</string>
     <string name="ai_setup_busy_hint">Pansamantalang abala ang mga available na libreng modelo. Subukang muli mamaya.</string>
@@ -1958,7 +1884,6 @@
     <string name="equalizer_create_custom">Gumawa ng custom na EQ</string>
     <string name="clear_artist_alias">Alisin ang alyas ng artista</string>
     <string name="ai_setup_model_description">Libreng isinasalin ng modelong ito ang liriko mo sa loob ng mga limitasyon ng OpenRouter. Maaaring gumamit ng higit sa isang kahilingan ang isang kanta. Maaari kang pumili ng mga bayad na modelo at iba pang provider sa mga advanced na setting.</string>
-    <string name="android_auto_quick_add_playlist_not_set">Pumili ng playlist para sa mabilisang pagdaragdag sa mga setting ng Android Auto.</string>
     <string name="openrouter_signed_in_description">Naka-sign in ka na. Hindi gagamitin ng app ang API key mo habang naka-sign in ka.</string>
     <string name="lyrics_romanization_show_romanization">Ipakita ang romanisasyon</string>
     <string name="ai_test_detection_result">Natukoy: kailangan ng pagsasalin = %1$s</string>
@@ -2005,7 +1930,6 @@
     <string name="statistics_save_image">I-save ang larawan ng mga istatistika</string>
     <string name="listen_together_users">Mga user</string>
     <string name="ai_translation_failed">Hindi naisalin ng AI</string>
-    <string name="settings_library_grid_columns">Mga column sa grid ng library</string>
     <string name="ai_setup_privacy_settings">Buksan ang mga setting ng privacy</string>
     <string name="density_compact">Siksik (75%)</string>
     <string name="devtools_render_backend_opengl">OpenGL</string>
@@ -2034,7 +1958,6 @@
     <string name="playlist_cover_updated">Na-update ang cover ng playlist</string>
     <string name="listen_together_room">Kuwarto</string>
     <string name="linear">Linear</string>
-    <string name="queue_select_hint">Pagpili ng marami: pindutin ang OK para pumili ng mga track. Pindutin ang Kanan o pindutin nang matagal ang OK para buksan ang mga aksyon.</string>
     <string name="force_bottom_navbar">Pilitin ang paggamit ng navigation bar sa ibaba</string>
     <string name="blocked_songs">Mga naka-block na kanta</string>
     <string name="stands_with_palestine">Nakikiisa sa Palestine ang proyektong ito</string>
@@ -2053,7 +1976,6 @@
     <string name="widget_recognizer_tap_to_search">I-tap para tukuyin ang kanta</string>
     <string name="credits_leads_section">Mga namumuno</string>
     <string name="auto_approve_suggestions">Awtomatikong aprubahan ang mga mungkahing kanta</string>
-    <string name="desktop_tray_toggle_on_click">Itago o ipakita kapag na-click ang tray</string>
     <string name="no">Hindi</string>
     <string name="canvas">Canvas</string>
     <string name="widget_recognizer_description">Tukuyin ang mga kantang tumutugtog sa paligid mo mula sa iyong home screen</string>
@@ -2061,7 +1983,6 @@
     <string name="lyrics_share_content_scale">Sukat ng content: %1$d%</string>
     <string name="all">Lahat</string>
     <string name="ai_provider_group_gateways">Mga gateway</string>
-    <string name="desktop_minimize_to_tray">I-minimize sa tray</string>
     <string name="switch_to_audio">Lumipat sa audio</string>
     <string name="token_login_saved">Na-verify at na-save ang token.</string>
     <string name="density_huge">Napakalaki (175%)</string>
@@ -2071,10 +1992,8 @@
     <string name="could_not_load_info">Hindi ma-load ang impormasyon ng artista</string>
     <string name="device_connect_direct_address">IP address at port</string>
     <string name="density_very_compact">Mas siksik (65%)</string>
-    <string name="desktop_minimize_to_tray_desc">Kapag isinara ang window, imi-minimize ang WAV0 sa tray</string>
     <string name="learn_more">Alamin pa</string>
     <string name="artist_photo_view_on_lastfm">Tingnan sa Last.fm</string>
-    <string name="desktop_tray_toggle_on_click_desc">Bubuksan o isasara ang window ng WAV0 kapag nag-left click sa icon sa tray</string>
     <string name="spotify_import_review">Suriin (%1$d)</string>
     <string name="download_filter_in_playlist">Nasa playlist</string>
     <string name="unblock_artist_message">Payagan muli ang “%1$s” sa mga pila, rekomendasyon, at istatistika?</string>
@@ -2124,7 +2043,6 @@
     <string name="audio_boost">Preamp</string>
     <string name="ai_setup_daily_hint">Subukang muli bukas o magdagdag ng mga credit sa OpenRouter para tumaas ang pang-araw-araw na limitasyon mo sa libreng paggamit. Mananatili ang limitasyong ito kahit magpalit ka ng modelo.</string>
     <string name="statistics_calendar_mode">Kalendaryo</string>
-    <string name="queue_multi_select">Pumili ng marami</string>
     <string name="create_room">Gumawa ng kuwarto</string>
     <string name="canvas_cache">Cache ng Canvas</string>
     <string name="statistics_date_range">%1$s – %2$s</string>
@@ -2168,21 +2086,17 @@
     <string name="sponsor_developer">Mag-sponsor ng developer</string>
     <string name="selected">Napili</string>
     <string name="theme_palette_content">Nilalaman</string>
-    <string name="slider_standard">Karaniwan</string>
     <string name="settings_sound">Tunog</string>
     <string name="blocked_artists">Mga naka-block na artista</string>
     <string name="ai_provider_group_services">Mga serbisyo sa pagsasalin</string>
-    <string name="android_auto_driving_playlists">Mga playlist sa pagmamaneho</string>
     <string name="artist_monthly_audience">Buwanang audience</string>
     <string name="lyrics_romanization_larger_text_description">Piliin kung alin ang mas malaki kapag parehong ipinapakita ang liriko at romanisasyon.</string>
     <string name="equalizer_usage_warning">Walang pananagutan ang team ng WAV0 sa paggamit mo ng MetroEQ.</string>
     <string name="device_connect_direct_failed">Hindi makakonekta o makumpleto ang pagpapares. Suriin ang address, port na pinakikinggan, access sa VPN, at pag-apruba sa pagpapares, pagkatapos ay subukang muli.</string>
     <string name="choose_cover_image">Pumili ng larawan</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Bubuksan o isasara ang window ng WAV0 kapag nag-right click sa icon sa tray</string>
     <string name="ai_test_connection">Subukan ang koneksyon</string>
     <string name="listen_together_log_server_error">Error sa server</string>
     <string name="about_play_favorite_song">Gusto mo bang patugtugin ang paborito nilang kanta?</string>
-    <string name="android_auto_pinned_playlist_mode">Pagpapatugtog ng playlist</string>
     <string name="download_filter_not_in_playlist">Wala sa playlist</string>
     <string name="seek_seconds_addup_desc">Pahabain ang nilalaktawan sa bawat sunod-sunod na mabilis na paglaktaw</string>
     <string name="artist_name">Pangalan ng artista</string>
@@ -2272,7 +2186,6 @@
     <string name="add_to_library">Ilagay sa Library</string>
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="integration_off">Naka-off</string>
-    <string name="queue_move_hint">Paglipat: pindutin ang OK para kunin o ilagay ang track, Pataas/Pababa para ilipat ito, at Bumalik para tapusin.</string>
     <string name="lyrics_share_text_size">Laki ng teksto: %1$d%</string>
     <string name="spotify_import_create_new_local_playlist">Gumawa ng bagong lokal na playlist</string>
     <string name="playlist_cover_removed">Inalis ang custom na cover</string>
@@ -2281,7 +2194,6 @@
     <string name="ai_translation_failed_incomplete">Hindi naisalin ng AI: kulang ang tugon</string>
     <string name="credits_windows_developer">Developer ng Windows</string>
     <string name="lyrics_curated_by">(isinumite ni %1$s)</string>
-    <string name="queue_move">Ilipat</string>
     <string name="widget_recognizer_mic_desc">Tukuyin ang kanta</string>
     <string name="widget_music_player">Player ng musika</string>
     <string name="ai_setup_view_limits">Tingnan ang mga kasalukuyang limitasyon</string>
@@ -2310,7 +2222,6 @@
     <string name="listen_together_host_card_title">Mangasiwa ng kuwarto</string>
     <string name="device_connect_direct_hint">Nakikinig ang device na ito sa port %1$d. Ilagay ang LAN o VPN IP ng kabilang device at ang port na pinakikinggan nito sa format na IPv4:port o [IPv6]:port. Paghambingin ang code sa pagpapares sa dalawang device.</string>
     <string name="slider">Slider</string>
-    <string name="android_auto_quick_add_playlist">Playlist para sa mabilisang pagdaragdag</string>
     <string name="lyrics_editor_shift_all_later">Ilipat ang lahat ng linya nang +0.5s</string>
     <string name="voice_search">Paghahanap gamit ang boses</string>
     <string name="menu_seek_backward">Lumaktaw pabalik</string>
@@ -2330,7 +2241,6 @@
     <string name="app_language_system">Default ng system</string>
     <string name="statistics_calendar_year">Taon ng kalendaryo</string>
     <string name="immersive_player">Immersive na player</string>
-    <string name="updates_nightly_builds_desc">Kumuha ng bagong build pagkatapos ng bawat pagbabago. Maaaring hindi matatag ang mga nightly build.</string>
     <string name="ai_setup_description">Gumawa ng OpenRouter account, mag-sign in at pumili ng libreng modelo.</string>
     <string name="edit_artist">I-edit ang artista</string>
     <string name="lyrics_romanization_show_original">Ipakita ang orihinal</string>
@@ -2339,7 +2249,6 @@
     <string name="density_ultra_compact">Pinakasiksik (55%)</string>
     <string name="full_screen">Buong screen</string>
     <string name="lyrics_accessibility">Pagiging naa-access</string>
-    <string name="progress_bar">Bar ng progreso</string>
     <string name="hidden_home_items_desc">Tingnan at ipakitang muli ang mga artista at podcast na itinago sa Home. Mananatiling nakikita ang mga manu-manong na-pin sa Bilisang pili.</string>
     <string name="ai_test_connection_description">Magpadala ng halimbawang kahilingan para sa liriko gamit ang mga kasalukuyan mong setting</string>
     <string name="blocked_users">Mga naka-block na user</string>
@@ -2418,7 +2327,6 @@
     <string name="statistics_friday_week">Linggo (Biyernes hanggang Huwebes)</string>
     <string name="devtools_render_backend_direct3d">Direct3D</string>
     <string name="no_bio_hint">Wala pang talambuhay ang artistang ito, pero makakatulong ka sa pag-edit ng profile niya sa Last.fm.</string>
-    <string name="player_type_expressive">Ekspresibo</string>
     <string name="ai_model_load_failed">Hindi ma-load ang mga modelo</string>
     <string name="lyrics_color_follow_theme">Sundin ang tema</string>
     <string name="lyrics_active_by_real_timing_description">I-highlight ang bawat linya sa nakatakdang oras lang nito, kahit sabay ang ilang linya</string>
@@ -2450,7 +2358,6 @@
     <string name="discord_open_browser_again">Buksan ulit</string>
     <string name="artist_photo_content_description">Larawan ni %1$s</string>
     <string name="statistics_continuous_mode">Tuloy-tuloy</string>
-    <string name="updates_nightly_builds">Mga nightly build</string>
     <string name="album_charts">Mga nangungunang album</string>
     <string name="lyrics_text_color">Kulay ng teksto ng liriko</string>
     <string name="equalizer_autoeq_unavailable">Hindi ma-load ang mga profile ng AutoEQ</string>
@@ -2471,9 +2378,7 @@
     <string name="search_episodes">Maghanap ng mga episode</string>
     <string name="duration_three_units">%1$s, %2$s, %3$s</string>
     <string name="switch_to_video">Lumipat sa video</string>
-    <string name="matugen_colors_description">Gamitin ang palette ng wallpaper na isinusulat ng Matugen sa ~/.config/metrolist/matugen.properties</string>
     <string name="duration_two_units">%1$s, %2$s</string>
-    <string name="matugen_colors">Mga kulay ng Matugen</string>
     <string name="recently_played">Mga pinatugtog kamakailan</string>
     <string name="view_artists">Tingnan ang mga artista</string>
     <string name="search_online_short">Online</string>
@@ -2483,7 +2388,6 @@
     <string name="playlist_cover_youtube">I-sync sa YouTube Music</string>
     <string name="external_activity_unavailable">Walang available na app para buksan ang aksyong ito, o tinanggihan ang access.</string>
     <string name="classic_recommendations_desc">Gumawa ng mga Quick Pick batay sa iyong history ng pakikinig at i-play ang sarili mong YouTube Up Next nang sunod-sunod, gaya ng sa Metrolist 13</string>
-    <string name="classic_recommendations_desc_desktop">I-play ang sarili mong YouTube Up Next nang sunod-sunod, gaya ng sa Metrolist 13</string>
     <string name="display_density">Densidad ng display</string>
     <string name="seek_seconds_addup">Pahabang paglaktaw</string>
     <string name="text_color">Kulay ng teksto</string>
@@ -2511,8 +2415,6 @@
     <string name="discord_browsing">Nagba-browse</string>
     <string name="metro_easter_egg_enabled">🚇 Maligayang pagdating sa Metro! Mag-ingat sa puwang sa pagitan ng tren at platform.</string>
     <string name="metro_easter_egg_disabled">Naka-disable ang Metro mode</string>
-    <string name="metro_easter_egg_title">Metro mode</string>
-    <string name="metro_easter_egg_description">Sumakay sa tren na MP14 sa progress bar ng pagpapatugtog. Guhit ng tren ni @ipsumhh (x.com/ipsumhh).</string>
     <string name="devtools_playback_log_title">Log ng mga kaganapan sa app</string>
     <string name="devtools_playback_log_count">%1$d na kaganapan ang naitala</string>
     <string name="devtools_playback_log_cleared">Na-clear ang log ng app</string>
@@ -2540,18 +2442,6 @@
     <string name="lyrics_provider_limusic_description">Liriko mula sa komunidad na naka-sync sa mismong video sa YouTube</string>
     <string name="lyrics_active_line_above_artwork">Liriko sa itaas ng artwork</string>
     <string name="lyrics_active_line_above_artwork_desc">Ipakita ang aktibong linya ng liriko sa itaas ng album art sa halip na sa ibaba nito</string>
-    <string name="android_auto_show_tracks">Ipakita ang mga track</string>
-    <string name="android_auto_song_playback_mode">Pagpapatugtog ng kanta mula sa paghahanap</string>
-    <string name="android_auto_song_playback_mode_desc">Piliin kung ano ang tutugtog kapag nag-click ng kanta sa mga resulta ng paghahanap</string>
-    <string name="android_auto_play_queue">Pila ng mga resulta ng paghahanap</string>
-    <string name="android_auto_play_single_song">Napiling kanta lang</string>
-    <string name="android_auto_play_radio">Mix ng radyo ng napiling kanta</string>
-    <string name="android_auto_templates">Mga screen sa kotse para sa nagmamaneho</string>
-    <string name="android_auto_templates_desc">Ipakita ang mga seksyon ng Home at ang buong screen ng pagpapatugtog sa Android Auto. I-off para gamitin ang karaniwang media browser. Ikonekta ulit ang telepono para magkabisa.</string>
-    <string name="android_auto_voice_search_name_conflict">Magkaparehong pangalan sa paghahanap gamit ang boses</string>
-    <string name="android_auto_voice_search_name_conflict_desc">Kapag magkapareho ang pamagat ng kanta at pangalan ng artista, piliin kung ang kantang iyon o ang mga kanta ng artista ang patutugtugin.</string>
-    <string name="android_auto_voice_search_prefer_song">Unahin ang kanta</string>
-    <string name="android_auto_voice_search_prefer_artist">Unahin ang artista</string>
     <string name="resume_on_open_title">Kung may tumutugtog na musika noong isinara ang app</string>
     <string name="resume_on_open_nothing">Huwag gumawa ng anuman</string>
     <string name="resume_on_open_continue">Ipagpatuloy pagbukas ng app</string>
@@ -2575,14 +2465,6 @@
     <string name="clear_fetched_lyrics">Alisin ang nakuhang liriko</string>
     <string name="clear_fetched_lyrics_description">Kumuha ulit ng liriko mula sa mga kasalukuyan mong provider. Mananatili ang sarili mong liriko, ang pinili mong liriko para sa isang kanta, at ang mga offset ng liriko.</string>
     <string name="clear_fetched_lyrics_confirm">I-delete ang lahat ng lirikong nakuha mula sa mga provider? Kukunin ulit ang mga ito sa susunod na pagtugtog ng bawat kanta.</string>
-    <string name="updates_install_method">Mag-install ng mga update gamit ang</string>
-    <string name="updates_install_method_desc">Nag-i-install ng mga update ang root at Shizuku nang walang hinihinging kumpirmasyon.</string>
-    <string name="updates_install_method_system">Installer ng package ng Android</string>
-    <string name="updates_install_method_root">Root</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">Tinanggihan o hindi available ang root access</string>
-    <string name="updates_shizuku_unavailable">Hindi tumatakbo ang Shizuku</string>
-    <string name="updates_shizuku_denied">Tinanggihan ang pahintulot sa Shizuku</string>
     <string name="updates_auto_install">Awtomatikong mag-install ng mga update</string>
     <string name="updates_auto_install_desc">Mag-download at mag-install ng mga update habang walang tumutugtog. Kailangan ng root, Shizuku, o Android 12 o mas bago na may pahintulot na mag-install ng mga app.</string>
     <string name="listenbrainz_server_url">URL ng server</string>
@@ -2608,7 +2490,6 @@
     <string name="teal_invalid_credentials">Suriin ang iyong handle at password ng app</string>
     <string name="hide_playlist_recommendations">Itago ang mga rekomendasyon sa playlist</string>
     <string name="hide_playlist_recommendations_desc">Itago ang mga inirerekomendang kanta sa ibaba ng mga playlist</string>
-    <string name="slider_standard_buffered">Karaniwan na may buffer</string>
     <plurals name="equalizer_profile_count">
         <item quantity="one">%1$d na profile</item>
         <item quantity="other">%1$d na profile</item>
@@ -2697,8 +2578,6 @@
     <string name="account_nightly_update_available">May bagong nightly build</string>
     <string name="webview_runtime_unavailable">Hindi masimulan ang built-in na browser. I-install o ayusin ang Microsoft Edge WebView2 Runtime, pagkatapos ay i-restart ang WAV0.</string>
     <string name="go_forward">Sumulong</string>
-    <string name="pin_miniplayer_on_hyprland">Panatilihing nakikita ang miniplayer sa lahat ng workspace</string>
-    <string name="pin_miniplayer_on_hyprland_description">I-pin ang lumulutang na window sa Hyprland sa susunod na pagbukas mo ng miniplayer</string>
     <plurals name="n_hidden_song">
         <item quantity="one">%1$d ang nakatago</item>
         <item quantity="other">%1$d ang nakatago</item>
@@ -2714,8 +2593,6 @@
         <item quantity="one">%1$d min</item>
         <item quantity="other">%1$d min</item>
     </plurals>
-    <string name="desktop_show_taskbar_progress">Ipakita sa taskbar ang progreso ng pagpapatugtog</string>
-    <string name="desktop_show_taskbar_progress_desc">Ipakita sa icon sa taskbar ang progreso ng kasalukuyang track</string>
     <string name="tray_hide_miniplayer">Itago ang miniplayer</string>
     <string name="login_webview2_unavailable">Wala o naka-block ang Microsoft Edge WebView2 sa computer na ito kaya hindi mabuksan ang window sa pag-log in. Gamitin ang pag-log in gamit ang token para makapasok.</string>
     <string name="import_source_text_file">Teksto / file</string>
@@ -2769,7 +2646,6 @@
     <string name="discord_time_left">%1$s ang natitira</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">Pinindot mo ang play.</string>
     <string name="wrapped_time_heading">Sulit ang oras mo</string>
     <string name="wrapped_year">Ang iyong %1$s Wrapped</string>

@@ -63,11 +63,9 @@ import com.metrolist.shared.generated.resources.search_lyrics
 import com.metrolist.shared.generated.resources.search_online
 import com.metrolist.shared.generated.resources.search_online_short
 import com.metrolist.shared.generated.resources.song_title
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.withStaticCorners
 import com.metrolist.shared.ui.icons.MetrolistIcons
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
 import org.jetbrains.compose.resources.stringResource
 
@@ -138,7 +136,7 @@ fun LyricsSearchDialog(
                     onClick = submitSearch,
                     enabled = title.text.isNotBlank(),
                     shapes = ButtonDefaults.shapes(),
-                    modifier = Modifier.tvFocusHighlight(),
+                    modifier = Modifier,
                 ) {
                     Text(stringResource(Res.string.search))
                 }
@@ -221,7 +219,7 @@ private fun LyricsSearchOnlineActions(
                 OutlinedIconButton(
                     onClick = onCancel,
                     shapes = IconButtonDefaults.shapes(),
-                    modifier = Modifier.size(ButtonDefaults.MinHeight).tvFocusHighlight(CircleShape),
+                    modifier = Modifier.size(ButtonDefaults.MinHeight),
                 ) {
                     Icon(MetrolistIcons.Outlined.Close, contentDescription = cancelLabel)
                 }
@@ -230,7 +228,7 @@ private fun LyricsSearchOnlineActions(
                     onClick = onCancel,
                     shapes = ButtonDefaults.shapes(),
                     contentPadding = LyricsSearchActionPadding,
-                    modifier = Modifier.tvFocusHighlight(CircleShape),
+                    modifier = Modifier,
                 ) {
                     Text(cancelLabel, maxLines = 1)
                 }
@@ -258,7 +256,7 @@ private fun LyricsSearchOnlineActions(
                                 interactionSource = interactionSource,
                                 shapes = ButtonDefaults.shapes(shape = shapes.shape, pressedShape = shapes.pressedShape),
                                 contentPadding = LyricsSearchActionPadding,
-                                modifier = Modifier.animateWidth(interactionSource, 12.dp).tvFocusHighlight(shapes.shape),
+                                modifier = Modifier.animateWidth(interactionSource, 12.dp),
                             ) {
                                 Text(label, maxLines = 1)
                             }
@@ -279,10 +277,8 @@ private fun LyricsSearchTextField(
     label: String,
     onSearch: () -> Unit,
 ) {
-    val isTv = LocalIsTv.current
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
-    var tvKeyboardRequested by remember { mutableStateOf(false) }
     OutlinedTextField(
         state = state,
         label = { Text(label) },
@@ -292,39 +288,11 @@ private fun LyricsSearchTextField(
             }
         },
         lineLimits = TextFieldLineLimits.SingleLine,
-        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search, showKeyboardOnFocus = !isTv || tvKeyboardRequested),
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search, showKeyboardOnFocus = true),
         onKeyboardAction = { onSearch() },
         modifier =
             Modifier
                 .fillMaxWidth()
-                .tvFocusHighlight()
-                .onFocusChanged { if (!it.isFocused) tvKeyboardRequested = false }
-                .onInterceptKeyBeforeSoftKeyboard { event ->
-                    if (isTv && tvKeyboardRequested && event.key == Key.Back) {
-                        if (event.type == KeyEventType.KeyUp) {
-                            keyboardController?.hide()
-                            focusManager.clearFocus()
-                            tvKeyboardRequested = false
-                        }
-                        true
-                    } else {
-                        false
-                    }
-                }.onPreviewKeyEvent { event ->
-                    if (isTv && (event.key == Key.DirectionCenter || event.key == Key.Enter)) {
-                        if (event.type == KeyEventType.KeyUp) {
-                            tvKeyboardRequested = true
-                            keyboardController?.show()
-                        }
-                        true
-                    } else if (isTv && (event.key == Key.DirectionUp || event.key == Key.DirectionDown)) {
-                        if (event.type == KeyEventType.KeyDown) {
-                            focusManager.moveFocus(if (event.key == Key.DirectionUp) FocusDirection.Up else FocusDirection.Down)
-                        }
-                        true
-                    } else {
-                        false
-                    }
-                },
+                ,
     )
 }

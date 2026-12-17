@@ -39,21 +39,17 @@ import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreProvider
 import coil3.imageLoader
 import com.metrolist.android.BuildConfig
 import com.metrolist.android.LocalMiniPlayerBottomInset
-import com.metrolist.android.R
 import com.metrolist.android.extensions.findActivity
 import com.metrolist.android.locale.AppLocale
 import com.metrolist.android.locale.rememberAppLanguageChoices
 import com.metrolist.android.playback.AudioCacheManager
 import com.metrolist.android.playback.LocalPlayerConnection
 import com.metrolist.android.playback.PlayerConnection
-import com.metrolist.android.spotifyimport.SpotifyLoginScreen
-import com.metrolist.android.spotifyimport.androidSpotifyImportManager
 import com.metrolist.android.ui.component.rememberMetroEqProfilePicker
 import com.metrolist.android.ui.components.AppIconSelectorDialog
 import com.metrolist.android.ui.download.rememberDownloadPermissionGate
 import com.metrolist.android.ui.player.CanvasCache
 import com.metrolist.android.ui.screens.settings.AndroidAboutScreen
-import com.metrolist.android.ui.screens.settings.AndroidAutoScreen
 import com.metrolist.android.ui.screens.settings.BackupRestoreScreen
 import com.metrolist.android.ui.screens.settings.DevtoolsSettingsScreen
 import com.metrolist.android.ui.screens.settings.PlaybackBenchmarkSettingsScreen
@@ -91,7 +87,6 @@ import com.metrolist.shared.generated.resources.device_language
 import com.metrolist.shared.generated.resources.search_history_removal_failed
 import com.metrolist.shared.generated.resources.settings_storage_summary
 import com.metrolist.shared.generated.resources.settings_updates_available_description
-import com.metrolist.shared.generated.resources.spotify_import_error_sign_in_failed
 import com.metrolist.shared.generated.resources.updates_no_updates
 import com.metrolist.shared.settings.FontOption
 import com.metrolist.shared.state.GlobalYouTube
@@ -362,7 +357,6 @@ fun SettingsScreen(
                 add(SettingsPageId.DEVTOOLS)
                 add(SettingsPageId.PLAYBACK_BENCHMARK)
             }
-            add(SettingsPageId.ANDROID_AUTO)
         }
 
     fun openSupportedLinks() {
@@ -434,17 +428,6 @@ fun SettingsScreen(
                             currentPage = page
                         }
                     },
-                    customPageIcons =
-                        mapOf(
-                            SettingsPageId.ANDROID_AUTO to { tint ->
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_android_auto),
-                                    contentDescription = null,
-                                    tint = tint,
-                                    modifier = Modifier.size(24.dp),
-                                )
-                            },
-                        ),
                     hostChoices =
                         mapOf(
                             SettingsHostChoice.CONTENT_LANGUAGE to contentLanguageChoices,
@@ -501,10 +484,6 @@ fun SettingsScreen(
                             LocalViewModelStoreOwner provides rememberViewModelStoreOwner(page, pageViewModels),
                         ) {
                             when (page) {
-                                SettingsPageId.ANDROID_AUTO -> {
-                                    AndroidAutoScreen(onNavigateBack = onBack)
-                                }
-
                                 SettingsPageId.STORAGE -> {
                                     StorageSettingsScreen(onBack, onNavigateToDownloads)
                                 }

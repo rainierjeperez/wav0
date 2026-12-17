@@ -158,7 +158,6 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.settings.displayTitle
 import com.metrolist.shared.state.SongMetadataState
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.ExplicitBadge
@@ -448,9 +447,8 @@ private fun ArtistScreenContent(
     val topTracksSection = remember(page) { page.topTracksSection }
     val videoSections = remember(page) { page.videoSections }
     val librarySection = remember(page) { page.librarySection }
-    val isTv = LocalIsTv.current
     val contentFocusRequester = remember { FocusRequester() }
-    val contentFocus = if (isTv) Modifier.focusRequester(contentFocusRequester).focusGroup() else Modifier
+    val contentFocus = Modifier
     BoxWithConstraints(
         modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface),
         contentAlignment = Alignment.TopCenter,
@@ -646,7 +644,6 @@ private fun ArtistScreenContent(
             val buttonModifier =
                 Modifier
                     .drawBehind { drawCircle(Color.Black, alpha = 0.4f * (1f - progress)) }
-                    .focusProperties { if (isTv) down = contentFocusRequester }
             TopAppBar(
                 title = {
                     Text(

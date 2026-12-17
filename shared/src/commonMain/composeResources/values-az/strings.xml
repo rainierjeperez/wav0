@@ -41,7 +41,6 @@
     <string name="mix">Qarışıq</string>
     <string name="details">Ətraflı</string>
     <string name="edit">Redaktə et</string>
-    <string name="start_radio">Radioya başla</string>
     <string name="play">Oxut</string>
     <string name="pause">Dayandır</string>
     <string name="play_next">Növbəti olaraq oxut</string>
@@ -128,7 +127,6 @@
     <string name="lyrics_curated_by">(%1$s tərəfindən göndərilib)</string>
     <string name="lyrics_written_by">Müəllif: %1$s</string>
     <string name="lyrics_auto_scroll_btn">Avtomatik sürüşdür</string>
-    <string name="squiggly">Dalğalı</string>
     <string name="action_logout">Çıxış et</string>
     <string name="action_login">Daxil ol</string>
     <string name="action_not_now">İndi yox</string>
@@ -146,7 +144,6 @@
     <string name="auto_load_more_desc">Radio və qarışıq növbələr sona yaxınlaşdıqda oxşar mahnıları avtomatik əlavə et</string>
     <string name="classic_recommendations">Klassik tövsiyələr</string>
     <string name="classic_recommendations_desc">Dinləmə tarixçənizə əsasən sürətli seçimlər yaradın və şəxsi YouTube növbənizdəki mahnıları Metrolist 13-dəki kimi ardıcıl oxudun</string>
-    <string name="classic_recommendations_desc_desktop">Şəxsi YouTube növbə siyahınızı Metrolist 13-dəki kimi ardıcıl oxudun</string>
     <string name="skip_silence">Səssizliyi ötür</string>
     <string name="audio_normalization">Səsin normallaşdırılması</string>
     <string name="auto_skip_next_on_error">Xəta zamanı növbəti mahnıya keç</string>
@@ -159,7 +156,6 @@
     <string name="music_video_resolution" tools:ignore="MissingTranslation">Video ayırdetməsi</string>
     <string name="music_video_resolution_desc" tools:ignore="MissingTranslation">Bu musiqi videosu üçün ayırdetməni dəyiş</string>
     <string name="music_video_resolution_current" tools:ignore="MissingTranslation">Hazırda oxudulur</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">Musiqi videosu keşi</string>
     <string name="clear_music_video_cache" tools:ignore="MissingTranslation">Musiqi videosu keşini təmizlə</string>
     <string name="clear_music_video_cache_desc" tools:ignore="MissingTranslation">Keşdə saxlanılan mahnı və video uyğunluqlarını sil</string>
     <string name="image_cache">Şəkil keşi</string>
@@ -235,7 +231,6 @@
     <string name="size_used">%1$s istifadə olunub</string>
     <string name="storage_in_total">Cəmi %1$s</string>
     <string name="downloads">Endirmələr</string>
-    <string name="youtube_playlists">YouTube pleylistləri</string>
     <string name="podcasts">Podkastlar</string>
     <string name="download_location">Endirmə yeri</string>
     <string name="animated_cover_resolution">Animasiyalı üz qabığının keyfiyyəti</string>
@@ -390,8 +385,6 @@
     <string name="settings_about_title">WAV0 haqqında</string>
     <string name="metro_easter_egg_enabled">🚇 Metroya xoş gəlmisiniz! Platforma ilə qatar arasındakı boşluğa diqqət edin.</string>
     <string name="metro_easter_egg_disabled">Metro rejimi söndürüldü</string>
-    <string name="metro_easter_egg_title">Metro rejimi</string>
-    <string name="metro_easter_egg_description">Oxutma zolağı boyunca MP14 qatarında səyahət edin. Qatar şəklinin müəllifi: @ipsumhh (x.com/ipsumhh).</string>
     <string name="devtools_render_backend">Qrafik emal sistemi</string>
     <string name="devtools_render_backend_description">Dəyişikliklər yenidən başladıqdan sonra qüvvəyə minir. Mühitdə və JVM-də təyin edilən qrafik emal API-si üstünlük daşıyır. Seçilən sistem işə düşməsə, Skiko başqa sistemə keçə bilər.</string>
     <string name="devtools_render_backend_auto">Avtomatik</string>
@@ -419,8 +412,6 @@
     <string name="ui_enhancements_description">Daha yumru şəkillər, ifaçılar üçün fərqli formalar və oxutma düymələrinin yerində oxutma göstəriciləri</string>
     <string name="song_artwork_colors">Mahnının üz qabığının rəngləri</string>
     <string name="song_artwork_colors_description">Mümkün olduqda tətbiqin rənglərini cari mahnının üz qabığından götür</string>
-    <string name="matugen_colors">Matugen rəngləri</string>
-    <string name="matugen_colors_description">Matugen-in ~/.config/metrolist/matugen.properties faylına yazdığı divar kağızı palitrasından istifadə et</string>
     <string name="theme_palette_content">Məzmun</string>
     <string name="theme_palette_dynamic">Dinamik</string>
     <string name="theme_palette_style">Palitra üslubu</string>
@@ -463,20 +454,15 @@
     <string name="app_font_download_error">%1$s endirilə bilmədi. Bağlantınızı yoxlayıb yenidən cəhd edin.</string>
     <string name="app_font_import_custom">TTF və ya OTF faylı idxal et</string>
     <string name="appearance_mini_player">Mini pleyer</string>
-    <string name="appearance_mini_player_type">Mini pleyerin növü</string>
     <string name="appearance_player">Pleyer</string>
     <string name="appearance_player_style">Pleyerin üslubu</string>
     <string name="appearance_player_style_description">Pleyer, üz qabığı, fonlar, sürgü, düymə rəngləri</string>
     <string name="layout">Düzüm</string>
     <string name="background">Fon</string>
-    <string name="progress_bar">İrəliləyiş zolağı</string>
     <string name="immersive_player">Tam ekranlı pleyer</string>
     <string name="immersive_player_description">Pleyer genişləndirildikdə sistem zolaqlarını gizlət</string>
-    <string name="song_gestures">Mahnı jestləri</string>
-    <string name="appearance_enable_swipe_to_change_track">Treki dəyişmək üçün üz qabığını sürüşdürün</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Videoları mini pleyerdə oxut</string>
     <string name="appearance_play_videos_in_mini_player_desc" tools:ignore="MissingTranslation">Mini pleyer yığılmış halda olanda musiqi videolarını göstər</string>
-    <string name="appearance_mini_player_swipe_sensitivity">Sürüşdürmə həssaslığı</string>
     <string name="appearance_misc">Digər</string>
     <string name="appearance_default_open_tab">Standart olaraq açılan vərəq</string>
     <string name="appearance_navigation_tabs">Naviqasiya vərəqləri</string>
@@ -495,8 +481,6 @@
     <string name="appearance_show_liked_playlist">Bəyənilənlər pleylisti</string>
     <string name="appearance_show_downloaded_playlist">Endirilənlər pleylisti</string>
     <string name="appearance_show_top_playlist">Ən çox dinlənilənlər pleylisti</string>
-    <string name="appearance_show_uploaded_playlist">Yüklənənlər pleylisti</string>
-    <string name="appearance_show_cached_playlist">Keşdəki mahnıların pleylisti</string>
     <string name="player_settings_title">Pleyer və audio</string>
     <string name="lyrics_settings_title">Mahnı sözləri</string>
     <string name="open_lyrics_settings">Mahnı sözlərinin ayarları</string>
@@ -556,31 +540,8 @@
         <item quantity="one">%1$d ifaçı bloklandı</item>
         <item quantity="other">%1$d ifaçı bloklandı</item>
     </plurals>
-    <string name="android_auto_pinned_playlists">Avtomobil üçün bərkidilmiş pleylistlər</string>
-    <string name="android_auto_pinned_playlists_desc">Bir toxunuşla oxutmaq üçün avtomobilin ana ekranında ilk görünəcək altıyadək pleylist seçin. Pleylistlər seçdiyiniz ardıcıllıqla göstəriləcək.</string>
-    <string name="android_auto_pinned_playlists_count">Bərkidilib: %1$d / %2$d</string>
-    <string name="android_auto_choose_pinned_playlists">Avtomobil üçün pleylistlər seçin</string>
-    <string name="android_auto_pinned_playlist_mode">Pleylistin oxudulması</string>
-    <string name="android_auto_pinned_playlist_mode_desc">Avtomobil üçün bərkidilmiş pleylistlərin necə açılacağını seçin</string>
-    <string name="android_auto_play_in_order">Ardıcıllıqla oxut</string>
-    <string name="android_auto_show_tracks">Trekləri göstər</string>
-    <string name="android_auto_no_playlists">Mövcud pleylist yoxdur.</string>
-    <string name="android_auto_local_playlist">Saxlanmış pleylist</string>
     <string name="android_auto_youtube_playlist">YouTube pleylisti</string>
-    <string name="android_auto_driving_playlists">Avtomobil üçün pleylistlər</string>
-    <string name="android_auto_song_playback_mode">Axtarışdan mahnı oxutma</string>
-    <string name="android_auto_song_playback_mode_desc">Axtarış nəticələrində mahnıya toxunduqda nəyin oxudulacağını seçin</string>
-    <string name="android_auto_play_queue">Axtarış nəticələri növbəsi</string>
-    <string name="android_auto_play_single_song">Yalnız seçilmiş mahnı</string>
-    <string name="android_auto_play_radio">Seçilmiş mahnıya əsaslanan radio qarışığı</string>
-    <string name="android_auto_templates">Sürücü üçün uyğunlaşdırılmış avtomobil ekranları</string>
-    <string name="android_auto_templates_desc">Android Auto-da ana səhifə bölmələrini və tam oxutma ekranını göstər. Standart media brauzerindən istifadə etmək üçün söndürün. Dəyişiklikləri tətbiq etmək üçün telefonu yenidən qoşun.</string>
-    <string name="android_auto_voice_search_name_conflict">Səsli axtarışda eyni adlar</string>
-    <string name="android_auto_voice_search_name_conflict_desc">Ad həm mahnıya, həm də ifaçıya uyğun gəldikdə həmin mahnının, yoxsa ifaçının mahnılarının oxudulacağını seçin.</string>
-    <string name="android_auto_voice_search_prefer_song">Mahnıya üstünlük ver</string>
-    <string name="android_auto_voice_search_prefer_artist">İfaçıya üstünlük ver</string>
     <string name="my_top_100">Ən çox dinlədiyim 100 mahnı</string>
-    <string name="uploaded_playlist_name">Yüklənib</string>
     <string name="prompt_continue_playback">Oxutmanı davam etdirməzdən əvvəl soruş</string>
     <string name="resume_on_open_title">Bağlanarkən musiqi oxudulurdusa</string>
     <string name="resume_on_open_nothing">Heç nə etmə</string>
@@ -671,14 +632,6 @@
     <string name="clear_fetched_lyrics">Əldə edilmiş mahnı sözlərini təmizlə</string>
     <string name="clear_fetched_lyrics_description">Mahnı sözlərini cari mənbələrdən yenidən əldə edin. Öz sözləriniz, mahnı üçün seçdiyiniz sözlər və vaxt düzəlişləri saxlanılır.</string>
     <string name="clear_fetched_lyrics_confirm">Mənbələrdən əldə edilmiş bütün mahnı sözləri silinsin? Hər mahnı növbəti dəfə oxudulanda sözləri yenidən əldə ediləcək.</string>
-    <string name="updates_install_method">Yeniləmələri quraşdırma üsulu</string>
-    <string name="updates_install_method_desc">Root və Shizuku yeniləmələri təsdiq istəmədən quraşdırır.</string>
-    <string name="updates_install_method_system">Android paket quraşdırıcısı</string>
-    <string name="updates_install_method_root">Root</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">Root girişinə icazə verilmədi və ya bu giriş mövcud deyil</string>
-    <string name="updates_shizuku_unavailable">Shizuku işləmir</string>
-    <string name="updates_shizuku_denied">Shizuku icazəsi verilmədi</string>
     <string name="updates_auto_install">Yeniləmələri avtomatik quraşdır</string>
     <string name="updates_auto_install_desc">Heç nə oxudulmadıqda yeniləmələri endir və quraşdır. Root, Shizuku və ya tətbiq quraşdırmaq icazəsi olan Android 12 və daha yeni versiya tələb olunur.</string>
     <string name="listenbrainz_server_url">Serverin URL-i</string>
@@ -759,19 +712,10 @@
     <string name="listen_together_host">Otaq sahibi</string>
     <string name="listen_together_host_action">Otaq yarat</string>
     <string name="player_type">Pleyer növü</string>
-    <string name="player_type_modern">Müasir</string>
-    <string name="player_type_vintage">Retro</string>
-    <string name="player_type_expressive">İfadəli</string>
     <string name="player_type_classic">Klassik</string>
     <string name="player_thumbnail_style">Miniatür</string>
     <string name="player_background_style">Fon</string>
     <string name="themed">Temaya uyğun</string>
-    <string name="slider_style">Sürgünün üslubu</string>
-    <string name="slider_standard">Standart</string>
-    <string name="slider_standard_buffered">Bufer göstəricili standart</string>
-    <string name="wavy">Dalğalı</string>
-    <string name="slim">Nazik</string>
-    <string name="slider_track_thickness">Sürgünün qalınlığı</string>
     <string name="playback_speed">Oxutma sürəti</string>
     <string name="equalizer">Ekvalayzer</string>
     <string name="adjust_audio_equalizer">Səs ekvalayzerini tənzimlə</string>
@@ -810,8 +754,6 @@
     <string name="updates_status_current">WAV0 %1$s versiyasına yeniləndi</string>
     <string name="updates_auto_check">Yeniləmələri avtomatik yoxla</string>
     <string name="updates_notifications">Yeniləmə bildirişləri</string>
-    <string name="updates_nightly_builds">Gecə buraxılışları</string>
-    <string name="updates_nightly_builds_desc">Hər dəyişiklikdən sonra yeni versiya əldə edin. Gecə buraxılışları qeyri-sabit ola bilər.</string>
     <string name="updates_share_app">Tətbiqi paylaş</string>
     <string name="updates_share_apk">Tətbiqin APK faylını paylaş</string>
     <string name="updates_share_apk_error">Tətbiqin APK faylını paylaşmaq üçün hazırlamaq mümkün olmadı.</string>
@@ -974,15 +916,12 @@
     <string name="clear_section">“%1$s” bölməsini təmizlə</string>
     <string name="clear_selection">Seçimi təmizlə</string>
     <string name="client">Müştəri</string>
-    <string name="collection_sort_newest">Ən yeni</string>
-    <string name="collection_sort_oldest">Ən köhnə</string>
     <string name="play_oldest_first">Ən köhnədən başlayaraq oxut</string>
     <string name="compact_rounded">Yığcam və yumru</string>
     <string name="configured">Ayarlanıb</string>
     <string name="could_not_add_to_playlist">%1$s daxilinə əlavə etmək mümkün olmadı: %2$s</string>
     <string name="could_not_finish_adding_song">%1$s əlavə edilərkən əməliyyatı tamamlamaq mümkün olmadı: %2$s</string>
     <string name="could_not_finish_removing_songs">Mahnıların silinməsini tamamlamaq mümkün olmadı: %1$s</string>
-    <string name="could_not_queue_download">Endirməni növbəyə əlavə etmək mümkün olmadı</string>
     <string name="deepl_api_key">DeepL API açarı</string>
     <string name="delete_all_recent_from_searches_question">Son axtarışlardakı bütün mahnılar silinsin?</string>
     <string name="delete_all_recent_searches_question">Bütün son axtarışlar silinsin?</string>
@@ -999,7 +938,6 @@
     <string name="disliked_song">Bəyənilməyən mahnı</string>
     <string name="dislike_song">Mahnını bəyənmə</string>
     <string name="done">Hazırdır</string>
-    <string name="download_not_found">Endirmə tapılmadı</string>
     <string name="drag_to_reorder">Sıranı dəyişmək üçün sürükləyin</string>
     <string name="duplicate_song">Təkrarlanan mahnı</string>
     <string name="duration">Müddət</string>
@@ -1053,11 +991,9 @@
     <string name="language_thai">Tay dili</string>
     <string name="language_ukrainian">Ukrayna dili</string>
     <string name="less_than_one_minute">Bir dəqiqədən az</string>
-    <string name="library_cached_songs">Keşdəki mahnılar</string>
     <string name="library_favorite_songs">Sevimli mahnılar</string>
     <string name="library_offline_songs">Oflayn mahnılar</string>
     <string name="library_top_songs">Ən çox dinlədiyiniz mahnılar</string>
-    <string name="library_uploaded_songs">Yüklədiyiniz mahnılar</string>
     <string name="listen_together_add_custom_server">Fərdi server əlavə et</string>
     <string name="listen_together_add_queue_title">%1$s əlavə edilsin?</string>
     <string name="listen_together_server">Server</string>
@@ -1081,7 +1017,6 @@
     <string name="loading">Yüklənir…</string>
     <string name="local">Yerli</string>
     <string name="local_file">Yerli fayl</string>
-    <string name="lock_queue">Növbəni kilidlə</string>
     <string name="login_failed_with_error">Giriş alınmadı: %1$s</string>
     <string name="lyrics_romanization_as_main_description">Orijinal misranı aşağıda göstər. Sözbəsöz vurğulama yalnız orijinal mətndə qalır.</string>
     <string name="lyrics_romanization_detect_cyrillic_per_line">Kiril yazısını hər misrada ayrıca müəyyən et</string>
@@ -1132,7 +1067,6 @@
     <string name="podcast">Podkast</string>
     <string name="profile">Profil</string>
     <string name="profiles">Profillər</string>
-    <string name="queued_song">%1$s növbəyə əlavə edildi</string>
     <string name="recent_from_searches">Son axtarışlardan</string>
     <string name="recent_searches">Son axtarışlar</string>
     <string name="recognition_failed">Mahnını tanımaq mümkün olmadı</string>
@@ -1149,10 +1083,8 @@
     <string name="remove">Sil</string>
     <string name="remove_all">Hamısını sil</string>
     <string name="removed_dislike">Bəyənməmə işarəsi götürüldü</string>
-    <string name="removed_download">Endirmə silindi</string>
     <string name="removed_from_library">Kitabxanadan silindi</string>
     <string name="remove_dislike">Bəyənməmə işarəsini götür</string>
-    <string name="remove_from_device">Cihazdan sil</string>
     <string name="remove_from_favorites">Sevimlilərdən sil</string>
     <string name="remove_from_recent_question">Son istifadə olunanlardan silinsin?</string>
     <string name="remove_from_saved_episodes">Saxlanmış epizodlardan sil</string>
@@ -1185,7 +1117,6 @@
     <string name="share_song">Mahnını paylaş</string>
     <string name="share_song_to_story">Hekayədə paylaş</string>
     <string name="shuffle_playlist">Pleylisti qarışdır</string>
-    <string name="sign_in_on_tv">Televizorda daxil ol</string>
     <string name="sign_in_to_youtube_music">YouTube Music-ə daxil ol</string>
     <string name="choose_youtube_channel">YouTube kanalı seçin</string>
     <string name="choose_youtube_channel_description">Bu Google hesabının bir neçə kanalı var. İstifadə etmək istədiyiniz kanalı seçin.</string>
@@ -1239,15 +1170,12 @@
     <string name="tracks">Treklər</string>
     <string name="theme_mode_dark">Tünd</string>
     <string name="theme_mode_light">Açıq</string>
-    <string name="tv_sign_in_warning">Google giriş səhifələrindən pultla istifadə çətin ola bilər. İstiqamət düymələri ilə xanaya keçə bilmirsinizsə, klaviatura və ya siçan qoşun.</string>
     <string name="unable_to_load_podcast">Podkastı yükləmək mümkün deyil</string>
     <string name="unable_to_update_podcast">Podkastı yeniləmək mümkün deyil</string>
     <string name="unavailable">Əlçatan deyil</string>
     <string name="unknown_artist">Naməlum ifaçı</string>
     <string name="unlike">Bəyənməni ləğv et</string>
-    <string name="unlock_queue">Növbənin kilidini aç</string>
     <string name="upload">Yüklə</string>
-    <string name="uploaded_song_to_youtube_music">Mahnı YouTube Music-ə yükləndi</string>
     <string name="use_search_text">Axtarış mətnindən istifadə et</string>
     <string name="use_suggestion">Təklifdən istifadə et</string>
     <string name="song">Mahnı</string>
@@ -1259,7 +1187,6 @@
     <string name="library_empty">Kitabxananız boşdur</string>
     <string name="library_albums_liked_empty">Bəyəndiyiniz albom yoxdur. Kitabxananızdakı mahnıların albomlarına baxmaq üçün Kitabxananı seçin.</string>
     <string name="new_playlist">Yeni pleylist</string>
-    <string name="new_label">Yeni</string>
     <string name="sort_options">Sıralama seçimləri</string>
     <string name="grid_view">Tor</string>
     <string name="list_view">Siyahı</string>
@@ -1359,7 +1286,6 @@
     <string name="fonts">Şriftlər</string>
     <string name="liked">Bəyənilənlər</string>
     <string name="my_top">Ən çox dinlədiklərim</string>
-    <string name="cached_playlist">Keşdə</string>
     <string name="cancel">Ləğv et</string>
     <string name="show_more">Daha çox göstər</string>
     <string name="show_less">Daha az göstər</string>
@@ -1369,7 +1295,6 @@
         <item quantity="other">%1$d dəfə</item>
     </plurals>
     <string name="seek_duration">Keçid müddəti</string>
-    <string name="seek_duration_description">Ox düymələri ilə keçiləcək saniyə sayı</string>
     <string name="seek_duration_description_android">Üz qabığına iki dəfə toxunduqda və ya keçid düymələrindən istifadə etdikdə keçiləcək saniyə sayı</string>
     <string name="seek_duration_description_skip_controls">Keçid düymələri ilə keçiləcək saniyə sayı</string>
     <string name="seek_feedback_seconds">%1$d san</string>
@@ -1399,7 +1324,6 @@
     <string name="persistent_shuffle_desc">Yeni mahnı və ya pleylist oxudanda qarışdırmanı aktiv saxla</string>
     <string name="remember_shuffle_and_repeat">Qarışdırma və təkrarlama rejimlərini yadda saxla</string>
     <string name="remember_shuffle_and_repeat_desc">Tətbiq yenidən başladıqda qarışdırma və təkrarlama rejimlərini yadda saxla</string>
-    <string name="export_playlist">Pleylisti ixrac et</string>
     <string name="sync_playlist">Pleylisti sinxronlaşdır</string>
     <string name="export_failed">Pleylisti ixrac etmək mümkün olmadı</string>
     <string name="auto_download_on_like">Bəyəndikdə avtomatik endir</string>
@@ -1579,7 +1503,6 @@
     <string name="restore_confirm_title">Ehtiyat nüsxə bərpa edilsin?</string>
     <string name="restore_confirm_message">Tətbiq məlumatlarınız ehtiyat nüsxədən bərpa ediləcək.</string>
     <string name="uploading">Yüklənir…</string>
-    <string name="upload_failed">Yükləmək mümkün olmadı</string>
     <string name="onboarding_welcome_description">İlk dinləmədən əvvəl məxfilik ayarlarını və sistem icazələrini tənzimləyin.</string>
     <string name="onboarding_welcome_privacy_description">İlk dinləmədən əvvəl məxfilik seçimlərinizi təyin edin.</string>
     <string name="onboarding_migration_title">13-cü versiyadakı kitabxananız buradadır</string>
@@ -1664,7 +1587,6 @@
     <string name="spotify_import_loading_library">Spotify kitabxananız yüklənir</string>
     <string name="spotify_import_loading_playlists">Spotify pleylistləri yüklənir</string>
     <string name="spotify_import_error_no_playlists">Spotify pleylisti tapılmadı.</string>
-    <string name="spotify_import_error_sign_in_failed">Spotify-a daxil olmaq mümkün olmadı.</string>
     <string name="spotify_import_error_load_playlists">Seçilmiş Spotify pleylistlərini yükləmək mümkün olmadı.</string>
     <string name="spotify_import_error_no_matched_songs">Bu pleylistdəki heç bir mahnıya uyğun nəticə tapılmadı.</string>
     <string name="spotify_import_error_import_failed">Spotify pleylistini idxal etmək mümkün olmadı.</string>
@@ -1681,21 +1603,7 @@
     <string name="settings_localization">Dil və region</string>
     <string name="settings_content_language">Standart məzmun dili</string>
     <string name="settings_content_country">Standart məzmun ölkəsi</string>
-    <string name="settings_layouts">Düzümlər</string>
-    <string name="settings_app_layout">Tətbiqin düzümü</string>
-    <string name="settings_layout_canvas">Canvas</string>
-    <string name="settings_layout_stage">Səhnə</string>
-    <string name="settings_floating_search">Üzən axtarış</string>
-    <string name="settings_floating_search_description">Axtarışı ekranın önündə açılan pəncərədə göstər</string>
-    <string name="settings_system_window_frame">Sistem pəncərə çərçivəsi</string>
-    <string name="settings_system_window_frame_description">Fərdi tərtibat əvəzinə sistemin pəncərə çərçivəsindən istifadə et. Yenidən başlatmaq lazımdır.</string>
-    <string name="settings_disable_wayland_fix">Wayland miqyas düzəlişini söndür</string>
-    <string name="settings_disable_wayland_fix_description">Wayland sessiyalarında miqyasın avtomatik aşkarlanmasını söndür. Yenidən başlatmaq lazımdır.</string>
-    <string name="settings_crop_album_art">Albomun üz qabığını kəs</string>
-    <string name="settings_crop_album_art_description">Albomun üz qabığını pleyer interfeysinə uyğun ölçüdə kəs</string>
     <string name="settings_solid">Tək rəng</string>
-    <string name="settings_swap_player_controls">Pleyer düymələri ilə mahnı məlumatlarının yerini dəyiş</string>
-    <string name="settings_swap_player_controls_description">Pleyer düymələrini ortada, mahnı məlumatlarını solda yerləşdir</string>
     <string name="settings_artist_icon_source">İfaçı ikonunun mənbəyi</string>
     <string name="settings_artist_banner_source">İfaçı bannerinin mənbəyi</string>
     <string name="settings_artist_source_custom">Fərdi</string>
@@ -1839,7 +1747,6 @@
     <string name="fullscreen">Tam ekran</string>
     <string name="go_back">Geri qayıt</string>
     <string name="go_forward">İrəli keç</string>
-    <string name="search_music">Musiqi axtar</string>
     <string name="clear_search">Axtarışı təmizlə</string>
     <string name="remove_from_search_history">“%1$s” sorğusunu axtarış tarixçəsindən sil</string>
     <string name="downloading">Endirilir</string>
@@ -1860,8 +1767,6 @@
     <string name="prefer_word_synced_lyrics_description">Misra-misra sinxronlaşdırılmış və ya adi mətndən istifadə etməzdən əvvəl aktiv mənbələrdə sözlərin vaxt nişanlarını axtar</string>
     <string name="thumbnail">Miniatür</string>
     <string name="miniplayer">Mini pleyer</string>
-    <string name="pin_miniplayer_on_hyprland">Mini pleyeri bütün iş sahələrində göstər</string>
-    <string name="pin_miniplayer_on_hyprland_description">Mini pleyeri növbəti dəfə açanda Hyprland-də üzən pəncərəni bərkit</string>
     <string name="no_track_playing">Oxudulmur</string>
     <string name="enter_focus_mode">Fokus rejiminə keç</string>
     <string name="close_miniplayer">Mini pleyeri bağla</string>
@@ -2022,13 +1927,6 @@
     <string name="tray_previous_track">Əvvəlki trek</string>
     <string name="tray_hide_window">Pəncərəni gizlət</string>
     <string name="tray_show_window">Pəncərəni göstər</string>
-    <string name="desktop_minimize_to_tray">Sistem panelinə yığ</string>
-    <string name="desktop_minimize_to_tray_desc">Pəncərəni bağladıqda WAV0 sistem panelinə yığılacaq</string>
-    <string name="desktop_tray_toggle_on_click">Sistem panelindəki ikona kliklədikdə gizlət və ya göstər</string>
-    <string name="desktop_tray_toggle_on_click_desc">Sistem panelindəki ikona sol düymə ilə kliklədikdə WAV0 pəncərəsi açılacaq və ya bağlanacaq</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Sistem panelindəki ikona sağ düymə ilə kliklədikdə WAV0 pəncərəsi açılacaq və ya bağlanacaq</string>
-    <string name="desktop_show_taskbar_progress">Tapşırıq panelində oxutmanın gedişini göstər</string>
-    <string name="desktop_show_taskbar_progress_desc">Cari trekin oxudulma gedişini tapşırıq panelindəki ikonda göstər</string>
     <string name="tray_show_miniplayer">Mini pleyeri göstər</string>
     <string name="tray_hide_miniplayer">Mini pleyeri gizlət</string>
     <string name="tray_settings">Ayarlar</string>
@@ -2329,14 +2227,6 @@
     <string name="playlist_add_progress">%2$d trekdən %1$d trek emal edildi</string>
     <string name="playlist_add_stopped">%1$d trek əlavə edildi və ya artıq mövcud idi. %2$d trek hələ təsdiqlənməyib. Əlavə edilmiş treklər saxlanıldı.</string>
     <string name="playlist_add_uncertain">Son sorğu uğurlu ola bilər. Yenidən cəhd etməzdən əvvəl pleylisti yoxlayın.</string>
-    <string name="upload_sign_in_required">Mahnı yükləməzdən əvvəl YouTube Music-ə daxil olun.</string>
-    <string name="upload_unsupported_type">YouTube Music bu fayl formatını dəstəkləmir. Yükləməzdən əvvəl faylı MP3, M4A, WMA, FLAC və ya OGG formatına çevirin. Ogg Opus faylları (.opus) da dəstəklənir.</string>
-    <string name="upload_empty_file">Seçilmiş fayl boşdur və ya ölçüsünü müəyyən etmək mümkün deyil.</string>
-    <string name="upload_too_large">YouTube Music-ə yüklənən fayllar 300 MB-dan kiçik olmalıdır.</string>
-    <string name="upload_http_error">Yükləmə alınmadı (%1$d).</string>
-    <string name="upload_already_exists">Bu mahnı artıq YouTube Music-ə yüklədiyiniz mahnılar arasındadır.</string>
-    <string name="delete_upload">Yüklənmiş faylı sil</string>
-    <string name="delete_upload_question">Bu yükləməni YouTube Music-dən silmək istəyirsiniz?</string>
     <string name="like_all">Hamısını bəyən</string>
     <string name="dislike_all">Hamısını bəyənilməmiş kimi işarələ</string>
     <plurals name="import_review_playlists">
@@ -2468,7 +2358,6 @@
     <string name="library_load_failed">Kitabxananızı yükləmək mümkün olmadı. Bağlantınızı yoxlayıb yenidən cəhd edin.</string>
     <string name="recognition_microphone_permission_description">Musiqini tanımaq üçün mikrofona girişə icazə verin. İcazə sorğusu artıq görünmürsə, tətbiq ayarlarında icazəni aktiv edin.</string>
     <string name="app_font_reset_confirm">İdxal edilmiş şrift silinib sistem şrifti istifadə edilsin?</string>
-    <string name="android_auto_playlists_load_failed">Bütün YouTube pleylistlərini yükləmək mümkün olmadı.</string>
     <string name="import_choose_single_playlist">Ayrıca idxal etmək üçün pleylist və ya bəyənilmiş mahnıları seçin.</string>
     <string name="import_error_track_limit">Daha az pleylist seçin. Bir dəfəyə ən çox %1$d trek idxal etmək olar.</string>
     <string name="updates_notification_settings">Android bildiriş ayarları</string>
@@ -2566,10 +2455,6 @@
     <string name="statistics_share">Dinləmə statistikasını paylaş</string>
     <string name="statistics_save_image">Statistika şəklini saxla</string>
     <string name="statistics_share_failed">Statistika şəklini yaratmaq və ya paylaşmaq mümkün olmadı. Yenidən cəhd edin.</string>
-    <string name="queue_move">Köçür</string>
-    <string name="queue_multi_select">Çoxlu seçim</string>
-    <string name="queue_move_hint">Köçürmə: treki götürmək və ya yerləşdirmək üçün OK, köçürmək üçün Yuxarı/Aşağı, bitirmək üçün Geri düyməsinə basın.</string>
-    <string name="queue_select_hint">Çoxlu seçim: trekləri seçmək üçün OK düyməsinə basın. Əməliyyatları açmaq üçün Sağ düyməsinə basın və ya OK düyməsini basıb saxlayın.</string>
     <string name="device_connect_direct_title">IP ünvanı ilə qoşul</string>
     <string name="device_connect_direct_address">IP ünvanı və port</string>
     <string name="device_connect_direct_hint">Bu cihaz %1$d portunu dinləyir. Digər cihazın LAN və ya VPN IP ünvanını və dinlədiyi portu IPv4:port və ya [IPv6]:port formatında daxil edin. Hər iki cihazdakı cütləşdirmə kodlarını müqayisə edin.</string>
@@ -2612,8 +2497,6 @@
     <string name="artist_photo_uploaded">Yüklənmə tarixi: %1$s</string>
     <string name="artist_photo_view_author">Şəkli yükləyənin Last.fm profilinə bax</string>
     <string name="artist_photo_details_unavailable">Şəkil təfərrüatları əlçatan deyil</string>
-    <string name="android_auto_quick_add_playlist">Sürətli əlavə üçün pleylist</string>
-    <string name="android_auto_quick_add_playlist_not_set">Android Auto ayarlarında sürətli əlavə üçün pleylist seçin.</string>
     <string name="artist_lastfm_listeners">Last.fm dinləyiciləri</string>
     <string name="artist_lastfm_scrobbles">Last.fm-də qeydə alınmış dinləmələr</string>
     <string name="artist_lastfm_biography">Last.fm bioqrafiyası</string>
@@ -2655,7 +2538,6 @@
     <string name="lyrics_editor_save_error">Mahnı sözlərinizi saxlamaq mümkün olmadı. Redaktordan çıxmazdan əvvəl yenidən cəhd edin.</string>
     <string name="lyrics_editor_limit_error">Bu mahnı sözləri dəstəklənən ölçünü aşır. Qaralamanız saxlanılıb. İxrac və ya sinxronlaşdırmadan əvvəl mətni qısaldın.</string>
     <string name="settings_appearance_overview">Tema, şriftlər və pleyerin görünüşü</string>
-    <string name="settings_android_auto_overview">Avtomobil üçün pleylistlər və sürətli əlavə yeri</string>
     <string name="settings_about_overview">Töhfə verənlər, icma keçidləri və lisenziyalar</string>
     <string name="settings_supported_links_overview">WAV0-də açılacaq YouTube keçidlərini seçin</string>
     <string name="settings_equalizer_overview">Hazır səs ayarları, tezlik zolaqları və profillər</string>
@@ -2681,13 +2563,9 @@
     <string name="settings_artist_banner_summary">YouTube, Apple Music, Last.fm və ya fərdi banner şəkillərini seçin</string>
     <string name="settings_auto_playlist_summary">Bu avtomatik pleylisti kitabxananızda göstər</string>
     <string name="settings_palette_style_summary">Tətbiqin yaratdığı tema rənglərini necə birləşdirəcəyini dəyişin</string>
-    <string name="settings_library_density_summary">Kitabxana torundakı sütunların sayı</string>
-    <string name="settings_library_grid_columns">Kitabxana torunun sütunları</string>
     <string name="settings_interface_density_summary">Tətbiqdəki mətnin, ikonların və idarəetmə elementlərinin ölçüsü</string>
     <string name="settings_initial_tab_summary">Tətbiq başlayanda hansı vərəqin açılacağını seçin</string>
     <string name="settings_bottom_navigation_summary">Geniş ekranlarda naviqasiyanı aşağıda saxla</string>
-    <string name="settings_app_layout_summary">Pəncərənin məzmunla pleyer arasında necə bölünəcəyini seçin</string>
-    <string name="settings_swipe_sensitivity_summary">Treki dəyişmək üçün nə qədər sürüşdürmək lazım olduğunu tənzimləyin</string>
     <string name="settings_player_control_summary">Bu idarəetmə elementini genişləndirilmiş pleyerdə göstər</string>
     <string name="settings_mini_player_control_summary">Bu idarəetmə elementini mini pleyerdə göstər</string>
     <string name="settings_mini_player_progress_summary">Oxutmanın gedişini mini pleyerdə üz qabığının ətrafında göstər</string>
@@ -2704,7 +2582,6 @@
     <string name="settings_discord_activity_type_summary">Discord-da musiqi fəaliyyətinizin necə adlandırılacağını seçin</string>
     <string name="settings_discord_activity_name_summary">Discord-da fəaliyyət növünün yanında göstərilən ad</string>
     <string name="settings_discord_link_button_summary">Discord profilinizdə keçid düyməsi göstər</string>
-    <string name="settings_quick_add_summary">Android Auto-da “Pleylistə əlavə et” düyməsi üçün pleylist</string>
     <string name="settings_room_server_summary">Otaq üzvlərini birləşdirən serveri seçin</string>
     <string name="settings_room_blocks_summary">Otaqlarınıza qoşulmasını blokladığınız şəxslər</string>
     <string name="settings_room_help_summary">Otaq kodları, otaq sahibinin idarəetmə düymələri və mahnı təklifləri</string>
@@ -2719,7 +2596,6 @@
     <string name="settings_thumbnail_shape_summary">Genişləndirilmiş pleyerdə üz qabığının formasını seçin</string>
     <string name="settings_audio_quality_summary">Daha yüksək keyfiyyət daha çox internet və yaddaş sərf edir</string>
     <string name="settings_resume_prompt_summary">Yalnız tətbiq bağlanarkən oxutma aktiv idisə tətbiq olunur</string>
-    <string name="settings_player_layout_summary">Üz qabığının və oxutma düymələrinin düzümünü dəyişin</string>
     <string name="settings_filter_q_summary">Q seçilmiş filtrin enini və ya rezonansını tənzimləyir</string>
     <string name="youtube_sync_failed">YouTube Music ilə sinxronlaşdırmaq mümkün olmadı. Bağlantınızı yoxlayın və ya yenidən daxil olun.</string>
     <string name="playlist_picker_library_order">Kitabxana sırası</string>
@@ -2771,7 +2647,6 @@
     <string name="discord_time_left">%1$s qalıb</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">Oxutma düyməsinə basdınız.</string>
     <string name="wrapped_time_heading">Vaxtınız yaxşı keçdi</string>
     <string name="wrapped_year">%1$s ili üçün Wrapped xülasəniz</string>

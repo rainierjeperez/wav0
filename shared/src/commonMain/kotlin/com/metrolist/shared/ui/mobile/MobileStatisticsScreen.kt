@@ -20,6 +20,7 @@ import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.historyChanges
 import com.metrolist.shared.db.historySong
 import com.metrolist.shared.db.historyStatisticsSnapshot
+import com.metrolist.shared.db.syncYouTubeHistory
 import com.metrolist.shared.db.isPlayable
 import com.metrolist.shared.db.mobileHistoryStatisticsSnapshot
 import com.metrolist.shared.db.statisticsSongs
@@ -68,6 +69,15 @@ internal fun MobileStatisticsScreen(
     var snapshot by remember(database) { mutableStateOf<HistoryStatisticsSnapshot?>(null) }
     var isLoading by remember(database) { mutableStateOf(true) }
     var loadFailed by remember(database) { mutableStateOf(false) }
+    // Plays from other devices come from the account's YouTube Music history; new rows reload the statistics.
+    LaunchedEffect(database, refreshKey) {
+        try {
+            database.syncYouTubeHistory()
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+        }
+    }
     LaunchedEffect(database, period, mode, dateRange, refreshKey) {
         database.historyChanges().collectLatest {
             isLoading = true

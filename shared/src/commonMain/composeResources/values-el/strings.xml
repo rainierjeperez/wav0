@@ -40,7 +40,6 @@
     <string name="reset">Επαναφορά</string>
     <string name="details">Λεπτομέρειες</string>
     <string name="edit">Επεξεργασία</string>
-    <string name="start_radio">Έναρξη ραδιοφώνου</string>
     <string name="play">Αναπαραγωγή</string>
     <string name="play_next">Αναπαραγωγή αμέσως μετά</string>
     <string name="add_to_queue">Προσθήκη στην ουρά</string>
@@ -108,7 +107,6 @@
     <string name="repeat_mode_all">Επανάληψη ουράς</string>
     <string name="settings">Ρυθμίσεις</string>
     <string name="pure_black">Καθαρό μαύρο</string>
-    <string name="squiggly">Κυματιστό</string>
     <string name="action_logout">Αποσύνδεση</string>
     <string name="action_login">Συνδεθείτε</string>
     <string name="audio_quality">Ποιότητα ήχου</string>
@@ -272,14 +270,6 @@
     <string name="playlist_add_progress">Έγινε επεξεργασία %1$d από %2$d τραγούδια</string>
     <string name="playlist_add_stopped">%1$d τραγούδια προστέθηκαν ή υπήρχαν ήδη· η προσθήκη %2$d τραγουδιών παραμένει ανεπιβεβαίωτη. Τα τραγούδια που προστέθηκαν διατηρήθηκαν.</string>
     <string name="playlist_add_uncertain">Το τελευταίο αίτημα μπορεί να πέτυχε. Ελέγξτε τη λίστα πριν δοκιμάσετε ξανά.</string>
-    <string name="upload_sign_in_required">Συνδεθείτε στο YouTube Music πριν ανεβάσετε τραγούδια.</string>
-    <string name="upload_unsupported_type">Το YouTube Music δεν υποστηρίζει αυτή τη μορφή αρχείου. Μετατρέψτε το αρχείο σε MP3, M4A, WMA, FLAC ή OGG πριν το ανεβάσετε. Υποστηρίζονται επίσης αρχεία Ogg Opus (.opus).</string>
-    <string name="upload_empty_file">Το επιλεγμένο αρχείο είναι κενό ή το μέγεθός του δεν είναι διαθέσιμο.</string>
-    <string name="upload_too_large">Τα αρχεία που ανεβάζετε στο YouTube Music πρέπει να είναι μικρότερα από 300 MB.</string>
-    <string name="upload_http_error">Η μεταφόρτωση απέτυχε (%1$d).</string>
-    <string name="upload_already_exists">Αυτό το τραγούδι υπάρχει ήδη στις μεταφορτώσεις σας στο YouTube Music.</string>
-    <string name="delete_upload">Διαγραφή μεταφόρτωσης</string>
-    <string name="delete_upload_question">Διαγραφή αυτής της μεταφόρτωσης από το YouTube Music;</string>
     <string name="like_all">Μου αρέσουν όλα</string>
     <string name="dislike_all">Δεν μου αρέσει κανένα</string>
     <string name="import_error_playlist_tracks_unavailable">Δεν ήταν δυνατή η φόρτωση των κομματιών της λίστας αναπαραγωγής από το %1$s. Εξαγάγετε τη λίστα αναπαραγωγής και επικολλήστε τη λίστα κομματιών.</string>
@@ -312,7 +302,6 @@
     <string name="library_load_failed">Δεν ήταν δυνατή η φόρτωση της βιβλιοθήκης σας. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
     <string name="recognition_microphone_permission_description">Επιτρέψτε την πρόσβαση στο μικρόφωνο για αναγνώριση μουσικής. Αν το αίτημα άδειας δεν εμφανίζεται πλέον, ενεργοποιήστε την πρόσβαση στις ρυθμίσεις της εφαρμογής.</string>
     <string name="app_font_reset_confirm">Να αφαιρεθεί η γραμματοσειρά που εισαγάγατε και να χρησιμοποιηθεί η γραμματοσειρά του συστήματος;</string>
-    <string name="android_auto_playlists_load_failed">Δεν ήταν δυνατή η φόρτωση όλων των λιστών αναπαραγωγής του YouTube.</string>
     <string name="import_choose_single_playlist">Επιλέξτε μια λίστα αναπαραγωγής ή τα αγαπημένα τραγούδια για εισαγωγή σε ξεχωριστό προορισμό.</string>
     <string name="import_error_track_limit">Επιλέξτε λιγότερες λίστες αναπαραγωγής. Μία εισαγωγή μπορεί να περιέχει έως %1$d κομμάτια.</string>
     <string name="updates_notification_settings">Ρυθμίσεις ειδοποιήσεων Android</string>
@@ -431,7 +420,6 @@
     <string name="song_cache_location_custom">Προσαρμοσμένος φάκελος</string>
     <string name="song_cache_location_custom_desc">Προσαρμοσμένος φάκελος που επιλέχθηκε μέσω του Storage Access Framework</string>
     <string name="settings_appearance_overview">Θέμα, γραμματοσειρές και εμφάνιση αναπαραγωγέα</string>
-    <string name="settings_android_auto_overview">Λίστες αυτοκινήτου και προορισμός γρήγορης προσθήκης</string>
     <string name="settings_about_overview">Συντελεστές, σύνδεσμοι κοινότητας και άδειες</string>
     <string name="settings_supported_links_overview">Επιλέξτε ποιοι σύνδεσμοι YouTube ανοίγουν στο WAV0</string>
     <string name="settings_equalizer_overview">Προεπιλογές ήχου, ζώνες συχνοτήτων και προφίλ</string>
@@ -457,12 +445,9 @@
     <string name="settings_artist_banner_summary">Επιλέξτε εικόνες εξωφύλλου προφίλ από YouTube, Apple Music, Last.fm ή δικές σας</string>
     <string name="settings_auto_playlist_summary">Εμφάνιση αυτής της αυτόματης λίστας στη βιβλιοθήκη</string>
     <string name="settings_palette_style_summary">Αλλαγή του τρόπου συνδυασμού των παραγόμενων χρωμάτων του θέματος</string>
-    <string name="settings_library_density_summary">Αριθμός στηλών στο πλέγμα της βιβλιοθήκης</string>
     <string name="settings_interface_density_summary">Μέγεθος κειμένου, εικονιδίων και χειριστηρίων σε όλη την εφαρμογή</string>
     <string name="settings_initial_tab_summary">Επιλέξτε ποια καρτέλα ανοίγει κατά την εκκίνηση της εφαρμογής</string>
     <string name="settings_bottom_navigation_summary">Διατήρηση της πλοήγησης στο κάτω μέρος σε πλατιές οθόνες</string>
-    <string name="settings_app_layout_summary">Επιλέξτε πώς μοιράζονται το παράθυρο το περιεχόμενο και ο αναπαραγωγέας</string>
-    <string name="settings_swipe_sensitivity_summary">Ρυθμίστε πόσο εύκολα αλλάζει τραγούδι μια σάρωση</string>
     <string name="settings_player_control_summary">Εμφάνιση αυτού του χειριστηρίου στον ανεπτυγμένο αναπαραγωγέα</string>
     <string name="settings_mini_player_control_summary">Εμφάνιση αυτού του χειριστηρίου στον μικρό αναπαραγωγέα</string>
     <string name="settings_mini_player_progress_summary">Εμφάνιση της προόδου αναπαραγωγής γύρω από το εξώφυλλο του μικρού αναπαραγωγέα</string>
@@ -479,7 +464,6 @@
     <string name="settings_discord_activity_type_summary">Επιλέξτε πώς περιγράφει το Discord τη μουσική σας δραστηριότητα</string>
     <string name="settings_discord_activity_name_summary">Όνομα που εμφανίζεται δίπλα στον τύπο δραστηριότητας στο Discord</string>
     <string name="settings_discord_link_button_summary">Εμφάνιση κουμπιού συνδέσμου στο προφίλ σας στο Discord</string>
-    <string name="settings_quick_add_summary">Λίστα για το κουμπί Προσθήκη στη λίστα στο Android Auto</string>
     <string name="settings_room_server_summary">Επιλέξτε τον διακομιστή που συνδέει τα μέλη του δωματίου</string>
     <string name="settings_room_blocks_summary">Άτομα που εμποδίζετε να συμμετάσχουν στα δωμάτιά σας</string>
     <string name="settings_room_help_summary">Κωδικοί δωματίων, χειριστήρια οικοδεσπότη και προτάσεις τραγουδιών</string>
@@ -494,7 +478,6 @@
     <string name="settings_thumbnail_shape_summary">Επιλέξτε το σχήμα των εξωφύλλων στον ανεπτυγμένο αναπαραγωγέα</string>
     <string name="settings_audio_quality_summary">Η υψηλότερη ποιότητα καταναλώνει περισσότερα δεδομένα και χώρο</string>
     <string name="settings_resume_prompt_summary">Ισχύει μόνο αν η αναπαραγωγή ήταν ενεργή όταν έκλεισε η εφαρμογή</string>
-    <string name="settings_player_layout_summary">Αλλαγή της διάταξης εξωφύλλων και χειριστηρίων αναπαραγωγής</string>
     <string name="settings_filter_q_summary">Το Q ελέγχει το εύρος ή τον συντονισμό του επιλεγμένου φίλτρου</string>
     <string name="remove_from_speed_dial">Αφαίρεση από την Ταχεία κλήση</string>
     <string name="lyrics_auto_scroll_desc">Αυτόματη κύλιση συγχρονισμένων στίχων κατά την αναπαραγωγή</string>
@@ -512,36 +495,29 @@
     <string name="lyrics_share_failed">Αδυναμία δημιουργίας ή εξαγωγής της εικόνας. Δοκιμάστε ξανά.</string>
     <string name="spotify_import_destination_description">Δημιουργήστε μια συγχρονισμένη λίστα YouTube Music ή προσθέστε αυτά τα τραγούδια σε λίστα που μπορείτε να επεξεργαστείτε.</string>
     <string name="foreign_import_title">Εισαγωγή από άλλη εφαρμογή</string>
-    <string name="settings_layout_stage">Σκηνή</string>
     <string name="auto_playlist_top_title">Τα 100 κορυφαία μου</string>
     <string name="cached_songs_empty">Δεν υπάρχουν τραγούδια στην κρυφή μνήμη</string>
     <string name="settings_search_placeholder">Αναζήτηση στις ρυθμίσεις</string>
     <string name="tempo_pitch_save_preset">Αποθήκευση προρύθμισης</string>
     <string name="log_in">Συνδεθείτε</string>
-    <string name="removed_download">Η λήψη αφαιρέθηκε</string>
     <string name="widget_recognizer_notification_text">Εγγραφή ήχου για αναγνώριση του τραγουδιού…</string>
     <string name="equalizer_create_custom">Δημιουργία προσαρμοσμένου ισοσταθμιστή</string>
     <string name="fonts">Γραμματοσειρές</string>
     <string name="playlist_rename_action">Μετονομασία</string>
     <string name="immersive_player_description">Απόκρυψη γραμμών συστήματος όταν ο αναπαραγωγέας είναι σε πλήρη προβολή</string>
-    <string name="player_type_modern">Μοντέρνος</string>
     <string name="clear_artist_alias">Κατάργηση ψευδωνύμου καλλιτέχνη</string>
     <string name="updates_pending_title">Εκκρεμής ενημέρωση</string>
-    <string name="android_auto_no_playlists">Δεν υπάρχουν διαθέσιμες λίστες.</string>
     <string name="device_connect_paired">Σε σύζευξη</string>
     <string name="menu_account">Λογαριασμός</string>
     <string name="ai_setup_model_description">Αυτό το μοντέλο μεταφράζει τους στίχους σας δωρεάν εντός των ορίων του OpenRouter. Ένα τραγούδι μπορεί να απαιτεί περισσότερα από ένα αιτήματα. Στις ρυθμίσεις για προχωρημένους μπορείτε να επιλέξετε μοντέλα επί πληρωμή και άλλους παρόχους.</string>
-    <string name="android_auto_quick_add_playlist_not_set">Επιλέξτε λίστα γρήγορης προσθήκης στις ρυθμίσεις του Android Auto.</string>
     <string name="tray_next_track">Επόμενο κομμάτι</string>
     <string name="openrouter_signed_in_description">Συνδεθήκατε. Η εφαρμογή αγνοεί το κλειδί API σας όσο διαρκεί η σύνδεση.</string>
     <string name="configured">Έχει ρυθμιστεί</string>
     <string name="lyrics_romanization_show_romanization">Εμφάνιση λατινικής μεταγραφής</string>
     <string name="clear_recent_searches_question">Να εκκαθαριστούν οι πρόσφατες αναζητήσεις;</string>
     <string name="ai_test_detection_result">Ανίχνευση: χρειάζεται μετάφραση = %1$s</string>
-    <string name="collection_sort_oldest">Παλαιότερα</string>
     <string name="updates_checking">Έλεγχος για ενημερώσεις…</string>
     <string name="library_favorite_songs">Αγαπημένα τραγούδια</string>
-    <string name="android_auto_pinned_playlists_desc">Επιλέξτε έως έξι λίστες για να εμφανίζονται πρώτες στην αρχική οθόνη του αυτοκινήτου και να παίζουν με ένα πάτημα. Διατηρείται η σειρά επιλογής τους.</string>
     <string name="hidden_playlists_empty">Δεν υπάρχουν κρυφά στοιχεία βιβλιοθήκης</string>
     <string name="settings_home_section_items">%1$d στοιχεία</string>
     <string name="album_no_songs">Δεν υπάρχουν τραγούδια σε αυτό το άλμπουμ</string>
@@ -567,7 +543,6 @@
     <string name="save_changes">Αποθήκευση αλλαγών</string>
     <string name="fullscreen">Πλήρης οθόνη</string>
     <string name="song_type">Τραγούδι</string>
-    <string name="export_playlist">Εξαγωγή λίστας</string>
     <string name="small_album_art">Μικρό εξώφυλλο άλμπουμ</string>
     <string name="seek_duration_description_skip_controls">Δευτερόλεπτα μετακίνησης με τα χειριστήρια παράλειψης</string>
     <string name="delete_playlist">Διαγραφή λίστας</string>
@@ -615,12 +590,10 @@
     <string name="play_latest">Αναπαραγωγή πιο πρόσφατου</string>
     <string name="lyrics_editor_later">+0,5 δευτ.</string>
     <string name="devtools_render_backend_software">Μέσω λογισμικού</string>
-    <string name="lock_queue">Κλείδωμα ουράς</string>
     <string name="auto_playlist_liked_subtitle">Αγαπημένα τραγούδια</string>
     <string name="app_font_checking">Έλεγχος εγκατεστημένης γραμματοσειράς…</string>
     <string name="lyrics_show_on_player_desc">Εμφάνιση της τρέχουσας γραμμής στίχων στον αναπαραγωγέα</string>
     <string name="import_error_details_title">Λεπτομέρειες και σφάλματα εισαγωγής</string>
-    <string name="settings_system_window_frame">Πλαίσιο παραθύρου συστήματος</string>
     <string name="top_results">Κορυφαία αποτελέσματα</string>
     <string name="updates_release_unavailable">Η έκδοση αυτή δεν περιλαμβάνει συμβατό APK.</string>
     <string name="content_undo_hint">Μπορείτε να αναιρέσετε αυτή την ενέργεια στο %1$s.</string>
@@ -656,7 +629,6 @@
     <string name="import_status_fetching_metadata">Ανάκτηση μεταδεδομένων λίστας…</string>
     <string name="discord_rich_presence">Rich Presence</string>
     <string name="lyrics_editor_revert">Επαναφορά στίχων παρόχου</string>
-    <string name="settings_floating_search">Αιωρούμενη αναζήτηση</string>
     <string name="listen_together_server">Διακομιστής</string>
     <string name="sort_options">Επιλογές ταξινόμησης</string>
     <string name="lyrics_provided_by">Οι στίχοι παρέχονται από %1$s</string>
@@ -696,7 +668,6 @@
     <string name="navigation">Πλοήγηση</string>
     <string name="lastfm_now_playing_description">Εμφάνιση του κομματιού που παίζει τώρα στο Last.fm</string>
     <string name="account_picker_title">Επιλέξτε κανάλι YouTube</string>
-    <string name="uploaded_song_to_youtube_music">Το τραγούδι μεταφορτώθηκε στο YouTube Music</string>
     <string name="statistics_save_image">Αποθήκευση εικόνας στατιστικών</string>
     <string name="device_connect_rescan">Νέα σάρωση</string>
     <string name="listen_together_users">Χρήστες</string>
@@ -710,12 +681,10 @@
     <string name="play_next_desc">Προσθήκη στην αρχή της ουράς σας</string>
     <string name="lyrics_provider_better_lyrics_description">TTML με συγχρονισμό ανά λέξη, ρόλους τραγουδιστών, δεύτερες φωνές και μεταγραφές, όταν διατίθενται</string>
     <string name="restoring_backup">Επαναφορά του αντιγράφου ασφαλείας σας…\nΤο WAV0 θα επανεκκινηθεί αυτόματα.</string>
-    <string name="settings_library_grid_columns">Στήλες πλέγματος βιβλιοθήκης</string>
     <string name="spotify_import_alert_title">Εισαγωγή από το Spotify</string>
     <string name="ai_provider">Πάροχος</string>
     <string name="remove">Αφαίρεση</string>
     <string name="settings_home_sections_description">Επιλέξτε ποιες ενότητες θα εμφανίζονται στην αρχική σελίδα</string>
-    <string name="uploaded_playlist_name">Μεταφορτωμένα</string>
     <string name="import_provider_spotify_desc">Συνδέστε τον λογαριασμό σας ή επικολλήστε σύνδεσμο Spotify</string>
     <string name="settings_view_application_logs">Προβολή αρχείων καταγραφής εφαρμογής</string>
     <string name="ai_setup_privacy_settings">Άνοιγμα ρυθμίσεων απορρήτου</string>
@@ -738,7 +707,6 @@
     <string name="downloading_percent">Λήψη… %1$d%2$s</string>
     <string name="import_error_no_library_matches">Δεν βρέθηκε αντιστοιχία για κανένα κομμάτι στη μουσική βιβλιοθήκη</string>
     <string name="themed">Βάσει θέματος</string>
-    <string name="queued_song">Το %1$s προστέθηκε στην ουρά</string>
     <string name="devtools_render_backend_description">Οι αλλαγές ισχύουν μετά την επανεκκίνηση. Οι ρυθμίσεις του API απόδοσης στο περιβάλλον και στη JVM έχουν προτεραιότητα. Αν η επιλεγμένη μηχανή δεν προετοιμαστεί, το Skiko μπορεί να χρησιμοποιήσει άλλη.</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>
     <string name="cached_audio">Ήχος στην κρυφή μνήμη</string>
@@ -758,7 +726,6 @@
     <string name="search_no_results">Δεν βρέθηκαν αποτελέσματα</string>
     <string name="listenbrainz_enable_description">Υποβολή των κομματιών που ακούτε στο ListenBrainz</string>
     <string name="shortcut_reload_app">Επαναφόρτωση εφαρμογής</string>
-    <string name="android_auto_play_in_order">Αναπαραγωγή με τη σειρά</string>
     <string name="metroeq_save_as">Αποθήκευση ως</string>
     <string name="youtube_login_webview_unwritable">Η σύνδεση στο YouTube δεν μπορεί να ξεκινήσει επειδή δεν είναι δυνατή η εγγραφή στον κατάλογο δεδομένων WebView.</string>
     <string name="playback_event_log_raw_empty">Δεν έχουν καταγραφεί ακόμη συμβάντα αναπαραγωγής. Παίξτε ένα κομμάτι για να καταγραφούν διαγνωστικά δεδομένα.</string>
@@ -790,9 +757,7 @@
     <string name="density_extra_large">Πολύ μεγάλη (150%)</string>
     <string name="podcasts">Podcast</string>
     <string name="lyrics">Στίχοι</string>
-    <string name="library_cached_songs">Τραγούδια στην κρυφή μνήμη</string>
     <string name="content_filters_filtering">Φιλτράρισμα</string>
-    <string name="spotify_import_error_sign_in_failed">Η σύνδεση στο Spotify απέτυχε.</string>
     <string name="ai_translation_mode_literal">Μετάφραση</string>
     <string name="lyrics_capability_unsynced">Χωρίς συγχρονισμό</string>
     <string name="appearance_enable_haptic_feedback">Απτική ανάδραση</string>
@@ -805,7 +770,6 @@
     <string name="see_all">Προβολή όλων</string>
     <string name="discord_button2_text_default">Επισκεφτείτε το WAV0</string>
     <string name="linear">Γραμμικό</string>
-    <string name="queue_select_hint">Πολλαπλή επιλογή: πατήστε OK για να επιλέξετε κομμάτια. Πατήστε δεξιά ή παρατεταμένα το OK για να ανοίξετε τις ενέργειες.</string>
     <string name="backup_restore_export_desc">Εξαγωγή ρυθμίσεων, βάσης δεδομένων βιβλιοθήκης, λιστών, αγαπημένων και ιστορικού σε αρχείο zip</string>
     <string name="saved">Αποθηκεύτηκε</string>
     <string name="playlist_url">URL ή αναγνωριστικό λίστας</string>
@@ -833,7 +797,6 @@
     <string name="scrobble_now_playing">Ενημερώσεις για το κομμάτι που παίζει τώρα</string>
     <string name="lyrics_editor_sync">Εισαγωγή χρονικής σήμανσης στην τρέχουσα θέση αναπαραγωγής</string>
     <string name="appearance_style">Στυλ</string>
-    <string name="slider_style">Στυλ ρυθμιστικού</string>
     <string name="clear_music_video_cache_dialog" tools:ignore="MissingTranslation">Να διαγραφούν όλες οι αντιστοιχίσεις μουσικών βίντεο από την κρυφή μνήμη;</string>
     <string name="openrouter_sign_in_title">Σύνδεση μέσω προγράμματος περιήγησης</string>
     <string name="player_type_classic">Κλασικός</string>
@@ -843,7 +806,6 @@
     <string name="import_status_matching_tracks">Αντιστοίχιση κομματιού %1$d από %2$d: %3$s…</string>
     <string name="history_remote_delete_unavailable">Η απομακρυσμένη διαγραφή θα είναι διαθέσιμη αφού συγχρονιστεί αυτό το στοιχείο από το YouTube ενώ είστε συνδεδεμένοι.</string>
     <string name="ai_setup_title">Ρύθμιση μετάφρασης στίχων με τεχνητή νοημοσύνη</string>
-    <string name="android_auto_local_playlist">Αποθηκευμένη λίστα</string>
     <string name="spotify_import_create_new_playlist">Δημιουργία νέας λίστας YouTube Music</string>
     <string name="block_screenshots_desc">Αποκλεισμός στιγμιότυπων και εγγραφής οθόνης. Η εφαρμογή κρύβει επίσης το περιεχόμενό της από την οθόνη πρόσφατων εφαρμογών και άλλες μη ασφαλείς οθόνες.</string>
     <string name="import_error_youtube_dedicated_flow">Οι λίστες YouTube πρέπει να εισάγονται μέσω της ειδικής διαδικασίας εισαγωγής από το YouTube</string>
@@ -855,7 +817,6 @@
     <string name="detail_in_library">Στη βιβλιοθήκη</string>
     <string name="settings_artist_source_custom">Προσαρμοσμένη</string>
     <string name="unable_to_load_podcast">Αδυναμία φόρτωσης podcast</string>
-    <string name="could_not_queue_download">Αδυναμία προσθήκης της λήψης στην ουρά</string>
     <string name="playlist_unavailable">Η λίστα δεν είναι διαθέσιμη</string>
     <string name="tray_show_miniplayer">Εμφάνιση μίνι αναπαραγωγέα</string>
     <string name="menu_show_playing_next">Εμφάνιση επόμενων κομματιών</string>
@@ -864,7 +825,6 @@
     <string name="import_duplicate_playlist_import_anyway">Εισαγωγή ούτως ή άλλως</string>
     <string name="lyrics_provider_lrclib_description">Βάση δεδομένων της κοινότητας με απλούς στίχους ή στίχους συγχρονισμένους ανά γραμμή</string>
     <string name="ai_target_language">Γλώσσα προορισμού</string>
-    <string name="desktop_tray_toggle_on_click">Απόκρυψη ή εμφάνιση με κλικ στο εικονίδιο της περιοχής ειδοποιήσεων</string>
     <string name="recognition_failed">Αποτυχία αναγνώρισης</string>
     <string name="no">Όχι</string>
     <string name="create_playlist_dialog_title">Δημιουργία λίστας</string>
@@ -878,11 +838,8 @@
     <string name="download_location">Τοποθεσία λήψεων</string>
     <string name="itag">Itag</string>
     <string name="device_connect_account_mismatch">Διαφορετικός λογαριασμός</string>
-    <string name="appearance_mini_player_type">Τύπος μίνι αναπαραγωγέα</string>
     <string name="system_equalizer">Ισοσταθμιστής συστήματος</string>
-    <string name="remove_from_device">Αφαίρεση από τη συσκευή</string>
     <string name="listen_together_how_it_works">Πώς λειτουργεί</string>
-    <string name="settings_disable_wayland_fix">Απενεργοποίηση διόρθωσης κλίμακας Wayland</string>
     <string name="lyrics_share_content_scale">Κλίμακα περιεχομένου: %1$d%</string>
     <string name="backup_failed">Αποτυχία δημιουργίας αντιγράφου ασφαλείας: %1$s</string>
     <string name="downloads_finished">Οι λήψεις τελείωσαν</string>
@@ -894,7 +851,6 @@
     <string name="song_cache_location">Τοποθεσία κρυφής μνήμης τραγουδιών</string>
     <string name="login_window_closed_unfinished">Το παράθυρο σύνδεσης έκλεισε πριν ολοκληρωθεί η σύνδεση.</string>
     <string name="ai_provider_group_gateways">Πύλες</string>
-    <string name="desktop_minimize_to_tray">Ελαχιστοποίηση στην περιοχή ειδοποιήσεων</string>
     <string name="menu_help">Βοήθεια</string>
     <string name="switch_to_audio">Μετάβαση σε ήχο</string>
     <string name="liquid">Ρευστό</string>
@@ -910,7 +866,6 @@
     <string name="density_huge">Πάρα πολύ μεγάλη (175%)</string>
     <string name="restore_stage_validating_database">Έλεγχος βάσης δεδομένων αντιγράφου ασφαλείας</string>
     <string name="import_from_file">Εισαγωγή από αρχείο</string>
-    <string name="android_auto_pinned_playlists">Καρφιτσωμένες λίστες οδήγησης</string>
     <string name="auto_playlist_downloaded_subtitle">Τραγούδια εκτός σύνδεσης</string>
     <string name="lyrics_romanization_as_main_description">Εμφάνιση της αρχικής γραμμής από κάτω. Η επισήμανση ανά λέξη ισχύει μόνο για το αρχικό κείμενο.</string>
     <string name="profiles">Προφίλ</string>
@@ -924,10 +879,8 @@
     <string name="device_connect_direct_address">Διεύθυνση IP και θύρα</string>
     <string name="listen_together_how_it_works_bullets">• Δημιουργήστε ένα δωμάτιο για να γίνετε οικοδεσπότης\n• Μοιραστείτε τον κωδικό του δωματίου με φίλους\n• Οι επισκέπτες μπορούν να μπουν με τον κωδικό του δωματίου\n• Μόνο ο οικοδεσπότης μπορεί να ελέγχει την αναπαραγωγή</string>
     <string name="density_very_compact">Πολύ συμπαγής (65%)</string>
-    <string name="desktop_minimize_to_tray_desc">Με το κλείσιμο του παραθύρου το WAV0 θα ελαχιστοποιείται στην περιοχή ειδοποιήσεων</string>
     <string name="learn_more">Μάθετε περισσότερα</string>
     <string name="lastfm_login_session_invalid">Μη έγκυρη απάντηση συνεδρίας</string>
-    <string name="slider_track_thickness">Πάχος ρυθμιστικού</string>
     <string name="account_user_icon">Χρήστης</string>
     <string name="shortcut_toggle_device_connect">Εμφάνιση ή απόκρυψη πλαισίου Device Connect</string>
     <string name="import_provider_amazon_desc">Συνδέστε τον λογαριασμό σας ή επικολλήστε σύνδεσμο Amazon Music</string>
@@ -942,7 +895,6 @@
     <string name="menu_pause">Παύση</string>
     <string name="updates_auto_check">Αυτόματος έλεγχος για ενημερώσεις</string>
     <string name="lastfm_invalid_credentials">Μη έγκυρο όνομα χρήστη ή κωδικός πρόσβασης. Ελέγξτε τα διαπιστευτήριά σας στο Last.fm.</string>
-    <string name="desktop_tray_toggle_on_click_desc">Με αριστερό κλικ στο εικονίδιο της περιοχής ειδοποιήσεων ανοίγει ή κλείνει το παράθυρο του WAV0</string>
     <string name="update_downloading_manager">Λήψη διαχειριστή ενημερώσεων</string>
     <string name="liked_songs_subtitle">Τα αγαπημένα σας τραγούδια</string>
     <string name="calculating">Υπολογισμός…</string>
@@ -991,7 +943,6 @@
     <string name="close_fullscreen_player">Κλείσιμο αναπαραγωγέα πλήρους οθόνης</string>
     <string name="shortcut_previous_track">Προηγούμενο κομμάτι</string>
     <string name="invalid_room_code">Μη έγκυρος κωδικός δωματίου</string>
-    <string name="seek_duration_description">Δευτερόλεπτα μετακίνησης με τα πλήκτρα βέλους</string>
     <string name="lyrics_offset_earlier">%1$d ms νωρίτερα</string>
     <string name="apply">Εφαρμογή</string>
     <string name="solid_black">Ενιαίο μαύρο</string>
@@ -1031,10 +982,8 @@
     <string name="default_app_storage">Προεπιλεγμένος χώρος αποθήκευσης εφαρμογής</string>
     <string name="recent_searches">Πρόσφατες αναζητήσεις</string>
     <string name="miniplayer">Μίνι αναπαραγωγέας</string>
-    <string name="settings_swap_player_controls_description">Τοποθέτηση των χειριστηρίων αναπαραγωγής στη μέση και των πληροφοριών τραγουδιού στα αριστερά</string>
     <string name="playlist_reorder">Αλλαγή σειράς</string>
     <string name="lyrics_romanization_languages_description">Για ακριβή απόδοση σε πινγίν των γραμμών που περιέχουν μόνο κινεζικούς χαρακτήρες χάντζι, ενεργοποιήστε τη λατινική μεταγραφή με τεχνητή νοημοσύνη</string>
-    <string name="android_auto_choose_pinned_playlists">Επιλογή λιστών οδήγησης</string>
     <string name="client">Πρόγραμμα-πελάτης</string>
     <string name="removed_dislike">Καταργήθηκε η επισήμανση «Δεν μου αρέσει»</string>
     <string name="or">ή</string>
@@ -1048,7 +997,6 @@
     <string name="token_login">Σύνδεση με διακριτικό</string>
     <string name="app_logs">Αρχεία καταγραφής εφαρμογής</string>
     <string name="playlist_update_failed">Αποτυχία ενημέρωσης λίστας</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">Κρυφή μνήμη μουσικών βίντεο</string>
     <string name="delete_selected_count">Διαγραφή (%1$d)</string>
     <string name="stored_sort_last_used">Τελευταία χρήση</string>
     <string name="menu_show_lyrics">Εμφάνιση στίχων</string>
@@ -1057,7 +1005,6 @@
     <string name="auto_playlist_cached_title">Στην κρυφή μνήμη</string>
     <string name="lyrics_editor_redo">Επανάληψη ενέργειας</string>
     <string name="update_available">Διαθέσιμη ενημέρωση</string>
-    <string name="player_type_vintage">Ρετρό</string>
     <string name="album_type">Άλμπουμ</string>
     <string name="import_provider_file_desc">Εισαγωγή αρχείων λίστας (CSV, TSV, M3U, M3U8, JSON)</string>
     <string name="lyrics_provider_paxsenix_description">Το Paxsenix αναζητά και ανακτά από το Apple Music στίχους συγχρονισμένους ανά λέξη, δεύτερες φωνές και μεταγραφές</string>
@@ -1105,7 +1052,6 @@
     <string name="menu_previous">Προηγούμενο</string>
     <string name="ai_setup_key_limits">Έλεγχος ορίων κλειδιού</string>
     <string name="token_login_save_failed">Αδυναμία επαλήθευσης και αποθήκευσης του διακριτικού. Ελέγξτε τη σύνδεση και το διακριτικό σας και δοκιμάστε ξανά.</string>
-    <string name="settings_app_layout">Διάταξη εφαρμογής</string>
     <string name="import_error_no_tracks_to_import">Δεν υπάρχουν κομμάτια για εισαγωγή</string>
     <string name="app_data">Δεδομένα εφαρμογής</string>
     <string name="listen_together_location_custom">Προσαρμοσμένο</string>
@@ -1136,7 +1082,6 @@
     <string name="audio_boost">Προενίσχυση</string>
     <string name="ai_setup_daily_hint">Δοκιμάστε αύριο ή προσθέστε μονάδες στο OpenRouter για να αυξήσετε το ημερήσιο δωρεάν όριο. Η αλλαγή μοντέλου δεν παρακάμπτει αυτό το όριο.</string>
     <string name="statistics_calendar_mode">Ημερολόγιο</string>
-    <string name="queue_multi_select">Πολλαπλή επιλογή</string>
     <string name="create_room">Δημιουργία δωματίου</string>
     <string name="automatic_mode">Αυτόματη λειτουργία</string>
     <string name="restore_stage_stopping_app">Προετοιμασία εφαρμογής για επαναφορά</string>
@@ -1160,7 +1105,6 @@
     <string name="shortcut_toggle_shortcuts">Εμφάνιση ή απόκρυψη πλαισίου συντομεύσεων</string>
     <string name="select_songs">Επιλογή τραγουδιών</string>
     <string name="wizard_no_models">Δεν βρέθηκαν μοντέλα</string>
-    <string name="youtube_playlists">Λίστες YouTube</string>
     <string name="no_recognized_songs_yet">Δεν έχει αναγνωριστεί ακόμη κανένα τραγούδι</string>
     <string name="advanced">Για προχωρημένους</string>
     <string name="repeat">Επανάληψη</string>
@@ -1209,8 +1153,6 @@
     <string name="audio_track_playback_params_description">Χρήση του AudioTrack του Android για την ταχύτητα αναπαραγωγής. Για αλλαγές ύψους τόνου, η εφαρμογή μεταβαίνει αυτόματα σε επεξεργασία μέσω λογισμικού. Η ρύθμιση απαιτεί επανεκκίνηση της εφαρμογής.</string>
     <string name="remove_from_saved_episodes">Αφαίρεση από τα αποθηκευμένα επεισόδια</string>
     <string name="lyrics_plus_lighter">Πρόσθεση φωτεινότητας</string>
-    <string name="settings_layouts">Διατάξεις</string>
-    <string name="unlock_queue">Ξεκλείδωμα ουράς</string>
     <string name="add_to_top_of_queue">Προσθήκη στην αρχή της ουράς σας</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Αναπαραγωγή βίντεο στον μίνι αναπαραγωγέα</string>
     <string name="discord_continue_in_browser">Συνεχίστε τη σύνδεση στο Discord στο πρόγραμμα περιήγησής σας. Επιστρέψτε στο WAV0 όταν τελειώσετε.</string>
@@ -1267,7 +1209,6 @@
     <string name="rename_playlist_description">Αλλαγή ονόματος λίστας</string>
     <string name="selected">Επιλεγμένα</string>
     <string name="theme_palette_content">Περιεχόμενο</string>
-    <string name="slider_standard">Τυπικό</string>
     <string name="listenbrainz_connect_title">Σύνδεση με το ListenBrainz</string>
     <string name="settings_sound">Ήχος</string>
     <string name="android_auto_youtube_playlist">Λίστα YouTube</string>
@@ -1277,7 +1218,6 @@
     <string name="blocked_artists">Αποκλεισμένοι καλλιτέχνες</string>
     <string name="ok">Εντάξει</string>
     <string name="ai_provider_group_services">Υπηρεσίες μετάφρασης</string>
-    <string name="android_auto_driving_playlists">Λίστες οδήγησης</string>
     <string name="page_load_failed_with_error">Αποτυχία φόρτωσης σελίδας: %1$s</string>
     <string name="discord_error_denied">Το Discord αρνήθηκε την εξουσιοδότηση.</string>
     <string name="song_already_in_playlist">Το %1$s υπάρχει ήδη σε αυτή τη λίστα.</string>
@@ -1285,7 +1225,6 @@
     <string name="appearance_mini_player">Μίνι αναπαραγωγέας</string>
     <string name="artwork">Εικόνα</string>
     <string name="device_connect_pair_same_account_message">Η συσκευή %1$s χρησιμοποιεί τον ίδιο λογαριασμό. Να εγκριθεί αυτή η συσκευή;</string>
-    <string name="tv_sign_in_warning">Οι σελίδες σύνδεσης της Google ενδέχεται να είναι δύσχρηστες με τηλεχειριστήριο. Συνδέστε πληκτρολόγιο ή ποντίκι αν δεν μπορείτε να φτάσετε σε κάποιο πεδίο με τα πλήκτρα κατεύθυνσης.</string>
     <string name="listen_together_end_session">Τερματισμός συνεδρίας</string>
     <string name="artist_monthly_audience">Μηνιαίο κοινό</string>
     <string name="playback_error_unknown">Άγνωστο σφάλμα αναπαραγωγής.</string>
@@ -1300,9 +1239,7 @@
     <string name="ai_deepl_formality">Βαθμός επισημότητας</string>
     <string name="shortcuts_navigation_interface">Πλοήγηση και διεπαφή</string>
     <string name="choose_cover_image">Επιλογή εικόνας</string>
-    <string name="settings_floating_search_description">Άνοιγμα αναζήτησης σε αναδυόμενο παράθυρο στο προσκήνιο</string>
     <string name="could_not_add_to_playlist">Αδυναμία προσθήκης στη λίστα %1$s: %2$s</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Με δεξί κλικ στο εικονίδιο της περιοχής ειδοποιήσεων ανοίγει ή κλείνει το παράθυρο του WAV0</string>
     <string name="blocked_artists_empty">Δεν υπάρχουν αποκλεισμένοι καλλιτέχνες</string>
     <string name="mute">Σίγαση</string>
     <string name="device_connect_beta">Δοκιμαστική έκδοση</string>
@@ -1312,10 +1249,8 @@
     <string name="menu_about_metrolist">Σχετικά με το WAV0</string>
     <string name="song_cache_location_internal_desc">Κρυφή στον χώρο αποθήκευσης της εφαρμογής</string>
     <string name="about_play_favorite_song">Θέλετε να ακούσετε το αγαπημένο τραγούδι αυτού του ατόμου;</string>
-    <string name="download_not_found">Η λήψη δεν βρέθηκε</string>
     <string name="playback_error_unable_to_play_link">Αδυναμία αναπαραγωγής του συνδέσμου που ζητήσατε.</string>
     <string name="playback_speed">Ταχύτητα αναπαραγωγής</string>
-    <string name="android_auto_pinned_playlist_mode">Αναπαραγωγή λιστών</string>
     <string name="download_filter_not_in_playlist">Εκτός λίστας</string>
     <string name="menu_set_volume_maximum">Ρύθμιση έντασης στο μέγιστο</string>
     <string name="apple_music_login_failed">Αποτυχία σύνδεσης στο Apple Music</string>
@@ -1364,7 +1299,6 @@
     <string name="settings_content_description">Γλώσσα, ροή, ανακάλυψη</string>
     <string name="confirm_delete_stored_audio">Τα επιλεγμένα αποθηκευμένα αρχεία ήχου θα διαγραφούν.</string>
     <string name="language_japanese">Ιαπωνικά</string>
-    <string name="new_label">Νέο</string>
     <string name="artist_lastfm_biography">Βιογραφικό στο Last.fm</string>
     <string name="menu_hide_lyrics">Απόκρυψη στίχων</string>
     <string name="history_just_now">μόλις τώρα</string>
@@ -1428,7 +1362,6 @@
     <string name="discord_disconnected">Εκτός σύνδεσης</string>
     <string name="back_again_to_exit">Πατήστε ξανά «Πίσω» για έξοδο</string>
     <string name="library">Βιβλιοθήκη</string>
-    <string name="settings_swap_player_controls">Εναλλαγή θέσεων κουμπιών αναπαραγωγής και πληροφοριών τραγουδιού</string>
     <string name="login_failed_with_error">Αποτυχία σύνδεσης: %1$s</string>
     <string name="update_not_published_stable">Η επιλεγμένη ενημέρωση δεν είναι δημοσιευμένη σταθερή έκδοση</string>
     <string name="listen_together_sync_volume_desc">Η ένταση ήχου των επισκεπτών ακολουθεί αυτή του οικοδεσπότη</string>
@@ -1536,7 +1469,6 @@
     <string name="prevent_duplicate_tracks_in_queue_desc">Όταν προσθέτετε κομμάτι που βρίσκεται ήδη στην ουρά, αφαιρείται η παλιά του εγγραφή</string>
     <string name="suggested_tracks">Προτεινόμενα</string>
     <string name="statistics_top_tracks">Κορυφαία κομμάτια</string>
-    <string name="appearance_mini_player_swipe_sensitivity">Ευαισθησία σάρωσης</string>
     <string name="integration_on_account">Ενεργό · %1$s</string>
     <string name="saved_to_library">Αποθηκεύτηκε στη βιβλιοθήκη</string>
     <string name="no_bio_title">Δεν υπάρχει διαθέσιμο βιογραφικό</string>
@@ -1618,7 +1550,6 @@
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="integration_off">Ανενεργό</string>
     <string name="background">Φόντο</string>
-    <string name="queue_move_hint">Μετακίνηση: πατήστε OK για να επιλέξετε ή να τοποθετήσετε ένα κομμάτι, πάνω/κάτω για να το μετακινήσετε και πίσω για να ολοκληρώσετε.</string>
     <string name="cast_unsupported_stream">Αυτό το τραγούδι δεν διαθέτει ροή συμβατή με μετάδοση.</string>
     <string name="download_notification_paused">Λήψεις σε παύση</string>
     <string name="device_has_no_microphone">Αυτή η συσκευή δεν διαθέτει μικρόφωνο.</string>
@@ -1650,7 +1581,6 @@
     <string name="make_available_offline">Διαθεσιμότητα για αναπαραγωγή εκτός σύνδεσης</string>
     <string name="settings_about_title">Σχετικά με το WAV0</string>
     <string name="lyrics_curated_by">(υποβολή από %1$s)</string>
-    <string name="queue_move">Μετακίνηση</string>
     <string name="device_connect_available">Διαθέσιμη</string>
     <string name="widget_recognizer_mic_desc">Αναγνώριση τραγουδιού</string>
     <string name="use_search_text">Χρήση κειμένου αναζήτησης</string>
@@ -1663,7 +1593,6 @@
     <string name="app_font_picker_desc">Επιλέξτε αρχείο TTF ή OTF. Το WAV0 το αντιγράφει στον ιδιωτικό χώρο αποθήκευσης της εφαρμογής.</string>
     <string name="listen_together_username_required">Απαιτείται όνομα χρήστη</string>
     <string name="restore_replaces_data">Θα αντικατασταθούν οι τρέχουσες ρυθμίσεις, τα διαπιστευτήρια, οι λογαριασμοί και τα δεδομένα της βιβλιοθήκης σας. Το WAV0 θα επανεκκινηθεί αυτόματα.</string>
-    <string name="settings_disable_wayland_fix_description">Απενεργοποίηση αυτόματης ανίχνευσης κλίμακας σε συνεδρίες Wayland. Απαιτείται επανεκκίνηση.</string>
     <string name="history_deleting_title">Διαγραφή στοιχείου ιστορικού</string>
     <string name="auto_playlist_downloaded_title">Κατεβασμένα</string>
     <string name="updates_share_app">Κοινοποίηση εφαρμογής</string>
@@ -1730,7 +1659,6 @@
     <string name="view_song_info">Προβολή πληροφοριών τραγουδιού</string>
     <string name="listen_together_host">Οικοδεσπότης</string>
     <string name="import_deezer_picker_description">Επιλέξτε τις λίστες που θέλετε να εισαγάγετε</string>
-    <string name="android_auto_quick_add_playlist">Λίστα γρήγορης προσθήκης</string>
     <string name="shortcut_toggle_shuffle">Ενεργοποίηση ή απενεργοποίηση ανακατέματος</string>
     <string name="menu_enter_full_screen">Μετάβαση σε πλήρη οθόνη</string>
     <string name="ai_translation_model">Μοντέλο μετάφρασης</string>
@@ -1806,7 +1734,6 @@
     <string name="stopping_after_current_song">Διακοπή μετά το τρέχον τραγούδι</string>
     <string name="restore_stage_reading_settings">Ανάγνωση παλιών ρυθμίσεων</string>
     <string name="cast_playback_failed">Η συσκευή μετάδοσης δεν μπόρεσε να ολοκληρώσει αυτή την ενέργεια αναπαραγωγής.</string>
-    <string name="updates_nightly_builds_desc">Λάβετε νέα έκδοση μετά από κάθε αλλαγή. Οι εκδόσεις Nightly ενδέχεται να είναι ασταθείς.</string>
     <string name="updates_error">Αδυναμία ελέγχου για ενημερώσεις</string>
     <string name="ai_translation_trigger">Έναυσμα</string>
     <string name="ai_setup_description">Δημιουργήστε λογαριασμό OpenRouter, συνδεθείτε και επιλέξτε ένα δωρεάν μοντέλο.</string>
@@ -1821,7 +1748,6 @@
     <string name="music_video_unavailable">Αδυναμία αναπαραγωγής του μουσικού βίντεο.</string>
     <string name="retry_cleanup">Νέα προσπάθεια εκκαθάρισης</string>
     <string name="edit_artist">Επεξεργασία καλλιτέχνη</string>
-    <string name="settings_layout_canvas">Καμβάς</string>
     <string name="remove_recent_search_question">Να αφαιρεθεί η πρόσφατη αναζήτηση;</string>
     <string name="lyrics_romanization_show_original">Εμφάνιση πρωτοτύπου</string>
     <string name="guest">Επισκέπτης</string>
@@ -1837,7 +1763,6 @@
     <string name="choose_youtube_channel">Επιλέξτε κανάλι YouTube</string>
     <string name="import_status_matching_tracks_short">Αντιστοίχιση %1$d από %2$d…</string>
     <string name="remove_recent_search_item_action">Αφαίρεση από τις πρόσφατες αναζητήσεις</string>
-    <string name="progress_bar">Γραμμή προόδου</string>
     <string name="hidden_home_items_desc">Δείτε και επαναφέρετε καλλιτέχνες και podcast που κρύψατε από την αρχική. Όσα καρφιτσώσατε εσείς στην Ταχεία κλήση παραμένουν ορατά.</string>
     <string name="ai_test_connection_description">Στείλτε ένα δοκιμαστικό αίτημα στίχων με τις τρέχουσες ρυθμίσεις σας</string>
     <string name="blocked_users">Αποκλεισμένοι χρήστες</string>
@@ -1886,7 +1811,6 @@
     <string name="spotify_track_limit_warning">Από το Spotify εισάγονται μόνο τα πρώτα 5.000 κομμάτια κάθε λίστας.</string>
     <string name="import_connect_apple_music_account">Σύνδεση με λογαριασμό Apple Music</string>
     <string name="spotify_import_error_no_playlists">Δεν βρέθηκαν λίστες Spotify.</string>
-    <string name="settings_system_window_frame_description">Χρήση του πλαισίου παραθύρου του συστήματος αντί για προσαρμοσμένη διακόσμηση. Απαιτείται επανεκκίνηση.</string>
     <string name="discord_browser_open_failed">Αδυναμία ανοίγματος του προγράμματος περιήγησης. Δοκιμάστε να το ανοίξετε ξανά.</string>
     <string name="equalizer_invalid_profile">Το αρχείο δεν είναι προφίλ παραμετρικού ισοσταθμιστή</string>
     <string name="show_interval_indicator">Εμφάνιση ένδειξης διαστήματος</string>
@@ -1917,7 +1841,6 @@
     <string name="enable_song_cache">Κρυφή μνήμη τραγουδιών</string>
     <string name="import_amazon_picker_description">Επιλέξτε τις λίστες που θέλετε να εισαγάγετε</string>
     <string name="video_stats_container_format">Μορφή περιέκτη</string>
-    <string name="appearance_enable_swipe_to_change_track">Σύρετε το εξώφυλλο για αλλαγή κομματιού</string>
     <string name="import_duplicate_playlist_skip">Παράλειψη</string>
     <string name="library_empty">Η βιβλιοθήκη σας είναι κενή</string>
     <string name="cd_account_menu">Μενού λογαριασμού</string>
@@ -1933,7 +1856,6 @@
     <string name="blurred_artwork">Θολό εξώφυλλο</string>
     <string name="no_matches">Καμία αντιστοιχία</string>
     <string name="ai_models">Μοντέλα</string>
-    <string name="library_uploaded_songs">Τα τραγούδια που ανεβάσατε</string>
     <string name="save_episode">Αποθήκευση επεισοδίου</string>
     <string name="album_link">Σύνδεσμος άλμπουμ</string>
     <string name="listen_together_no_blocked_users">Δεν υπάρχουν αποκλεισμένοι χρήστες</string>
@@ -2027,7 +1949,6 @@
     <string name="show_on_home">Εμφάνιση στην αρχική</string>
     <string name="lyrics_provider_kugou_description">LRC με συγχρονισμό ανά γραμμή και αντιστοίχιση βάσει διάρκειας, ιδιαίτερα χρήσιμο για την κινεζική και γενικότερα την ασιατική μουσική</string>
     <string name="listen_together_android_user">Χρήστης Android</string>
-    <string name="sign_in_on_tv">Σύνδεση στην τηλεόραση</string>
     <string name="video_stats_render_latency">Καθυστέρηση απόδοσης</string>
     <string name="discord_error_missing_code">Λείπει ο κωδικός εξουσιοδότησης από την απάντηση του Discord.</string>
     <string name="account_webview_remove_failed">Δεν ήταν δυνατή η κατάργηση του προφίλ σύνδεσης WebView.</string>
@@ -2037,11 +1958,8 @@
     <string name="save_podcast">Αποθήκευση podcast</string>
     <string name="ai_model_search">Αναζήτηση μοντέλων</string>
     <string name="spotify_import_existing_playlists">Υπάρχουσες λίστες</string>
-    <string name="android_auto_pinned_playlist_mode_desc">Επιλέξτε πώς θα ξεκινούν οι καρφιτσωμένες λίστες οδήγησης</string>
     <string name="ai_setup_step">Βήμα %1$d από %2$d</string>
-    <string name="appearance_show_uploaded_playlist">Λίστα μεταφορτωμένων τραγουδιών</string>
     <string name="windows_login_helper">Βοηθός σύνδεσης για Windows</string>
-    <string name="appearance_show_cached_playlist">Λίστα τραγουδιών στην κρυφή μνήμη</string>
     <string name="lyrics_share_auto_fit">Επαναφορά σε αυτόματη προσαρμογή</string>
     <string name="lyrics_capability_line_unsynced">Ανά γραμμή και χωρίς συγχρονισμό</string>
     <string name="delete_playlist_confirm">Να διαγραφεί η λίστα;</string>
@@ -2071,11 +1989,9 @@
     <string name="unmute">Κατάργηση σίγασης</string>
     <string name="devtools_render_backend_direct3d">Direct3D</string>
     <string name="listen_together_add_queue_title">Να προστεθεί το %1$s;</string>
-    <string name="settings_crop_album_art_description">Περικοπή του εξωφύλλου του άλμπουμ ώστε να χωρά στη διεπαφή του αναπαραγωγέα</string>
     <string name="no_bio_hint">Αυτός ο καλλιτέχνης δεν έχει ακόμη βιογραφικό. Μπορείτε να βοηθήσετε αν επεξεργαστείτε το προφίλ του στο Last.fm.</string>
     <string name="lyrics_romanize_as_main">Λατινική μεταγραφή ως κύριοι στίχοι</string>
     <string name="export_format_m3u_description">Αρχείο λίστας με συνδέσμους YouTube Music</string>
-    <string name="player_type_expressive">Εκφραστικός</string>
     <string name="ai_model_load_failed">Αδυναμία φόρτωσης μοντέλων</string>
     <string name="menu_share">Κοινή χρήση</string>
     <string name="close_search">Κλείσιμο αναζήτησης</string>
@@ -2097,7 +2013,6 @@
     <string name="search_songs">Αναζήτηση τραγουδιών</string>
     <string name="lyrics_editor_delete_line">Διαγραφή επιλεγμένων γραμμών</string>
     <string name="appearance_show_downloaded_playlist">Λίστα λήψεων</string>
-    <string name="song_gestures">Χειρονομίες τραγουδιών</string>
     <string name="menu_keyboard_shortcuts">Συντομεύσεις πληκτρολογίου</string>
     <string name="add">Προσθήκη</string>
     <string name="lyrics_share_artwork_failed">Δεν ήταν δυνατή η φόρτωση της εικόνας. Μπορείτε να κάνετε κοινοποίηση με μονόχρωμο φόντο.</string>
@@ -2105,7 +2020,6 @@
     <string name="wizard_multiple_variants">Διατίθενται πολλές παραλλαγές</string>
     <string name="sign_in_discord">Σύνδεση στο Discord</string>
     <string name="ai_test_connection_failed">Η σύνδεση απέτυχε. Ελέγξτε τα διαπιστευτήρια και τα μοντέλα σας.</string>
-    <string name="search_music">Αναζήτηση μουσικής</string>
     <string name="statistics_period_summary_no_time">%1$s: %2$s.</string>
     <string name="settings_privacy_description">Ιστορικό, περιορισμοί στιγμιότυπων οθόνης</string>
     <string name="block_artist">Αποκλεισμός καλλιτέχνη</string>
@@ -2168,14 +2082,12 @@
     <string name="ai_translation_mode_transcribed">Μεταγραφή</string>
     <string name="import_action_choose_file">Επιλογή αρχείου</string>
     <string name="menu_application_logs">Αρχεία καταγραφής εφαρμογής</string>
-    <string name="settings_crop_album_art">Περικοπή εξωφύλλου άλμπουμ</string>
     <string name="top_playlist_title">Τα 100 κορυφαία μου</string>
     <string name="sensitive_backup">Αντίγραφο ασφαλείας με ευαίσθητα δεδομένα</string>
     <string name="import_error_empty_input">Το πεδίο δεν μπορεί να είναι κενό</string>
     <string name="stored_remove_selected_message">Τα επιλεγμένα αποθηκευμένα αρχεία ήχου θα διαγραφούν.</string>
     <string name="app_icon_original">Αρχικό</string>
     <string name="device_connect_enable">Ενεργοποίηση</string>
-    <string name="updates_nightly_builds">Εκδόσεις Nightly</string>
     <string name="listen_together_disconnected">Εκτός σύνδεσης</string>
     <string name="album_charts">Κορυφαία άλμπουμ</string>
     <string name="lyrics_text_color">Χρώμα κειμένου στίχων</string>
@@ -2196,7 +2108,6 @@
     <string name="privacy_diagnostics">Διαγνωστικά</string>
     <string name="credits_creator">Δημιουργός του Metrolist</string>
     <string name="theme_mode">Λειτουργία θέματος</string>
-    <string name="collection_sort_newest">Νεότερα</string>
     <string name="ai_deepl_formality_more">Πιο επίσημο ύφος</string>
     <string name="playlist_removed_from_youtube">Αυτή η λίστα δεν είναι πλέον διαθέσιμη στο YouTube Music και αφαιρέθηκε από τη βιβλιοθήκη σας. Τα τραγούδια που κατεβάσατε παραμένουν διαθέσιμα.</string>
     <string name="sync_playlist">Συγχρονισμός λίστας</string>
@@ -2224,7 +2135,6 @@
     <string name="lyrics_provider_lyrics_plus_description">Πηγή που χρησιμοποιεί πολλές υπηρεσίες για χρονισμό ανά λέξη ή γραμμή, ρόλους τραγουδιστών, δεύτερες φωνές και μεταγραφές</string>
     <string name="credits">Συντελεστές</string>
     <string name="switch_youtube_channel">Αλλαγή καναλιού YouTube</string>
-    <string name="android_auto_pinned_playlists_count">Καρφιτσωμένες: %1$d από %2$d</string>
     <string name="done">Τέλος</string>
     <string name="create_backup_dialog_title">Δημιουργία αντιγράφου ασφαλείας του WAV0</string>
     <string name="menu_back">Πίσω</string>
@@ -2240,9 +2150,7 @@
     <string name="search_episodes">Αναζήτηση επεισοδίων</string>
     <string name="duration_three_units">%1$s, %2$s, %3$s</string>
     <string name="switch_to_video">Μετάβαση σε βίντεο</string>
-    <string name="matugen_colors_description">Χρήση της παλέτας ταπετσαρίας που αποθηκεύει το Matugen στο ~/.config/metrolist/matugen.properties</string>
     <string name="duration_two_units">%1$s, %2$s</string>
-    <string name="matugen_colors">Χρώματα Matugen</string>
     <string name="close">Κλείσιμο</string>
     <string name="password">Κωδικός πρόσβασης</string>
     <string name="lyrics_romanize_title">Λατινική μεταγραφή</string>
@@ -2271,7 +2179,6 @@
     <string name="restore">Επαναφορά</string>
     <string name="discord_advanced_mode">Λειτουργία για προχωρημένους</string>
     <string name="yeah">Ναι!</string>
-    <string name="upload_failed">Αποτυχία μεταφόρτωσης</string>
     <string name="widget_playlists_description">Συντομεύσεις λιστών με χειριστήρια μίνι αναπαραγωγέα</string>
     <string name="restore_confirm_title">Να γίνει επαναφορά αντιγράφου ασφαλείας;</string>
     <string name="back">Πίσω</string>
@@ -2319,11 +2226,9 @@
     <string name="remember_shuffle_and_repeat">Απομνημόνευση ανακατέματος και επανάληψης</string>
     <string name="pause_music_when_media_is_muted">Παύση κατά τη σίγαση πολυμέσων</string>
     <string name="persistent_shuffle_title">Μόνιμο ανακάτεμα</string>
-    <string name="wavy">Κυματιστό</string>
     <string name="persistent_shuffle_desc">Διατήρηση του ανακατέματος κατά την έναρξη νέων τραγουδιών ή λιστών</string>
     <string name="text_color">Χρώμα κειμένου</string>
     <string name="customize_colors">Προσαρμογή χρωμάτων</string>
-    <string name="slim">Λεπτό</string>
     <string name="background_color">Χρώμα φόντου</string>
     <string name="likes">Επισημάνσεις «Μου αρέσει»</string>
     <string name="cancel">Ακύρωση</string>
@@ -2334,7 +2239,6 @@
     <string name="share_lyrics">Κοινοποίηση στίχων</string>
     <string name="share_as_text">Κοινοποίηση ως κείμενο</string>
     <string name="show_less">Εμφάνιση λιγότερων</string>
-    <string name="cached_playlist">Στην κρυφή μνήμη</string>
     <string name="subscribed">Έχετε εγγραφεί</string>
     <string name="disable">Απενεργοποίηση</string>
     <string name="update_available_title">Διαθέσιμη ενημέρωση</string>
@@ -2369,7 +2273,6 @@
     </plurals>
     <string name="classic_recommendations">Κλασικές προτάσεις</string>
     <string name="classic_recommendations_desc">Δημιουργία γρήγορων επιλογών από το ιστορικό ακρόασής σας και αναπαραγωγή των προσωπικών σας προτάσεων από την ενότητα «Ακολουθούν» του YouTube με τη σειρά, όπως στο Metrolist 13</string>
-    <string name="classic_recommendations_desc_desktop">Αναπαραγωγή των προσωπικών σας προτάσεων από την ενότητα «Ακολουθούν» του YouTube με τη σειρά, όπως στο Metrolist 13</string>
     <string name="clearing_search_history">Εκκαθάριση ιστορικού αναζήτησης…</string>
     <string name="clearing_search_history_progress">Εκκαθάριση ιστορικού αναζήτησης… Υποβλήθηκαν στο YouTube Music για διαγραφή: %1$d</string>
     <string name="credits_desktop_lead">Επικεφαλής ανάπτυξης για υπολογιστές</string>
@@ -2380,8 +2283,6 @@
     <string name="discord_browsing">Περιήγηση</string>
     <string name="metro_easter_egg_enabled">🚇 Καλώς ήρθατε στο Μετρό! Προσοχή στο κενό.</string>
     <string name="metro_easter_egg_disabled">Η λειτουργία Μετρό απενεργοποιήθηκε</string>
-    <string name="metro_easter_egg_title">Λειτουργία Μετρό</string>
-    <string name="metro_easter_egg_description">Κάντε μια διαδρομή με τον συρμό MP14 στη γραμμή προόδου αναπαραγωγής. Σχέδιο συρμού από @ipsumhh (x.com/ipsumhh).</string>
     <string name="devtools_playback_log_title">Αρχείο καταγραφής συμβάντων εφαρμογής</string>
     <string name="devtools_playback_log_count">Καταγεγραμμένα συμβάντα: %1$d</string>
     <string name="devtools_playback_log_cleared">Το αρχείο καταγραφής της εφαρμογής εκκαθαρίστηκε</string>
@@ -2416,18 +2317,6 @@
         <item quantity="one">Αποκλείστηκε %1$d καλλιτέχνης</item>
         <item quantity="other">Αποκλείστηκαν %1$d καλλιτέχνες</item>
     </plurals>
-    <string name="android_auto_show_tracks">Εμφάνιση κομματιών</string>
-    <string name="android_auto_song_playback_mode">Αναπαραγωγή τραγουδιών από την αναζήτηση</string>
-    <string name="android_auto_song_playback_mode_desc">Επιλέξτε τι θα παίζει όταν πατάτε ένα τραγούδι στα αποτελέσματα αναζήτησης</string>
-    <string name="android_auto_play_queue">Ουρά αποτελεσμάτων αναζήτησης</string>
-    <string name="android_auto_play_single_song">Μόνο το επιλεγμένο τραγούδι</string>
-    <string name="android_auto_play_radio">Ραδιοφωνική μίξη με βάση το επιλεγμένο τραγούδι</string>
-    <string name="android_auto_templates">Οθόνες αυτοκινήτου για τον οδηγό</string>
-    <string name="android_auto_templates_desc">Εμφάνιση ενοτήτων της αρχικής και πλήρους οθόνης αναπαραγωγής στο Android Auto. Απενεργοποιήστε την επιλογή για την τυπική περιήγηση πολυμέσων. Επανασυνδέστε το τηλέφωνό σας για να εφαρμοστεί η αλλαγή.</string>
-    <string name="android_auto_voice_search_name_conflict">Συνωνυμίες στη φωνητική αναζήτηση</string>
-    <string name="android_auto_voice_search_name_conflict_desc">Όταν ένα όνομα αντιστοιχεί και σε τραγούδι και σε καλλιτέχνη, επιλέξτε αν θα παίζει το τραγούδι ή τα τραγούδια του καλλιτέχνη.</string>
-    <string name="android_auto_voice_search_prefer_song">Προτίμηση τραγουδιού</string>
-    <string name="android_auto_voice_search_prefer_artist">Προτίμηση καλλιτέχνη</string>
     <string name="resume_on_open_title">Αν έπαιζε μουσική κατά το κλείσιμο</string>
     <string name="resume_on_open_nothing">Καμία ενέργεια</string>
     <string name="resume_on_open_continue">Συνέχιση κατά το άνοιγμα της εφαρμογής</string>
@@ -2467,14 +2356,6 @@
     <string name="clear_fetched_lyrics">Εκκαθάριση στίχων που ανακτήθηκαν</string>
     <string name="clear_fetched_lyrics_description">Νέα ανάκτηση στίχων από τους τρέχοντες παρόχους σας. Διατηρούνται οι δικοί σας στίχοι, οι στίχοι που επιλέξατε για κάθε τραγούδι και οι ρυθμίσεις χρονικής μετατόπισης.</string>
     <string name="clear_fetched_lyrics_confirm">Να διαγραφούν όλοι οι στίχοι που ανακτήθηκαν από παρόχους; Θα ανακτηθούν ξανά την επόμενη φορά που θα παίξει κάθε τραγούδι.</string>
-    <string name="updates_install_method">Εγκατάσταση ενημερώσεων με</string>
-    <string name="updates_install_method_desc">Το root και το Shizuku εγκαθιστούν ενημερώσεις χωρίς επιβεβαίωση.</string>
-    <string name="updates_install_method_system">Πρόγραμμα εγκατάστασης πακέτων Android</string>
-    <string name="updates_install_method_root">Root</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">Η πρόσβαση root απορρίφθηκε ή δεν είναι διαθέσιμη</string>
-    <string name="updates_shizuku_unavailable">Το Shizuku δεν εκτελείται</string>
-    <string name="updates_shizuku_denied">Δεν δόθηκε άδεια στο Shizuku</string>
     <string name="updates_auto_install">Αυτόματη εγκατάσταση ενημερώσεων</string>
     <string name="updates_auto_install_desc">Λήψη και εγκατάσταση ενημερώσεων όταν δεν παίζει τίποτα. Απαιτείται root, Shizuku ή Android 12 και νεότερο με άδεια εγκατάστασης εφαρμογών.</string>
     <string name="listenbrainz_server_url">URL διακομιστή</string>
@@ -2503,7 +2384,6 @@
     <string name="minimum_song_duration_desc">Απόκρυψη τραγουδιών διάρκειας μικρότερης από %1$d δευτερόλεπτα</string>
     <string name="block_ai_slop_artists">Απόκρυψη μουσικής που δημιουργήθηκε με τεχνητή νοημοσύνη</string>
     <string name="block_ai_slop_artists_desc">Έλεγχος των ορατών τραγουδιών μέσω του YouTube Music και απόκρυψη όσων φέρουν σήμανση δημιουργίας με τεχνητή νοημοσύνη. Αποκρύπτονται επίσης οι καλλιτέχνες της λίστας Override92/AiSList. Η λίστα με άδεια CC BY-NC 4.0 ενημερώνεται καθημερινά και λειτουργεί εκτός σύνδεσης.</string>
-    <string name="slider_standard_buffered">Τυπικό με ένδειξη προφόρτωσης</string>
     <plurals name="equalizer_profile_count">
         <item quantity="one">%1$d προφίλ</item>
         <item quantity="other">%1$d προφίλ</item>
@@ -2677,8 +2557,6 @@
         <item quantity="other">Να αφαιρεθούν %1$d τραγούδια από αυτή τη συσκευή;</item>
     </plurals>
     <string name="go_forward">Μετάβαση εμπρός</string>
-    <string name="pin_miniplayer_on_hyprland">Να παραμένει ο μίνι αναπαραγωγέας ορατός σε όλους τους χώρους εργασίας</string>
-    <string name="pin_miniplayer_on_hyprland_description">Καρφίτσωμα του αιωρούμενου παραθύρου στο Hyprland την επόμενη φορά που θα ανοίξετε τον μίνι αναπαραγωγέα</string>
     <string name="shortcut_play_pause">Αναπαραγωγή / παύση</string>
     <string name="shortcut_seek_backward_forward">Μετακίνηση πίσω / μπροστά κατά 5 δευτ.</string>
     <string name="shortcut_volume_up_down">Αύξηση / μείωση έντασης κατά 10%</string>
@@ -2709,8 +2587,6 @@
         <item quantity="one">%1$d λεπ.</item>
         <item quantity="other">%1$d λεπ.</item>
     </plurals>
-    <string name="desktop_show_taskbar_progress">Εμφάνιση προόδου αναπαραγωγής στη γραμμή εργασιών</string>
-    <string name="desktop_show_taskbar_progress_desc">Εμφάνιση της προόδου του τρέχοντος κομματιού στο εικονίδιο της γραμμής εργασιών</string>
     <string name="tray_hide_miniplayer">Απόκρυψη μίνι αναπαραγωγέα</string>
     <string name="login_webview2_unavailable">Το Microsoft Edge WebView2 λείπει ή έχει αποκλειστεί σε αυτόν τον υπολογιστή, οπότε το παράθυρο σύνδεσης δεν μπορεί να ανοίξει. Χρησιμοποιήστε την επιλογή «Σύνδεση με διακριτικό».</string>
     <string name="import_status_fetching_tracks">Φόρτωση κομματιών: %1$d / %2$s…</string>
@@ -2772,7 +2648,6 @@
     <string name="discord_time_left">Απομένουν %1$s</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">Πατήσατε αναπαραγωγή.</string>
     <string name="wrapped_time_heading">Χρόνος που άξιζε</string>
     <string name="wrapped_year">Το Wrapped σας για το %1$s</string>

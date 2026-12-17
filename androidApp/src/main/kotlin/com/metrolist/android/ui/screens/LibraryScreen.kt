@@ -100,12 +100,10 @@ import com.metrolist.android.ui.menu.SongMenu
 import com.metrolist.android.ui.utils.playSong
 import com.metrolist.android.utils.startActivitySafely
 import com.metrolist.android.viewmodels.LibraryViewModel
-import com.metrolist.android.viewmodels.loadOrderedCachedSongs
 import com.metrolist.shared.api.playlistSongs
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.entities.toSongItem
 import com.metrolist.shared.db.isHistoryPlaylistId
-import com.metrolist.shared.db.refreshUploadedSongs
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_cannot_be_undone
 import com.metrolist.shared.generated.resources.android_auto_youtube_playlist
@@ -144,8 +142,6 @@ import com.metrolist.shared.settings.initialLibraryFilter
 import com.metrolist.shared.state.AlbumLikeState
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongLikeState
-import com.metrolist.shared.state.UploadNotificationState
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.FabMenuPopup
@@ -168,8 +164,6 @@ import com.metrolist.shared.ui.screens.LibraryFilter
 import com.metrolist.shared.ui.screens.libraryAutoPlaylists
 import com.metrolist.shared.ui.screens.libraryContentText
 import com.metrolist.shared.ui.screens.rememberLibrarySearchScrollState
-import com.metrolist.shared.ui.theme.gridCellShape
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.utils.ShareUrls
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
@@ -304,9 +298,8 @@ fun LibraryScreen(
     val hiddenItemKeys = remember(hiddenItemVersion, contentFilterVersion) { HiddenLibraryItems.keys() }
     val miniPlayerInset = LocalMiniPlayerBottomInset.current
     val topPadding = tabContentTopPadding()
-    val hasNewUploads by UploadNotificationState.hasNewUploads.collectAsStateWithLifecycle()
     val moreOptionsLabel = stringResource(Res.string.more_options)
-    val autoPlaylists = libraryAutoPlaylists(hasNewUploads)
+    val autoPlaylists = libraryAutoPlaylists()
 
     fun share(
         url: String,
@@ -386,28 +379,12 @@ fun LibraryScreen(
                         .map { it.toSongItem() }
                 }
 
-                "cached" -> {
-                    loadOrderedCachedSongs(database)
-                }
-
                 "top100" -> {
                     database
                         .dao()
                         .mostPlayedSongs(0L, limit = 100)
                         .first()
                         .map { it.toSongItem() }
-                }
-
-                "uploaded" -> {
-                    runCatching {
-                        database.refreshUploadedSongs(GlobalYouTubeRepository.instance)
-                    }.getOrElse {
-                        database
-                            .dao()
-                            .uploadedSongsByNameAsc()
-                            .first()
-                            .map { it.toSongItem() }
-                    }
                 }
 
                 else -> {
@@ -567,7 +544,6 @@ fun LibraryScreen(
                     currentSongId = currentSong?.id,
                     isPlaying = isPlaying,
                     onAutoPlaylistClick = {
-                        if (it == "uploaded") UploadNotificationState.markSeen()
                         onNavigateToAutoPlaylist?.invoke(it)
                     },
                     onPlayAlbum = { album ->
@@ -773,7 +749,6 @@ fun LibraryScreen(
                             leadingContent = { Icon(MetrolistIcons.Filled.VisibilityOff, contentDescription = null) },
                             modifier =
                                 Modifier
-                                    .tvFocusHighlight(RoundedCornerShape(12.dp))
                                     .clickable {
                                         hideFromLibrary()
                                         menuItem = null
@@ -812,35 +787,31 @@ fun LibraryScreen(
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        if (LocalIsTv.current) {
-            Box(Modifier.fillMaxSize()) { content() }
-        } else {
-            var userRefreshing by remember { mutableStateOf(false) }
-            val isLoadingNow by rememberUpdatedState(uiState.isRefreshing)
-            LaunchedEffect(userRefreshing) {
-                if (!userRefreshing) return@LaunchedEffect
-                withTimeoutOrNull(1_500L) { snapshotFlow { isLoadingNow }.first { it } }
-                snapshotFlow { isLoadingNow }.first { !it }
-                userRefreshing = false
-            }
-            val refreshState = rememberPullToRefreshState()
-            PullToRefreshBox(
-                isRefreshing = userRefreshing,
-                onRefresh = {
-                    userRefreshing = true
-                    if (networkAvailable && !isLoadingNow) viewModel.shared.refresh()
-                },
-                state = refreshState,
-                indicator = {
-                    RefreshIndicator(
-                        state = refreshState,
-                        isRefreshing = userRefreshing,
-                        modifier = Modifier.align(Alignment.TopCenter).padding(top = topPadding),
-                    )
-                },
-                modifier = Modifier.fillMaxSize(),
-            ) { content() }
+        var userRefreshing by remember { mutableStateOf(false) }
+        val isLoadingNow by rememberUpdatedState(uiState.isRefreshing)
+        LaunchedEffect(userRefreshing) {
+            if (!userRefreshing) return@LaunchedEffect
+            withTimeoutOrNull(1_500L) { snapshotFlow { isLoadingNow }.first { it } }
+            snapshotFlow { isLoadingNow }.first { !it }
+            userRefreshing = false
         }
+        val refreshState = rememberPullToRefreshState()
+        PullToRefreshBox(
+            isRefreshing = userRefreshing,
+            onRefresh = {
+                userRefreshing = true
+                if (networkAvailable && !isLoadingNow) viewModel.shared.refresh()
+            },
+            state = refreshState,
+            indicator = {
+                RefreshIndicator(
+                    state = refreshState,
+                    isRefreshing = userRefreshing,
+                    modifier = Modifier.align(Alignment.TopCenter).padding(top = topPadding),
+                )
+            },
+            modifier = Modifier.fillMaxSize(),
+        ) { content() }
 
         ScrollingAddButton(
             label = stringResource(Res.string.new_playlist),
@@ -857,7 +828,7 @@ fun LibraryScreen(
             ) {
                 DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
                     DropdownMenuItem(
-                        modifier = Modifier.tvFocusHighlight(groupedMenuItemShapes(0, 2).shape).navigationPopupSource(),
+                        modifier = Modifier.navigationPopupSource(),
                         text = { Text(stringResource(Res.string.create_playlist)) },
                         shape = groupedMenuItemShapes(0, 2).shape,
                         onClick = {
@@ -868,7 +839,7 @@ fun LibraryScreen(
                         },
                     )
                     DropdownMenuItem(
-                        modifier = Modifier.tvFocusHighlight(groupedMenuItemShapes(1, 2).shape),
+                        modifier = Modifier,
                         text = { Text(stringResource(Res.string.import_playlist)) },
                         shape = groupedMenuItemShapes(1, 2).shape,
                         onClick = {
@@ -987,53 +958,20 @@ private fun PlaylistNameDialog(
     destination: @Composable () -> Unit = {},
     onConfirm: () -> Unit,
 ) {
-    val isTv = LocalIsTv.current
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
             val focusManager = LocalFocusManager.current
             val keyboardController = LocalSoftwareKeyboardController.current
-            var tvKeyboardRequested by remember { mutableStateOf(false) }
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     state = state,
                     label = { Text(stringResource(Res.string.playlist_name)) },
                     lineLimits = TextFieldLineLimits.SingleLine,
-                    keyboardOptions = KeyboardOptions(showKeyboardOnFocus = !isTv || tvKeyboardRequested),
+                    keyboardOptions = KeyboardOptions(showKeyboardOnFocus = true),
                     modifier =
-                        Modifier.onFocusChanged { if (!it.isFocused) tvKeyboardRequested = false }.onPreviewKeyEvent { event ->
-                            if (!isTv) return@onPreviewKeyEvent false
-                            when (event.key) {
-                                Key.DirectionCenter, Key.Enter -> {
-                                    if (event.type == KeyEventType.KeyUp) {
-                                        tvKeyboardRequested = true
-                                        keyboardController?.show()
-                                    }
-                                    true
-                                }
-
-                                Key.DirectionDown, Key.DirectionRight, Key.DirectionUp, Key.DirectionLeft -> {
-                                    if (event.type == KeyEventType.KeyDown) {
-                                        keyboardController?.hide()
-                                        focusManager.moveFocus(
-                                            if (event.key == Key.DirectionDown ||
-                                                event.key == Key.DirectionRight
-                                            ) {
-                                                FocusDirection.Next
-                                            } else {
-                                                FocusDirection.Previous
-                                            },
-                                        )
-                                    }
-                                    true
-                                }
-
-                                else -> {
-                                    false
-                                }
-                            }
-                        },
+                        Modifier,
                 )
                 destination()
             }
@@ -1042,12 +980,12 @@ private fun PlaylistNameDialog(
             TextButton(
                 enabled = state.text.isNotBlank(),
                 onClick = onConfirm,
-                modifier = Modifier.tvFocusHighlight(CircleShape),
+                modifier = Modifier,
                 shapes = ButtonDefaults.shapes(),
             ) { Text(confirmLabel) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ButtonDefaults.shapes()) {
+            TextButton(onClick = onDismiss, modifier = Modifier, shapes = ButtonDefaults.shapes()) {
                 Text(stringResource(Res.string.cancel))
             }
         },

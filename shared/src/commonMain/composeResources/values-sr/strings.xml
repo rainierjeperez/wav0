@@ -44,7 +44,6 @@
     <string name="mix">Miks</string>
     <string name="details">Detalji</string>
     <string name="edit">Uredi</string>
-    <string name="start_radio">Pokreni radio</string>
     <string name="play">Pusti</string>
     <string name="pause">Pauziraj</string>
     <string name="play_next">Pusti sledeće</string>
@@ -149,7 +148,6 @@
     <string name="lyrics_provided_by">Tekst dobijen od: %1$s</string>
     <string name="lyrics_written_by">Napisao/la: %1$s</string>
     <string name="lyrics_auto_scroll_btn">Automatsko pomeranje linija</string>
-    <string name="squiggly">Talasasto</string>
     <string name="action_logout">Izloguj se</string>
     <string name="action_login">Uloguj se</string>
     <string name="action_not_now">Ne sada</string>
@@ -176,7 +174,6 @@
     <string name="music_video_resolution" tools:ignore="MissingTranslation">Rezolucija videa</string>
     <string name="music_video_resolution_desc" tools:ignore="MissingTranslation">Promeni rezoluciju ovog spota</string>
     <string name="music_video_resolution_current" tools:ignore="MissingTranslation">Trenutno se pušta</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">Keš spotova</string>
     <string name="clear_music_video_cache" tools:ignore="MissingTranslation">Obriši keš spotova</string>
     <string name="clear_music_video_cache_desc" tools:ignore="MissingTranslation">Ukloni keširane veze između pesama i spotova</string>
     <string name="image_cache">Keš slika</string>
@@ -199,7 +196,6 @@
     <string name="size_used">%1$s korišćeno</string>
     <string name="storage_in_total">%1$s ukupno</string>
     <string name="downloads">Preuzimanja</string>
-    <string name="youtube_playlists">YouTube plejliste</string>
     <string name="podcasts">Podkasti</string>
     <string name="download_location">Lokacija preuzimanja</string>
     <string name="animated_cover_resolution">Kvalitet animiranog omota</string>
@@ -278,10 +274,7 @@
     <string name="appearance_player_style">Stil plejera</string>
     <string name="layout">Raspored</string>
     <string name="background">Pozadina</string>
-    <string name="progress_bar">Traka napretka</string>
     <string name="immersive_player">Imerzivni plejer</string>
-    <string name="song_gestures">Gestovi pesme</string>
-    <string name="appearance_mini_player_swipe_sensitivity">Osetljivost prevlačenja</string>
     <string name="appearance_misc">Razno</string>
     <string name="appearance_default_open_tab">Podrazumevana otvorena kartica</string>
     <string name="appearance_navigation_tabs">Kartice za navigaciju</string>
@@ -302,11 +295,7 @@
     <string name="sentry_reporting_desc">Šalji servisu Sentry izveštaje o rušenjima, greške, podatke o performansama i detalje reprodukcije poput informacija o pesmi. Aplikacija uklanja pristupne podatke.</string>
     <string name="privacy_blocklists">Blok-liste</string>
     <string name="blocked_artists">Blokirani izvođači</string>
-    <string name="android_auto_pinned_playlist_mode">Reprodukcija plejliste</string>
-    <string name="android_auto_local_playlist">Sačuvana plejlista</string>
     <string name="android_auto_youtube_playlist">YouTube plejlista</string>
-    <string name="android_auto_driving_playlists">Plejliste za vožnju</string>
-    <string name="uploaded_playlist_name">Otpremljeno</string>
     <string name="continue_playback_title">Nastavi reprodukciju?</string>
     <string name="yes">Da</string>
     <string name="no">Ne</string>
@@ -338,15 +327,9 @@
     <string name="listen_together_guest_choice_title">Slušaj zajedno</string>
     <string name="listen_together_host">Domaćin</string>
     <string name="player_type">Tip plejera</string>
-    <string name="player_type_modern">Moderno</string>
-    <string name="player_type_vintage">Vintaž</string>
     <string name="player_thumbnail_style">Sličica</string>
     <string name="player_background_style">Pozadina</string>
     <string name="themed">Tematski</string>
-    <string name="slider_style">Stil klizača</string>
-    <string name="wavy">Talasasto</string>
-    <string name="slim">Tanko</string>
-    <string name="slider_track_thickness">Debljina klizača</string>
     <string name="playback_speed">Brzina reprodukcije</string>
     <string name="equalizer">Ekvilajzer</string>
     <string name="lyrics_timing_unsynced">Nesinhronizovan tekst</string>
@@ -404,8 +387,6 @@
     <string name="clear_section">Obriši %1$s</string>
     <string name="clear_selection">Obriši selekciju</string>
     <string name="client">Klijent</string>
-    <string name="collection_sort_newest">Najnovije</string>
-    <string name="collection_sort_oldest">Najstarije</string>
     <string name="compact_rounded">Kompaktno zakrivljeno</string>
     <string name="configured">Konfigurisano</string>
     <string name="delete_failed">Brisanje nije uspelo</string>
@@ -453,7 +434,6 @@
     <string name="language_serbian">Srpski</string>
     <string name="language_thai">Tajlandski</string>
     <string name="language_ukrainian">Ukrajinski</string>
-    <string name="library_cached_songs">Keširane pesme</string>
     <string name="library_favorite_songs">Omiljene pesme</string>
     <string name="library_offline_songs">Oflajn pesme</string>
     <string name="listen_together_add_queue_title">Dodaj %1$s?</string>
@@ -471,7 +451,6 @@
     <string name="loading">Učitavanje…</string>
     <string name="local">Lokalno</string>
     <string name="local_file">Lokalni fajl</string>
-    <string name="lock_queue">Zaključaj red</string>
     <string name="lyrics_romanization_display">Displej</string>
     <string name="lyrics_romanization_enable">Tekstovi pesama latinicom</string>
     <string name="manual">Ručno</string>
@@ -492,7 +471,6 @@
     <string name="podcast">Podkast</string>
     <string name="profile">Profil</string>
     <string name="profiles">Profili</string>
-    <string name="queued_song">Pesma %1$s je ubačena u red</string>
     <string name="recent_searches">Nedavne pretrage</string>
     <string name="recognition_failed">Prepoznavanje neuspešno</string>
     <string name="recommended">Preporučeno</string>
@@ -501,7 +479,6 @@
     <string name="remove">Ukloni</string>
     <string name="remove_all">Ukloni sve</string>
     <string name="removed_dislike">Uklonjena je oznaka „Ne sviđa mi se“</string>
-    <string name="removed_download">Preuzimanje je uklonjeno</string>
     <string name="remove_dislike">Ukloni oznaku „Ne sviđa mi se“</string>
     <string name="remove_selected_count">Ukloni (%1$d)</string>
     <string name="rename">Preimenuj</string>
@@ -540,14 +517,12 @@
     <string name="theme_mode_light">Svetlo</string>
     <string name="unavailable">Nije dostupno</string>
     <string name="unlike">Ukloni oznaku sviđa mi se</string>
-    <string name="unlock_queue">Otključaj red</string>
     <string name="upload">Otpremi</string>
     <string name="song">Pesma</string>
     <string name="video">Video</string>
     <string name="you">Ti</string>
     <string name="library_sort_updated">Ažurirano</string>
     <string name="new_playlist">Nova plejlista</string>
-    <string name="new_label">Novo</string>
     <string name="sort_options">Opcije sortiranja</string>
     <string name="grid_view">Mreža</string>
     <string name="list_view">Lista</string>
@@ -559,7 +534,6 @@
     <string name="fonts">Fontovi</string>
     <string name="liked">Sviđa mi se</string>
     <string name="my_top">Moje najslušanije</string>
-    <string name="cached_playlist">Keširano</string>
     <string name="cancel">Otkaži</string>
     <string name="show_more">Prikaži više</string>
     <string name="show_less">Prikaži manje</string>
@@ -570,7 +544,6 @@
     <string name="statistics">Statistika</string>
     <string name="general">Opšte</string>
     <string name="persistent_shuffle_title">Trajno nasumično puštanje</string>
-    <string name="export_playlist">Izvezi plejlistu</string>
     <string name="disable">Isključi</string>
     <string name="information">Informacije</string>
     <string name="description">Opis</string>
@@ -634,7 +607,6 @@
     <string name="auto_playlist">Automatska plejlista</string>
     <string name="restore_confirm_title">Vrati rezervnu kopiju?</string>
     <string name="uploading">Otpremanje…</string>
-    <string name="upload_failed">Otpremanje nije uspelo</string>
     <string name="onboarding_notifications_title">Dozvoli obaveštenja</string>
     <string name="onboarding_begin_setup">Započni podešavanje</string>
     <string name="onboarding_notification_downloads">Napredak preuzimanja</string>
@@ -661,9 +633,6 @@
     <string name="spotify_import_choose_destination">Odaberi destinaciju</string>
     <string name="spotify_import_existing_playlists">Postojeće plejliste</string>
     <string name="settings_localization">Jezik i region</string>
-    <string name="settings_layouts">Rasporedi</string>
-    <string name="settings_layout_canvas">Platno</string>
-    <string name="settings_layout_stage">Scena</string>
     <string name="settings_solid">Ispunjeno</string>
     <string name="settings_artist_source_custom">Prilagođeno</string>
     <string name="settings_seconds_value">%1$d sekundi</string>
@@ -727,7 +696,6 @@
     <string name="exit_fullscreen">Izađi iz režima celog ekrana</string>
     <string name="fullscreen">Ceo ekran</string>
     <string name="go_back">Idi nazad</string>
-    <string name="search_music">Pretraži muziku</string>
     <string name="downloading">Preuzima se</string>
     <string name="queued">U redu</string>
     <string name="stop_downloading">Zaustavi preuzimanje</string>
@@ -889,14 +857,6 @@
     <string name="playlist_add_progress">Obrađeno %1$d od %2$d pesama</string>
     <string name="playlist_add_stopped">Dodate ili već prisutne pesme: %1$d; pesme čije dodavanje još nije potvrđeno: %2$d. Uspešno dodate pesme su sačuvane.</string>
     <string name="playlist_add_uncertain">Poslednji zahtev je možda uspeo. Proveri plejlistu pre ponovnog pokušaja.</string>
-    <string name="upload_sign_in_required">Uloguj se na YouTube Music pre otpremanja pesama.</string>
-    <string name="upload_unsupported_type">YouTube Music ne podržava ovaj format datoteke. Pre otpremanja je pretvori u MP3, M4A, WMA, FLAC ili OGG. Podržane su i Ogg Opus datoteke (.opus).</string>
-    <string name="upload_empty_file">Izabrana datoteka je prazna ili njena veličina nije dostupna.</string>
-    <string name="upload_too_large">Datoteke koje otpremaš na YouTube Music moraju biti manje od 300 MB.</string>
-    <string name="upload_http_error">Otpremanje nije uspelo (%1$d).</string>
-    <string name="upload_already_exists">Ova pesma je već među vašim otpremanjima na YouTube Music.</string>
-    <string name="delete_upload">Izbriši otpremanje</string>
-    <string name="delete_upload_question">Izbrisati ovo otpremanje sa YouTube Music-a?</string>
     <string name="import_error_playlist_tracks_unavailable">Nije moguće učitati pesme sa plejliste na servisu %1$s. Izvezite plejlistu i nalepite spisak pesama.</string>
     <string name="import_error_album_tracks_unavailable">Nije moguće učitati pesme sa albuma na servisu %1$s. Izvezite album i nalepite spisak pesama.</string>
     <string name="verified_artists">Potvrđeni izvođači</string>
@@ -927,7 +887,6 @@
     <string name="library_load_failed">Nije moguće učitati biblioteku. Proverite vezu pa pokušajte ponovo.</string>
     <string name="recognition_microphone_permission_description">Dozvolite pristup mikrofonu za prepoznavanje muzike. Ako se zahtev za dozvolu više ne pojavljuje, uključite je u podešavanjima aplikacije.</string>
     <string name="app_font_reset_confirm">Ukloniti uvezeni font i koristiti sistemski font?</string>
-    <string name="android_auto_playlists_load_failed">Nije moguće učitati sve YouTube plejliste.</string>
     <string name="import_choose_single_playlist">Izaberite plejlistu ili pesme koje vam se sviđaju za uvoz u zasebno odredište.</string>
     <string name="import_error_track_limit">Izaberite manje plejlista. Jedan uvoz može sadržati do %1$d pesama.</string>
     <string name="updates_notification_settings">Podešavanja obaveštenja na Androidu</string>
@@ -1042,7 +1001,6 @@
     <string name="lastfm_service_error">Prijavljivanje na Last.fm nije dostupno. Pokušajte ponovo kasnije.</string>
     <string name="import_error_file_read_failed">Čitanje datoteke plejliste nije uspelo. Izaberite je ponovo i odobrite pristup datoteci.</string>
     <string name="settings_appearance_overview">Tema, fontovi i izgled plejera</string>
-    <string name="settings_android_auto_overview">Plejliste u automobilu i odredište za brzo dodavanje</string>
     <string name="settings_about_overview">Saradnici, veze zajednice i licence</string>
     <string name="settings_supported_links_overview">Izaberite koji se YouTube linkovi otvaraju u aplikaciji WAV0</string>
     <string name="settings_equalizer_overview">Zvučne postavke, frekvencijski opsezi i profili</string>
@@ -1068,12 +1026,9 @@
     <string name="settings_artist_banner_summary">Izaberite sopstvene banere ili banere sa servisa YouTube, Apple Music ili Last.fm</string>
     <string name="settings_auto_playlist_summary">Prikaži ovu automatsku plejlistu u biblioteci</string>
     <string name="settings_palette_style_summary">Promeni način kombinovanja generisanih boja teme</string>
-    <string name="settings_library_density_summary">Broj kolona u mreži biblioteke</string>
     <string name="settings_interface_density_summary">Veličina teksta, ikona i kontrola u celoj aplikaciji</string>
     <string name="settings_initial_tab_summary">Izaberite karticu koja se otvara pri pokretanju aplikacije</string>
     <string name="settings_bottom_navigation_summary">Zadrži navigaciju na dnu na širokim ekranima</string>
-    <string name="settings_app_layout_summary">Izaberite kako sadržaj i plejer dele prozor</string>
-    <string name="settings_swipe_sensitivity_summary">Podesite koliko lako prevlačenje menja pesmu</string>
     <string name="settings_player_control_summary">Prikaži ovu kontrolu u proširenom plejeru</string>
     <string name="settings_mini_player_control_summary">Prikaži ovu kontrolu u mini-plejeru</string>
     <string name="settings_mini_player_progress_summary">Prikaži napredak reprodukcije oko omota mini-plejera</string>
@@ -1090,7 +1045,6 @@
     <string name="settings_discord_activity_type_summary">Izaberite kako Discord opisuje vašu muzičku aktivnost</string>
     <string name="settings_discord_activity_name_summary">Naziv prikazan pored vrste aktivnosti na Discord-u</string>
     <string name="settings_discord_link_button_summary">Prikaži dugme sa vezom na svom Discord profilu</string>
-    <string name="settings_quick_add_summary">Plejlista za dugme „Dodaj u plejlistu“ u aplikaciji Android Auto</string>
     <string name="settings_room_server_summary">Izaberite server koji povezuje članove sobe</string>
     <string name="settings_room_blocks_summary">Osobe kojima branite ulazak u svoje sobe</string>
     <string name="settings_room_help_summary">Kodovi soba, kontrole domaćina i predlozi pesama</string>
@@ -1105,7 +1059,6 @@
     <string name="settings_thumbnail_shape_summary">Izaberite oblik omota u proširenom plejeru</string>
     <string name="settings_audio_quality_summary">Viši kvalitet troši više podataka i prostora</string>
     <string name="settings_resume_prompt_summary">Važi samo ako je reprodukcija bila aktivna pri zatvaranju aplikacije</string>
-    <string name="settings_player_layout_summary">Promeni raspored omota i kontrola reprodukcije</string>
     <string name="settings_filter_q_summary">Q određuje širinu ili rezonancu izabranog filtera</string>
     <string name="settings_reset_to_default">Vrati na podrazumevano</string>
     <plurals name="download_queue_pending">
@@ -1183,9 +1136,7 @@
     <string name="equalizer_create_custom">Napravi prilagođeni EQ</string>
     <string name="immersive_player_description">Sakrij sistemske trake u proširenom plejeru</string>
     <string name="clear_artist_alias">Ukloni nadimak izvođača</string>
-    <string name="android_auto_no_playlists">Nema dostupnih plejlista.</string>
     <string name="ai_setup_model_description">Ovaj model besplatno prevodi tekstove pesama u okviru ograničenja servisa OpenRouter. Jedna pesma može da potroši više zahteva. Plaćene modele i druge provajdere možete izabrati u naprednim podešavanjima.</string>
-    <string name="android_auto_quick_add_playlist_not_set">Izaberite plejlistu za brzo dodavanje u Android Auto podešavanjima.</string>
     <string name="tray_next_track">Sledeća pesma</string>
     <string name="openrouter_signed_in_description">Prijavljeni ste. Aplikacija zanemaruje vaš API ključ dok ste prijavljeni.</string>
     <plurals name="hours">
@@ -1206,7 +1157,6 @@
     <string name="lyrics_romanization_show_romanization">Prikaži romanizaciju</string>
     <string name="ai_test_detection_result">Prepoznavanje: potreban prevod = %1$s</string>
     <string name="updates_checking">Provera ažuriranja…</string>
-    <string name="android_auto_pinned_playlists_desc">Izaberi do šest plejlista koje će se prve prikazati na početnom ekranu automobila za puštanje jednim dodirom. Redosled izbora se čuva.</string>
     <string name="hidden_playlists_empty">Nema sakrivenih stavki u biblioteci</string>
     <string name="album_no_songs">Na ovom albumu nema pesama</string>
     <string name="hidden_from_home">Sakriveno sa početne: %1$s</string>
@@ -1247,7 +1197,6 @@
     <string name="tray_unknown_title">Nepoznat naslov</string>
     <string name="song_artwork_colors">Boje sa omota pesme</string>
     <string name="discord_error_timeout">Vreme za autorizaciju je isteklo. Pokušaj ponovo.</string>
-    <string name="settings_system_window_frame">Sistemski okvir prozora</string>
     <string name="top_results">Najbolji rezultati</string>
     <string name="updates_release_unavailable">Ovo izdanje ne sadrži kompatibilan APK.</string>
     <string name="lyrics_line_spacing">Razmak između stihova</string>
@@ -1277,7 +1226,6 @@
     <string name="player_canvas_desc">Pusti Spotify i YouTube Canvas video-snimke iza proširenog plejera kada su dostupni. Troši više memorije i mobilnih podataka.</string>
     <string name="import_status_fetching_metadata">Preuzimanje metapodataka plejliste…</string>
     <string name="lyrics_editor_revert">Vrati tekst sa servisa</string>
-    <string name="settings_floating_search">Plutajuća pretraga</string>
     <string name="import_paste_tidal_prompt">Nalepi Tidal link</string>
     <string name="sign_in_to_add_playlists">Prijavi se za dodavanje na plejliste</string>
     <string name="statistics_custom_dates">Prilagođeni period</string>
@@ -1306,7 +1254,6 @@
     <string name="navigation">Navigacija</string>
     <string name="lastfm_now_playing_description">Prikaži trenutnu pesmu na servisu Last.fm</string>
     <string name="account_picker_title">Izaberi YouTube kanal</string>
-    <string name="uploaded_song_to_youtube_music">Pesma je otpremljena na YouTube Music</string>
     <string name="statistics_save_image">Sačuvaj sliku statistike</string>
     <string name="menu_report_issue">Prijavi problem…</string>
     <string name="ai_translation_failed">AI prevod nije uspeo</string>
@@ -1315,7 +1262,6 @@
     <string name="play_next_desc">Dodaj na početak reda</string>
     <string name="lyrics_provider_better_lyrics_description">TTML sinhronizovan po rečima, sa ulogama pevača, pratećim vokalima i transliteracijama kada su dostupni</string>
     <string name="restoring_backup">Vraćanje rezervne kopije…\nWAV0 će se automatski ponovo pokrenuti.</string>
-    <string name="settings_library_grid_columns">Broj kolona u mreži biblioteke</string>
     <string name="spotify_import_alert_title">Uvoz sa servisa Spotify</string>
     <string name="settings_home_sections_description">Izaberi odeljke koji će se prikazati na početnoj stranici</string>
     <string name="import_provider_spotify_desc">Poveži nalog ili nalepi Spotify link</string>
@@ -1346,7 +1292,6 @@
     <string name="no_downloaded_episodes">Nema preuzetih epizoda</string>
     <string name="search_no_results">Nema rezultata</string>
     <string name="listenbrainz_enable_description">Šalji puštene pesme na ListenBrainz</string>
-    <string name="android_auto_play_in_order">Pusti redom</string>
     <string name="metroeq_save_as">Sačuvaj kao</string>
     <string name="youtube_login_webview_unwritable">Prijava na YouTube ne može da se pokrene jer upis u direktorijum WebView podataka nije moguć.</string>
     <string name="playback_event_log_raw_empty">Još nema zabeleženih događaja reprodukcije. Pusti pesmu za prikupljanje dijagnostičkih podataka.</string>
@@ -1372,7 +1317,6 @@
     <string name="spotify_login_unavailable">Prijava na Spotify nije dostupna</string>
     <string name="density_extra_large">Veoma veliko (150%)</string>
     <string name="no_profiles">Nema profila ekvilajzera</string>
-    <string name="spotify_import_error_sign_in_failed">Prijava na Spotify nije uspela.</string>
     <string name="processing">Obrada…</string>
     <string name="ai_model_none_found">Nijedan model ne odgovara pretrazi</string>
     <string name="playlist_cover_updated">Omot plejliste je ažuriran</string>
@@ -1380,7 +1324,6 @@
     <string name="device_connect_waiting_approval">Čeka se odobrenje…</string>
     <string name="updates_notification_text">Dodirni za preuzimanje i instaliranje ažuriranja</string>
     <string name="linear">Linearno</string>
-    <string name="queue_select_hint">Višestruki izbor: pritisni OK za izbor pesama. Pritisni desno ili zadrži OK da otvoriš radnje.</string>
     <string name="backup_restore_export_desc">Izvezi podešavanja, bazu podataka biblioteke, plejliste, lajkove i istoriju u ZIP datoteku</string>
     <string name="playlist_url">URL ili ID plejliste</string>
     <string name="force_bottom_navbar">Uvek koristi donju traku za navigaciju</string>
@@ -1415,25 +1358,20 @@
     <string name="widget_recognizer_tap_to_search">Dodirni za prepoznavanje pesme</string>
     <string name="detail_in_library">U biblioteci</string>
     <string name="unable_to_load_podcast">Učitavanje podkasta nije uspelo</string>
-    <string name="could_not_queue_download">Dodavanje u red za preuzimanje nije uspelo</string>
     <string name="playlist_unavailable">Plejlista nije dostupna</string>
     <string name="tray_show_miniplayer">Prikaži miniplejer</string>
     <string name="menu_show_playing_next">Prikaži šta sledi</string>
     <string name="auto_approve_suggestions">Automatski odobravaj predloge pesama</string>
     <string name="import_duplicate_playlist_import_anyway">Ipak uvezi</string>
     <string name="lyrics_provider_lrclib_description">Baza zajednice sa tekstovima sinhronizovanim po stihovima ili običnim tekstovima</string>
-    <string name="desktop_tray_toggle_on_click">Sakrij ili prikaži klikom na ikonu u sistemskoj kaseti</string>
     <string name="create_playlist_dialog_title">Napravi plejlistu</string>
     <string name="remember_shuffle_and_repeat_desc">Zapamti režim mešanja i ponavljanja pri ponovnom pokretanju aplikacije</string>
     <string name="appearance_play_videos_in_mini_player_desc" tools:ignore="MissingTranslation">Prikazuj spotove kada je mini plejer skupljen</string>
     <string name="speed_dial">Brzi pristup</string>
     <string name="canvas">Platno</string>
     <string name="widget_recognizer_description">Prepoznaj pesme koje sviraju oko tebe sa početnog ekrana</string>
-    <string name="appearance_mini_player_type">Tip mini plejera</string>
     <string name="system_equalizer">Sistemski ekvilajzer</string>
-    <string name="remove_from_device">Ukloni sa uređaja</string>
     <string name="listen_together_how_it_works">Kako funkcioniše</string>
-    <string name="settings_disable_wayland_fix">Isključi ispravku skaliranja za Wayland</string>
     <string name="lyrics_share_content_scale">Razmera sadržaja: %1$d%</string>
     <string name="backup_failed">Pravljenje rezervne kopije nije uspelo: %1$s</string>
     <string name="choose_youtube_channel_description">Ovaj Google nalog ima više kanala. Izaberi onaj koji želiš da koristiš.</string>
@@ -1441,7 +1379,6 @@
     <string name="all">Sve</string>
     <string name="login_window_closed_unfinished">Prozor za prijavu je zatvoren pre završetka prijave.</string>
     <string name="ai_provider_group_gateways">Mrežni prolazi</string>
-    <string name="desktop_minimize_to_tray">Smanji u sistemsku kasetu</string>
     <string name="switch_to_audio">Pređi na zvuk</string>
     <string name="shortcut_cycle_repeat">Promeni režim ponavljanja</string>
     <string name="deezer_login_failed">Prijava na Deezer nije uspela</string>
@@ -1451,7 +1388,6 @@
     <string name="density_huge">Ogromno (175%)</string>
     <string name="restore_stage_validating_database">Provera baze podataka rezervne kopije</string>
     <string name="import_from_file">Uvezi iz datoteke</string>
-    <string name="android_auto_pinned_playlists">Zakačene plejliste za vožnju</string>
     <string name="auto_playlist_downloaded_subtitle">Oflajn pesme</string>
     <string name="lyrics_romanization_as_main_description">Prikaži izvorni stih ispod. Isticanje pojedinačnih reči ostaje samo u izvornom tekstu.</string>
     <string name="show_lyrics">Prikaži tekst pesme</string>
@@ -1463,7 +1399,6 @@
     <string name="device_connect_direct_address">IP adresa i port</string>
     <string name="listen_together_how_it_works_bullets">• Napravi sobu da postaneš domaćin\n• Podeli kôd sobe sa prijateljima\n• Gosti mogu da se pridruže pomoću koda sobe\n• Samo domaćin može da upravlja reprodukcijom</string>
     <string name="density_very_compact">Veoma zbijeno (65%)</string>
-    <string name="desktop_minimize_to_tray_desc">Zatvaranjem prozora WAV0 se smanjuje u sistemsku kasetu</string>
     <string name="learn_more">Saznaj više</string>
     <string name="lastfm_login_session_invalid">Nevažeći odgovor sesije</string>
     <string name="shortcut_toggle_device_connect">Prikaži ili sakrij panel Device Connect</string>
@@ -1473,7 +1408,6 @@
     <string name="drag_to_reorder">Prevuci za promenu redosleda</string>
     <string name="updates_auto_check">Automatski proveravaj ažuriranja</string>
     <string name="lastfm_invalid_credentials">Pogrešno korisničko ime ili lozinka. Proveri podatke za prijavu na Last.fm.</string>
-    <string name="desktop_tray_toggle_on_click_desc">Levi klik na ikonu u sistemskoj kaseti otvara ili zatvara prozor aplikacije WAV0</string>
     <string name="update_downloading_manager">Preuzimanje upravljača ažuriranjima</string>
     <string name="liked_songs_subtitle">Tvoje omiljene pesme</string>
     <string name="cast_connection_failed">Povezivanje sa uređajem za emitovanje nije uspelo.</string>
@@ -1505,7 +1439,6 @@
     <string name="close_fullscreen_player">Zatvori plejer preko celog ekrana</string>
     <string name="shortcut_previous_track">Prethodna pesma</string>
     <string name="invalid_room_code">Nevažeći kôd sobe</string>
-    <string name="seek_duration_description">Broj sekundi za preskakanje strelicama na tastaturi</string>
     <string name="lyrics_offset_earlier">%1$d ms ranije</string>
     <string name="apply">Primeni</string>
     <string name="solid_black">Jednobojna crna</string>
@@ -1537,9 +1470,7 @@
     <string name="crossfade_gapless_desc">Ne preklapaj pesme ako je album bez pauza</string>
     <string name="shuffle_playlist">Promešaj plejlistu</string>
     <string name="default_app_storage">Podrazumevana memorija aplikacije</string>
-    <string name="settings_swap_player_controls_description">Postavi kontrole plejera u sredinu, a podatke o pesmi levo</string>
     <string name="lyrics_romanization_languages_description">Za tačan pinjin u stihovima koji sadrže samo kineske znakove potrebna je AI romanizacija</string>
-    <string name="android_auto_choose_pinned_playlists">Izaberi plejliste za vožnju</string>
     <string name="tray_tooltip_playing">Pušta se: %1$s • %2$s</string>
     <string name="metroeq">MetroEQ</string>
     <string name="discord_refresh_rpc_description">Ponovo pošalji trenutni status na Discord</string>
@@ -1585,7 +1516,6 @@
     <string name="blocked_artists_desc">Izvođači blokirani u redovima, preporukama i statistici</string>
     <string name="ai_setup_key_limits">Proveri ograničenja ključa</string>
     <string name="token_login_save_failed">Provera i čuvanje tokena nisu uspeli. Proveri vezu i token, pa pokušaj ponovo.</string>
-    <string name="settings_app_layout">Raspored aplikacije</string>
     <string name="import_error_no_tracks_to_import">Nema pesama za uvoz</string>
     <string name="app_data">Podaci aplikacije</string>
     <string name="listen_together_location_custom">Prilagođeno</string>
@@ -1610,7 +1540,6 @@
     <string name="audio_boost">Pretpojačalo</string>
     <string name="ai_setup_daily_hint">Pokušaj sutra ili dodaj kredite na OpenRouter da povećaš dnevni limit besplatnih zahteva. Ovo ograničenje važi i posle promene modela.</string>
     <string name="statistics_calendar_mode">Kalendar</string>
-    <string name="queue_multi_select">Višestruki izbor</string>
     <string name="create_room">Napravi sobu</string>
     <string name="restore_stage_stopping_app">Priprema aplikacije za vraćanje</string>
     <string name="canvas_cache">Keš platna</string>
@@ -1699,7 +1628,6 @@
     <string name="rename_playlist_description">Promeni ime plejliste</string>
     <string name="selected">Izabrano</string>
     <string name="theme_palette_content">Sadržaj</string>
-    <string name="slider_standard">Standardno</string>
     <string name="settings_sound">Zvuk</string>
     <string name="restore_backup_confirm">Vratiti rezervnu kopiju?</string>
     <string name="could_not_open_file_picker">Otvaranje birača datoteka nije uspelo: %1$s</string>
@@ -1709,7 +1637,6 @@
     <string name="song_already_in_playlist">„%1$s“ je već na ovoj plejlisti.</string>
     <string name="tray_quit_metrolist">Izađi iz aplikacije WAV0</string>
     <string name="device_connect_pair_same_account_message">Uređaj %1$s koristi isti nalog. Odobriti ovaj uređaj?</string>
-    <string name="tv_sign_in_warning">Stranice za prijavu na Google mogu biti teške za korišćenje daljinskim upravljačem. Ako strelicama ne možeš da dođeš do nekog polja, poveži tastaturu ili miša.</string>
     <string name="artist_monthly_audience">Mesečna publika</string>
     <string name="playback_error_unknown">Nepoznata greška pri reprodukciji.</string>
     <string name="lyrics_romanization_larger_text_description">Izaberi da li će tekst pesme ili romanizacija biti veći kada se oba prikazuju.</string>
@@ -1721,15 +1648,12 @@
     <string name="listen_together_you_are_blocked">Blokirani ste</string>
     <string name="shortcuts_navigation_interface">Navigacija i interfejs</string>
     <string name="choose_cover_image">Izaberi sliku</string>
-    <string name="settings_floating_search_description">Otvori pretragu u izdvojenom iskačućem prozoru</string>
     <string name="could_not_add_to_playlist">Dodavanje u %1$s nije uspelo: %2$s</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Desni klik na ikonu u sistemskoj kaseti otvara ili zatvara prozor aplikacije WAV0</string>
     <string name="blocked_artists_empty">Nema blokiranih izvođača</string>
     <string name="ai_test_connection">Proveri vezu</string>
     <string name="clearing_signin_session">Čišćenje nedovršene sesije prijavljivanja…</string>
     <string name="menu_about_metrolist">O aplikaciji WAV0</string>
     <string name="about_play_favorite_song">Želiš li da pustiš omiljenu pesmu ove osobe?</string>
-    <string name="download_not_found">Preuzimanje nije pronađeno</string>
     <string name="playback_error_unable_to_play_link">Reprodukcija sa traženog linka nije moguća.</string>
     <string name="download_filter_not_in_playlist">Nije na plejlisti</string>
     <string name="menu_set_volume_maximum">Postavi jačinu zvuka na maksimum</string>
@@ -1809,7 +1733,6 @@
     <string name="playback_error_message">Greška pri reprodukciji: %1$s</string>
     <string name="menu_love_song">Dodaj u lajkovane pesme</string>
     <string name="back_again_to_exit">Pritisni još jednom dugme za povratak da izađeš</string>
-    <string name="settings_swap_player_controls">Zameni mesta dugmadi plejera i podataka o pesmi</string>
     <string name="login_failed_with_error">Prijava nije uspela: %1$s</string>
     <string name="update_not_published_stable">Izabrano ažuriranje nije objavljeno stabilno izdanje</string>
     <string name="listen_together_sync_volume_desc">Jačina zvuka kod gostiju prati jačinu zvuka kod domaćina</string>
@@ -1937,7 +1860,6 @@
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="persistent_shuffle_desc">Zadrži mešanje uključeno pri puštanju novih pesama ili plejlista</string>
     <string name="integration_off">Isključeno</string>
-    <string name="queue_move_hint">Premeštanje: pritisni OK da podigneš ili spustiš pesmu, gore/dole da je pomeriš i Nazad da završiš.</string>
     <string name="cast_unsupported_stream">Za ovu pesmu nema toka koji podržava emitovanje.</string>
     <string name="device_has_no_microphone">Ovaj uređaj nema mikrofon.</string>
     <string name="lyrics_share_text_size">Veličina teksta: %1$d%</string>
@@ -1959,7 +1881,6 @@
     <string name="voice_search_prompt">Šta želiš da slušaš?</string>
     <string name="scrobble_tap_to_disconnect">Dodirni za prekid veze</string>
     <string name="make_available_offline">Omogući reprodukciju bez interneta</string>
-    <string name="queue_move">Premesti</string>
     <string name="widget_recognizer_mic_desc">Prepoznaj pesmu</string>
     <string name="use_search_text">Koristi tekst pretrage</string>
     <string name="export_format_csv_description">Lista pesama za tabelarne proračune</string>
@@ -1970,7 +1891,6 @@
     <string name="app_font_picker_desc">Izaberi TTF ili OTF datoteku. WAV0 je kopira u privatnu memoriju aplikacije.</string>
     <string name="listen_together_username_required">Korisničko ime je obavezno</string>
     <string name="restore_replaces_data">Ovim će se zameniti trenutna podešavanja, pristupni podaci, nalozi i podaci biblioteke. WAV0 će se automatski ponovo pokrenuti.</string>
-    <string name="settings_disable_wayland_fix_description">Isključi automatsko otkrivanje faktora skaliranja u Wayland sesijama. Potrebno je ponovno pokretanje.</string>
     <string name="history_deleting_title">Brisanje stavke iz istorije</string>
     <string name="auto_playlist_downloaded_title">Preuzeto</string>
     <string name="updates_share_app">Podeli aplikaciju</string>
@@ -2015,7 +1935,6 @@
     <string name="device_connect_direct_hint">Ovaj uređaj osluškuje port %1$d. Unesi IP adresu drugog uređaja na LAN ili VPN mreži i port koji osluškuje u obliku IPv4:port ili [IPv6]:port. Uporedi kodove za uparivanje na oba uređaja.</string>
     <string name="slider">Klizač</string>
     <string name="import_deezer_picker_description">Izaberi plejliste koje želiš da uvezeš</string>
-    <string name="android_auto_quick_add_playlist">Plejlista za brzo dodavanje</string>
     <string name="shortcut_toggle_shuffle">Uključi ili isključi mešanje</string>
     <string name="menu_enter_full_screen">Pređi na ceo ekran</string>
     <string name="history_deleting_message">Uklanjanje stavke iz istorije…</string>
@@ -2063,7 +1982,6 @@
     <string name="stopping_after_current_song">Zaustavljanje posle trenutne pesme</string>
     <string name="restore_stage_reading_settings">Čitanje starih podešavanja</string>
     <string name="cast_playback_failed">Uređaj za emitovanje nije mogao da izvrši tu radnju reprodukcije.</string>
-    <string name="updates_nightly_builds_desc">Preuzmi novu verziju posle svake izmene. Noćne verzije mogu biti nestabilne.</string>
     <string name="updates_error">Provera ažuriranja nije uspela</string>
     <string name="ai_setup_description">Napravi OpenRouter nalog, prijavi se i izaberi besplatan model.</string>
     <string name="appearance_show_liked_playlist">Plejlista lajkovanih pesama</string>
@@ -2120,7 +2038,6 @@
     <string name="import_connect_apple_music_account">Prijavi se Apple Music nalogom</string>
     <string name="spotify_import_error_no_playlists">Nisu pronađene Spotify plejliste.</string>
     <string name="share_as_text">Podeli kao tekst</string>
-    <string name="settings_system_window_frame_description">Koristi sistemski okvir prozora umesto prilagođenih ukrasa. Potrebno je ponovno pokretanje.</string>
     <string name="discord_browser_open_failed">Otvaranje pregledača nije uspelo. Pokušaj ponovo da ga otvoriš.</string>
     <string name="equalizer_invalid_profile">Ova datoteka nije profil parametarskog ekvilajzera</string>
     <string name="show_interval_indicator">Pokazatelj intervala</string>
@@ -2145,7 +2062,6 @@
     <string name="delete_all_recent_from_searches_question">Obrisati sve pesme iz nedavnih pretraga?</string>
     <string name="enable_song_cache">Keš pesama</string>
     <string name="import_amazon_picker_description">Izaberi plejliste koje želiš da uvezeš</string>
-    <string name="appearance_enable_swipe_to_change_track">Prevuci preko omota za promenu pesme</string>
     <string name="library_empty">Tvoja biblioteka je prazna</string>
     <string name="lyrics_editor_export">Izvezi/kopiraj kao MLX JSON</string>
     <string name="playback_error_age_restricted">Ova pesma ima starosno ograničenje.</string>
@@ -2154,7 +2070,6 @@
     <string name="create_backup_desc">Izvezi sva podešavanja, naloge, pristupne podatke i podatke biblioteke</string>
     <string name="lyrics_capability_line">Po stihovima</string>
     <string name="ai_models">Modeli</string>
-    <string name="library_uploaded_songs">Tvoje otpremljene pesme</string>
     <string name="listen_together_no_blocked_users">Nema blokiranih korisnika</string>
     <string name="playback_event_log_raw_description">Dijagnostika reprodukcije je uvek uključena. Kopiraj ili izvezi ovaj neobrađeni dnevnik kada dođe do problema sa reprodukcijom.</string>
     <string name="listen_together_share_logs">Podeli zapise funkcije „Slušaj zajedno“</string>
@@ -2217,7 +2132,6 @@
     <string name="device_connect_pair_hint">Za uparivanje novog uređaja otvori Integracije u Podešavanjima.</string>
     <string name="show_on_home">Prikaži na početnoj</string>
     <string name="lyrics_provider_kugou_description">LRC sinhronizovan po stihovima sa proverom trajanja, posebno koristan za kinesku i drugu azijsku muziku</string>
-    <string name="sign_in_on_tv">Prijavi se na televizoru</string>
     <string name="video_stats_render_latency">Kašnjenje iscrtavanja</string>
     <string name="discord_error_missing_code">U odgovoru servisa Discord nedostaje kôd za autorizaciju.</string>
     <string name="account_webview_remove_failed">Uklanjanje WebView profila za prijavu nije uspelo.</string>
@@ -2225,12 +2139,9 @@
     <string name="tray_by">Autor: %1$s</string>
     <string name="save_podcast">Sačuvaj podkast</string>
     <string name="ai_model_search">Pretraži modele</string>
-    <string name="android_auto_pinned_playlist_mode_desc">Izaberi kako se pokreću zakačene plejliste za vožnju</string>
     <string name="seek_seconds_addup">Progresivno premotavanje</string>
     <string name="ai_setup_step">Korak %1$d od %2$d</string>
-    <string name="appearance_show_uploaded_playlist">Plejlista otpremljenih pesama</string>
     <string name="windows_login_helper">Pomoćni program za prijavu na Windows-u</string>
-    <string name="appearance_show_cached_playlist">Plejlista keširanih pesama</string>
     <string name="lyrics_share_auto_fit">Vrati automatsko uklapanje</string>
     <string name="lyrics_capability_line_unsynced">Po stihovima i nesinhronizovano</string>
     <string name="widget_recognizer_processing">Prepoznavanje…</string>
@@ -2248,11 +2159,9 @@
     <string name="top_playlist_empty">Još nema pesama</string>
     <string name="listen_together_settings_description">Podesi server i korisničko ime</string>
     <string name="devtools_render_backend_direct3d">Direct3D</string>
-    <string name="settings_crop_album_art_description">Iseci omot albuma tako da se uklopi u interfejs plejera</string>
     <string name="no_bio_hint">Ovaj izvođač još nema biografiju. Možeš da pomogneš tako što ćeš urediti profil izvođača na servisu Last.fm.</string>
     <string name="lyrics_romanize_as_main">Romanizovani tekst kao glavni</string>
     <string name="export_format_m3u_description">Datoteka plejliste sa linkovima za YouTube Music</string>
-    <string name="player_type_expressive">Izražajno</string>
     <string name="ai_model_load_failed">Učitavanje modela nije uspelo</string>
     <string name="lyrics_color_follow_theme">Prati temu</string>
     <string name="lyrics_active_by_real_timing_description">Istakni svaki stih samo dok traje, čak i kada se stihovi preklapaju</string>
@@ -2319,12 +2228,10 @@
     <string name="statistics_continuous_mode">Neprekidno</string>
     <string name="statistics_top_artists">Najslušaniji izvođači</string>
     <string name="menu_application_logs">Zapisi aplikacije</string>
-    <string name="settings_crop_album_art">Iseci omot albuma</string>
     <string name="top_playlist_title">Mojih 100 najslušanijih</string>
     <string name="sensitive_backup">Osetljiva rezervna kopija</string>
     <string name="import_error_empty_input">Unos ne može biti prazan</string>
     <string name="stored_remove_selected_message">Izabrane sačuvane audio-datoteke će biti obrisane.</string>
-    <string name="updates_nightly_builds">Noćne verzije</string>
     <string name="album_charts">Najpopularniji albumi</string>
     <string name="lyrics_text_color">Boja teksta pesme</string>
     <string name="lyrics_hide_status_bar_fullscreen_desc">Sakrij kontrole reprodukcije kada je tekst pesme preko celog ekrana</string>
@@ -2359,7 +2266,6 @@
     <string name="lyrics_provider_lyrics_plus_description">Izvor koji koristi više servisa i nudi vremenske oznake za reči ili stihove, uloge pevača, prateće vokale i transliteracije</string>
     <string name="credits">Zasluge</string>
     <string name="switch_youtube_channel">Promeni YouTube kanal</string>
-    <string name="android_auto_pinned_playlists_count">Zakačeno: %1$d od %2$d</string>
     <string name="create_backup_dialog_title">Napravi rezervnu kopiju aplikacije WAV0</string>
     <string name="spotify_session_read_failed">Čitanje Spotify sesije nije uspelo.</string>
     <string name="unknown_artist">Nepoznat izvođač</string>
@@ -2370,9 +2276,7 @@
     <string name="search_episodes">Pretraži epizode</string>
     <string name="duration_three_units">%1$s, %2$s, %3$s</string>
     <string name="switch_to_video">Pređi na video</string>
-    <string name="matugen_colors_description">Koristi paletu pozadine koju Matugen upisuje u ~/.config/metrolist/matugen.properties</string>
     <string name="duration_two_units">%1$s, %2$s</string>
-    <string name="matugen_colors">Matugen boje</string>
     <string name="recently_played">Nedavno slušano</string>
     <string name="download_cancel_all_confirmation">Otkazati sva preuzimanja u redu? Već preuzete datoteke će biti sačuvane.</string>
     <string name="view_artists">Pogledaj izvođače</string>
@@ -2387,7 +2291,6 @@
     <string name="external_activity_unavailable">Nijedna dostupna aplikacija ne može da izvrši ovu radnju ili je pristup odbijen.</string>
     <string name="classic_recommendations">Klasične preporuke</string>
     <string name="classic_recommendations_desc">Formiraj brze izbore na osnovu svoje istorije slušanja i puštaj svoje YouTube predloge po redu, kao u aplikaciji Metrolist 13</string>
-    <string name="classic_recommendations_desc_desktop">Puštaj svoje YouTube predloge po redu, kao u aplikaciji Metrolist 13</string>
     <string name="clearing_search_history">Brisanje istorije pretrage…</string>
     <string name="clearing_search_history_progress">Brisanje istorije pretrage… Broj pretraga poslatih servisu YouTube Music radi uklanjanja: %1$d</string>
     <string name="support_prompt_title">Sviđa ti se aplikacija?</string>
@@ -2397,8 +2300,6 @@
     <string name="discord_browsing">Pregledanje</string>
     <string name="metro_easter_egg_enabled">🚇 Dobro došli u metro! Pazite na razmak između voza i perona.</string>
     <string name="metro_easter_egg_disabled">Režim metroa je isključen</string>
-    <string name="metro_easter_egg_title">Režim metroa</string>
-    <string name="metro_easter_egg_description">Provozaj se vozom MP14 duž trake napretka reprodukcije. Autor ilustracije voza: @ipsumhh (x.com/ipsumhh).</string>
     <string name="devtools_playback_log_title">Dnevnik događaja aplikacije</string>
     <string name="devtools_playback_log_count">Broj zabeleženih događaja: %1$d</string>
     <string name="devtools_playback_log_cleared">Dnevnik aplikacije je obrisan</string>
@@ -2434,18 +2335,6 @@
         <item quantity="few">Blokirana su %1$d izvođača</item>
         <item quantity="other">Blokirano je %1$d izvođača</item>
     </plurals>
-    <string name="android_auto_show_tracks">Prikaži pesme</string>
-    <string name="android_auto_song_playback_mode">Reprodukcija pesama iz pretrage</string>
-    <string name="android_auto_song_playback_mode_desc">Izaberi šta se pušta kada klikneš na pesmu u rezultatima pretrage</string>
-    <string name="android_auto_play_queue">Red rezultata pretrage</string>
-    <string name="android_auto_play_single_song">Samo izabrana pesma</string>
-    <string name="android_auto_play_radio">Radio miks izabrane pesme</string>
-    <string name="android_auto_templates">Ekrani prilagođeni vozaču</string>
-    <string name="android_auto_templates_desc">Prikaži odeljke početne stranice i ceo ekran reprodukcije u aplikaciji Android Auto. Isključi za standardni pregled medija. Ponovo poveži telefon da primeniš izmene.</string>
-    <string name="android_auto_voice_search_name_conflict">Isti nazivi u glasovnoj pretrazi</string>
-    <string name="android_auto_voice_search_name_conflict_desc">Izaberi da li će se pustiti pesma ili pesme izvođača kada se naziv poklapa i sa pesmom i sa izvođačem.</string>
-    <string name="android_auto_voice_search_prefer_song">Daj prednost pesmi</string>
-    <string name="android_auto_voice_search_prefer_artist">Daj prednost izvođaču</string>
     <string name="resume_on_open_title">Ako je muzika svirala pri zatvaranju</string>
     <string name="resume_on_open_nothing">Ne radi ništa</string>
     <string name="resume_on_open_continue">Nastavi pri otvaranju aplikacije</string>
@@ -2489,14 +2378,6 @@
     <string name="clear_fetched_lyrics">Obriši preuzete tekstove pesama</string>
     <string name="clear_fetched_lyrics_description">Ponovo preuzmi tekstove iz trenutnih izvora. Tvoji tekstovi, tekstovi koje izabereš za pesmu i vremenski pomaci ostaju sačuvani.</string>
     <string name="clear_fetched_lyrics_confirm">Obrisati sve tekstove preuzete iz izvora? Za svaku pesmu će se tekst ponovo preuzeti pri sledećem puštanju.</string>
-    <string name="updates_install_method">Način instaliranja ažuriranja</string>
-    <string name="updates_install_method_desc">Root i Shizuku instaliraju ažuriranja bez traženja potvrde.</string>
-    <string name="updates_install_method_system">Android program za instaliranje paketa</string>
-    <string name="updates_install_method_root">Root</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">Root pristup je odbijen ili nije dostupan</string>
-    <string name="updates_shizuku_unavailable">Shizuku nije pokrenut</string>
-    <string name="updates_shizuku_denied">Dozvola za Shizuku je odbijena</string>
     <string name="updates_auto_install">Automatski instaliraj ažuriranja</string>
     <string name="updates_auto_install_desc">Preuzmi i instaliraj ažuriranja kada se ništa ne pušta. Potreban je root pristup, Shizuku ili Android 12 ili noviji sa dozvolom za instaliranje aplikacija.</string>
     <string name="listenbrainz_server_url">URL servera</string>
@@ -2525,7 +2406,6 @@
     <string name="minimum_song_duration_desc">Sakrij pesme kraće od %1$d sekundi</string>
     <string name="block_ai_slop_artists">Sakrij muziku koju generiše veštačka inteligencija</string>
     <string name="block_ai_slop_artists_desc">Proveri vidljive pesme na servisu YouTube Music i sakrij one označene kao generisane veštačkom inteligencijom. Sakrij i izvođače sa liste Override92/AiSList. Lista pod licencom CC BY-NC 4.0 ažurira se svakodnevno i radi bez interneta.</string>
-    <string name="slider_standard_buffered">Standardno sa prikazom bafera</string>
     <plurals name="equalizer_profile_count">
         <item quantity="one">%1$d profil</item>
         <item quantity="few">%1$d profila</item>
@@ -2718,8 +2598,6 @@
         <item quantity="other">Ukloniti %1$d pesama sa ovog uređaja?</item>
     </plurals>
     <string name="go_forward">Idi napred</string>
-    <string name="pin_miniplayer_on_hyprland">Prikazuj miniplejer na svim radnim prostorima</string>
-    <string name="pin_miniplayer_on_hyprland_description">Zakači plutajući prozor na Hyprland-u pri sledećem otvaranju miniplejera</string>
     <string name="shortcut_play_pause">Pusti / pauziraj</string>
     <string name="shortcut_seek_backward_forward">Premotaj unazad / unapred za 5 s</string>
     <string name="shortcut_volume_up_down">Pojačaj / utišaj za 10%</string>
@@ -2754,8 +2632,6 @@
         <item quantity="few">%1$d min</item>
         <item quantity="other">%1$d min</item>
     </plurals>
-    <string name="desktop_show_taskbar_progress">Prikaži napredak reprodukcije na traci zadataka</string>
-    <string name="desktop_show_taskbar_progress_desc">Prikaži napredak trenutne pesme na ikoni na traci zadataka</string>
     <string name="tray_hide_miniplayer">Sakrij miniplejer</string>
     <string name="login_webview2_unavailable">Microsoft Edge WebView2 nedostaje ili je blokiran na ovom računaru, pa se prozor za prijavu ne može otvoriti. Koristi prijavu tokenom.</string>
     <string name="import_status_fetching_tracks">Učitavanje pesama: %1$d / %2$s…</string>
@@ -2815,7 +2691,6 @@
     <string name="discord_time_left">Preostalo: %1$s</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">Sve je počelo pritiskom na „Pusti“.</string>
     <string name="wrapped_time_heading">Dobro iskorišćeno vreme</string>
     <string name="wrapped_year">Tvoj Wrapped za %1$s.</string>

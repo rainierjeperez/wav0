@@ -512,8 +512,6 @@ class LegacySettingsMigrationTest {
         assertFalse(settings.showLikedPlaylist)
         assertTrue(settings.showDownloadedPlaylist)
         assertFalse(settings.showTopPlaylist)
-        assertTrue(settings.showCachedPlaylist)
-        assertFalse(settings.showUploadedPlaylist)
         assertTrue(settings.enableDiscordIntegration)
         assertEquals("Open", settings.discordButton1Text)
         assertEquals("Visit", settings.discordButton2Text)

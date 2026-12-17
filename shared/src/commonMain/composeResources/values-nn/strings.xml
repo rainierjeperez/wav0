@@ -35,7 +35,6 @@
     <string name="reset">Tilbakestill</string>
     <string name="details">Detaljar</string>
     <string name="edit">Rediger</string>
-    <string name="start_radio">Start radio</string>
     <string name="play">Spel</string>
     <string name="play_next">Spel neste</string>
     <string name="add_to_queue">Legg til i køen</string>
@@ -103,7 +102,6 @@
     <string name="repeat_mode_all">Gjenta køen</string>
     <string name="settings">Innstillingar</string>
     <string name="pure_black">Reinsvart</string>
-    <string name="squiggly">Snirklete</string>
     <string name="action_logout">Logg ut</string>
     <string name="action_login">Logg inn</string>
     <string name="audio_quality">Lydkvalitet</string>
@@ -267,14 +265,6 @@
     <string name="playlist_add_progress">Handsama %1$d av %2$d songar</string>
     <string name="playlist_add_stopped">%1$d songar er lagde til eller finst frå før; det er enno ikkje stadfesta om %2$d songar er lagde til. Songane som vart lagde til, er tekne vare på.</string>
     <string name="playlist_add_uncertain">Den siste førespurnaden kan ha lukkast. Sjekk spelelista før du prøver på nytt.</string>
-    <string name="upload_sign_in_required">Logg inn på YouTube Music før du lastar opp songar.</string>
-    <string name="upload_unsupported_type">YouTube Music støttar ikkje dette filformatet. Konverter fila til MP3, M4A, WMA, FLAC eller OGG før du lastar henne opp. Ogg Opus-filer (.opus) er òg støtta.</string>
-    <string name="upload_empty_file">Den valde fila er tom, eller storleiken er ikkje tilgjengeleg.</string>
-    <string name="upload_too_large">Filer som vert lasta opp til YouTube Music, må vere mindre enn 300 MB.</string>
-    <string name="upload_http_error">Opplastinga mislukkast (%1$d).</string>
-    <string name="upload_already_exists">Denne songen er alt mellom opplastingane dine i YouTube Music.</string>
-    <string name="delete_upload">Slett opplasting</string>
-    <string name="delete_upload_question">Vil du slette denne opplastinga frå YouTube Music?</string>
     <string name="like_all">Lik alle</string>
     <string name="dislike_all">Mislik alle</string>
     <string name="import_error_playlist_tracks_unavailable">Klarte ikkje å laste inn songane i spelelista frå %1$s. Eksporter spelelista og lim inn songlista.</string>
@@ -307,7 +297,6 @@
     <string name="library_load_failed">Klarte ikkje å laste inn biblioteket ditt. Sjekk sambandet og prøv på nytt.</string>
     <string name="recognition_microphone_permission_description">Tillat mikrofontilgang for å kjenne att musikk. Om spørsmålet om løyve ikkje kjem opp lenger, kan du slå på tilgangen i appinnstillingane.</string>
     <string name="app_font_reset_confirm">Ta bort den importerte skrifttypen og bruke systemskrifta?</string>
-    <string name="android_auto_playlists_load_failed">Klarte ikkje å laste inn alle YouTube-spelelistene.</string>
     <string name="import_choose_single_playlist">Vel ei speleliste eller lika songar som skal importerast til eit eige mål.</string>
     <string name="import_error_track_limit">Vel færre spelelister. Éin import kan innehalde opptil %1$d songar.</string>
     <string name="updates_notification_settings">Varselinnstillingar i Android</string>
@@ -443,36 +432,29 @@
     <string name="lyrics_share_failed">Kunne ikkje opprette eller eksportere biletet. Prøv på nytt.</string>
     <string name="spotify_import_destination_description">Opprett ei synkronisert YouTube Music-speleliste eller legg desse songane til i ei du kan redigere.</string>
     <string name="foreign_import_title">Importer frå ein annan app</string>
-    <string name="settings_layout_stage">Scene</string>
     <string name="auto_playlist_top_title">Mine 100 mest spela</string>
     <string name="cached_songs_empty">Ingen mellomlagra songar</string>
     <string name="settings_search_placeholder">Søk i innstillingar</string>
     <string name="tempo_pitch_save_preset">Lagre førehandsinnstilling</string>
     <string name="log_in">Logg inn</string>
-    <string name="removed_download">Fjerna nedlasting</string>
     <string name="widget_recognizer_notification_text">Tek opp lyd for å identifisere songen …</string>
     <string name="equalizer_create_custom">Lag eigendefinert EQ</string>
     <string name="fonts">Skrifter</string>
     <string name="playlist_rename_action">Gi nytt namn</string>
     <string name="immersive_player_description">Gøym systemlinjene når spelaren er utvida</string>
-    <string name="player_type_modern">Moderne</string>
     <string name="clear_artist_alias">Fjern artistalias</string>
     <string name="updates_pending_title">Ventande oppdatering</string>
-    <string name="android_auto_no_playlists">Ingen spelelister er tilgjengelege.</string>
     <string name="device_connect_paired">Para</string>
     <string name="menu_account">Konto</string>
     <string name="ai_setup_model_description">Denne modellen omset songtekstane dine gratis innanfor grensene til OpenRouter. Ein song kan krevje fleire førespurnader. Du kan velje betalte modellar og andre leverandørar i dei avanserte innstillingane.</string>
-    <string name="android_auto_quick_add_playlist_not_set">Vel ei speleliste for rask tillegging i Android Auto-innstillingane.</string>
     <string name="tray_next_track">Neste spor</string>
     <string name="openrouter_signed_in_description">Logga inn. Appen ignorerer API-nøkkelen din så lenge du er logga inn.</string>
     <string name="configured">Konfigurert</string>
     <string name="lyrics_romanization_show_romanization">Vis romanisering</string>
     <string name="clear_recent_searches_question">Tømme nylege søk?</string>
     <string name="ai_test_detection_result">Attkjenning: treng omsetjing = %1$s</string>
-    <string name="collection_sort_oldest">Eldste først</string>
     <string name="updates_checking">Ser etter oppdateringar …</string>
     <string name="library_favorite_songs">Favorittsongar</string>
-    <string name="android_auto_pinned_playlists_desc">Vel opptil seks spelelister som skal visast først på startskjermen i bilen og kunne spelast av med eitt trykk. Dei kjem i den rekkjefølgja du vel dei.</string>
     <string name="hidden_playlists_empty">Ingen gøymde element i biblioteket</string>
     <string name="settings_home_section_items">%1$d element</string>
     <string name="album_no_songs">Ingen songar på dette albumet</string>
@@ -502,7 +484,6 @@
     <string name="fullscreen">Fullskjerm</string>
     <string name="re_listen">Lytt igjen</string>
     <string name="song_type">Song</string>
-    <string name="export_playlist">Eksporter speleliste</string>
     <string name="small_album_art">Lite albumomslag</string>
     <string name="seek_duration_description_skip_controls">Sekund å hoppe med hoppknappane</string>
     <string name="delete_playlist">Slett speleliste</string>
@@ -552,12 +533,10 @@
     <string name="play_latest">Spel av det nyaste</string>
     <string name="lyrics_editor_later">+0,5 s</string>
     <string name="devtools_render_backend_software">Programvare</string>
-    <string name="lock_queue">Lås køen</string>
     <string name="auto_playlist_liked_subtitle">Favorittsongar</string>
     <string name="app_font_checking">Kontrollerer installert skrift …</string>
     <string name="lyrics_show_on_player_desc">Vis den gjeldande tekstlinja i spelaren</string>
     <string name="import_error_details_title">Importdetaljar og feil</string>
-    <string name="settings_system_window_frame">Vindaugsramma til systemet</string>
     <string name="top_results">Beste treff</string>
     <string name="settings_device_connect_overview">Einingar i nærleiken, paring og fjernavspeling</string>
     <string name="updates_release_unavailable">Denne utgjevinga har ingen kompatibel APK-fil.</string>
@@ -592,12 +571,10 @@
     <string name="video_stats_dropped_frames">Tapte bilete</string>
     <string name="ai_translation_failed_minute">Grensa for gratis omsetjingar er nådd. Vent eit minutt og prøv igjen.</string>
     <string name="credits_collaborators_section">Samarbeidspartnarar</string>
-    <string name="settings_android_auto_overview">Spelelister i bilen og mål for rask tillegging</string>
     <string name="player_canvas_desc">Spel av Canvas-videoar frå Spotify og YouTube bak den utvida spelaren når dei er tilgjengelege. Brukar meir lagringsplass og mobildata.</string>
     <string name="import_status_fetching_metadata">Hentar metadata for spelelista …</string>
     <string name="discord_rich_presence">Rich Presence</string>
     <string name="lyrics_editor_revert">Gå tilbake til songteksten frå leverandøren</string>
-    <string name="settings_floating_search">Flytande søk</string>
     <string name="listen_together_server">Tenar</string>
     <string name="sort_options">Sorteringsval</string>
     <string name="lyrics_provided_by">Songtekst frå %1$s</string>
@@ -640,7 +617,6 @@
     <string name="navigation">Navigasjon</string>
     <string name="lastfm_now_playing_description">Vis sporet som blir spela no på Last.fm</string>
     <string name="account_picker_title">Vel ein YouTube-kanal</string>
-    <string name="uploaded_song_to_youtube_music">Lasta opp songen til YouTube Music</string>
     <string name="statistics_save_image">Lagre statistikkbilete</string>
     <string name="device_connect_rescan">Søk på nytt</string>
     <string name="listen_together_users">Brukarar</string>
@@ -654,12 +630,10 @@
     <string name="play_next_desc">Legg til øvst i køen din</string>
     <string name="lyrics_provider_better_lyrics_description">Ordsynkronisert TTML med vokalistroller, bakgrunnsvokal og translitterering når det er tilgjengeleg</string>
     <string name="restoring_backup">Gjenopprettar tryggleikskopien …\nWAV0 startar automatisk på nytt.</string>
-    <string name="settings_library_grid_columns">Kolonnar i bibliotekrutenettet</string>
     <string name="spotify_import_alert_title">Spotify-import</string>
     <string name="ai_provider">Leverandør</string>
     <string name="remove">Fjern</string>
     <string name="settings_home_sections_description">Vel kva seksjonar som skal visast på startsida</string>
-    <string name="uploaded_playlist_name">Lasta opp</string>
     <string name="import_provider_spotify_desc">Kople til kontoen din eller lim inn ei Spotify-lenkje</string>
     <string name="settings_view_application_logs">Vis apploggar</string>
     <string name="ai_setup_privacy_settings">Opne personverninnstillingane</string>
@@ -682,7 +656,6 @@
     <string name="downloading_percent">Lastar ned … %1$d%2$s</string>
     <string name="import_error_no_library_matches">Fann ingen treff for spora i musikkbiblioteket</string>
     <string name="themed">Tilpassa temaet</string>
-    <string name="queued_song">La %1$s i køen</string>
     <string name="devtools_render_backend_description">Endringane gjeld etter omstart. Miljø- og JVM-innstillingar som overstyrer teikne-API-et, har forrang. Skiko kan bruke ein annan motor dersom den valde motoren ikkje kan starte.</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>
     <string name="cached_audio">Mellomlagra lyd</string>
@@ -701,10 +674,8 @@
     <string name="menu_file">Fil</string>
     <string name="no_downloaded_episodes">Ingen nedlasta episodar</string>
     <string name="search_no_results">Fann ingen resultat</string>
-    <string name="settings_library_density_summary">Talet på kolonnar i bibliotekrutenettet</string>
     <string name="listenbrainz_enable_description">Send spela spor til ListenBrainz</string>
     <string name="shortcut_reload_app">Last inn appen på nytt</string>
-    <string name="android_auto_play_in_order">Spel i rekkjefølgje</string>
     <string name="metroeq_save_as">Lagre som</string>
     <string name="youtube_login_webview_unwritable">Kan ikkje starte YouTube-innlogging fordi det ikkje går an å skrive til datamappa for WebView.</string>
     <string name="playback_event_log_raw_empty">Ingen avspelingshendingar er registrerte enno. Spel eit spor for å samle inn diagnosedata.</string>
@@ -741,9 +712,7 @@
     <string name="density_extra_large">Ekstra stor (150 %)</string>
     <string name="settings_share_apk_summary">Del den installerte apppakken som ei fil</string>
     <string name="podcasts">Podkastar</string>
-    <string name="library_cached_songs">Mellomlagra songar</string>
     <string name="content_filters_filtering">Filtrering</string>
-    <string name="spotify_import_error_sign_in_failed">Innlogging på Spotify mislukkast.</string>
     <string name="ai_translation_mode_literal">Omsetjing</string>
     <string name="processing">Handsamar …</string>
     <string name="lyrics_capability_unsynced">Usynkronisert</string>
@@ -758,7 +727,6 @@
     <string name="see_all">Sjå alle</string>
     <string name="discord_button2_text_default">Besøk WAV0</string>
     <string name="linear">Lineær</string>
-    <string name="queue_select_hint">Fleirval: Trykk på OK for å velje spor. Trykk til høgre eller hald inne OK for å opne handlingar.</string>
     <string name="backup_restore_export_desc">Eksporter innstillingar, bibliotekdatabase, spelelister, lika songar og historikk til ei zip-fil</string>
     <string name="saved">Lagra</string>
     <string name="playlist_url">Nettadresse eller ID til spelelista</string>
@@ -787,7 +755,6 @@
     <string name="scrobble_now_playing">Oppdateringar av «Spelar no»</string>
     <string name="lyrics_editor_sync">Set inn tidsstempel ved gjeldande avspelingsposisjon</string>
     <string name="appearance_style">Stil</string>
-    <string name="slider_style">Stil på glidebrytaren</string>
     <string name="clear_music_video_cache_dialog" tools:ignore="MissingTranslation">Fjerne alle mellomlagra musikkvideooppløysingar?</string>
     <string name="openrouter_sign_in_title">Innlogging i nettlesaren</string>
     <string name="player_type_classic">Klassisk</string>
@@ -797,7 +764,6 @@
     <string name="import_status_matching_tracks">Søkjer etter treff for spor %1$d av %2$d: %3$s …</string>
     <string name="history_remote_delete_unavailable">Du kan ikkje slette dette elementet eksternt før det er synkronisert frå YouTube medan du er logga inn.</string>
     <string name="ai_setup_title">Set opp KI-omsetjing av songtekstar</string>
-    <string name="android_auto_local_playlist">Lagra speleliste</string>
     <string name="spotify_import_create_new_playlist">Opprett ei ny YouTube Music-speleliste</string>
     <string name="discord_activity_listening">Lyttar</string>
     <string name="block_screenshots_desc">Blokker skjermbilete og skjermopptak. Appen gøymer òg innhaldet på skjermen for nylege appar og andre usikre skjermar.</string>
@@ -812,7 +778,6 @@
     <string name="detail_in_library">I biblioteket</string>
     <string name="settings_artist_source_custom">Eigendefinert</string>
     <string name="unable_to_load_podcast">Kunne ikkje laste inn podkasten</string>
-    <string name="could_not_queue_download">Kunne ikkje leggje nedlastinga i kø</string>
     <string name="playlist_unavailable">Spelelista er utilgjengeleg</string>
     <string name="tray_show_miniplayer">Vis minispelaren</string>
     <string name="menu_show_playing_next">Vis kva som blir spela etterpå</string>
@@ -821,7 +786,6 @@
     <string name="import_duplicate_playlist_import_anyway">Importer likevel</string>
     <string name="lyrics_provider_lrclib_description">Brukardriven database med linjesynkroniserte songtekstar eller rein tekst</string>
     <string name="ai_target_language">Målspråk</string>
-    <string name="desktop_tray_toggle_on_click">Gøym eller vis ved klikk i systemstatusfeltet</string>
     <string name="recognition_failed">Attkjenninga mislukkast</string>
     <string name="no">Nei</string>
     <string name="create_playlist_dialog_title">Opprett speleliste</string>
@@ -837,11 +801,8 @@
     <string name="download_location">Nedlastingsstad</string>
     <string name="itag">Itag</string>
     <string name="device_connect_account_mismatch">Annan konto</string>
-    <string name="appearance_mini_player_type">Type minispelar</string>
     <string name="system_equalizer">Tonekontrollen i systemet</string>
-    <string name="remove_from_device">Fjern frå eininga</string>
     <string name="listen_together_how_it_works">Slik fungerer det</string>
-    <string name="settings_disable_wayland_fix">Slå av skaleringsrettinga for Wayland</string>
     <string name="lyrics_share_content_scale">Innhaldsskala: %1$d %</string>
     <string name="backup_failed">Tryggleikskopiering mislukkast: %1$s</string>
     <string name="downloads_finished">Nedlastingar avslutta</string>
@@ -854,7 +815,6 @@
     <string name="login_window_closed_unfinished">Innloggingsvindauget vart lukka før innlogginga var fullført.</string>
     <string name="ai_provider_group_gateways">Portalar</string>
     <string name="settings_mini_player_control_summary">Vis denne kontrollen i minispelaren</string>
-    <string name="desktop_minimize_to_tray">Minimer til systemstatusfeltet</string>
     <string name="menu_help">Hjelp</string>
     <string name="switch_to_audio">Byt til lyd</string>
     <string name="liquid">Flytande</string>
@@ -871,7 +831,6 @@
     <string name="restore_stage_validating_database">Kontrollerer databasen i tryggleikskopien</string>
     <string name="import_from_file">Importer frå fil</string>
     <string name="settings_translation_formality_summary">Vel formelt eller uformelt språk for DeepL-omsetjingar</string>
-    <string name="android_auto_pinned_playlists">Festa spelelister for køyring</string>
     <string name="auto_playlist_downloaded_subtitle">Songar tilgjengelege utan nett</string>
     <string name="lyrics_romanization_as_main_description">Vis den opphavlege linja nedanfor. Berre originalteksten får ordmarkering.</string>
     <string name="profiles">Profilar</string>
@@ -885,10 +844,8 @@
     <string name="device_connect_direct_address">IP-adresse og port</string>
     <string name="listen_together_how_it_works_bullets">• Opprett eit rom for å bli vert\n• Del romkoden med vener\n• Gjester kan bli med ved å bruke romkoden\n• Berre verten kan styre avspelinga</string>
     <string name="density_very_compact">Svært kompakt (65 %)</string>
-    <string name="desktop_minimize_to_tray_desc">Når du lukkar vindauget, blir WAV0 minimert til systemstatusfeltet</string>
     <string name="learn_more">Les meir</string>
     <string name="lastfm_login_session_invalid">Ugyldig øktsvar</string>
-    <string name="slider_track_thickness">Tjukkleik på glidebrytaren</string>
     <string name="account_user_icon">Brukar</string>
     <string name="shortcut_toggle_device_connect">Vis eller gøym Device Connect-panelet</string>
     <string name="import_provider_amazon_desc">Kople til kontoen din eller lim inn ei Amazon Music-lenkje</string>
@@ -903,7 +860,6 @@
     <string name="menu_pause">Pause</string>
     <string name="updates_auto_check">Sjå automatisk etter oppdateringar</string>
     <string name="lastfm_invalid_credentials">Ugyldig brukarnamn eller passord. Sjekk innloggingsopplysningane for Last.fm.</string>
-    <string name="desktop_tray_toggle_on_click_desc">Venstreklikk på ikonet i systemstatusfeltet opnar eller lukkar WAV0-vindauget</string>
     <string name="update_downloading_manager">Lastar ned oppdateringshandsamaren</string>
     <string name="liked_songs_subtitle">Favorittsongane dine</string>
     <string name="calculating">Reknar ut …</string>
@@ -953,7 +909,6 @@
     <string name="close_fullscreen_player">Lukk fullskjermspelaren</string>
     <string name="shortcut_previous_track">Førre spor</string>
     <string name="invalid_room_code">Ugyldig romkode</string>
-    <string name="seek_duration_description">Sekund å hoppe med piltastene</string>
     <string name="lyrics_offset_earlier">%1$d ms tidlegare</string>
     <string name="apply">Bruk</string>
     <string name="solid_black">Heilsvart</string>
@@ -998,10 +953,8 @@
     <string name="default_app_storage">Standard lagringsplass for appen</string>
     <string name="recent_searches">Nylege søk</string>
     <string name="miniplayer">Minispelar</string>
-    <string name="settings_swap_player_controls_description">Plasser avspelingskontrollane i midten og songinformasjonen til venstre</string>
     <string name="playlist_reorder">Endre rekkjefølgje</string>
     <string name="lyrics_romanization_languages_description">Linjer med berre kinesiske hanzi-teikn krev KI-romanisering for nøyaktig pinyin</string>
-    <string name="android_auto_choose_pinned_playlists">Vel spelelister for køyring</string>
     <string name="client">Klient</string>
     <string name="removed_dislike">Fjerna «Mislik»</string>
     <string name="or">eller</string>
@@ -1015,17 +968,14 @@
     <string name="token_login">Innlogging med tilgangssymbol</string>
     <string name="app_logs">Apploggar</string>
     <string name="playlist_update_failed">Kunne ikkje oppdatere spelelista</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">Mellomlager for musikkvideoar</string>
     <string name="delete_selected_count">Slett (%1$d)</string>
     <string name="stored_sort_last_used">Sist brukt</string>
     <string name="menu_show_lyrics">Vis songtekst</string>
-    <string name="upload_failed">Opplastinga mislukkast</string>
     <string name="active_lyrics_alignment">Plassering av aktiv tekstlinje</string>
     <string name="add_to_queue_desc">Legg til nedst i køen din</string>
     <string name="auto_playlist_cached_title">Mellomlagra</string>
     <string name="lyrics_editor_redo">Gjer om</string>
     <string name="update_available">Oppdatering tilgjengeleg</string>
-    <string name="player_type_vintage">Retro</string>
     <string name="album_type">Album</string>
     <string name="import_provider_file_desc">Importer spelelistefiler (CSV, TSV, M3U, M3U8, JSON)</string>
     <string name="lyrics_provider_paxsenix_description">Paxsenix søkjer i Apple Music og hentar ordsynkroniserte songtekstar, bakgrunnsvokal og translittereringar</string>
@@ -1073,7 +1023,6 @@
     <string name="menu_previous">Førre</string>
     <string name="ai_setup_key_limits">Sjå gjennom grensene for nøkkelen</string>
     <string name="token_login_save_failed">Kunne ikkje stadfeste og lagre tilgangssymbolet. Sjekk tilkoplinga og tilgangssymbolet og prøv på nytt.</string>
-    <string name="settings_app_layout">Appoppsett</string>
     <string name="import_error_no_tracks_to_import">Ingen spor å importere</string>
     <string name="app_data">Appdata</string>
     <string name="listen_together_location_custom">Eigendefinert</string>
@@ -1104,7 +1053,6 @@
     <string name="audio_boost">Forforsterkar</string>
     <string name="ai_setup_daily_hint">Prøv i morgon eller fyll på kreditt hos OpenRouter for å auke den daglege gratiskvoten. Det hjelper ikkje å byte modell.</string>
     <string name="statistics_calendar_mode">Kalender</string>
-    <string name="queue_multi_select">Fleirval</string>
     <string name="create_room">Opprett rom</string>
     <string name="automatic_mode">Automatisk modus</string>
     <string name="restore_stage_stopping_app">Klargjer appen for gjenoppretting</string>
@@ -1128,7 +1076,6 @@
     <string name="shortcut_toggle_shortcuts">Vis eller gøym snarvegoversikta</string>
     <string name="select_songs">Vel songar</string>
     <string name="wizard_no_models">Fann ingen modellar</string>
-    <string name="youtube_playlists">YouTube-spelelister</string>
     <string name="no_recognized_songs_yet">Ingen attkjende songar enno</string>
     <string name="advanced">Avansert</string>
     <string name="repeat">Gjenta</string>
@@ -1183,12 +1130,9 @@
     <string name="audio_track_playback_params_description">Bruk AudioTrack i Android til å styre avspelingsfarten. Når tonehøgda blir endra, byter appen automatisk til programvarebasert lydhandsaming. Du må starte appen på nytt for å ta i bruk denne innstillinga.</string>
     <string name="remove_from_saved_episodes">Fjern frå lagra episodar</string>
     <string name="lyrics_plus_lighter">Plus lighter</string>
-    <string name="settings_layouts">Oppsett</string>
-    <string name="unlock_queue">Lås opp køen</string>
     <string name="add_to_top_of_queue">Legg til øvst i køen din</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Spel av videoar i minispelaren</string>
     <string name="discord_continue_in_browser">Hald fram med innlogginga på Discord i nettlesaren. Gå tilbake til WAV0 når du er ferdig.</string>
-    <string name="settings_app_layout_summary">Vel korleis innhaldet og spelaren deler vindauget</string>
     <string name="device_connect_pair_code_message">Stadfest at koden er den same på %1$s, og godkjenn på båe einingane.</string>
     <string name="enable_song_cache_desc">Mellomlagre songar automatisk under avspeling</string>
     <string name="start">Start</string>
@@ -1244,7 +1188,6 @@
     <string name="rename_playlist_description">Endre namnet på spelelista</string>
     <string name="selected">Vald</string>
     <string name="theme_palette_content">Innhald</string>
-    <string name="slider_standard">Standard</string>
     <string name="settings_filter_q_summary">Q styrer breidda eller resonansen til det valde filteret</string>
     <string name="listenbrainz_connect_title">Kople til ListenBrainz</string>
     <string name="settings_sound">Lyd</string>
@@ -1256,7 +1199,6 @@
     <string name="blocked_artists">Blokkerte artistar</string>
     <string name="ok">OK</string>
     <string name="ai_provider_group_services">Omsetjingstenester</string>
-    <string name="android_auto_driving_playlists">Spelelister for køyring</string>
     <string name="page_load_failed_with_error">Kunne ikkje laste inn sida: %1$s</string>
     <string name="discord_error_denied">Discord avslo autorisasjonen.</string>
     <string name="song_already_in_playlist">%1$s er allereie i denne spelelista.</string>
@@ -1264,7 +1206,6 @@
     <string name="appearance_mini_player">Minispelar</string>
     <string name="artwork">Omslag</string>
     <string name="device_connect_pair_same_account_message">%1$s brukar same konto. Godkjenne denne eininga?</string>
-    <string name="tv_sign_in_warning">Googles innloggingssider kan vere vanskelege å bruke med fjernkontroll. Kople til eit tastatur eller ei mus dersom du ikkje når eit felt med retningstastene.</string>
     <string name="listen_together_end_session">Avslutt økta</string>
     <string name="artist_monthly_audience">Månadlege lyttarar</string>
     <string name="playback_error_unknown">Ukjend avspelingsfeil.</string>
@@ -1281,10 +1222,8 @@
     <string name="ai_deepl_formality">Formalitetsnivå</string>
     <string name="shortcuts_navigation_interface">Navigasjon og grensesnitt</string>
     <string name="choose_cover_image">Vel bilete</string>
-    <string name="settings_floating_search_description">Opne søk i eit forgrunnsvindauge som i Spotlight</string>
     <string name="could_not_add_to_playlist">Kunne ikkje leggje til i %1$s: %2$s</string>
     <string name="home_unavailable">Startsida er utilgjengeleg</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Høgreklikk på ikonet i systemstatusfeltet opnar eller lukkar WAV0-vindauget</string>
     <string name="blocked_artists_empty">Ingen blokkerte artistar</string>
     <string name="mute">Slå av lyden</string>
     <string name="device_connect_beta">Beta</string>
@@ -1294,10 +1233,8 @@
     <string name="menu_about_metrolist">Om WAV0</string>
     <string name="song_cache_location_internal_desc">Gøymd i applageret</string>
     <string name="about_play_favorite_song">Vil du spele favorittsongen deira?</string>
-    <string name="download_not_found">Fann ikkje nedlastinga</string>
     <string name="playback_error_unable_to_play_link">Kan ikkje spele av den etterspurde lenkja.</string>
     <string name="playback_speed">Avspelingsfart</string>
-    <string name="android_auto_pinned_playlist_mode">Avspeling av spelelister</string>
     <string name="download_filter_not_in_playlist">Ikkje i spelelista</string>
     <string name="menu_set_volume_maximum">Set lydstyrken til maksimum</string>
     <string name="apple_music_login_failed">Innlogging på Apple Music mislukkast</string>
@@ -1308,7 +1245,6 @@
     <string name="recognize_nearby_music">Kjenn att musikk i nærleiken</string>
     <string name="import_cancel">Avbryt import</string>
     <string name="romanize_track">Romaniser songteksten</string>
-    <string name="settings_swipe_sensitivity_summary">Juster kor lett eit sveip byter spor</string>
     <string name="history_playlist_weekly">Dei mest spela songane denne veka</string>
     <string name="link_copied_to_clipboard">Lenkja er kopiert til utklippstavla</string>
     <string name="updates_pending_parenthetical">(oppdatering ventar)</string>
@@ -1351,7 +1287,6 @@
     <string name="settings_content_description">Språk, straum, utforsking</string>
     <string name="confirm_delete_stored_audio">Dei valde lydfilene blir sletta.</string>
     <string name="language_japanese">Japansk</string>
-    <string name="new_label">Ny</string>
     <string name="artist_lastfm_biography">Biografi frå Last.fm</string>
     <string name="menu_hide_lyrics">Gøym songtekst</string>
     <string name="history_just_now">akkurat no</string>
@@ -1419,7 +1354,6 @@
     <string name="discord_disconnected">Fråkopla</string>
     <string name="back_again_to_exit">Trykk på Tilbake igjen for å avslutte</string>
     <string name="library">Bibliotek</string>
-    <string name="settings_swap_player_controls">Byt plass på spelarknappar og songinformasjon</string>
     <string name="login_failed_with_error">Innlogging mislukkast: %1$s</string>
     <string name="update_not_published_stable">Den valde oppdateringa er ikkje ein publisert stabil versjon</string>
     <string name="listen_together_sync_volume_desc">Gjestene følgjer lydstyrken til verten</string>
@@ -1495,7 +1429,6 @@
     <string name="ai_setup_verify_description">Når du vel Ferdig, blir det sendt ei kort prøve til gratismodellen du har valt. Omsetjing blir berre slått på dersom testen lukkast.</string>
     <string name="account_keyring_required">WAV0 treng tilgang til nøkkelringen i systemet for å gjenopprette kontoen din. Lås opp nøkkelringen. WAV0 prøver igjen automatisk.</string>
     <string name="language_chinese">Kinesisk</string>
-    <string name="settings_quick_add_summary">Speleliste for knappen Legg til i speleliste i Android Auto</string>
     <string name="ai_provider_group_custom">Eigendefinerte endepunkt</string>
     <string name="menu_repeat">Gjenta</string>
     <string name="discord_button1_text_default">Lytt på YouTube Music</string>
@@ -1533,8 +1466,6 @@
     <string name="prevent_duplicate_tracks_in_queue_desc">Fjern den gamle oppføringa når du legg til eit spor som allereie er i køen</string>
     <string name="suggested_tracks">Føreslått</string>
     <string name="statistics_top_tracks">Mest spela spor</string>
-    <string name="appearance_mini_player_swipe_sensitivity">Kor følsam sveipinga er</string>
-    <string name="settings_player_layout_summary">Endre plasseringa av omslag og avspelingskontrollar</string>
     <string name="integration_on_account">På · %1$s</string>
     <string name="saved_to_library">Lagra i biblioteket</string>
     <string name="no_bio_title">Ingen biografi tilgjengeleg</string>
@@ -1620,7 +1551,6 @@
     <string name="persistent_shuffle_desc">Behald tilfeldig rekkjefølgje når du startar nye songar eller spelelister</string>
     <string name="integration_off">Av</string>
     <string name="background">Bakgrunn</string>
-    <string name="queue_move_hint">Flytt: Trykk på OK for å løfte eller plassere eit spor, opp eller ned for å flytte det og Tilbake for å avslutte.</string>
     <string name="cast_unsupported_stream">Denne songen har ingen lydstraum som støttar casting.</string>
     <string name="download_notification_paused">Nedlastingar sette på pause</string>
     <string name="device_has_no_microphone">Denne eininga har ingen mikrofon.</string>
@@ -1653,7 +1583,6 @@
     <string name="make_available_offline">Gjer tilgjengeleg for avspeling utan nett</string>
     <string name="settings_about_title">Om WAV0</string>
     <string name="lyrics_curated_by">(sendt inn av %1$s)</string>
-    <string name="queue_move">Flytt</string>
     <string name="device_connect_available">Tilgjengeleg</string>
     <string name="widget_recognizer_mic_desc">Identifiser ein song</string>
     <string name="use_search_text">Bruk søkjetekst</string>
@@ -1666,7 +1595,6 @@
     <string name="app_font_picker_desc">Vel ei TTF- eller OTF-fil. WAV0 kopierer fila til det private lagringsområdet til appen.</string>
     <string name="listen_together_username_required">Du må oppgi eit brukarnamn</string>
     <string name="restore_replaces_data">Dette erstattar gjeldande innstillingar, innloggingsopplysningar, kontoar og bibliotekdata. WAV0 startar automatisk på nytt.</string>
-    <string name="settings_disable_wayland_fix_description">Slå av automatisk registrering av skalering i Wayland-økter. Krev omstart.</string>
     <string name="settings_normalization_summary">Jamn ut lydstyrken mellom songar for å unngå store skilnader</string>
     <string name="history_deleting_title">Slettar oppføringa frå historikken</string>
     <string name="auto_playlist_downloaded_title">Nedlasta</string>
@@ -1740,7 +1668,6 @@
     <string name="view_song_info">Vis songinformasjon</string>
     <string name="listen_together_host">Vert</string>
     <string name="import_deezer_picker_description">Vel spelelistene du vil importere</string>
-    <string name="android_auto_quick_add_playlist">Speleliste for rask tillegging</string>
     <string name="shortcut_toggle_shuffle">Slå tilfeldig rekkjefølgje av eller på</string>
     <string name="menu_enter_full_screen">Vis i fullskjerm</string>
     <string name="ai_translation_model">Omsetjingsmodell</string>
@@ -1822,7 +1749,6 @@
     <string name="stopping_after_current_song">Stoppar etter denne songen</string>
     <string name="restore_stage_reading_settings">Les gamle innstillingar</string>
     <string name="cast_playback_failed">Cast-eininga kunne ikkje fullføre denne avspelingshandlinga.</string>
-    <string name="updates_nightly_builds_desc">Få eit nytt bygg etter kvar endring. Nattlege bygg kan vere ustabile.</string>
     <string name="updates_error">Kunne ikkje sjå etter oppdateringar</string>
     <string name="ai_translation_trigger">Utløysar</string>
     <string name="ai_setup_description">Opprett ein OpenRouter-konto, logg inn og vel ein gratis modell.</string>
@@ -1838,7 +1764,6 @@
     <string name="retry_cleanup">Prøv å rydde opp igjen</string>
     <string name="auto_playlist">Automatisk speleliste</string>
     <string name="edit_artist">Rediger artist</string>
-    <string name="settings_layout_canvas">Lerret</string>
     <string name="remove_recent_search_question">Fjerne nyleg søk?</string>
     <string name="lyrics_romanization_show_original">Vis originalen</string>
     <string name="guest">Gjest</string>
@@ -1855,7 +1780,6 @@
     <string name="choose_youtube_channel">Vel ein YouTube-kanal</string>
     <string name="import_status_matching_tracks_short">Søkjer etter treff for %1$d av %2$d …</string>
     <string name="remove_recent_search_item_action">Fjern frå nylege søk</string>
-    <string name="progress_bar">Framdriftslinje</string>
     <string name="hidden_home_items_desc">Vis artistar og podkastar du har gøymt på Heim, og gjer dei synlege igjen. Det du sjølv har festa i Snøggtilgang, er framleis synleg.</string>
     <string name="ai_test_connection_description">Send ein testførespurnad om songtekstar med gjeldande innstillingar</string>
     <string name="blocked_users">Blokkerte brukarar</string>
@@ -1908,7 +1832,6 @@
     <string name="spotify_track_limit_warning">Du kan berre importere dei første 5 000 spora i kvar speleliste frå Spotify.</string>
     <string name="import_connect_apple_music_account">Logg inn med Apple Music-konto</string>
     <string name="spotify_import_error_no_playlists">Fann ingen Spotify-spelelister.</string>
-    <string name="settings_system_window_frame_description">Bruk vindaugsramma til systemet i staden for eigendefinerte dekorasjonar. Krev omstart.</string>
     <string name="discord_browser_open_failed">Kunne ikkje opne nettlesaren. Prøv å opne han igjen.</string>
     <string name="equalizer_invalid_profile">Denne fila er ikkje ein parametrisk EQ-profil</string>
     <string name="show_interval_indicator">Intervallindikator</string>
@@ -1940,7 +1863,6 @@
     <string name="enable_song_cache">Mellomlager for songar</string>
     <string name="import_amazon_picker_description">Vel spelelistene du vil importere</string>
     <string name="video_stats_container_format">Behaldarformat</string>
-    <string name="appearance_enable_swipe_to_change_track">Sveip på omslaget for å byte spor</string>
     <string name="import_duplicate_playlist_skip">Hopp over</string>
     <string name="library_empty">Biblioteket ditt er tomt</string>
     <string name="cd_account_menu">Kontomeny</string>
@@ -1956,7 +1878,6 @@
     <string name="blurred_artwork">Uskarpt omslag</string>
     <string name="no_matches">Ingen treff</string>
     <string name="ai_models">Modellar</string>
-    <string name="library_uploaded_songs">Songane du har lasta opp</string>
     <string name="save_episode">Lagre episode</string>
     <string name="album_link">Lenkje til album</string>
     <string name="listen_together_no_blocked_users">Ingen blokkerte brukarar</string>
@@ -2057,7 +1978,6 @@
     <string name="lyrics_provider_kugou_description">Linjesynkronisert LRC med søk etter lengd, særleg nyttig for kinesisk og annan asiatisk musikk</string>
     <string name="settings_mini_player_progress_summary">Vis framdrifta i avspelinga rundt omslaget i minispelaren</string>
     <string name="listen_together_android_user">Android-brukar</string>
-    <string name="sign_in_on_tv">Logg inn på TV</string>
     <string name="video_stats_render_latency">Teikneforseinking</string>
     <string name="discord_error_missing_code">Autorisasjonskoden manglar i svaret frå Discord.</string>
     <string name="account_webview_remove_failed">Kunne ikkje fjerne innloggingsprofilen i WebView.</string>
@@ -2067,11 +1987,8 @@
     <string name="save_podcast">Lagre podkast</string>
     <string name="ai_model_search">Søk etter modellar</string>
     <string name="spotify_import_existing_playlists">Eksisterande spelelister</string>
-    <string name="android_auto_pinned_playlist_mode_desc">Vel korleis festa spelelister for køyring startar</string>
     <string name="ai_setup_step">Steg %1$d av %2$d</string>
-    <string name="appearance_show_uploaded_playlist">Speleliste med opplasta songar</string>
     <string name="windows_login_helper">Innloggingshjelpar for Windows</string>
-    <string name="appearance_show_cached_playlist">Speleliste med mellomlagra songar</string>
     <string name="lyrics_share_auto_fit">Tilbakestill til automatisk tilpassing</string>
     <string name="lyrics_capability_line_unsynced">Linje og usynkronisert</string>
     <string name="delete_playlist_confirm">Slette spelelista?</string>
@@ -2103,11 +2020,9 @@
     <string name="devtools_render_backend_direct3d">Direct3D</string>
     <string name="settings_about_overview">Bidragsytarar, lenkjer til fellesskapet og lisensar</string>
     <string name="listen_together_add_queue_title">Leggje til %1$s?</string>
-    <string name="settings_crop_album_art_description">Skjer til albumomslaget så det passar i spelaren</string>
     <string name="no_bio_hint">Denne artisten har ingen biografi enno, men du kan hjelpe ved å redigere Last.fm-profilen til artisten.</string>
     <string name="lyrics_romanize_as_main">Romanisert songtekst som hovudtekst</string>
     <string name="export_format_m3u_description">Spelelistefil med YouTube Music-lenkjer</string>
-    <string name="player_type_expressive">Uttrykksfull</string>
     <string name="ai_model_load_failed">Kunne ikkje laste inn modellar</string>
     <string name="menu_share">Del</string>
     <string name="close_search">Lukk søket</string>
@@ -2130,7 +2045,6 @@
     <string name="search_songs">Søk etter songar</string>
     <string name="lyrics_editor_delete_line">Slett valde linjer</string>
     <string name="appearance_show_downloaded_playlist">Speleliste med nedlasta songar</string>
-    <string name="song_gestures">Rørsler for songar</string>
     <string name="menu_keyboard_shortcuts">Tastatursnarvegar</string>
     <string name="add">Legg til</string>
     <string name="lyrics_share_artwork_failed">Kunne ikkje laste inn omslaget. Du kan framleis dele med einsfarga bakgrunn.</string>
@@ -2139,7 +2053,6 @@
     <string name="wizard_multiple_variants">Fleire variantar tilgjengelege</string>
     <string name="sign_in_discord">Logg inn på Discord</string>
     <string name="ai_test_connection_failed">Tilkoplinga mislukkast. Sjekk innloggingsopplysningane og modellane.</string>
-    <string name="search_music">Søk etter musikk</string>
     <string name="statistics_period_summary_no_time">%1$s: %2$s.</string>
     <string name="settings_privacy_description">Historikk, avgrensingar for skjermbilete</string>
     <string name="block_artist">Blokker artist</string>
@@ -2209,7 +2122,6 @@
     <string name="ai_translation_mode_transcribed">Transkripsjon</string>
     <string name="import_action_choose_file">Vel fil</string>
     <string name="menu_application_logs">Apploggar</string>
-    <string name="settings_crop_album_art">Skjer til albumomslaget</string>
     <string name="top_playlist_title">Mine 100 mest spela</string>
     <string name="sensitive_backup">Tryggleikskopi med sensitiv informasjon</string>
     <string name="import_error_empty_input">Feltet kan ikkje vere tomt</string>
@@ -2217,7 +2129,6 @@
     <string name="settings_notification_access_summary">Vel kva varsel Android tillèt for WAV0</string>
     <string name="app_icon_original">Opphavleg</string>
     <string name="device_connect_enable">Aktiver</string>
-    <string name="updates_nightly_builds">Nattlege bygg</string>
     <string name="listen_together_disconnected">Fråkopla</string>
     <string name="album_charts">Toppalbum</string>
     <string name="lyrics_text_color">Tekstfarge for songtekstar</string>
@@ -2238,7 +2149,6 @@
     <string name="privacy_diagnostics">Diagnostikk</string>
     <string name="credits_creator">Skaparen av Metrolist</string>
     <string name="theme_mode">Temamodus</string>
-    <string name="collection_sort_newest">Nyaste først</string>
     <string name="ai_deepl_formality_more">Meir formelt</string>
     <string name="playlist_removed_from_youtube">Denne spelelista er ikkje lenger tilgjengeleg på YouTube Music og er fjerna frå biblioteket ditt. Nedlasta songar er framleis tilgjengelege.</string>
     <string name="sync_playlist">Synkroniser speleliste</string>
@@ -2266,7 +2176,6 @@
     <string name="lyrics_provider_lyrics_plus_description">Kjelde med fleire baktenester som gir tid per ord eller linje, vokalistroller, bakgrunnsvokal og translittereringar</string>
     <string name="credits">Bidragsytarar</string>
     <string name="switch_youtube_channel">Byt YouTube-kanal</string>
-    <string name="android_auto_pinned_playlists_count">Festa: %1$d av %2$d</string>
     <string name="done">Ferdig</string>
     <string name="create_backup_dialog_title">Opprett WAV0-tryggleikskopi</string>
     <string name="menu_back">Tilbake</string>
@@ -2282,9 +2191,7 @@
     <string name="search_episodes">Søk etter episodar</string>
     <string name="duration_three_units">%1$s, %2$s, %3$s</string>
     <string name="switch_to_video">Byt til video</string>
-    <string name="matugen_colors_description">Bruk bakgrunnspaletten Matugen skriv til ~/.config/metrolist/matugen.properties</string>
     <string name="duration_two_units">%1$s, %2$s</string>
-    <string name="matugen_colors">Matugen-fargar</string>
     <string name="skip_silence_instant">Hopp over stille med ein gong</string>
     <string name="text_color">Tekstfarge</string>
     <string name="close">Lukk</string>
@@ -2301,7 +2208,6 @@
     <string name="lyrics">Songtekstar</string>
     <string name="next">Neste</string>
     <string name="edit_playlist_cover">Rediger spelelisteomslag</string>
-    <string name="slim">Smal</string>
     <string name="choose_from_library">Vel frå biblioteket</string>
     <string name="lyrics_text_size">Tekststorleik for songtekstar</string>
     <string name="information">Informasjon</string>
@@ -2321,7 +2227,6 @@
     <string name="views">Visingar</string>
     <string name="select">Vel</string>
     <string name="hide_video_songs">Gøym videosongar</string>
-    <string name="wavy">Bølgjete</string>
     <string name="cancel">Avbryt</string>
     <string name="share_lyrics">Del songtekst</string>
     <string name="general">Generelt</string>
@@ -2334,7 +2239,6 @@
     <string name="seek_seconds_addup">Progressiv spoling</string>
     <string name="remove_custom_image">Fjern eigendefinert bilete</string>
     <string name="widget_description">Musikkspelar-widget med avspelingskontrollar</string>
-    <string name="cached_playlist">Mellomlagra</string>
     <string name="update_available_title">Oppdatering tilgjengeleg</string>
     <string name="recently_played">Nyleg spela</string>
     <plurals name="download_notification_progress">
@@ -2367,7 +2271,6 @@
     </plurals>
     <string name="classic_recommendations">Klassiske tilrådingar</string>
     <string name="classic_recommendations_desc">Lag snarval basert på din eigen lyttehistorikk og spel av den personlege YouTube-køen din i rekkjefølgje, som i Metrolist 13</string>
-    <string name="classic_recommendations_desc_desktop">Spel av den personlege YouTube-køen din i rekkjefølgje, som i Metrolist 13</string>
     <string name="clearing_search_history">Tømmer søkjehistorikken …</string>
     <string name="clearing_search_history_progress">Tømmer søkjehistorikken … %1$d sendt til YouTube Music for sletting</string>
     <string name="credits_desktop_lead">Hovudutviklar for skrivebordsappen</string>
@@ -2378,8 +2281,6 @@
     <string name="discord_browsing">Blar</string>
     <string name="metro_easter_egg_enabled">🚇 Velkomen til T-banen! Sjå opp for opninga mellom toget og plattforma.</string>
     <string name="metro_easter_egg_disabled">Metromodus er slått av</string>
-    <string name="metro_easter_egg_title">Metromodus</string>
-    <string name="metro_easter_egg_description">Køyr MP14-toget langs framdriftslinja i spelaren. Toget er teikna av @ipsumhh (x.com/ipsumhh).</string>
     <string name="devtools_playback_log_title">Hendingslogg for appen</string>
     <string name="devtools_playback_log_count">%1$d hendingar registrerte</string>
     <string name="devtools_playback_log_cleared">Apploggen er tømt</string>
@@ -2414,18 +2315,6 @@
         <item quantity="one">%1$d artist blokkert</item>
         <item quantity="other">%1$d artistar blokkerte</item>
     </plurals>
-    <string name="android_auto_show_tracks">Vis spor</string>
-    <string name="android_auto_song_playback_mode">Avspeling av songar frå søk</string>
-    <string name="android_auto_song_playback_mode_desc">Vel kva som skal spelast av når du klikkar på ein song i søkjeresultata</string>
-    <string name="android_auto_play_queue">Kø med søkjeresultat</string>
-    <string name="android_auto_play_single_song">Berre den valde songen</string>
-    <string name="android_auto_play_radio">Radiomiks basert på vald song</string>
-    <string name="android_auto_templates">Førartilpassa bilskjermar</string>
-    <string name="android_auto_templates_desc">Vis seksjonar på startskjermen og ein full avspelingsskjerm i Android Auto. Slå av for å bruke den vanlege medielesaren. Kople til telefonen på nytt for å ta i bruk endringa.</string>
-    <string name="android_auto_voice_search_name_conflict">Namnekonfliktar ved talesøk</string>
-    <string name="android_auto_voice_search_name_conflict_desc">Vel om eit namn som passar til både ein song og ein artist, skal starte songen eller songane til artisten.</string>
-    <string name="android_auto_voice_search_prefer_song">Føretrekk song</string>
-    <string name="android_auto_voice_search_prefer_artist">Føretrekk artist</string>
     <string name="resume_on_open_title">Dersom musikken spela då appen vart lukka</string>
     <string name="resume_on_open_nothing">Gjer ingenting</string>
     <string name="resume_on_open_continue">Hald fram når appen opnar</string>
@@ -2465,14 +2354,6 @@
     <string name="clear_fetched_lyrics">Fjern henta songtekstar</string>
     <string name="clear_fetched_lyrics_description">Hent songtekstar på nytt frå leverandørane du brukar no. Du beheld eigne songtekstar, songtekstar du har valt for ein song, og tidsforskyvingar.</string>
     <string name="clear_fetched_lyrics_confirm">Slette alle songtekstar henta frå leverandørar? Dei blir henta på nytt neste gong du spelar songen.</string>
-    <string name="updates_install_method">Installer oppdateringar med</string>
-    <string name="updates_install_method_desc">Root og Shizuku installerer oppdateringar utan å spørje.</string>
-    <string name="updates_install_method_system">Androids pakkeinstallasjonsprogram</string>
-    <string name="updates_install_method_root">Root</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">Root-tilgang vart nekta eller er ikkje tilgjengeleg</string>
-    <string name="updates_shizuku_unavailable">Shizuku køyrer ikkje</string>
-    <string name="updates_shizuku_denied">Tilgang til Shizuku vart nekta</string>
     <string name="updates_auto_install">Installer oppdateringar automatisk</string>
     <string name="updates_auto_install_desc">Last ned og installer oppdateringar når ingenting blir spela. Krev root, Shizuku eller Android 12 eller nyare med løyve til å installere appar.</string>
     <string name="listenbrainz_server_url">Tenaradresse</string>
@@ -2501,7 +2382,6 @@
     <string name="minimum_song_duration_desc">Gøym songar som er kortare enn %1$d sekund</string>
     <string name="block_ai_slop_artists">Gøym KI-generert musikk</string>
     <string name="block_ai_slop_artists_desc">Sjekk synlege songar mot YouTube Music og gøym dei som er merkte som KI-genererte. Gøym òg artistar på Override92/AiSList. Lista har lisensen CC BY-NC 4.0, blir oppdatert kvar dag og fungerer utan nett.</string>
-    <string name="slider_standard_buffered">Standard med buffer</string>
     <plurals name="equalizer_profile_count">
         <item quantity="one">%1$d profil</item>
         <item quantity="other">%1$d profilar</item>
@@ -2675,8 +2555,6 @@
         <item quantity="other">Fjerne %1$d songar frå denne eininga?</item>
     </plurals>
     <string name="go_forward">Gå fram</string>
-    <string name="pin_miniplayer_on_hyprland">Hald minispelaren synleg på alle arbeidsområde</string>
-    <string name="pin_miniplayer_on_hyprland_description">Fest det flytande vindauget i Hyprland neste gong du opnar minispelaren</string>
     <string name="shortcut_play_pause">Spel av / pause</string>
     <string name="shortcut_seek_backward_forward">Spol 5 s bakover / framover</string>
     <string name="shortcut_volume_up_down">Auk / senk lydstyrken med 10 %</string>
@@ -2707,8 +2585,6 @@
         <item quantity="one">%1$d min</item>
         <item quantity="other">%1$d min</item>
     </plurals>
-    <string name="desktop_show_taskbar_progress">Vis avspelingsframdrift på oppgåvelinja</string>
-    <string name="desktop_show_taskbar_progress_desc">Vis kor langt sporet har kome på ikonet i oppgåvelinja</string>
     <string name="tray_hide_miniplayer">Gøym minispelaren</string>
     <string name="login_webview2_unavailable">Microsoft Edge WebView2 manglar eller er blokkert på denne datamaskina, så innloggingsvindauget kan ikkje opnast. Bruk Innlogging med tilgangssymbol i staden.</string>
     <string name="import_status_fetching_tracks">Lastar inn spor: %1$d / %2$s …</string>
@@ -2772,7 +2648,6 @@
     <string name="discord_time_left">%1$s igjen</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">Du trykte på Spel.</string>
     <string name="wrapped_time_heading">Vel nytta tid</string>
     <string name="wrapped_year">Din Wrapped for %1$s</string>

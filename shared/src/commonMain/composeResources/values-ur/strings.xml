@@ -101,14 +101,6 @@
     <string name="playlist_add_progress">%2$d میں سے %1$d گانوں پر کارروائی مکمل ہوئی</string>
     <string name="playlist_add_stopped">%1$d گانے شامل ہو گئے ہیں یا پہلے سے موجود ہیں؛ %2$d گانوں کے شامل ہونے کی ابھی تصدیق نہیں ہوئی۔ شامل کیے گئے گانے برقرار ہیں۔</string>
     <string name="playlist_add_uncertain">آخری درخواست کامیاب ہو چکی ہو سکتی ہے۔ دوبارہ کوشش کرنے سے پہلے پلے لسٹ دیکھ لیں۔</string>
-    <string name="upload_sign_in_required">گانے اپ لوڈ کرنے سے پہلے YouTube Music میں سائن ان کریں۔</string>
-    <string name="upload_unsupported_type">YouTube Music اس فائل فارمیٹ کی معاونت نہیں کرتا۔ اپ لوڈ کرنے سے پہلے اسے MP3، M4A، WMA، FLAC یا OGG میں تبدیل کریں۔ Ogg Opus فائلیں (.opus) بھی قابل قبول ہیں۔</string>
-    <string name="upload_empty_file">منتخب فائل خالی ہے یا اس کا حجم دستیاب نہیں ہے۔</string>
-    <string name="upload_too_large">YouTube Music پر اپ لوڈ کی جانے والی فائلوں کا حجم 300 MB سے کم ہونا چاہیے۔</string>
-    <string name="upload_http_error">اپ لوڈ ناکام ہو گیا (%1$d)۔</string>
-    <string name="upload_already_exists">یہ گانا پہلے ہی آپ کے YouTube Music اپ لوڈز میں موجود ہے۔</string>
-    <string name="delete_upload">اپ لوڈ حذف کریں</string>
-    <string name="delete_upload_question">کیا یہ اپ لوڈ YouTube Music سے حذف کرنا ہے؟</string>
     <string name="import_error_playlist_tracks_unavailable">%1$s سے پلے لسٹ کے گانے لوڈ نہیں ہو سکے۔ پلے لسٹ ایکسپورٹ کریں اور گانوں کی فہرست پیسٹ کریں۔</string>
     <string name="import_error_album_tracks_unavailable">%1$s سے البم کے گانے لوڈ نہیں ہو سکے۔ البم ایکسپورٹ کریں اور گانوں کی فہرست پیسٹ کریں۔</string>
     <string name="verified_artists">تصدیق شدہ فنکار</string>
@@ -139,7 +131,6 @@
     <string name="library_load_failed">آپ کی لائبریری لوڈ نہیں ہو سکی۔ اپنا کنکشن جانچیں اور دوبارہ کوشش کریں۔</string>
     <string name="recognition_microphone_permission_description">موسیقی پہچاننے کے لیے مائیکروفون تک رسائی دیں۔ اگر اجازت کا پیغام اب ظاہر نہیں ہوتا تو ایپ کی ترتیبات میں اجازت دیں۔</string>
     <string name="app_font_reset_confirm">درآمد کردہ فونٹ ہٹا کر سسٹم فونٹ استعمال کریں؟</string>
-    <string name="android_auto_playlists_load_failed">تمام YouTube پلے لسٹس لوڈ نہیں ہو سکیں۔</string>
     <string name="import_choose_single_playlist">الگ منزل میں درآمد کرنے کے لیے ایک پلے لسٹ یا پسند کردہ گانے منتخب کریں۔</string>
     <string name="import_error_track_limit">کم پلے لسٹس منتخب کریں۔ ایک بار میں زیادہ سے زیادہ %1$d گانے درآمد کیے جا سکتے ہیں۔</string>
     <string name="updates_notification_settings">Android کی اطلاعات کی ترتیبات</string>
@@ -261,7 +252,6 @@
     <string name="song_cache_location_custom">حسب ضرورت فولڈر</string>
     <string name="song_cache_location_custom_desc">Storage Access Framework کے ذریعے منتخب کردہ حسب ضرورت فولڈر</string>
     <string name="settings_appearance_overview">تھیم، فونٹس اور پلیئر کی شکل</string>
-    <string name="settings_android_auto_overview">گاڑی کی پلے لسٹس اور فوری اضافے کی منزل</string>
     <string name="settings_about_overview">تعاون کرنے والے، کمیونٹی کے لنکس اور لائسنس</string>
     <string name="settings_supported_links_overview">منتخب کریں کہ کون سے YouTube لنکس WAV0 میں کھلیں</string>
     <string name="settings_equalizer_overview">آواز کی پہلے سے تیار ترتیبات، فریکوئنسی بینڈز اور پروفائلز</string>
@@ -287,12 +277,9 @@
     <string name="settings_artist_banner_summary">YouTube، Apple Music، Last.fm یا اپنی بینر تصاویر منتخب کریں</string>
     <string name="settings_auto_playlist_summary">یہ خودکار پلے لسٹ اپنی لائبریری میں دکھائیں</string>
     <string name="settings_palette_style_summary">ایپ کے بنائے ہوئے تھیم کے رنگ ملانے کا طریقہ بدلیں</string>
-    <string name="settings_library_density_summary">لائبریری کی گرڈ میں کالموں کی تعداد</string>
     <string name="settings_interface_density_summary">پوری ایپ میں متن، آئیکنز اور کنٹرولز کا سائز</string>
     <string name="settings_initial_tab_summary">ایپ شروع ہونے پر کھلنے والا ٹیب منتخب کریں</string>
     <string name="settings_bottom_navigation_summary">چوڑی اسکرینوں پر بھی نیویگیشن نیچے رکھیں</string>
-    <string name="settings_app_layout_summary">منتخب کریں کہ مواد اور پلیئر ونڈو کو کیسے بانٹیں</string>
-    <string name="settings_swipe_sensitivity_summary">سوائپ سے گانا بدلنے کی حساسیت طے کریں</string>
     <string name="settings_player_control_summary">یہ کنٹرول کھلے ہوئے بڑے پلیئر میں دکھائیں</string>
     <string name="settings_mini_player_control_summary">یہ کنٹرول منی پلیئر میں دکھائیں</string>
     <string name="settings_mini_player_progress_summary">منی پلیئر کے کور کے گرد پلے بیک کی پیش رفت دکھائیں</string>
@@ -309,7 +296,6 @@
     <string name="settings_discord_activity_type_summary">منتخب کریں کہ Discord آپ کی موسیقی کی سرگرمی کیسے بیان کرے</string>
     <string name="settings_discord_activity_name_summary">Discord پر سرگرمی کی قسم کے ساتھ دکھایا جانے والا نام</string>
     <string name="settings_discord_link_button_summary">اپنی Discord پروفائل پر لنک والا بٹن دکھائیں</string>
-    <string name="settings_quick_add_summary">Android Auto میں “پلے لسٹ میں شامل کریں” بٹن کے لیے پلے لسٹ</string>
     <string name="settings_room_server_summary">کمرے کے ارکان کو ملانے والا سرور منتخب کریں</string>
     <string name="settings_room_blocks_summary">وہ لوگ جنہیں آپ اپنے کمروں میں شامل ہونے سے روکتے ہیں</string>
     <string name="settings_room_help_summary">کمرے کے کوڈز، میزبان کے کنٹرولز اور گانوں کی تجاویز</string>
@@ -324,7 +310,6 @@
     <string name="settings_thumbnail_shape_summary">بڑے پلیئر میں کور کی شکل منتخب کریں</string>
     <string name="settings_audio_quality_summary">بہتر معیار زیادہ ڈیٹا اور ذخیرے کی جگہ استعمال کرتا ہے</string>
     <string name="settings_resume_prompt_summary">یہ صرف اس صورت میں لاگو ہوتا ہے جب ایپ بند کرتے وقت پلے بیک جاری تھا</string>
-    <string name="settings_player_layout_summary">کور اور پلے بیک کنٹرولز کی ترتیب بدلیں</string>
     <string name="settings_filter_q_summary">Q منتخب فلٹر کی چوڑائی یا ریزونینس کو کنٹرول کرتا ہے</string>
     <string name="remove_from_speed_dial">اسپیڈ ڈائل سے ہٹائیں</string>
     <string name="lyrics_auto_scroll_desc">پلے بیک کے ساتھ ہم وقت بول خود بخود اسکرول کریں</string>
@@ -345,7 +330,6 @@
     <string name="preview">پیش منظر</string>
     <string name="spotify_import_destination_description">YouTube Music سے مطابقت پذیر پلے لسٹ بنائیں یا یہ گانے کسی ایسی پلے لسٹ میں شامل کریں جس میں آپ ترمیم کر سکتے ہیں۔</string>
     <string name="foreign_import_title">دوسری ایپ سے درآمد کریں</string>
-    <string name="settings_layout_stage">اسٹیج</string>
     <string name="auto_playlist_top_title">میرے سرفہرست 100 گانے</string>
     <string name="cached_songs_empty">کیش میں کوئی گانا نہیں</string>
     <string name="settings_search_placeholder">ترتیبات میں تلاش کریں</string>
@@ -353,21 +337,17 @@
     <string name="log_in">لاگ ان کریں</string>
     <string name="filter_all">سبھی</string>
     <string name="storage">اسٹوریج</string>
-    <string name="removed_download">ڈاؤن لوڈ ہٹا دیا گیا</string>
     <string name="widget_recognizer_notification_text">گانے کی شناخت کے لیے آڈیو ریکارڈ ہو رہی ہے…</string>
     <string name="equalizer_create_custom">حسب ضرورت EQ بنائیں</string>
     <string name="dismiss">بند کریں</string>
     <string name="fonts">فونٹس</string>
     <string name="playlist_rename_action">نام بدلیں</string>
     <string name="immersive_player_description">پلیئر پھیلا ہوا ہو تو سسٹم کی پٹیاں چھپائیں</string>
-    <string name="player_type_modern">جدید</string>
     <string name="clear_artist_alias">فنکار کا متبادل نام صاف کریں</string>
     <string name="updates_pending_title">زیر التوا اپ ڈیٹ</string>
-    <string name="android_auto_no_playlists">کوئی پلے لسٹ دستیاب نہیں۔</string>
     <string name="device_connect_paired">جوڑا بن گیا</string>
     <string name="menu_account">اکاؤنٹ</string>
     <string name="ai_setup_model_description">یہ ماڈل OpenRouter کی حدود کے اندر آپ کے گانوں کے بول کا مفت ترجمہ کرتا ہے۔ ایک گانے کے لیے ایک سے زیادہ درخواستیں درکار ہو سکتی ہیں۔ اعلیٰ ترتیبات میں آپ بامعاوضہ ماڈلز اور دوسرے فراہم کنندگان منتخب کر سکتے ہیں۔</string>
-    <string name="android_auto_quick_add_playlist_not_set">Android Auto کی ترتیبات میں فوری اضافے کی پلے لسٹ منتخب کریں۔</string>
     <string name="tray_next_track">اگلا ٹریک</string>
     <string name="openrouter_signed_in_description">سائن ان ہو گیا۔ جب تک آپ سائن ان ہیں ایپ آپ کی API کلید نظر انداز کرے گی۔</string>
     <string name="configured">ترتیب دیا گیا</string>
@@ -375,10 +355,8 @@
     <string name="clear_recent_searches_question">حالیہ تلاشیں صاف کریں؟</string>
     <string name="text_color">متن کا رنگ</string>
     <string name="ai_test_detection_result">شناخت: ترجمہ درکار ہے = %1$s</string>
-    <string name="collection_sort_oldest">قدیم ترین</string>
     <string name="updates_checking">اپ ڈیٹس چیک ہو رہی ہیں…</string>
     <string name="library_favorite_songs">پسندیدہ گانے</string>
-    <string name="android_auto_pinned_playlists_desc">گاڑی کی ہوم اسکرین پر سب سے پہلے دکھانے اور ایک ٹیپ سے چلانے کے لیے چھ تک پلے لسٹس منتخب کریں۔ ان کی ترتیب وہی رہے گی جس میں آپ نے انہیں منتخب کیا ہے۔</string>
     <string name="hidden_playlists_empty">لائبریری میں کوئی پوشیدہ شے نہیں</string>
     <string name="settings_home_section_items">%1$d اشیا</string>
     <string name="lyrics_text_position_left">بائیں</string>
@@ -410,7 +388,6 @@
     <string name="re_listen">دوبارہ سنیں</string>
     <string name="song_type">گانا</string>
     <string name="save">محفوظ کریں</string>
-    <string name="export_playlist">پلے لسٹ برآمد کریں</string>
     <string name="small_album_art">البم کی چھوٹی تصویر</string>
     <string name="downloaded_songs">ڈاؤن لوڈ شدہ گانے</string>
     <string name="seek_duration_description_skip_controls">آگے پیچھے جانے کے بٹنوں سے کتنے سیکنڈ چھوڑیں</string>
@@ -465,13 +442,11 @@
     <string name="lyrics_editor_later">+0.5 سیکنڈ</string>
     <string name="devtools_render_backend_software">سافٹ ویئر</string>
     <string name="radio">ریڈیو</string>
-    <string name="lock_queue">قطار لاک کریں</string>
     <string name="auto_playlist_liked_subtitle">پسندیدہ گانے</string>
     <string name="app_font_checking">انسٹال شدہ فونٹ چیک ہو رہا ہے…</string>
     <string name="reset">ری سیٹ کریں</string>
     <string name="lyrics_show_on_player_desc">پلیئر میں موجودہ مصرع دکھائیں</string>
     <string name="import_error_details_title">درآمد کی تفصیلات اور خرابیاں</string>
-    <string name="settings_system_window_frame">سسٹم کی ونڈو کا فریم</string>
     <string name="imported_playlist">درآمد کردہ پلے لسٹ</string>
     <string name="top_results">سرفہرست نتائج</string>
     <string name="updates_release_unavailable">اس ریلیز میں ہم آہنگ APK شامل نہیں۔</string>
@@ -513,7 +488,6 @@
     <string name="import_status_fetching_metadata">پلے لسٹ کا میٹا ڈیٹا حاصل ہو رہا ہے…</string>
     <string name="discord_rich_presence">رچ پریزنس</string>
     <string name="lyrics_editor_revert">فراہم کنندہ کے بول بحال کریں</string>
-    <string name="settings_floating_search">تیرتی ہوئی تلاش</string>
     <string name="listen_together_server">سرور</string>
     <string name="sort_options">ترتیب کے اختیارات</string>
     <string name="lyrics_provided_by">بول فراہم کرنے والا: %1$s</string>
@@ -567,7 +541,6 @@
     <string name="integrations">منسلک سروسز</string>
     <string name="lastfm_now_playing_description">اس وقت چلنے والا ٹریک Last.fm پر دکھائیں</string>
     <string name="account_picker_title">YouTube چینل منتخب کریں</string>
-    <string name="uploaded_song_to_youtube_music">گانا YouTube Music پر اپ لوڈ ہو گیا</string>
     <string name="statistics_save_image">اعداد و شمار کی تصویر محفوظ کریں</string>
     <string name="device_connect_rescan">دوبارہ اسکین کریں</string>
     <string name="listen_together_users">صارفین</string>
@@ -584,14 +557,12 @@
     <string name="play_next_desc">اپنی قطار کے شروع میں شامل کریں</string>
     <string name="lyrics_provider_better_lyrics_description">ہر لفظ کے وقت کے ساتھ TTML، اور دستیاب ہونے پر گلوکاروں کے کردار، پس منظر کی آوازیں اور نقل حرفی</string>
     <string name="restoring_backup">آپ کا بیک اپ بحال ہو رہا ہے…\nWAV0 خود بخود دوبارہ شروع ہو گا۔</string>
-    <string name="settings_library_grid_columns">لائبریری گرڈ کے کالم</string>
     <string name="spotify_import_alert_title">Spotify سے درآمد</string>
     <string name="ai_provider">فراہم کنندہ</string>
     <string name="remove">ہٹائیں</string>
     <string name="play_pause">چلائیں/عارضی طور پر روکیں</string>
     <string name="settings_home_sections_description">منتخب کریں کہ ہوم پیج پر کون سے حصے دکھائی دیں</string>
     <string name="album_art">البم کی تصویر</string>
-    <string name="uploaded_playlist_name">اپ لوڈ شدہ</string>
     <string name="import_provider_spotify_desc">اپنا اکاؤنٹ جوڑیں یا Spotify کا لنک چسپاں کریں</string>
     <string name="settings_view_application_logs">ایپ کے لاگز دیکھیں</string>
     <string name="ai_setup_privacy_settings">رازداری کی ترتیبات کھولیں</string>
@@ -614,7 +585,6 @@
     <string name="downloading_percent">ڈاؤن لوڈ ہو رہا ہے… %1$d%2$s</string>
     <string name="import_error_no_library_matches">میوزک لائبریری میں کسی ٹریک کی مماثلت نہیں ملی</string>
     <string name="themed">تھیم کے مطابق</string>
-    <string name="queued_song">%1$s قطار میں شامل ہو گیا</string>
     <string name="create_playlist">پلے لسٹ بنائیں</string>
     <string name="devtools_render_backend_description">تبدیلیاں دوبارہ شروع کرنے کے بعد لاگو ہوں گی۔ ماحول اور JVM میں مقرر کردہ رینڈر API کو ترجیح حاصل ہے۔ منتخب بیک اینڈ شروع نہ ہو سکے تو Skiko دوسرا بیک اینڈ استعمال کر سکتا ہے۔</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>
@@ -637,7 +607,6 @@
     <string name="search_no_results">کوئی نتیجہ نہیں ملا</string>
     <string name="listenbrainz_enable_description">سنے گئے ٹریک ListenBrainz کو بھیجیں</string>
     <string name="shortcut_reload_app">ایپ دوبارہ لوڈ کریں</string>
-    <string name="android_auto_play_in_order">ترتیب سے چلائیں</string>
     <string name="metroeq_save_as">اس نام سے محفوظ کریں</string>
     <string name="youtube_login_webview_unwritable">YouTube کا لاگ ان شروع نہیں ہو سکتا کیونکہ اس کی WebView ڈیٹا ڈائریکٹری میں لکھا نہیں جا سکتا۔</string>
     <string name="playback_event_log_raw_empty">ابھی تک پلے بیک کا کوئی واقعہ ریکارڈ نہیں ہوا۔ تشخیصی معلومات ریکارڈ کرنے کے لیے کوئی ٹریک چلائیں۔</string>
@@ -671,9 +640,7 @@
     <string name="no_profiles">کوئی ایکولائزر پروفائل نہیں</string>
     <string name="podcasts">پوڈکاسٹس</string>
     <string name="lyrics">بول</string>
-    <string name="library_cached_songs">کیش میں محفوظ گانے</string>
     <string name="content_filters_filtering">فلٹرنگ</string>
-    <string name="spotify_import_error_sign_in_failed">Spotify میں سائن ان ناکام رہا۔</string>
     <string name="ai_translation_mode_literal">ترجمہ</string>
     <string name="processing">کارروائی جاری ہے…</string>
     <string name="lyrics_capability_unsynced">غیر ہم وقت</string>
@@ -690,7 +657,6 @@
     <string name="see_all">سب دیکھیں</string>
     <string name="discord_button2_text_default">WAV0 پر جائیں</string>
     <string name="linear">خطی</string>
-    <string name="queue_select_hint">متعدد انتخاب: ٹریک منتخب کرنے کے لیے OK دبائیں۔ اختیارات کھولنے کے لیے دائیں طرف کا بٹن دبائیں یا OK دبا کر رکھیں۔</string>
     <string name="backup_restore_export_desc">ترتیبات، لائبریری کا ڈیٹا بیس، پلے لسٹس، پسندیدگیاں اور سرگزشت ایک زپ فائل میں برآمد کریں</string>
     <string name="saved">محفوظ شدہ</string>
     <string name="playlist_url">پلے لسٹ کا URL یا آئی ڈی</string>
@@ -721,7 +687,6 @@
     <string name="scrobble_now_playing">موجودہ ٹریک کی اپ ڈیٹس</string>
     <string name="lyrics_editor_sync">پلے بیک کے موجودہ مقام کا وقت درج کریں</string>
     <string name="appearance_style">انداز</string>
-    <string name="slider_style">سلائیڈر کا انداز</string>
     <string name="clear_music_video_cache_dialog" tools:ignore="MissingTranslation">کیش میں محفوظ میوزک ویڈیوز کی تمام ریزولوشنز صاف کریں؟</string>
     <string name="openrouter_sign_in_title">براؤزر سے سائن ان</string>
     <string name="player_type_classic">روایتی</string>
@@ -732,7 +697,6 @@
     <string name="import_status_matching_tracks">%2$d میں سے ٹریک %1$d کی مماثلت تلاش ہو رہی ہے: %3$s…</string>
     <string name="history_remote_delete_unavailable">دوسری جگہ سے حذف کرنے کے لیے ضروری ہے کہ آپ کے سائن ان ہوتے ہوئے یہ اندراج YouTube سے مطابقت پذیر ہو جائے۔</string>
     <string name="ai_setup_title">AI سے بول کے ترجمے کا سیٹ اپ کریں</string>
-    <string name="android_auto_local_playlist">محفوظ شدہ پلے لسٹ</string>
     <string name="spotify_import_create_new_playlist">YouTube Music کی نئی پلے لسٹ بنائیں</string>
     <string name="discord_activity_listening">سن رہے ہیں</string>
     <string name="volume">والیوم</string>
@@ -749,7 +713,6 @@
     <string name="detail_in_library">لائبریری میں ہے</string>
     <string name="settings_artist_source_custom">حسب ضرورت</string>
     <string name="unable_to_load_podcast">پوڈکاسٹ لوڈ نہیں ہو سکا</string>
-    <string name="could_not_queue_download">ڈاؤن لوڈ قطار میں شامل نہیں ہو سکا</string>
     <string name="playlist_unavailable">پلے لسٹ دستیاب نہیں</string>
     <string name="tray_show_miniplayer">منی پلیئر دکھائیں</string>
     <string name="menu_show_playing_next">اگلے گانے دکھائیں</string>
@@ -759,7 +722,6 @@
     <string name="import_duplicate_playlist_import_anyway">پھر بھی درآمد کریں</string>
     <string name="lyrics_provider_lrclib_description">کمیونٹی کا ڈیٹا بیس جس میں ہر مصرعے کے وقت کے ساتھ یا سادہ بول ہیں</string>
     <string name="ai_target_language">ترجمے کی زبان</string>
-    <string name="desktop_tray_toggle_on_click">ٹرے پر کلک کرنے سے چھپائیں یا دکھائیں</string>
     <string name="recognition_failed">شناخت ناکام رہی</string>
     <string name="no">نہیں</string>
     <string name="create_playlist_dialog_title">پلے لسٹ بنائیں</string>
@@ -774,13 +736,10 @@
     <string name="download_location">ڈاؤن لوڈ محفوظ کرنے کی جگہ</string>
     <string name="itag">Itag</string>
     <string name="device_connect_account_mismatch">مختلف اکاؤنٹ</string>
-    <string name="appearance_mini_player_type">منی پلیئر کی قسم</string>
     <string name="system_equalizer">سسٹم کا ایکولائزر</string>
     <string name="appearance_player">پلیئر</string>
-    <string name="remove_from_device">ڈیوائس سے ہٹائیں</string>
     <string name="playlists">پلے لسٹس</string>
     <string name="listen_together_how_it_works">یہ کیسے کام کرتا ہے</string>
-    <string name="settings_disable_wayland_fix">Wayland کے پیمانے کی اصلاح بند کریں</string>
     <string name="lyrics_share_content_scale">مواد کا پیمانہ: %1$d%</string>
     <string name="backup_failed">بیک اپ ناکام رہا: %1$s</string>
     <string name="downloads_finished">ڈاؤن لوڈ ختم ہو گئے</string>
@@ -793,14 +752,12 @@
     <string name="song_cache_location">گانوں کا کیش محفوظ کرنے کی جگہ</string>
     <string name="login_window_closed_unfinished">لاگ ان مکمل ہونے سے پہلے ونڈو بند ہو گئی۔</string>
     <string name="ai_provider_group_gateways">گیٹ ویز</string>
-    <string name="desktop_minimize_to_tray">ٹرے میں سمیٹیں</string>
     <string name="menu_help">مدد</string>
     <string name="privacy_settings_title">رازداری</string>
     <string name="switch_to_audio">آڈیو پر جائیں</string>
     <string name="liquid">سیال</string>
     <string name="shortcut_cycle_repeat">دہرانے کا موڈ بدلیں</string>
     <string name="deezer_login_failed">Deezer میں سائن ان ناکام رہا</string>
-    <string name="slim">پتلا</string>
     <string name="keyboard_shortcuts">کی بورڈ شارٹ کٹس</string>
     <string name="token_login_saved">ٹوکن کی تصدیق ہو گئی اور اسے محفوظ کر لیا گیا۔</string>
     <string name="updates_download_failed">اپ ڈیٹ ڈاؤن لوڈ نہیں ہو سکی۔</string>
@@ -812,7 +769,6 @@
     <string name="restore_stage_validating_database">بیک اپ کا ڈیٹا بیس چیک ہو رہا ہے</string>
     <string name="import_from_file">فائل سے درآمد کریں</string>
     <string name="unknown">نامعلوم</string>
-    <string name="android_auto_pinned_playlists">ڈرائیونگ کے لیے پن کی گئی پلے لسٹس</string>
     <string name="auto_playlist_downloaded_subtitle">آف لائن گانے</string>
     <string name="lyrics_romanization_as_main_description">اصل مصرع نیچے دکھائیں۔ صرف اصل متن میں انفرادی الفاظ نمایاں ہوں گے۔</string>
     <string name="profiles">پروفائلز</string>
@@ -828,10 +784,8 @@
     <string name="device_connect_direct_address">IP پتا اور پورٹ</string>
     <string name="listen_together_how_it_works_bullets">• میزبان بننے کے لیے کمرہ بنائیں\n• کمرے کا کوڈ دوستوں سے شیئر کریں\n• مہمان کمرے کا کوڈ استعمال کر کے شامل ہو سکتے ہیں\n• صرف میزبان پلے بیک کنٹرول کر سکتا ہے</string>
     <string name="density_very_compact">بہت چھوٹا (65%)</string>
-    <string name="desktop_minimize_to_tray_desc">ونڈو بند کرنے پر WAV0 ٹرے میں سمٹ جائے گا</string>
     <string name="learn_more">مزید جانیں</string>
     <string name="lastfm_login_session_invalid">سیشن کا جواب درست نہیں</string>
-    <string name="slider_track_thickness">سلائیڈر کی موٹائی</string>
     <string name="account_user_icon">صارف</string>
     <string name="shortcut_toggle_device_connect">ڈیوائس کنیکٹ پینل کھولیں یا بند کریں</string>
     <string name="import_provider_amazon_desc">اپنا اکاؤنٹ جوڑیں یا Amazon Music کا لنک چسپاں کریں</string>
@@ -847,7 +801,6 @@
     <string name="menu_pause">عارضی طور پر روکیں</string>
     <string name="updates_auto_check">اپ ڈیٹس خود بخود چیک کریں</string>
     <string name="lastfm_invalid_credentials">صارف نام یا پاس ورڈ درست نہیں۔ اپنی Last.fm کی اسناد چیک کریں۔</string>
-    <string name="desktop_tray_toggle_on_click_desc">ٹرے کے آئیکن پر بایاں کلک کرنے سے WAV0 کی ونڈو کھلے یا بند ہو گی</string>
     <string name="update_downloading_manager">اپ ڈیٹ مینیجر ڈاؤن لوڈ ہو رہا ہے</string>
     <string name="liked_songs_subtitle">آپ کے پسندیدہ گانے</string>
     <string name="choose_from_library">لائبریری سے منتخب کریں</string>
@@ -903,7 +856,6 @@
     <string name="shortcut_previous_track">پچھلا ٹریک</string>
     <string name="edit">ترمیم کریں</string>
     <string name="invalid_room_code">کمرے کا کوڈ درست نہیں</string>
-    <string name="seek_duration_description">تیر والی کلیدوں سے کتنے سیکنڈ آگے پیچھے جائیں</string>
     <string name="lyrics_offset_earlier">%1$d ملی سیکنڈ پہلے</string>
     <string name="app_font_system">سسٹم کا ڈیفالٹ</string>
     <string name="apply">لاگو کریں</string>
@@ -954,10 +906,8 @@
     <string name="recent_searches">حالیہ تلاشیں</string>
     <string name="miniplayer">منی پلیئر</string>
     <string name="skip_silence">خاموش حصے چھوڑ دیں</string>
-    <string name="settings_swap_player_controls_description">پلیئر کے کنٹرولز درمیان میں اور گانے کی معلومات بائیں طرف رکھیں</string>
     <string name="playlist_reorder">ترتیب بدلیں</string>
     <string name="lyrics_romanization_languages_description">صرف چینی ہانزی حروف والی سطروں کے درست پن یِن کے لیے AI رومن نویسی کا موڈ درکار ہے</string>
-    <string name="android_auto_choose_pinned_playlists">ڈرائیونگ کے لیے پلے لسٹس منتخب کریں</string>
     <string name="client">کلائنٹ</string>
     <string name="removed_dislike">ناپسندیدگی ہٹا دی گئی</string>
     <string name="or">یا</string>
@@ -971,17 +921,14 @@
     <string name="token_login">ٹوکن سے لاگ ان</string>
     <string name="app_logs">ایپ کے لاگز</string>
     <string name="playlist_update_failed">پلے لسٹ اپ ڈیٹ نہیں ہو سکی</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">میوزک ویڈیو کیش</string>
     <string name="delete_selected_count">حذف کریں (%1$d)</string>
     <string name="stored_sort_last_used">آخری استعمال</string>
     <string name="menu_show_lyrics">بول دکھائیں</string>
-    <string name="upload_failed">اپ لوڈ ناکام رہا</string>
     <string name="active_lyrics_alignment">موجودہ مصرعے کی سیدھ</string>
     <string name="add_to_queue_desc">اپنی قطار کے آخر میں شامل کریں</string>
     <string name="auto_playlist_cached_title">کیش میں محفوظ</string>
     <string name="lyrics_editor_redo">دوبارہ کریں</string>
     <string name="update_available">اپ ڈیٹ دستیاب ہے</string>
-    <string name="player_type_vintage">پرانے زمانے کا</string>
     <string name="album_type">البم</string>
     <string name="import_provider_file_desc">پلے لسٹ فائلیں درآمد کریں (CSV، TSV، M3U، M3U8، JSON)</string>
     <string name="lyrics_provider_paxsenix_description">Paxsenix، Apple Music میں تلاش کر کے ہر لفظ کے وقت کے ساتھ بول، پس منظر کی آوازیں اور نقل حرفی حاصل کرتا ہے</string>
@@ -1031,7 +978,6 @@
     <string name="menu_previous">پچھلا</string>
     <string name="ai_setup_key_limits">کلید کی حدیں دیکھیں</string>
     <string name="token_login_save_failed">ٹوکن کی تصدیق اور اسے محفوظ کرنا ممکن نہیں ہوا۔ اپنا کنکشن اور ٹوکن چیک کر کے دوبارہ کوشش کریں۔</string>
-    <string name="settings_app_layout">ایپ کا لے آؤٹ</string>
     <string name="import_error_no_tracks_to_import">درآمد کرنے کے لیے کوئی ٹریک نہیں</string>
     <string name="app_data">ایپ کا ڈیٹا</string>
     <string name="listen_together_location_custom">حسب ضرورت</string>
@@ -1066,7 +1012,6 @@
     <string name="audio_boost">پری ایمپ</string>
     <string name="ai_setup_daily_hint">کل دوبارہ کوشش کریں یا روزانہ کی مفت حد بڑھانے کے لیے OpenRouter میں کریڈٹ شامل کریں۔ ماڈل بدلنے سے یہ حد ختم نہیں ہو گی۔</string>
     <string name="statistics_calendar_mode">کیلنڈر</string>
-    <string name="queue_multi_select">متعدد انتخاب</string>
     <string name="create_room">کمرہ بنائیں</string>
     <string name="automatic_mode">خودکار موڈ</string>
     <string name="restore_stage_stopping_app">ایپ کو بحالی کے لیے تیار کیا جا رہا ہے</string>
@@ -1091,7 +1036,6 @@
     <string name="shortcut_toggle_shortcuts">شارٹ کٹس کا پینل کھولیں یا بند کریں</string>
     <string name="select_songs">گانے منتخب کریں</string>
     <string name="wizard_no_models">کوئی ماڈل نہیں ملا</string>
-    <string name="youtube_playlists">YouTube کی پلے لسٹس</string>
     <string name="no_recognized_songs_yet">ابھی تک کوئی گانا شناخت نہیں ہوا</string>
     <string name="advanced">اعلیٰ ترتیبات</string>
     <string name="repeat">دہرائیں</string>
@@ -1146,8 +1090,6 @@
     <string name="audio_track_playback_params_description">پلے بیک کی رفتار کے لیے Android کا AudioTrack استعمال کریں۔ آواز کی اونچائی بدلنے کے لیے ایپ خود بخود سافٹ ویئر پروسیسنگ پر منتقل ہو جاتی ہے۔ اس ترتیب کے لیے ایپ دوبارہ شروع کرنا ضروری ہے۔</string>
     <string name="remove_from_saved_episodes">محفوظ شدہ اقساط سے ہٹائیں</string>
     <string name="lyrics_plus_lighter">پلس لائٹر</string>
-    <string name="settings_layouts">لے آؤٹس</string>
-    <string name="unlock_queue">قطار کا لاک کھولیں</string>
     <string name="add_to_top_of_queue">اپنی قطار کے شروع میں شامل کریں</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">منی پلیئر میں ویڈیوز چلائیں</string>
     <string name="discord_continue_in_browser">براؤزر میں Discord میں سائن ان جاری رکھیں۔ مکمل ہونے پر WAV0 میں واپس آئیں۔</string>
@@ -1208,7 +1150,6 @@
     <string name="rename_playlist_description">پلے لسٹ کا نام تبدیل کریں</string>
     <string name="selected">منتخب</string>
     <string name="theme_palette_content">مواد</string>
-    <string name="slider_standard">معیاری</string>
     <string name="listenbrainz_connect_title">ListenBrainz جوڑیں</string>
     <string name="settings_sound">آواز</string>
     <string name="android_auto_youtube_playlist">YouTube پلے لسٹ</string>
@@ -1219,7 +1160,6 @@
     <string name="blocked_artists">بلاک کردہ فنکار</string>
     <string name="ok">ٹھیک ہے</string>
     <string name="ai_provider_group_services">ترجمے کی سروسز</string>
-    <string name="android_auto_driving_playlists">ڈرائیونگ کی پلے لسٹس</string>
     <string name="page_load_failed_with_error">صفحہ لوڈ نہیں ہو سکا: %1$s</string>
     <string name="discord_error_denied">Discord نے اجازت نہیں دی۔</string>
     <string name="song_already_in_playlist">%1$s پہلے ہی اس پلے لسٹ میں موجود ہے۔</string>
@@ -1227,7 +1167,6 @@
     <string name="appearance_mini_player">منی پلیئر</string>
     <string name="artwork">تصویر</string>
     <string name="device_connect_pair_same_account_message">%1$s پر یہی اکاؤنٹ استعمال ہو رہا ہے۔ اس ڈیوائس کو منظوری دیں؟</string>
-    <string name="tv_sign_in_warning">ریموٹ سے Google کے سائن ان صفحات استعمال کرنا مشکل ہو سکتا ہے۔ اگر ڈی پیڈ سے کسی خانے تک نہ پہنچ سکیں تو کی بورڈ یا ماؤس جوڑیں۔</string>
     <string name="listen_together_end_session">سیشن ختم کریں</string>
     <string name="artist_monthly_audience">ماہانہ سامعین</string>
     <string name="playback_error_unknown">پلے بیک میں نامعلوم خرابی۔</string>
@@ -1243,10 +1182,8 @@
     <string name="ai_deepl_formality">رسمیت</string>
     <string name="shortcuts_navigation_interface">نیویگیشن اور انٹرفیس</string>
     <string name="choose_cover_image">تصویر منتخب کریں</string>
-    <string name="settings_floating_search_description">تلاش اسپاٹ لائٹ پاپ اپ میں کھولیں</string>
     <string name="could_not_add_to_playlist">%1$s میں شامل نہیں ہو سکا: %2$s</string>
     <string name="home_unavailable">ہوم دستیاب نہیں</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">ٹرے کے آئیکن پر دایاں کلک کرنے سے WAV0 کی ونڈو کھلے یا بند ہو گی</string>
     <string name="blocked_artists_empty">کوئی فنکار بلاک نہیں</string>
     <string name="mute">آواز بند کریں</string>
     <string name="device_connect_beta">بیٹا</string>
@@ -1258,12 +1195,10 @@
     <string name="retry">دوبارہ کوشش کریں</string>
     <string name="song_cache_location_internal_desc">ایپ کی اسٹوریج میں پوشیدہ</string>
     <string name="about_play_favorite_song">کیا آپ ان کا پسندیدہ گانا چلانا چاہتے ہیں؟</string>
-    <string name="download_not_found">ڈاؤن لوڈ نہیں ملا</string>
     <string name="artists">فنکار</string>
     <string name="queue">قطار</string>
     <string name="playback_error_unable_to_play_link">مطلوبہ لنک نہیں چل سکا۔</string>
     <string name="playback_speed">پلے بیک کی رفتار</string>
-    <string name="android_auto_pinned_playlist_mode">پلے لسٹ کا پلے بیک</string>
     <string name="download_filter_not_in_playlist">پلے لسٹ میں نہیں ہے</string>
     <string name="menu_set_volume_maximum">والیوم زیادہ سے زیادہ کریں</string>
     <string name="apple_music_login_failed">Apple Music میں سائن ان ناکام رہا</string>
@@ -1318,7 +1253,6 @@
     <string name="settings_content_description">زبان، فیڈ، دریافت</string>
     <string name="confirm_delete_stored_audio">منتخب کردہ ذخیرہ شدہ آڈیو فائلیں حذف ہو جائیں گی۔</string>
     <string name="language_japanese">جاپانی</string>
-    <string name="new_label">نیا</string>
     <string name="artist_lastfm_biography">Last.fm پر سوانح</string>
     <string name="menu_hide_lyrics">بول چھپائیں</string>
     <string name="history_just_now">ابھی ابھی</string>
@@ -1390,7 +1324,6 @@
     <string name="discord_disconnected">کنکشن منقطع ہے</string>
     <string name="back_again_to_exit">نکلنے کے لیے واپس کا بٹن دوبارہ دبائیں</string>
     <string name="library">لائبریری</string>
-    <string name="settings_swap_player_controls">پلیئر کے بٹنوں اور گانے کی معلومات کی جگہیں بدلیں</string>
     <string name="login_failed_with_error">لاگ ان ناکام رہا: %1$s</string>
     <string name="update_not_published_stable">منتخب اپ ڈیٹ کوئی شائع شدہ مستحکم ریلیز نہیں ہے</string>
     <string name="listen_together_sync_volume_desc">مہمانوں کا والیوم میزبان کے والیوم کے مطابق رہتا ہے</string>
@@ -1514,7 +1447,6 @@
     <string name="suggested_tracks">تجویز کردہ</string>
     <string name="pure_black">خالص سیاہ</string>
     <string name="statistics_top_tracks">مقبول ترین ٹریکس</string>
-    <string name="appearance_mini_player_swipe_sensitivity">سوائپ کی حساسیت</string>
     <string name="integration_on_account">آن · %1$s</string>
     <string name="saved_to_library">لائبریری میں محفوظ ہو گیا</string>
     <string name="no_bio_title">سوانح دستیاب نہیں</string>
@@ -1592,7 +1524,6 @@
     <string name="hide_video_songs">ویڈیو گانے چھپائیں</string>
     <string name="hide_non_musical_videos">غیر موسیقی ویڈیوز چھپائیں</string>
     <string name="account_update_available">v%1$s دستیاب ہے</string>
-    <string name="wavy">لہردار</string>
     <string name="spotify_import_error_import_failed">Spotify پلے لسٹ کی درآمد ناکام رہی۔</string>
     <string name="delete_playlist_question">پلے لسٹ حذف کریں؟</string>
     <string name="add_to_library">لائبریری میں شامل کریں</string>
@@ -1605,7 +1536,6 @@
     <string name="integration_off">آف</string>
     <string name="background">پس منظر</string>
     <string name="clear_song_cache">گانوں کا کیش صاف کریں</string>
-    <string name="queue_move_hint">منتقل کریں: ٹریک اٹھانے یا رکھنے کے لیے OK، اسے منتقل کرنے کے لیے اوپر یا نیچے اور ختم کرنے کے لیے واپس کا بٹن دبائیں۔</string>
     <string name="cast_unsupported_stream">اس گانے کی کوئی اسٹریم کاسٹنگ سے ہم آہنگ نہیں۔</string>
     <string name="download_notification_paused">ڈاؤن لوڈ عارضی طور پر روک دیے گئے</string>
     <string name="device_has_no_microphone">اس ڈیوائس میں مائیکروفون نہیں ہے۔</string>
@@ -1645,7 +1575,6 @@
     <string name="make_available_offline">آف لائن پلے بیک کے لیے دستیاب کریں</string>
     <string name="settings_about_title">WAV0 کا تعارف</string>
     <string name="lyrics_curated_by">(%1$s نے جمع کرائے)</string>
-    <string name="queue_move">منتقل کریں</string>
     <string name="device_connect_available">دستیاب</string>
     <string name="widget_recognizer_mic_desc">گانا پہچانیں</string>
     <string name="use_search_text">تلاش کا متن استعمال کریں</string>
@@ -1660,7 +1589,6 @@
     <string name="app_font_picker_desc">TTF یا OTF فائل منتخب کریں۔ WAV0 اسے ایپ کی نجی اسٹوریج میں کاپی کرے گا۔</string>
     <string name="listen_together_username_required">صارف نام ضروری ہے</string>
     <string name="restore_replaces_data">اس سے آپ کی موجودہ ترتیبات، اسناد، اکاؤنٹس اور لائبریری کا ڈیٹا بدل جائے گا۔ WAV0 خود بخود دوبارہ شروع ہو گا۔</string>
-    <string name="settings_disable_wayland_fix_description">Wayland سیشنز میں پیمانے کی خودکار شناخت بند کریں۔ ایپ دوبارہ شروع کرنا ضروری ہے۔</string>
     <string name="history_deleting_title">سرگزشت کا اندراج حذف ہو رہا ہے</string>
     <string name="auto_playlist_downloaded_title">ڈاؤن لوڈ شدہ</string>
     <string name="updates_share_app">ایپ شیئر کریں</string>
@@ -1738,11 +1666,9 @@
     <string name="bitrate">بٹ ریٹ</string>
     <string name="listen_together_host">میزبان</string>
     <string name="import_deezer_picker_description">وہ پلے لسٹس منتخب کریں جو آپ درآمد کرنا چاہتے ہیں</string>
-    <string name="android_auto_quick_add_playlist">فوری اضافے کی پلے لسٹ</string>
     <string name="shortcut_toggle_shuffle">شفل آن یا آف کریں</string>
     <string name="menu_enter_full_screen">پوری اسکرین پر دکھائیں</string>
     <string name="ai_translation_model">ترجمے کا ماڈل</string>
-    <string name="start_radio">ریڈیو شروع کریں</string>
     <string name="history_deleting_message">سرگزشت سے اندراج ہٹایا جا رہا ہے…</string>
     <string name="lyrics_editor_shift_all_later">تمام مصرعوں کا وقت 0.5 سیکنڈ بعد کریں</string>
     <string name="listen_together_room_code">کمرے کا کوڈ</string>
@@ -1828,7 +1754,6 @@
     <string name="stopping_after_current_song">موجودہ گانے کے بعد رک جائے گا</string>
     <string name="restore_stage_reading_settings">پرانی ترتیبات پڑھی جا رہی ہیں</string>
     <string name="cast_playback_failed">کاسٹنگ ڈیوائس پلے بیک کی یہ کارروائی مکمل نہیں کر سکی۔</string>
-    <string name="updates_nightly_builds_desc">ہر تبدیلی کے بعد نیا بلڈ حاصل کریں۔ نائٹلی بلڈز غیر مستحکم ہو سکتے ہیں۔</string>
     <string name="updates_error">اپ ڈیٹس چیک نہیں ہو سکیں</string>
     <string name="ai_translation_trigger">ترجمہ شروع کرنے کا طریقہ</string>
     <string name="ai_setup_description">OpenRouter اکاؤنٹ بنائیں، سائن ان کریں اور مفت ماڈل منتخب کریں۔</string>
@@ -1846,7 +1771,6 @@
     <string name="auto_playlist">خودکار پلے لسٹ</string>
     <string name="this_week">اس ہفتے</string>
     <string name="edit_artist">فنکار کی معلومات میں ترمیم کریں</string>
-    <string name="settings_layout_canvas">کینوس</string>
     <string name="remove_recent_search_question">حالیہ تلاش ہٹائیں؟</string>
     <string name="lyrics_romanization_show_original">اصل دکھائیں</string>
     <string name="guest">مہمان</string>
@@ -1863,7 +1787,6 @@
     <string name="remove_download">ڈاؤن لوڈ ہٹائیں</string>
     <string name="import_status_matching_tracks_short">%2$d میں سے %1$d کی مماثلت تلاش ہو رہی ہے…</string>
     <string name="remove_recent_search_item_action">حالیہ تلاشوں سے ہٹائیں</string>
-    <string name="progress_bar">پیش رفت کی پٹی</string>
     <string name="hidden_home_items_desc">ہوم سے چھپائے گئے فنکار اور پوڈکاسٹس دیکھیں اور دوبارہ ظاہر کریں۔ اسپیڈ ڈائل پر خود پن کی گئی اشیا نظر آتی رہیں گی۔</string>
     <string name="ai_test_connection_description">موجودہ ترتیبات کے ساتھ آزمائش کے لیے بول کی درخواست بھیجیں</string>
     <string name="blocked_users">بلاک کردہ صارفین</string>
@@ -1916,7 +1839,6 @@
     <string name="filter_community_playlists">کمیونٹی کی پلے لسٹس</string>
     <string name="spotify_import_error_no_playlists">Spotify کی کوئی پلے لسٹ نہیں ملی۔</string>
     <string name="share_as_text">بطور متن شیئر کریں</string>
-    <string name="settings_system_window_frame_description">اپنی سجاوٹ کی جگہ سسٹم کی ونڈو کا فریم استعمال کریں۔ ایپ دوبارہ شروع کرنا ضروری ہے۔</string>
     <string name="discord_browser_open_failed">براؤزر نہیں کھل سکا۔ اسے دوبارہ کھولنے کی کوشش کریں۔</string>
     <string name="equalizer_invalid_profile">یہ فائل پیرامیٹرک EQ پروفائل نہیں ہے</string>
     <string name="show_interval_indicator">وقفے کا اشارہ</string>
@@ -1952,7 +1874,6 @@
     <string name="enable_song_cache">گانوں کا کیش</string>
     <string name="import_amazon_picker_description">وہ پلے لسٹس منتخب کریں جو آپ درآمد کرنا چاہتے ہیں</string>
     <string name="video_stats_container_format">کنٹینر فارمیٹ</string>
-    <string name="appearance_enable_swipe_to_change_track">ٹریک بدلنے کے لیے تصویر پر سوائپ کریں</string>
     <string name="import_duplicate_playlist_skip">چھوڑ دیں</string>
     <string name="library_empty">آپ کی لائبریری خالی ہے</string>
     <string name="cd_account_menu">اکاؤنٹ مینیو</string>
@@ -1969,7 +1890,6 @@
     <string name="blurred_artwork">دھندلی تصویر</string>
     <string name="no_matches">کوئی مماثلت نہیں</string>
     <string name="ai_models">ماڈلز</string>
-    <string name="library_uploaded_songs">آپ کے اپ لوڈ کردہ گانے</string>
     <string name="save_episode">قسط محفوظ کریں</string>
     <string name="album_link">البم کا لنک</string>
     <string name="listen_together_no_blocked_users">کوئی صارف بلاک نہیں</string>
@@ -2074,7 +1994,6 @@
     <string name="show_on_home">ہوم پر دکھائیں</string>
     <string name="lyrics_provider_kugou_description">ہر مصرعے کے وقت اور گانے کے دورانیے سے مطابقت رکھنے والی LRC، خاص طور پر چینی اور ایشیائی موسیقی کے لیے مفید</string>
     <string name="listen_together_android_user">Android صارف</string>
-    <string name="sign_in_on_tv">ٹی وی پر سائن ان کریں</string>
     <string name="video_stats_render_latency">رینڈرنگ میں تاخیر</string>
     <string name="discord_error_missing_code">Discord کے جواب میں اجازت کا کوڈ موجود نہیں۔</string>
     <string name="account_webview_remove_failed">WebView کی لاگ ان پروفائل ہٹائی نہیں جا سکی۔</string>
@@ -2085,12 +2004,9 @@
     <string name="save_podcast">پوڈکاسٹ محفوظ کریں</string>
     <string name="ai_model_search">ماڈلز تلاش کریں</string>
     <string name="spotify_import_existing_playlists">موجودہ پلے لسٹس</string>
-    <string name="android_auto_pinned_playlist_mode_desc">ڈرائیونگ کے لیے پن کی گئی پلے لسٹس شروع کرنے کا طریقہ منتخب کریں</string>
     <string name="seek_seconds_addup">بتدریج زیادہ وقت چھوڑیں</string>
     <string name="ai_setup_step">مرحلہ %1$d، کل %2$d</string>
-    <string name="appearance_show_uploaded_playlist">اپ لوڈ شدہ گانوں کی پلے لسٹ</string>
     <string name="windows_login_helper">Windows لاگ ان معاون</string>
-    <string name="appearance_show_cached_playlist">کیش میں محفوظ گانوں کی پلے لسٹ</string>
     <string name="lyrics_share_auto_fit">خودکار سائز پر بحال کریں</string>
     <string name="lyrics_capability_line_unsynced">مصرع اور غیر ہم وقت بول</string>
     <string name="delete_playlist_confirm">پلے لسٹ حذف کریں؟</string>
@@ -2122,12 +2038,10 @@
     <string name="devtools_render_backend_direct3d">Direct3D</string>
     <string name="remove_custom_image">اپنی لگائی ہوئی تصویر ہٹائیں</string>
     <string name="listen_together_add_queue_title">%1$s شامل کریں؟</string>
-    <string name="settings_crop_album_art_description">البم کی تصویر پلیئر کے انٹرفیس کے مطابق تراشیں</string>
     <string name="no_bio_hint">اس فنکار کے سوانحی کوائف ابھی دستیاب نہیں۔ آپ ان کی Last.fm پروفائل میں ترمیم کر کے مدد کر سکتے ہیں۔</string>
     <string name="lyrics_romanize_as_main">رومن رسم الخط میں بول کو ترجیح دیں</string>
     <string name="pause_listen_history">سننے کی سرگزشت عارضی طور پر روکیں</string>
     <string name="export_format_m3u_description">YouTube Music لنکس والی پلے لسٹ فائل</string>
-    <string name="player_type_expressive">اظہاری</string>
     <string name="ai_model_load_failed">ماڈلز لوڈ نہیں ہو سکے</string>
     <string name="menu_share">شیئر کریں</string>
     <string name="close_search">تلاش بند کریں</string>
@@ -2150,7 +2064,6 @@
     <string name="lyrics_editor_delete_line">منتخب مصرعے حذف کریں</string>
     <string name="share">شیئر کریں</string>
     <string name="appearance_show_downloaded_playlist">ڈاؤن لوڈ شدہ گانوں کی پلے لسٹ</string>
-    <string name="song_gestures">گانوں کے لیے اشارے</string>
     <string name="menu_keyboard_shortcuts">کی بورڈ شارٹ کٹس</string>
     <string name="add">شامل کریں</string>
     <string name="lyrics_share_artwork_failed">تصویر لوڈ نہیں ہو سکی۔ آپ اب بھی یک رنگ پس منظر کے ساتھ شیئر کر سکتے ہیں۔</string>
@@ -2160,7 +2073,6 @@
     <string name="wizard_multiple_variants">متعدد اقسام دستیاب ہیں</string>
     <string name="sign_in_discord">Discord میں سائن ان کریں</string>
     <string name="ai_test_connection_failed">کنکشن ناکام رہا۔ اپنی اسناد اور ماڈلز چیک کریں۔</string>
-    <string name="search_music">موسیقی تلاش کریں</string>
     <string name="statistics_period_summary_no_time">%1$s: %2$s۔</string>
     <string name="settings_privacy_description">سرگزشت، اسکرین شاٹس پر پابندیاں</string>
     <string name="block_artist">فنکار کو بلاک کریں</string>
@@ -2220,7 +2132,6 @@
     <string name="audio_quality_high">اعلیٰ</string>
     <string name="start_login_process">لاگ ان کا عمل شروع کریں</string>
     <string name="lyrics_text_position_right">دائیں</string>
-    <string name="cached_playlist">کیش میں محفوظ</string>
     <string name="play_track_by_artist">%2$s کا %1$s چلائیں</string>
     <string name="recognition_no_match_try_clearer_section">کوئی مماثلت نہیں ملی۔ زیادہ بلند یا واضح حصہ آزمائیں۔</string>
     <string name="menu_hide_playing_next">اگلے گانے چھپائیں</string>
@@ -2228,12 +2139,10 @@
     <string name="statistics_continuous_mode">مسلسل</string>
     <string name="credits_lyrics_ui_services">بول کا انٹرفیس اور سروسز</string>
     <string name="statistics_top_artists">سرفہرست فنکار</string>
-    <string name="squiggly">لہریا</string>
     <string name="ai_translation_mode_transcribed">صوتی نقل</string>
     <string name="clear_all_downloads">تمام ڈاؤن لوڈز صاف کریں</string>
     <string name="import_action_choose_file">فائل منتخب کریں</string>
     <string name="menu_application_logs">ایپ کے لاگز</string>
-    <string name="settings_crop_album_art">البم کی تصویر تراشیں</string>
     <string name="top_playlist_title">میرے سرفہرست 100 گانے</string>
     <string name="sensitive_backup">حساس معلومات والا بیک اپ</string>
     <string name="import_error_empty_input">ان پٹ خالی نہیں ہو سکتا</string>
@@ -2241,7 +2150,6 @@
     <string name="repeat_mode_one">موجودہ گانا دہرائیں</string>
     <string name="app_icon_original">اصل</string>
     <string name="device_connect_enable">فعال کریں</string>
-    <string name="updates_nightly_builds">نائٹلی بلڈز</string>
     <string name="listen_together_disconnected">کنکشن منقطع ہے</string>
     <string name="album_charts">سرفہرست البمز</string>
     <string name="lyrics_text_color">بول کے متن کا رنگ</string>
@@ -2263,7 +2171,6 @@
     <string name="privacy_diagnostics">تشخیص</string>
     <string name="credits_creator">Metrolist کے تخلیق کار</string>
     <string name="theme_mode">تھیم کا موڈ</string>
-    <string name="collection_sort_newest">تازہ ترین</string>
     <string name="ai_deepl_formality_more">زیادہ رسمی</string>
     <string name="error_unknown">نامعلوم خرابی</string>
     <string name="playlist_removed_from_youtube">یہ پلے لسٹ اب YouTube Music پر دستیاب نہیں اور اسے آپ کی لائبریری سے ہٹا دیا گیا ہے۔ ڈاؤن لوڈ شدہ گانے اب بھی دستیاب ہیں۔</string>
@@ -2295,7 +2202,6 @@
     <string name="lyrics_provider_lyrics_plus_description">متعدد سروسز سے ہر لفظ یا مصرعے کا وقت، گلوکاروں کے کردار، پس منظر کی آوازیں اور نقل حرفی فراہم کرنے والا ذریعہ</string>
     <string name="credits">معاونین</string>
     <string name="switch_youtube_channel">YouTube چینل بدلیں</string>
-    <string name="android_auto_pinned_playlists_count">پن کی گئی: %2$d میں سے %1$d</string>
     <string name="done">ہو گیا</string>
     <string name="create_backup_dialog_title">WAV0 کا بیک اپ بنائیں</string>
     <string name="menu_back">واپس</string>
@@ -2311,9 +2217,7 @@
     <string name="search_episodes">اقساط تلاش کریں</string>
     <string name="duration_three_units">%1$s، %2$s، %3$s</string>
     <string name="switch_to_video">ویڈیو پر جائیں</string>
-    <string name="matugen_colors_description">وال پیپر کے وہ رنگ استعمال کریں جو Matugen اس فائل میں محفوظ کرتا ہے: ~/.config/metrolist/matugen.properties</string>
     <string name="duration_two_units">%1$s، %2$s</string>
-    <string name="matugen_colors">Matugen کے رنگ</string>
     <plurals name="n_selected">
         <item quantity="one">%1$d منتخب</item>
         <item quantity="other">%1$d منتخب</item>
@@ -2369,7 +2273,6 @@
     </plurals>
     <string name="classic_recommendations">روایتی تجاویز</string>
     <string name="classic_recommendations_desc">Metrolist 13 کی طرح اپنی سننے کی سرگزشت سے فوری انتخاب بنائیں اور YouTube پر اپنے لیے تجویز کردہ اگلے گانے ترتیب سے چلائیں</string>
-    <string name="classic_recommendations_desc_desktop">Metrolist 13 کی طرح YouTube پر اپنے لیے تجویز کردہ اگلے گانے ترتیب سے چلائیں</string>
     <string name="clearing_search_history">تلاش کی سرگزشت صاف ہو رہی ہے…</string>
     <string name="clearing_search_history_progress">تلاش کی سرگزشت صاف ہو رہی ہے… %1$d تلاشیں ہٹانے کے لیے YouTube Music کو بھیجی گئیں</string>
     <string name="credits_desktop_lead">ڈیسک ٹاپ کے مرکزی ڈیولپر</string>
@@ -2380,8 +2283,6 @@
     <string name="discord_browsing">براؤز کر رہے ہیں</string>
     <string name="metro_easter_egg_enabled">🚇 میٹرو میں خوش آمدید! پلیٹ فارم اور ٹرین کے درمیان فاصلے کا خیال رکھیں۔</string>
     <string name="metro_easter_egg_disabled">میٹرو موڈ بند ہو گیا</string>
-    <string name="metro_easter_egg_title">میٹرو موڈ</string>
-    <string name="metro_easter_egg_description">پلے بیک کی پیش رفت دکھانے والی پٹی پر MP14 ٹرین کی سیر کریں۔ ٹرین کی تصویر @ipsumhh (x.com/ipsumhh) نے بنائی ہے۔</string>
     <string name="devtools_playback_log_title">ایپ کے واقعات کا لاگ</string>
     <string name="devtools_playback_log_count">%1$d واقعات ریکارڈ ہوئے</string>
     <string name="devtools_playback_log_cleared">ایپ کا لاگ صاف ہو گیا</string>
@@ -2416,18 +2317,6 @@
         <item quantity="one">%1$d فنکار بلاک ہے</item>
         <item quantity="other">%1$d فنکار بلاک ہیں</item>
     </plurals>
-    <string name="android_auto_show_tracks">ٹریک دکھائیں</string>
-    <string name="android_auto_song_playback_mode">تلاش کیے گئے گانے کا پلے بیک</string>
-    <string name="android_auto_song_playback_mode_desc">منتخب کریں کہ تلاش کے نتائج میں کسی گانے پر کلک کرنے سے کیا چلے</string>
-    <string name="android_auto_play_queue">تلاش کے نتائج کی قطار</string>
-    <string name="android_auto_play_single_song">صرف منتخب گانا</string>
-    <string name="android_auto_play_radio">منتخب گانے کا ریڈیو مکس</string>
-    <string name="android_auto_templates">ڈرائیور کے لیے خصوصی اسکرینیں</string>
-    <string name="android_auto_templates_desc">Android Auto میں ہوم کے حصے اور پلے بیک کی مکمل اسکرین دکھائیں۔ معیاری میڈیا براؤزر استعمال کرنے کے لیے اسے بند کریں۔ تبدیلی لاگو کرنے کے لیے فون دوبارہ جوڑیں۔</string>
-    <string name="android_auto_voice_search_name_conflict">صوتی تلاش میں ملتے جلتے نام</string>
-    <string name="android_auto_voice_search_name_conflict_desc">منتخب کریں کہ گانے اور فنکار کا نام ایک ہی ہو تو وہ گانا چلایا جائے یا اس فنکار کے گانے۔</string>
-    <string name="android_auto_voice_search_prefer_song">گانے کو ترجیح دیں</string>
-    <string name="android_auto_voice_search_prefer_artist">فنکار کو ترجیح دیں</string>
     <string name="resume_on_open_title">اگر ایپ بند کرتے وقت موسیقی چل رہی تھی</string>
     <string name="resume_on_open_nothing">کچھ نہ کریں</string>
     <string name="resume_on_open_continue">ایپ کھلنے پر جاری رکھیں</string>
@@ -2467,14 +2356,6 @@
     <string name="clear_fetched_lyrics">حاصل کردہ بول صاف کریں</string>
     <string name="clear_fetched_lyrics_description">اپنے موجودہ ذرائع سے بول دوبارہ حاصل کریں۔ آپ کے اپنے بول، کسی گانے کے لیے منتخب کردہ بول اور وقت کی تبدیلیاں برقرار رہیں گی۔</string>
     <string name="clear_fetched_lyrics_confirm">ذرائع سے حاصل کردہ تمام بول حذف کریں؟ ہر گانا اگلی بار چلنے پر اس کے بول دوبارہ حاصل کیے جائیں گے۔</string>
-    <string name="updates_install_method">اپ ڈیٹس انسٹال کرنے کا ذریعہ</string>
-    <string name="updates_install_method_desc">روٹ اور Shizuku تصدیق مانگے بغیر اپ ڈیٹس انسٹال کرتے ہیں۔</string>
-    <string name="updates_install_method_system">Android پیکیج انسٹالر</string>
-    <string name="updates_install_method_root">روٹ</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">روٹ رسائی مسترد کر دی گئی یا دستیاب نہیں</string>
-    <string name="updates_shizuku_unavailable">Shizuku نہیں چل رہا</string>
-    <string name="updates_shizuku_denied">Shizuku کی اجازت مسترد کر دی گئی</string>
     <string name="updates_auto_install">اپ ڈیٹس خود بخود انسٹال کریں</string>
     <string name="updates_auto_install_desc">جب کچھ نہ چل رہا ہو تو اپ ڈیٹس ڈاؤن لوڈ اور انسٹال کریں۔ روٹ، Shizuku یا ایپس انسٹال کرنے کی اجازت کے ساتھ Android 12 یا جدید تر ورژن درکار ہے۔</string>
     <string name="listenbrainz_server_url">سرور کا URL</string>
@@ -2503,7 +2384,6 @@
     <string name="minimum_song_duration_desc">%1$d سیکنڈ سے چھوٹے گانے چھپائیں</string>
     <string name="block_ai_slop_artists">AI سے تیار کردہ موسیقی چھپائیں</string>
     <string name="block_ai_slop_artists_desc">نظر آنے والے گانے YouTube Music پر چیک کریں اور جن پر AI سے تیار ہونے کا نشان ہو انہیں چھپائیں۔ Override92/AiSList میں شامل فنکار بھی چھپائیں۔ CC BY-NC 4.0 لائسنس والی یہ فہرست روزانہ اپ ڈیٹ ہوتی ہے اور آف لائن بھی کام کرتی ہے۔</string>
-    <string name="slider_standard_buffered">بفر کے ساتھ معیاری</string>
     <plurals name="equalizer_profile_count">
         <item quantity="one">%1$d پروفائل</item>
         <item quantity="other">%1$d پروفائلز</item>
@@ -2677,8 +2557,6 @@
         <item quantity="other">اس ڈیوائس سے %1$d گانے ہٹائیں؟</item>
     </plurals>
     <string name="go_forward">آگے جائیں</string>
-    <string name="pin_miniplayer_on_hyprland">منی پلیئر تمام ورک اسپیسز پر دکھاتے رہیں</string>
-    <string name="pin_miniplayer_on_hyprland_description">اگلی بار منی پلیئر کھولنے پر Hyprland میں تیرتی ہوئی ونڈو پن کریں</string>
     <string name="shortcut_play_pause">چلائیں / عارضی طور پر روکیں</string>
     <string name="shortcut_seek_backward_forward">5 سیکنڈ پیچھے / آگے جائیں</string>
     <string name="shortcut_volume_up_down">والیوم 10% بڑھائیں / گھٹائیں</string>
@@ -2709,8 +2587,6 @@
         <item quantity="one">%1$d منٹ</item>
         <item quantity="other">%1$d منٹ</item>
     </plurals>
-    <string name="desktop_show_taskbar_progress">ٹاسک بار پر پلے بیک کی پیش رفت دکھائیں</string>
-    <string name="desktop_show_taskbar_progress_desc">ٹاسک بار کے آئیکن پر موجودہ ٹریک کی پیش رفت دکھائیں</string>
     <string name="tray_hide_miniplayer">منی پلیئر چھپائیں</string>
     <string name="login_webview2_unavailable">اس کمپیوٹر پر Microsoft Edge WebView2 موجود نہیں یا بلاک ہے، اس لیے لاگ ان ونڈو نہیں کھل سکتی۔ سائن ان کے لیے ٹوکن سے لاگ ان کریں۔</string>
     <string name="import_status_fetching_tracks">ٹریک لوڈ ہو رہے ہیں: %1$d / %2$s…</string>
@@ -2772,7 +2648,6 @@
     <string name="discord_time_left">%1$s باقی</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">آپ نے پلے کا بٹن دبایا۔</string>
     <string name="wrapped_time_heading">وقت اچھا گزرا</string>
     <string name="wrapped_year">آپ کا %1$s کا Wrapped</string>

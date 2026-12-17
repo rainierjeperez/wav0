@@ -20,7 +20,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.metrolist.shared.ui.navigation.LocalUseDesktopUi
 import com.metrolist.shared.ui.navigation.blockInput
 import com.metrolist.shared.ui.theme.currentAppearanceLocals
 
@@ -48,31 +47,6 @@ fun AccountPopupDialog(
     focusModifier: @Composable (Shape) -> Modifier = { Modifier },
     afterMenuContent: (@Composable ColumnScope.((() -> Unit) -> Unit) -> Unit)? = null,
 ) {
-    if (LocalUseDesktopUi.current) {
-        AccountMenu(
-            onDismiss = onDismiss,
-            isSignedIn = isSignedIn,
-            accountName = accountName,
-            accountSubtitle = accountSubtitle,
-            accountImageUrl = accountImageUrl,
-            onSignIn = onSignIn,
-            onTokenLogin = onTokenLogin,
-            onSwitchChannel = onSwitchChannel,
-            onNavigateToStatistics = onNavigateToStatistics,
-            onNavigateToIntegrations = onNavigateToIntegrations,
-            onNavigateToSettings = onNavigateToSettings,
-            onLogout = onLogout,
-            onNavigateToHistory = onNavigateToHistory,
-            isLoggingOut = isLoggingOut,
-            showStatistics = showStatistics,
-            showIntegrations = showIntegrations,
-            initialFocusRequester = initialFocusRequester,
-            focusModifier = focusModifier,
-            afterMenuContent = afterMenuContent,
-            alignToAnchorEnd = true,
-        )
-        return
-    }
     val dismissal = remember { AccountMenuDismissal() }
     val dismiss = { dismissal.dismiss() }
     val appearanceLocals = currentAppearanceLocals()

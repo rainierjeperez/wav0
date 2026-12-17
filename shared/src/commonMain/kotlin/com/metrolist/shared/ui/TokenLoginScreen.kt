@@ -89,8 +89,6 @@ import com.metrolist.shared.state.GlobalInnerTube
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.ui.components.ExpressiveSwitch
 import com.metrolist.shared.ui.icons.MetrolistIcons
-import com.metrolist.shared.ui.tv.RequestTvFocus
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
 import com.metrolist.shared.utils.BlockScreenshots
 import kotlinx.coroutines.CancellationException
@@ -425,7 +423,6 @@ fun TokenLoginScreen(
     }
 
     BlockScreenshots()
-    RequestTvFocus(showTokenFocus)
 
     Scaffold(
         modifier = Modifier.imePadding(),
@@ -473,7 +470,7 @@ fun TokenLoginScreen(
                                     Settings.shared.tokenLoginWarningDismissed = true
                                     showTokenFocus.requestFocus()
                                 },
-                                modifier = Modifier.align(Alignment.End).tvFocusHighlight(),
+                                modifier = Modifier.align(Alignment.End),
                                 shapes = ButtonDefaults.shapes(shape = RoundedCornerShape(50)),
                                 colors =
                                     ButtonDefaults.buttonColors(
@@ -518,7 +515,6 @@ fun TokenLoginScreen(
                                 Modifier
                                     .fillMaxWidth()
                                     .focusRequester(showTokenFocus)
-                                    .tvFocusHighlight(shape = switchShape)
                                     .toggleable(
                                         value = showToken,
                                         role = Role.Switch,
@@ -603,7 +599,7 @@ fun TokenLoginScreen(
                                 }
                             },
                             enabled = !isSaving,
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp).tvFocusHighlight(),
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp),
                             shapes =
                                 ButtonDefaults.shapes(
                                     shape = RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp, bottomStart = 24.dp, bottomEnd = 24.dp),
@@ -635,7 +631,6 @@ private fun TokenLoginTextField(
     enabled: Boolean,
     isError: Boolean,
 ) {
-    val isTv = LocalIsTv.current
     val label = stringResource(Res.string.token_login_title)
     var fieldFocused by remember { mutableStateOf(false) }
     var keyboardRequested by remember { mutableStateOf(false) }
@@ -649,7 +644,7 @@ private fun TokenLoginTextField(
             KeyboardOptions(
                 keyboardType = KeyboardType.Password,
                 autoCorrectEnabled = false,
-                showKeyboardOnFocus = !isTv || keyboardRequested,
+                showKeyboardOnFocus = true,
             ),
         lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = 12),
         textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
@@ -658,33 +653,9 @@ private fun TokenLoginTextField(
             Modifier
                 .fillMaxWidth()
                 .semantics { contentDescription = label }
-                .tvFocusHighlight()
                 .onFocusChanged {
                     fieldFocused = it.isFocused
                     if (!it.hasFocus) keyboardRequested = false
-                }.onPreviewKeyEvent { event ->
-                    if (!isTv || !fieldFocused) return@onPreviewKeyEvent false
-                    when (event.key) {
-                        Key.DirectionCenter, Key.Enter -> {
-                            if (event.type == KeyEventType.KeyUp) {
-                                keyboardRequested = true
-                                keyboard?.show()
-                            }
-                            true
-                        }
-
-                        Key.DirectionUp -> {
-                            event.type == KeyEventType.KeyDown && focus.moveFocus(FocusDirection.Up)
-                        }
-
-                        Key.DirectionDown -> {
-                            event.type == KeyEventType.KeyDown && focus.moveFocus(FocusDirection.Down)
-                        }
-
-                        else -> {
-                            false
-                        }
-                    }
                 },
     )
 }

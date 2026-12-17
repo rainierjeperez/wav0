@@ -43,7 +43,6 @@
     <string name="mix">Miks</string>
     <string name="details">Üksikasjad</string>
     <string name="edit">Muuda</string>
-    <string name="start_radio">Pane raadio tööle</string>
     <string name="play">Esita</string>
     <string name="pause">Paus</string>
     <string name="play_next">Esita järgmisena</string>
@@ -141,7 +140,6 @@
     <string name="lyrics_provided_by">Laulusõnade allikas: %1$s</string>
     <string name="lyrics_written_by">Autor: %1$s</string>
     <string name="lyrics_auto_scroll_btn">Automaatne kerimine</string>
-    <string name="squiggly">Väänlev</string>
     <string name="action_logout">Logi välja</string>
     <string name="action_login">Logi sisse</string>
     <string name="action_not_now">Mitte praegu</string>
@@ -169,7 +167,6 @@
     <string name="music_video_resolution" tools:ignore="MissingTranslation">Video eraldusvõime</string>
     <string name="music_video_resolution_desc" tools:ignore="MissingTranslation">Muuda selle muusikavideo eraldusvõimet</string>
     <string name="music_video_resolution_current" tools:ignore="MissingTranslation">Praegu mängimas</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">Muusikavideote vahemälu</string>
     <string name="clear_music_video_cache" tools:ignore="MissingTranslation">Puhasta muusikavideote vahemälu</string>
     <string xmlns:tools="http://schemas.android.com/tools" name="clear_music_video_cache_desc" tools:ignore="MissingTranslation">Eemalda vahemällu salvestatud vasted lugude ja videote vahel</string>
     <string name="image_cache">Piltide vahemälu</string>
@@ -192,7 +189,6 @@
     <string name="size_used">%1$s kasutusel</string>
     <string name="storage_in_total">Kokku %1$s</string>
     <string name="downloads">Allalaadimised</string>
-    <string name="youtube_playlists">YouTube'i esitusloendid</string>
     <string name="podcasts">Taskuhäälingud</string>
     <string name="download_location">Allalaadimiste asukoht</string>
     <string name="animated_cover_resolution">Animeeritud albumipildi kvaliteet</string>
@@ -397,14 +393,6 @@
     <string name="playlist_add_progress">Töödeldud %1$d lugu %2$d-st</string>
     <string name="playlist_add_stopped">%1$d lugu on lisatud või juba olemas; %2$d loo lisamine on veel kinnitamata. Lisatud lood säilitati.</string>
     <string name="playlist_add_uncertain">Viimane päring võis õnnestuda. Enne uuesti proovimist kontrolli esitusloendit.</string>
-    <string name="upload_sign_in_required">Enne lugude üleslaadimist logi YouTube Musicusse sisse.</string>
-    <string name="upload_unsupported_type">YouTube Music ei toeta seda failivormingut. Teisenda fail enne üleslaadimist vormingusse MP3, M4A, WMA, FLAC või OGG. Toetatud on ka Ogg Opuse failid (.opus).</string>
-    <string name="upload_empty_file">Valitud fail on tühi või selle suurus pole saadaval.</string>
-    <string name="upload_too_large">YouTube Musicusse üleslaaditavad failid peavad olema väiksemad kui 300 MB.</string>
-    <string name="upload_http_error">Üleslaadimine ebaõnnestus (%1$d).</string>
-    <string name="upload_already_exists">See lugu on juba sinu YouTube Musicu üleslaadimiste hulgas.</string>
-    <string name="delete_upload">Kustuta üleslaadimine</string>
-    <string name="delete_upload_question">Kas kustutada see üleslaadimine YouTube Musicust?</string>
     <string name="like_all">Märgi kõik meeldivaks</string>
     <string name="dislike_all">Märgi kõik mittemeeldivaks</string>
     <string name="import_error_playlist_tracks_unavailable">Esitusloendi lugusid ei õnnestunud teenusest %1$s laadida. Ekspordi esitusloend ja kleebi lugude loend.</string>
@@ -437,7 +425,6 @@
     <string name="library_load_failed">Muusikakogu laadimine ebaõnnestus. Kontrolli ühendust ja proovi uuesti.</string>
     <string name="recognition_microphone_permission_description">Luba muusika tuvastamiseks juurdepääs mikrofonile. Kui loa küsimist enam ei kuvata, luba juurdepääs rakenduse seadetes.</string>
     <string name="app_font_reset_confirm">Kas eemaldada imporditud font ja kasutada süsteemi fonti?</string>
-    <string name="android_auto_playlists_load_failed">Kõiki YouTube'i esitusloendeid ei õnnestunud laadida.</string>
     <string name="import_choose_single_playlist">Vali esitusloend või meeldivaks märgitud lood, et importida need eraldi sihtkohta.</string>
     <string name="import_error_track_limit">Vali vähem esitusloendeid. Üks import võib sisaldada kuni %1$d lugu.</string>
     <string name="updates_notification_settings">Androidi teavituste seaded</string>
@@ -609,35 +596,28 @@
     <string name="lyrics_share_failed">Pilti ei saanud luua või eksportida. Proovi uuesti.</string>
     <string name="spotify_import_destination_description">Loo sünkroonitud YouTube Musicu esitusloend või lisa need lood loendisse, mida saad muuta.</string>
     <string name="foreign_import_title">Impordi teisest rakendusest</string>
-    <string name="settings_layout_stage">Lava</string>
     <string name="auto_playlist_top_title">Minu esisada</string>
     <string name="cached_songs_empty">Vahemällu salvestatud lugusid pole</string>
     <string name="tempo_pitch_save_preset">Salvesta eelseade</string>
     <string name="log_in">Logi sisse</string>
-    <string name="removed_download">Allalaaditud fail eemaldatud</string>
     <string name="widget_recognizer_notification_text">Heli salvestamine loo tuvastamiseks…</string>
     <string name="equalizer_create_custom">Loo kohandatud ekvalaiser</string>
     <string name="fonts">Fondid</string>
     <string name="playlist_rename_action">Nimeta ümber</string>
     <string name="immersive_player_description">Peida laiendatud mängijas süsteemiribad</string>
-    <string name="player_type_modern">Moodne</string>
     <string name="clear_artist_alias">Eemalda esitaja varjunimi</string>
     <string name="updates_pending_title">Ootel uuendus</string>
-    <string name="android_auto_no_playlists">Esitusloendeid pole saadaval.</string>
     <string name="device_connect_paired">Seotud</string>
     <string name="menu_account">Konto</string>
     <string name="ai_setup_model_description">See mudel tõlgib laulusõnu tasuta OpenRouteri piirangute piires. Ühe loo tõlkimiseks võib kuluda mitu päringut. Täpsemates seadetes saad valida tasulisi mudeleid ja teisi teenusepakkujaid.</string>
-    <string name="android_auto_quick_add_playlist_not_set">Vali Android Auto seadetes kiirlisamise esitusloend.</string>
     <string name="tray_next_track">Järgmine lugu</string>
     <string name="openrouter_signed_in_description">Oled sisse logitud. Seni, kuni oled sisse logitud, eirab rakendus sinu API-võtit.</string>
     <string name="configured">Seadistatud</string>
     <string name="lyrics_romanization_show_romanization">Kuva latiniseering</string>
     <string name="clear_recent_searches_question">Kas kustutada hiljutised otsingud?</string>
     <string name="ai_test_detection_result">Tuvastus: tõlget on vaja = %1$s</string>
-    <string name="collection_sort_oldest">Vanimad</string>
     <string name="updates_checking">Uuenduste otsimine…</string>
     <string name="library_favorite_songs">Lemmiklood</string>
-    <string name="android_auto_pinned_playlists_desc">Vali kuni kuus esitusloendit, mis kuvatakse auto avakuval esimesena ja mida saad esitada ühe puudutusega. Valikujärjekord säilib.</string>
     <string name="settings_home_section_items">%1$d üksust</string>
     <string name="album_no_songs">Selles albumis pole lugusid</string>
     <string name="restore_error_unknown">Lisateavet pole saadaval.</string>
@@ -662,7 +642,6 @@
     <string name="fullscreen">Täisekraan</string>
     <string name="re_listen">Kuula uuesti</string>
     <string name="song_type">Lugu</string>
-    <string name="export_playlist">Ekspordi esitusloend</string>
     <string name="small_album_art">Väike albumi kaanepilt</string>
     <string name="seek_duration_description_skip_controls">Mitu sekundit hüppenuppudega edasi või tagasi hüpata</string>
     <string name="delete_playlist">Kustuta esitusloend</string>
@@ -705,12 +684,10 @@
     <string name="restore_stage_restarting_app">Rakenduse taaskäivitamine</string>
     <string name="play_latest">Esita uusim</string>
     <string name="lyrics_editor_later">+0,5 s</string>
-    <string name="lock_queue">Lukusta esitusjärjekord</string>
     <string name="auto_playlist_liked_subtitle">Lemmiklood</string>
     <string name="app_font_checking">Installitud fondi kontrollimine…</string>
     <string name="lyrics_show_on_player_desc">Kuva mängijas praegune laulusõnarida</string>
     <string name="import_error_details_title">Impordi üksikasjad ja vead</string>
-    <string name="settings_system_window_frame">Süsteemi aknaraam</string>
     <string name="top_results">Parimad tulemused</string>
     <string name="settings_device_connect_overview">Läheduses olevad seadmed, sidumine ja kaugesitus</string>
     <string name="updates_release_unavailable">See väljalase ei sisalda ühilduvat APK-faili.</string>
@@ -741,10 +718,8 @@
     <string name="pause_music_when_media_is_muted_desc">Peata esitus, kui seadme meediaheli vaigistatakse. Helitugevuse taastamisel jätkab rakendus esitamist.</string>
     <string name="video_stats_dropped_frames">Vahele jäänud kaadrid</string>
     <string name="ai_translation_failed_minute">Tasuta tõlgete limiit on täis. Oota minut ja proovi uuesti.</string>
-    <string name="settings_android_auto_overview">Autos kuulatavad esitusloendid ja kiirlisamise sihtkoht</string>
     <string name="import_status_fetching_metadata">Esitusloendi metaandmete hankimine…</string>
     <string name="lyrics_editor_revert">Taasta allikast pärit laulusõnad</string>
-    <string name="settings_floating_search">Hõljuv otsing</string>
     <string name="listen_together_server">Server</string>
     <string name="sort_options">Sortimisvalikud</string>
     <string name="import_paste_tidal_prompt">Kleebi Tidali link</string>
@@ -781,7 +756,6 @@
     <string name="navigation">Navigeerimine</string>
     <string name="lastfm_now_playing_description">Kuva praegu esitatav lugu Last.fm-is</string>
     <string name="account_picker_title">Vali YouTube'i kanal</string>
-    <string name="uploaded_song_to_youtube_music">Lugu laaditi YouTube Musicusse üles</string>
     <string name="statistics_save_image">Salvesta statistikapilt</string>
     <string name="device_connect_rescan">Otsi uuesti</string>
     <string name="listen_together_users">Kasutajad</string>
@@ -795,14 +769,12 @@
     <string name="play_next_desc">Lisa esitusjärjekorra algusse</string>
     <string name="lyrics_provider_better_lyrics_description">Sõnahaaval sünkroonitud TTML koos lauljate rollide, taustavokaali ja transliteratsioonidega, kui need on saadaval</string>
     <string name="restoring_backup">Varukoopia taastamine…\nWAV0 käivitub automaatselt uuesti.</string>
-    <string name="settings_library_grid_columns">Muusikakogu ruudustiku veerud</string>
     <string name="spotify_import_alert_title">Import Spotifyst</string>
     <string name="ai_provider">Teenusepakkuja</string>
     <string name="remove">Eemalda</string>
     <string name="play_pause">Esita või peata</string>
     <string name="settings_home_sections_description">Vali avalehel kuvatavad jaotised</string>
     <string name="album_art">Albumi kaanepilt</string>
-    <string name="uploaded_playlist_name">Üles laaditud</string>
     <string name="import_provider_spotify_desc">Ühenda oma konto või kleebi Spotify link</string>
     <string name="settings_view_application_logs">Vaata rakenduse logisid</string>
     <string name="ai_setup_privacy_settings">Ava privaatsusseaded</string>
@@ -821,7 +793,6 @@
     <string name="downloading_percent">Allalaadimine… %1$d%2$s</string>
     <string name="import_error_no_library_matches">Muusikakogust ei leitud ühelegi loole vastet</string>
     <string name="themed">Kujunduse järgi</string>
-    <string name="queued_song">Järjekorda lisatud: %1$s</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>
     <string name="cached_audio">Vahemällu salvestatud heli</string>
     <string name="ai_system_prompt_label">Süsteemijuhis</string>
@@ -836,10 +807,8 @@
     <string name="library_top_songs">Sinu enim kuulatud lood</string>
     <string name="menu_file">Fail</string>
     <string name="no_downloaded_episodes">Allalaaditud osi pole</string>
-    <string name="settings_library_density_summary">Veergude arv muusikakogu ruudustikus</string>
     <string name="listenbrainz_enable_description">Saada esitatud lugude andmed ListenBrainzi</string>
     <string name="shortcut_reload_app">Laadi rakendus uuesti</string>
-    <string name="android_auto_play_in_order">Esita järjest</string>
     <string name="metroeq_save_as">Salvesta nimega</string>
     <string name="youtube_login_webview_unwritable">YouTube'i sisselogimist ei saa alustada, sest selle WebView' andmekausta ei saa kirjutada.</string>
     <string name="playback_event_log_raw_empty">Esitussündmusi pole veel salvestatud. Diagnostikaandmete kogumiseks esita mõni lugu.</string>
@@ -877,9 +846,7 @@
     <string name="no_profiles">Ekvalaiseri profiile pole</string>
     <string name="settings_share_apk_summary">Jaga installitud rakenduse paketti failina</string>
     <string name="lyrics">Laulusõnad</string>
-    <string name="library_cached_songs">Vahemällu salvestatud lood</string>
     <string name="content_filters_filtering">Filtreerimine</string>
-    <string name="spotify_import_error_sign_in_failed">Spotifysse sisselogimine nurjus.</string>
     <string name="ai_translation_mode_literal">Tõlge</string>
     <string name="processing">Töötlemine…</string>
     <string name="downloaded_episodes">Allalaaditud osad</string>
@@ -892,7 +859,6 @@
     <string name="updates_notification_text">Uuenduse allalaadimiseks ja installimiseks puuduta</string>
     <string name="see_all">Vaata kõiki</string>
     <string name="linear">Lineaarne</string>
-    <string name="queue_select_hint">Mitmikvalik: lugude valimiseks vajuta OK. Toimingute avamiseks vajuta paremnuppu või hoia nuppu OK all.</string>
     <string name="backup_restore_export_desc">Ekspordi seaded, muusikakogu andmebaas, esitusloendid, meeldimised ja ajalugu ZIP-faili</string>
     <string name="saved">Salvestatud</string>
     <string name="playlist_url">Esitusloendi URL või ID</string>
@@ -919,7 +885,6 @@
     <string name="listen_together_error">Ühenduse viga</string>
     <string name="scrobble_now_playing">Praegu esitatava loo teabe värskendamine</string>
     <string name="lyrics_editor_sync">Lisa ajatempel praegusesse esituskohta</string>
-    <string name="slider_style">Liuguri stiil</string>
     <string name="clear_music_video_cache_dialog" tools:ignore="MissingTranslation">Kas eemaldada vahemälust kõik lugude ja muusikavideote vasted?</string>
     <string name="openrouter_sign_in_title">Sisselogimine brauseris</string>
     <string name="player_type_classic">Klassikaline</string>
@@ -929,7 +894,6 @@
     <string name="import_status_matching_tracks">Vaste otsimine loole %1$d/%2$d: %3$s…</string>
     <string name="history_remote_delete_unavailable">Kaugkustutamine on võimalik alles siis, kui oled sisse logitud ja see üksus on YouTube'ist sünkroonitud.</string>
     <string name="ai_setup_title">Seadista laulusõnade tõlkimine tehisaru abil</string>
-    <string name="android_auto_local_playlist">Salvestatud esitusloend</string>
     <string name="spotify_import_create_new_playlist">Loo uus YouTube Musicu esitusloend</string>
     <string name="discord_activity_listening">Kuulab</string>
     <string name="import_error_youtube_dedicated_flow">YouTube'i esitusloendite importimiseks kasuta YouTube'i impordivalikut</string>
@@ -942,7 +906,6 @@
     <string name="detail_in_library">Muusikakogus</string>
     <string name="settings_artist_source_custom">Kohandatud</string>
     <string name="unable_to_load_podcast">Taskuhäälingut ei saanud laadida</string>
-    <string name="could_not_queue_download">Allalaadimist ei saanud järjekorda lisada</string>
     <string name="playlist_unavailable">Esitusloend pole saadaval</string>
     <string name="tray_show_miniplayer">Kuva minimängija</string>
     <string name="menu_show_playing_next">Kuva järgmised lood</string>
@@ -950,7 +913,6 @@
     <string name="import_duplicate_playlist_import_anyway">Impordi ikkagi</string>
     <string name="lyrics_provider_lrclib_description">Kogukonna andmebaas reahaaval sünkroonitud või lihttekstina esitatud laulusõnadega</string>
     <string name="ai_target_language">Sihtkeel</string>
-    <string name="desktop_tray_toggle_on_click">Peida või kuva süsteemisalve ikoonil klõpsates</string>
     <string name="recognition_failed">Tuvastamine nurjus</string>
     <string name="no">Ei</string>
     <string name="create_playlist_dialog_title">Loo esitusloend</string>
@@ -965,11 +927,8 @@
     <string name="widget_recognizer_description">Tuvasta avakuvalt enda ümber mängivaid lugusid</string>
     <string name="itag">Itag</string>
     <string name="device_connect_account_mismatch">Teine konto</string>
-    <string name="appearance_mini_player_type">Minimängija tüüp</string>
     <string name="system_equalizer">Süsteemi ekvalaiser</string>
-    <string name="remove_from_device">Eemalda seadmest</string>
     <string name="listen_together_how_it_works">Kuidas see töötab?</string>
-    <string name="settings_disable_wayland_fix">Keela Waylandi mastaabiparandus</string>
     <string name="lyrics_share_content_scale">Sisu mastaap: %1$d%</string>
     <string name="backup_failed">Varundamine nurjus: %1$s</string>
     <string name="remove_dislike">Eemalda mittemeeldimise märge</string>
@@ -980,7 +939,6 @@
     <string name="login_window_closed_unfinished">Sisselogimisaken suleti enne sisselogimise lõppu.</string>
     <string name="ai_provider_group_gateways">Lüüsid</string>
     <string name="settings_mini_player_control_summary">Kuva see juhtnupp minimängijas</string>
-    <string name="desktop_minimize_to_tray">Minimeeri süsteemisalve</string>
     <string name="menu_help">Abi</string>
     <string name="switch_to_audio">Lülitu helile</string>
     <string name="liquid">Voolav</string>
@@ -996,7 +954,6 @@
     <string name="restore_stage_validating_database">Varukoopia andmebaasi kontrollimine</string>
     <string name="import_from_file">Impordi failist</string>
     <string name="settings_translation_formality_summary">Vali DeepL-i tõlgete jaoks ametlik või vabas vormis keelekasutus</string>
-    <string name="android_auto_pinned_playlists">Kinnitatud esitusloendid autos</string>
     <string name="auto_playlist_downloaded_subtitle">Võrguühenduseta kuulatavad lood</string>
     <string name="lyrics_romanization_as_main_description">Kuva allpool algne rida. Üksikuid sõnu tõstetakse esile ainult algtekstis.</string>
     <string name="profiles">Profiilid</string>
@@ -1010,10 +967,8 @@
     <string name="device_connect_direct_address">IP-aadress ja port</string>
     <string name="listen_together_how_it_works_bullets">• Võõrustajaks saamiseks loo ruum\n• Jaga ruumi koodi sõpradega\n• Külalised saavad koodi abil ruumiga liituda\n• Ainult võõrustaja saab esitust juhtida</string>
     <string name="density_very_compact">Väga kompaktne (65%)</string>
-    <string name="desktop_minimize_to_tray_desc">Akna sulgemisel minimeeritakse WAV0 süsteemisalve</string>
     <string name="learn_more">Lisateave</string>
     <string name="lastfm_login_session_invalid">Kehtetu seansivastus</string>
-    <string name="slider_track_thickness">Liuguri paksus</string>
     <string name="account_user_icon">Kasutaja</string>
     <string name="shortcut_toggle_device_connect">Kuva või peida seadmete ühendamise paneel</string>
     <string name="import_provider_amazon_desc">Ühenda oma konto või kleebi Amazon Musicu link</string>
@@ -1026,7 +981,6 @@
     <string name="menu_pause">Paus</string>
     <string name="updates_auto_check">Otsi uuendusi automaatselt</string>
     <string name="lastfm_invalid_credentials">Vale kasutajanimi või parool. Kontrolli oma Last.fm-i sisselogimisandmeid.</string>
-    <string name="desktop_tray_toggle_on_click_desc">Vasakklõps süsteemisalve ikoonil avab või sulgeb WAV0i akna</string>
     <string name="update_downloading_manager">Uuendushalduri allalaadimine</string>
     <string name="liked_songs_subtitle">Sinu lemmiklood</string>
     <string name="tray_pause">Paus</string>
@@ -1071,7 +1025,6 @@
     <string name="close_fullscreen_player">Sulge täisekraanil mängija</string>
     <string name="shortcut_previous_track">Eelmine lugu</string>
     <string name="invalid_room_code">Kehtetu ruumi kood</string>
-    <string name="seek_duration_description">Mitu sekundit nooleklahvidega edasi või tagasi hüpata</string>
     <string name="lyrics_offset_earlier">%1$d ms varem</string>
     <string name="apply">Rakenda</string>
     <string name="solid_black">Ühtlane must</string>
@@ -1116,10 +1069,8 @@
     <string name="default_app_storage">Rakenduse vaikesalvestusruum</string>
     <string name="recent_searches">Hiljutised otsingud</string>
     <string name="miniplayer">Minimängija</string>
-    <string name="settings_swap_player_controls_description">Paiguta mängija juhtnupud keskele ja loo teave vasakule</string>
     <string name="playlist_reorder">Muuda järjestust</string>
     <string name="lyrics_romanization_languages_description">Ainult hiina kirjamärkidest koosnevate ridade täpseks esitamiseks pinyin'is on vaja tehisaru abil latiniseerimist</string>
-    <string name="android_auto_choose_pinned_playlists">Vali esitusloendid autos kuulamiseks</string>
     <string name="client">Klient</string>
     <string name="removed_dislike">Mittemeeldimise märge eemaldatud</string>
     <string name="or">või</string>
@@ -1135,13 +1086,11 @@
     <string name="delete_selected_count">Kustuta (%1$d)</string>
     <string name="stored_sort_last_used">Viimati kasutatud</string>
     <string name="menu_show_lyrics">Kuva laulusõnad</string>
-    <string name="upload_failed">Üleslaadimine nurjus</string>
     <string name="active_lyrics_alignment">Aktiivse laulusõnarea joondus</string>
     <string name="add_to_queue_desc">Lisa esitusjärjekorra lõppu</string>
     <string name="auto_playlist_cached_title">Vahemälus</string>
     <string name="lyrics_editor_redo">Tee uuesti</string>
     <string name="update_available">Uuendus on saadaval</string>
-    <string name="player_type_vintage">Retro</string>
     <string name="album_type">Album</string>
     <string name="import_provider_file_desc">Impordi esitusloendifaile (CSV, TSV, M3U, M3U8, JSON)</string>
     <string name="lyrics_provider_paxsenix_description">Paxsenix otsib Apple Musicust sõnahaaval sünkroonitud laulusõnu, taustavokaali ja transliteratsioone</string>
@@ -1186,7 +1135,6 @@
     <string name="menu_previous">Eelmine</string>
     <string name="ai_setup_key_limits">Vaata võtme piiranguid</string>
     <string name="token_login_save_failed">Pääsmikku ei saanud kontrollida ega salvestada. Kontrolli ühendust ja pääsmikku ning proovi uuesti.</string>
-    <string name="settings_app_layout">Rakenduse paigutus</string>
     <string name="import_error_no_tracks_to_import">Imporditavaid lugusid pole</string>
     <string name="app_data">Rakenduse andmed</string>
     <string name="listen_together_location_custom">Kohandatud</string>
@@ -1215,7 +1163,6 @@
     <string name="audio_boost">Eelvõimendi</string>
     <string name="ai_setup_daily_hint">Proovi homme uuesti või lisa OpenRouteris krediiti, et suurendada tasuta päringute päevalimiiti. Mudeli vahetamine seda piirangut ei kõrvalda.</string>
     <string name="statistics_calendar_mode">Kalender</string>
-    <string name="queue_multi_select">Mitmikvalik</string>
     <string name="create_room">Loo ruum</string>
     <string name="automatic_mode">Automaatne režiim</string>
     <string name="restore_stage_stopping_app">Rakenduse ettevalmistamine taastamiseks</string>
@@ -1284,12 +1231,9 @@
     <string name="audio_track_playback_params_description">Kasuta esituskiiruse muutmiseks Androidi AudioTracki. Helikõrguse muutmisel lülitub rakendus automaatselt tarkvaralisele töötlusele. Muudatuse rakendamiseks taaskäivita rakendus.</string>
     <string name="remove_from_saved_episodes">Eemalda salvestatud osade hulgast</string>
     <string name="lyrics_plus_lighter">Liitev helendamine</string>
-    <string name="settings_layouts">Paigutused</string>
-    <string name="unlock_queue">Ava esitusjärjekorra lukk</string>
     <string name="add_to_top_of_queue">Lisa esitusjärjekorra algusse</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Esita videoid minimängijas</string>
     <string name="discord_continue_in_browser">Jätka Discordi sisselogimist brauseris. Kui oled lõpetanud, naase WAV0i.</string>
-    <string name="settings_app_layout_summary">Vali, kuidas sisu ja mängija aknas ruumi jagavad</string>
     <string name="device_connect_pair_code_message">Veendu, et seadmes %1$s kuvatakse sama kood, ja kinnita sidumine mõlemas seadmes.</string>
     <string name="start">Alusta</string>
     <string name="cd_playback_position">Esituskoht</string>
@@ -1338,7 +1282,6 @@
     <string name="rename_playlist_description">Muuda esitusloendi nime</string>
     <string name="selected">Valitud</string>
     <string name="theme_palette_content">Sisu</string>
-    <string name="slider_standard">Tavaline</string>
     <string name="settings_filter_q_summary">Q määrab valitud filtri laiuse või resonantsi</string>
     <string name="listenbrainz_connect_title">Ühenda ListenBrainz</string>
     <string name="android_auto_youtube_playlist">YouTube'i esitusloend</string>
@@ -1348,14 +1291,12 @@
     <string name="blocked_artists">Blokeeritud esitajad</string>
     <string name="ok">OK</string>
     <string name="ai_provider_group_services">Tõlketeenused</string>
-    <string name="android_auto_driving_playlists">Esitusloendid autos kuulamiseks</string>
     <string name="page_load_failed_with_error">Lehe laadimine nurjus: %1$s</string>
     <string name="song_already_in_playlist">„%1$s“ on juba selles esitusloendis.</string>
     <string name="tray_quit_metrolist">Sulge WAV0</string>
     <string name="appearance_mini_player">Minimängija</string>
     <string name="artwork">Kaanepilt</string>
     <string name="device_connect_pair_same_account_message">Seade %1$s kasutab sama kontot. Kas kinnitada see seade?</string>
-    <string name="tv_sign_in_warning">Google'i sisselogimislehti võib olla puldiga raske kasutada. Kui sa ei pääse suunanuppudega mõnele väljale, ühenda klaviatuur või hiir.</string>
     <string name="listen_together_end_session">Lõpeta seanss</string>
     <string name="artist_monthly_audience">Kuulajaid kuus</string>
     <string name="playback_error_unknown">Tundmatu esitusviga.</string>
@@ -1372,9 +1313,7 @@
     <string name="ai_deepl_formality">Ametlikkus</string>
     <string name="shortcuts_navigation_interface">Navigeerimine ja kasutajaliides</string>
     <string name="choose_cover_image">Vali pilt</string>
-    <string name="settings_floating_search_description">Ava otsing ekraani keskel hüpikaknas</string>
     <string name="could_not_add_to_playlist">Loendisse „%1$s“ lisamine nurjus: %2$s</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Paremklõps süsteemisalve ikoonil avab või sulgeb WAV0i akna</string>
     <string name="blocked_artists_empty">Blokeeritud esitajaid pole</string>
     <string name="mute">Vaigista</string>
     <string name="device_connect_beta">Beeta</string>
@@ -1383,10 +1322,8 @@
     <string name="clearing_signin_session">Pooleli jäänud sisselogimisseansi kustutamine…</string>
     <string name="menu_about_metrolist">WAV0i teave</string>
     <string name="about_play_favorite_song">Kas soovid kuulata tema lemmiklugu?</string>
-    <string name="download_not_found">Allalaaditud faili ei leitud</string>
     <string name="playback_error_unable_to_play_link">Selle lingi sisu ei saa esitada.</string>
     <string name="playback_speed">Esituskiirus</string>
-    <string name="android_auto_pinned_playlist_mode">Esitusloendite esitamine</string>
     <string name="download_filter_not_in_playlist">Pole esitusloendis</string>
     <string name="menu_set_volume_maximum">Määra suurim helitugevus</string>
     <string name="apple_music_login_failed">Apple Musicusse sisselogimine nurjus</string>
@@ -1397,7 +1334,6 @@
     <string name="recognize_nearby_music">Tuvasta läheduses mängiv muusika</string>
     <string name="import_cancel">Tühista import</string>
     <string name="romanize_track">Latiniseeri loo sõnad</string>
-    <string name="settings_swipe_sensitivity_summary">Reguleeri, kui kergesti nipsamine lugu vahetab</string>
     <string name="link_copied_to_clipboard">Link kopeeriti lõikelauale</string>
     <string name="updates_pending_parenthetical">(uuendus ootel)</string>
     <string name="settings_home_section_dynamic">Avalehe dünaamiline jaotis</string>
@@ -1433,7 +1369,6 @@
     <string name="already_in_playlist_name">Juba olemas loendis „%1$s“</string>
     <string name="confirm_delete_stored_audio">Valitud salvestatud helifailid kustutatakse.</string>
     <string name="language_japanese">Jaapani</string>
-    <string name="new_label">Uus</string>
     <string name="artist_lastfm_biography">Elulugu Last.fm-is</string>
     <string name="menu_hide_lyrics">Peida laulusõnad</string>
     <string name="history_just_now">äsja</string>
@@ -1494,7 +1429,6 @@
     <string name="discord_disconnected">Ühendus katkestatud</string>
     <string name="back_again_to_exit">Väljumiseks vajuta uuesti tagasinuppu</string>
     <string name="library">Muusikakogu</string>
-    <string name="settings_swap_player_controls">Vaheta mängija nuppude ja loo teabe asukohad</string>
     <string name="login_failed_with_error">Sisselogimine nurjus: %1$s</string>
     <string name="update_not_published_stable">Valitud uuendus pole avaldatud stabiilne versioon</string>
     <string name="listen_together_sync_volume_desc">Külaliste helitugevus järgib võõrustaja oma</string>
@@ -1566,7 +1500,6 @@
     <string name="ai_setup_verify_description">Nupp „Valmis“ saadab sinu valitud tasuta mudelile lühikese näidise. Tõlkimine lülitub sisse alles siis, kui katse õnnestub.</string>
     <string name="account_keyring_required">WAV0 vajab sinu konto taastamiseks juurdepääsu süsteemi võtmehoidjale. Ava võtmehoidja lukk. WAV0 proovib automaatselt uuesti.</string>
     <string name="language_chinese">Hiina</string>
-    <string name="settings_quick_add_summary">Android Auto nupu „Lisa esitusloendisse“ sihtloend</string>
     <string name="ai_provider_group_custom">Kohandatud lõpp-punktid</string>
     <string name="menu_repeat">Korda</string>
     <string name="updates_changelog_preview">Mis on uut?</string>
@@ -1599,8 +1532,6 @@
     <string name="import_error_no_tracks_recognized">Sisestatud tekstist või lingilt ei tuvastatud ühtegi lugu</string>
     <string name="prevent_duplicate_tracks_in_queue_desc">Kui lisad juba järjekorras oleva loo, eemalda selle varasem kirje</string>
     <string name="statistics_top_tracks">Enim kuulatud lood</string>
-    <string name="appearance_mini_player_swipe_sensitivity">Nipsamise tundlikkus</string>
-    <string name="settings_player_layout_summary">Muuda kaanepildi ja esitusnuppude paigutust</string>
     <string name="saved_to_library">Muusikakogusse salvestatud</string>
     <string name="no_bio_title">Elulugu pole saadaval</string>
     <string name="app_font_downloading">Allalaadimine: %1$s…</string>
@@ -1675,7 +1606,6 @@
     <string name="favorites">Lemmikud</string>
     <string name="settings_listenbrainz_overview">Kuulamisaruanded ja praegu esitatava loo olek</string>
     <string name="background">Taust</string>
-    <string name="queue_move_hint">Teisaldamine: loo haaramiseks või paigutamiseks vajuta OK, liigutamiseks üles- või allanuppu ja lõpetamiseks tagasinuppu.</string>
     <string name="cast_unsupported_stream">Sellel lool pole ülekandeks sobivat voogu.</string>
     <string name="device_has_no_microphone">Sellel seadmel pole mikrofoni.</string>
     <string name="history_refresh">Värskenda ajalugu</string>
@@ -1705,7 +1635,6 @@
     <string name="voice_search_prompt">Mida soovid kuulata?</string>
     <string name="scrobble_tap_to_disconnect">Ühenduse katkestamiseks puuduta</string>
     <string name="make_available_offline">Tee võrguühenduseta kuulatavaks</string>
-    <string name="queue_move">Teisalda</string>
     <string name="device_connect_available">Saadaval</string>
     <string name="widget_recognizer_mic_desc">Tuvasta lugu</string>
     <string name="use_search_text">Kasuta otsinguteksti</string>
@@ -1718,7 +1647,6 @@
     <string name="app_font_picker_desc">Vali TTF- või OTF-fail. WAV0 kopeerib selle rakenduse privaatsesse salvestusruumi.</string>
     <string name="listen_together_username_required">Kasutajanimi on kohustuslik</string>
     <string name="restore_replaces_data">See asendab praegused seaded, sisselogimisandmed, kontod ja muusikakogu andmed. WAV0 käivitub automaatselt uuesti.</string>
-    <string name="settings_disable_wayland_fix_description">Lülita Waylandi seanssides välja kuvamastaabi automaatne tuvastamine. Vajab taaskäivitamist.</string>
     <string name="settings_normalization_summary">Ühtlusta lugude helitugevust, et vältida suuri erinevusi</string>
     <string name="history_deleting_title">Ajalookirje kustutamine</string>
     <string name="auto_playlist_downloaded_title">Allalaaditud</string>
@@ -1779,7 +1707,6 @@
     <string name="hidden_item_type_auto">Automaatne esitusloend</string>
     <string name="listen_together_host">Võõrustaja</string>
     <string name="import_deezer_picker_description">Vali imporditavad esitusloendid</string>
-    <string name="android_auto_quick_add_playlist">Kiirlisamise esitusloend</string>
     <string name="shortcut_toggle_shuffle">Lülita juhuesitus sisse või välja</string>
     <string name="menu_enter_full_screen">Ava täisekraanil</string>
     <string name="ai_translation_model">Tõlkemudel</string>
@@ -1853,7 +1780,6 @@
     <string name="stopping_after_current_song">Esitus peatub praeguse loo lõpus</string>
     <string name="restore_stage_reading_settings">Vanade seadete lugemine</string>
     <string name="cast_playback_failed">Ülekandeseade ei saanud seda esitustoimingut lõpule viia.</string>
-    <string name="updates_nightly_builds_desc">Hangi iga muudatuse järel uus järk. Ööjärgud võivad olla ebastabiilsed.</string>
     <string name="updates_error">Uuendusi ei saanud otsida</string>
     <string name="ai_translation_trigger">Käivitamine</string>
     <string name="ai_setup_description">Loo OpenRouteri konto, logi sisse ja vali tasuta mudel.</string>
@@ -1868,7 +1794,6 @@
     <string name="retry_cleanup">Proovi uuesti puhastada</string>
     <string name="auto_playlist">Automaatne esitusloend</string>
     <string name="edit_artist">Muuda esitajat</string>
-    <string name="settings_layout_canvas">Lõuend</string>
     <string name="remove_recent_search_question">Kas eemaldada hiljutine otsing?</string>
     <string name="lyrics_romanization_show_original">Kuva algtekst</string>
     <string name="guest">Külaline</string>
@@ -1885,7 +1810,6 @@
     <string name="choose_youtube_channel">Vali YouTube'i kanal</string>
     <string name="import_status_matching_tracks_short">Vastete otsimine: %1$d/%2$d…</string>
     <string name="remove_recent_search_item_action">Eemalda hiljutistest otsingutest</string>
-    <string name="progress_bar">Edenemisriba</string>
     <string name="ai_test_connection_description">Saada praeguste seadetega laulusõnade näidispäring</string>
     <string name="blocked_users">Blokeeritud kasutajad</string>
     <string name="window_title_now_playing">%1$s • %2$s</string>
@@ -1933,7 +1857,6 @@
     <string name="import_connect_apple_music_account">Logi sisse Apple Musicu kontoga</string>
     <string name="spotify_import_error_no_playlists">Spotify esitusloendeid ei leitud.</string>
     <string name="share_as_text">Jaga tekstina</string>
-    <string name="settings_system_window_frame_description">Kasuta kohandatud kujunduse asemel süsteemi aknaraami. Vajab taaskäivitamist.</string>
     <string name="discord_browser_open_failed">Brauserit ei saanud avada. Proovi seda uuesti avada.</string>
     <string name="equalizer_invalid_profile">See fail pole parameetrilise ekvalaiseri profiil</string>
     <string name="error_audio_output_unavailable">Heliväljund pole saadaval. Kontrolli süsteemi heliseadeid ja proovi siis uuesti esitada.</string>
@@ -1962,7 +1885,6 @@
     <string name="playlist_link">Esitusloendi link</string>
     <string name="import_amazon_picker_description">Vali imporditavad esitusloendid</string>
     <string name="video_stats_container_format">Konteineri vorming</string>
-    <string name="appearance_enable_swipe_to_change_track">Loo vahetamiseks nipsa kaanepilti</string>
     <string name="import_duplicate_playlist_skip">Jäta vahele</string>
     <string name="library_empty">Sinu muusikakogu on tühi</string>
     <string name="cd_account_menu">Kontomenüü</string>
@@ -1977,7 +1899,6 @@
     <string name="blurred_artwork">Hägustatud kaanepilt</string>
     <string name="no_matches">Vasteid pole</string>
     <string name="ai_models">Mudelid</string>
-    <string name="library_uploaded_songs">Sinu üleslaaditud lood</string>
     <string name="save_episode">Salvesta osa</string>
     <string name="album_link">Albumi link</string>
     <string name="listen_together_no_blocked_users">Blokeeritud kasutajaid pole</string>
@@ -2062,7 +1983,6 @@
     <string name="lyrics_provider_kugou_description">Reahaaval sünkroonitud LRC, mille vastavust kontrollitakse kestuse järgi. Eriti kasulik Hiina ja muu Aasia muusika puhul</string>
     <string name="settings_mini_player_progress_summary">Kuva esituse edenemine minimängija kaanepildi ümber</string>
     <string name="listen_together_android_user">Androidi kasutaja</string>
-    <string name="sign_in_on_tv">Logi teleris sisse</string>
     <string name="video_stats_render_latency">Renderdusviivitus</string>
     <string name="account_webview_remove_failed">WebView' sisselogimisprofiili ei saanud eemaldada.</string>
     <string name="spotify_import_imported_none">Ühtegi valitud Spotify esitusloendit ei saanud importida.</string>
@@ -2071,11 +1991,8 @@
     <string name="save_podcast">Salvesta taskuhääling</string>
     <string name="ai_model_search">Otsi mudeleid</string>
     <string name="spotify_import_existing_playlists">Olemasolevad esitusloendid</string>
-    <string name="android_auto_pinned_playlist_mode_desc">Vali, kuidas kinnitatud esitusloendid autos käivituvad</string>
     <string name="ai_setup_step">Samm %1$d/%2$d</string>
-    <string name="appearance_show_uploaded_playlist">Üleslaaditud lugude loend</string>
     <string name="windows_login_helper">Windowsi sisselogimisabiline</string>
-    <string name="appearance_show_cached_playlist">Vahemällu salvestatud lugude loend</string>
     <string name="lyrics_share_auto_fit">Taasta automaatne sobitamine</string>
     <string name="delete_playlist_confirm">Kas kustutada esitusloend?</string>
     <string name="widget_recognizer_processing">Tuvastamine…</string>
@@ -2103,11 +2020,9 @@
     <string name="unmute">Taasta heli</string>
     <string name="settings_about_overview">Kaastöölised, kogukonna lingid ja litsentsid</string>
     <string name="listen_together_add_queue_title">Kas lisada „%1$s“?</string>
-    <string name="settings_crop_album_art_description">Kärbi albumi kaanepilti, et see sobiks mängija kasutajaliidesesse</string>
     <string name="no_bio_hint">Sellel esitajal pole veel elulugu, kuid saad aidata, kui muudad tema Last.fm-i profiili.</string>
     <string name="lyrics_romanize_as_main">Põhitekstiks latiniseeritud laulusõnad</string>
     <string name="export_format_m3u_description">Esitusloendifail YouTube Musicu linkidega</string>
-    <string name="player_type_expressive">Ilmekas</string>
     <string name="ai_model_load_failed">Mudeleid ei saanud laadida</string>
     <string name="menu_share">Jaga</string>
     <string name="close_search">Sulge otsing</string>
@@ -2130,7 +2045,6 @@
     <string name="search_songs">Otsi lugusid</string>
     <string name="lyrics_editor_delete_line">Kustuta valitud read</string>
     <string name="appearance_show_downloaded_playlist">Allalaaditud lugude loend</string>
-    <string name="song_gestures">Lugude juhtimine viibetega</string>
     <string name="menu_keyboard_shortcuts">Kiirklahvid</string>
     <string name="add">Lisa</string>
     <string name="lyrics_share_artwork_failed">Kaanepilti ei saanud laadida. Saad endiselt jagada ühevärvilise taustaga pilti.</string>
@@ -2138,7 +2052,6 @@
     <string name="wizard_multiple_variants">Saadaval on mitu varianti</string>
     <string name="sign_in_discord">Logi Discordi sisse</string>
     <string name="ai_test_connection_failed">Ühenduse loomine nurjus. Kontrolli sisselogimisandmeid ja mudeleid.</string>
-    <string name="search_music">Otsi muusikat</string>
     <string name="statistics_period_summary_no_time">%1$s: %2$s.</string>
     <string name="block_artist">Blokeeri esitaja</string>
     <string name="cached_songs_title">Vahemällu salvestatud lood</string>
@@ -2205,7 +2118,6 @@
     <string name="ai_translation_mode_transcribed">Transkriptsioon</string>
     <string name="import_action_choose_file">Vali fail</string>
     <string name="menu_application_logs">Rakenduse logid</string>
-    <string name="settings_crop_album_art">Kärbi albumi kaanepilti</string>
     <string name="top_playlist_title">Minu esisada</string>
     <string name="sensitive_backup">Tundlikke andmeid sisaldav varukoopia</string>
     <string name="import_error_empty_input">Sisend ei tohi olla tühi</string>
@@ -2213,7 +2125,6 @@
     <string name="settings_notification_access_summary">Vali, milliseid teavitusi Android WAV0ile lubab</string>
     <string name="app_icon_original">Algne</string>
     <string name="device_connect_enable">Luba</string>
-    <string name="updates_nightly_builds">Ööjärgud</string>
     <string name="listen_together_disconnected">Ühendus katkestatud</string>
     <string name="album_charts">Populaarseimad albumid</string>
     <string name="lyrics_text_color">Laulusõnade teksti värv</string>
@@ -2230,7 +2141,6 @@
     <string name="chip_content_description">%1$s, valikukiip</string>
     <string name="video_id">Video ID</string>
     <string name="privacy_diagnostics">Diagnostika</string>
-    <string name="collection_sort_newest">Uusimad</string>
     <string name="ai_deepl_formality_more">Ametlikum</string>
     <string name="playlist_removed_from_youtube">See esitusloend pole enam YouTube Musicus saadaval ja eemaldati sinu muusikakogust. Allalaaditud lood on endiselt saadaval.</string>
     <string name="sync_playlist">Sünkrooni esitusloend</string>
@@ -2255,7 +2165,6 @@
     <string name="lyrics_provider_lyrics_plus_description">Mitut teenust kasutav allikas, mis pakub sõnade või ridade ajastust, lauljate rolle, taustavokaali ja transliteratsioone</string>
     <string name="credits">Tänuavaldused</string>
     <string name="switch_youtube_channel">Vaheta YouTube'i kanalit</string>
-    <string name="android_auto_pinned_playlists_count">Kinnitatud: %1$d/%2$d</string>
     <string name="done">Valmis</string>
     <string name="create_backup_dialog_title">Loo WAV0i varukoopia</string>
     <string name="menu_back">Tagasi</string>
@@ -2270,9 +2179,7 @@
     <string name="search_episodes">Otsi osi</string>
     <string name="duration_three_units">%1$s, %2$s, %3$s</string>
     <string name="switch_to_video">Lülitu videole</string>
-    <string name="matugen_colors_description">Kasuta taustapildi värvipaletti, mille Matugen kirjutab faili ~/.config/metrolist/matugen.properties</string>
     <string name="duration_two_units">%1$s, %2$s</string>
-    <string name="matugen_colors">Matugeni värvid</string>
     <string name="text_color">Teksti värv</string>
     <string name="close">Sulge</string>
     <string name="password">Parool</string>
@@ -2289,16 +2196,13 @@
     <string name="views">Vaatamised</string>
     <string name="general">Üldine</string>
     <string name="secondary_text_color">Lisateksti värv</string>
-    <string name="cached_playlist">Vahemälus</string>
     <string name="display_density">Kuvatihedus</string>
     <string name="my_top">Minu edetabel</string>
     <string name="remember_shuffle_and_repeat">Jäta juhuesitus ja kordus meelde</string>
     <string name="lyrics_auto_scroll">Keri laulusõnu automaatselt</string>
     <string name="lyrics_line_spacing">Laulusõnade reavahe</string>
-    <string name="slim">Peenike</string>
     <string name="lyrics_text_size">Laulusõnade teksti suurus</string>
     <string name="enable_song_cache_desc">Salvesta lood esitamise ajal automaatselt vahemällu</string>
-    <string name="wavy">Laineline</string>
     <string name="persistent_shuffle_desc">Hoia juhuesitus uute lugude või esitusloendite käivitamisel sees</string>
     <string name="show_interval_indicator">Kuva pausi tähis</string>
     <string name="enable_song_cache">Lugude vahemälu</string>
@@ -2321,7 +2225,6 @@
     <string name="lyrics_curated_by">(lisas %1$s)</string>
     <string name="classic_recommendations">Klassikalised soovitused</string>
     <string name="classic_recommendations_desc">Koosta kiirvalikud oma kuulamisajaloo põhjal ja esita YouTube'i isikliku esitusjärjekorra lood järjest nagu Metrolist 13-s</string>
-    <string name="classic_recommendations_desc_desktop">Esita YouTube'i isikliku esitusjärjekorra lood järjest nagu Metrolist 13-s</string>
     <string name="clearing_search_history">Otsinguajaloo kustutamine…</string>
     <string name="clearing_search_history_progress">Otsinguajaloo kustutamine… YouTube Musicule on kustutamiseks saadetud %1$d otsingut</string>
     <string name="hide_from_home">Peida avalehelt</string>
@@ -2362,8 +2265,6 @@
     <string name="settings_about_title">WAV0i teave</string>
     <string name="metro_easter_egg_enabled">🚇 Tere tulemast metroosse! Ettevaatust rongi ja perrooni vahelise vahega!</string>
     <string name="metro_easter_egg_disabled">Metroorežiim on välja lülitatud</string>
-    <string name="metro_easter_egg_title">Metroorežiim</string>
-    <string name="metro_easter_egg_description">Sõida MP14 rongiga mööda esituse edenemisriba. Rongi joonistas @ipsumhh (x.com/ipsumhh).</string>
     <string name="devtools_render_backend">Renderdusmootor</string>
     <string name="devtools_render_backend_description">Muudatused jõustuvad pärast taaskäivitamist. Keskkonnas ja JVM-is määratud renderdusliidesed on ülimuslikud. Kui valitud mootorit ei saa käivitada, võib Skiko kasutada teist mootorit.</string>
     <string name="devtools_render_backend_auto">Automaatne</string>
@@ -2414,18 +2315,6 @@
         <item quantity="one">Blokeeritud on %1$d esitaja</item>
         <item quantity="other">Blokeeritud on %1$d esitajat</item>
     </plurals>
-    <string name="android_auto_show_tracks">Kuva lood</string>
-    <string name="android_auto_song_playback_mode">Lugude esitamine otsingust</string>
-    <string name="android_auto_song_playback_mode_desc">Vali, mida esitada otsingutulemustes lool klõpsates</string>
-    <string name="android_auto_play_queue">Otsingutulemuste esitusjärjekord</string>
-    <string name="android_auto_play_single_song">Ainult valitud lugu</string>
-    <string name="android_auto_play_radio">Valitud loo raadiomiks</string>
-    <string name="android_auto_templates">Autojuhile kohandatud vaated</string>
-    <string name="android_auto_templates_desc">Kuva Android Autos avalehe jaotised ja täisekraanil mängija. Tavalise meediasirvija kasutamiseks lülita see välja. Muudatuse rakendamiseks ühenda telefon uuesti.</string>
-    <string name="android_auto_voice_search_name_conflict">Nimede kattumine häälotsingus</string>
-    <string name="android_auto_voice_search_name_conflict_desc">Vali, kas nii loo kui ka esitaja nimega kattuva otsingu korral esitada see lugu või selle esitaja lugusid.</string>
-    <string name="android_auto_voice_search_prefer_song">Eelista lugu</string>
-    <string name="android_auto_voice_search_prefer_artist">Eelista esitajat</string>
     <string name="resume_on_open_title">Kui sulgemisel mängis muusika</string>
     <string name="resume_on_open_nothing">Ära tee midagi</string>
     <string name="resume_on_open_continue">Jätka rakenduse avamisel</string>
@@ -2465,14 +2354,6 @@
     <string name="clear_fetched_lyrics">Kustuta hangitud laulusõnad</string>
     <string name="clear_fetched_lyrics_description">Hangi laulusõnad uuesti praegustest allikatest. Sinu enda laulusõnad, loole valitud sõnad ja ajanihted jäävad alles.</string>
     <string name="clear_fetched_lyrics_confirm">Kas kustutada kõik allikatest hangitud laulusõnad? Need hangitakse uuesti iga loo järgmisel esitamisel.</string>
-    <string name="updates_install_method">Uuenduste installimise viis</string>
-    <string name="updates_install_method_desc">Juurõiguste või Shizuku abil installitakse uuendused kinnitust küsimata.</string>
-    <string name="updates_install_method_system">Androidi paketiinstaller</string>
-    <string name="updates_install_method_root">Juurõigused</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">Juurõigustest keelduti või need pole saadaval</string>
-    <string name="updates_shizuku_unavailable">Shizuku ei tööta</string>
-    <string name="updates_shizuku_denied">Shizuku luba ei antud</string>
     <string name="updates_auto_install">Installi uuendused automaatselt</string>
     <string name="updates_auto_install_desc">Laadi uuendused alla ja installi need, kui midagi ei esitata. Vajalikud on juurõigused, Shizuku või vähemalt Android 12 koos rakenduste installimise loaga.</string>
     <string name="listenbrainz_server_url">Serveri URL</string>
@@ -2501,7 +2382,6 @@
     <string name="minimum_song_duration_desc">Peida lood, mis on lühemad kui %1$d sekundit</string>
     <string name="block_ai_slop_artists">Peida tehisaru loodud muusika</string>
     <string name="block_ai_slop_artists_desc">Kontrolli kuvatavaid lugusid YouTube Musicu kaudu ja peida need, mis on märgitud tehisaru looduks. Peida ka loendis Override92/AiSList olevad esitajad. Litsentsiga CC BY-NC 4.0 loend uueneb iga päev ja töötab võrguühenduseta.</string>
-    <string name="slider_standard_buffered">Tavaline koos puhvriga</string>
     <plurals name="equalizer_profile_count">
         <item quantity="one">%1$d profiil</item>
         <item quantity="other">%1$d profiili</item>
@@ -2675,8 +2555,6 @@
         <item quantity="other">Kas eemaldada sellest seadmest %1$d lugu?</item>
     </plurals>
     <string name="go_forward">Mine edasi</string>
-    <string name="pin_miniplayer_on_hyprland">Hoia minimängija kõigil tööaladel nähtaval</string>
-    <string name="pin_miniplayer_on_hyprland_description">Kinnita Hyprlandis hõljuv aken järgmisel minimängija avamisel</string>
     <string name="shortcut_play_pause">Esita / peata</string>
     <string name="shortcut_seek_backward_forward">Hüppa 5 s tagasi / edasi</string>
     <string name="shortcut_volume_up_down">Suurenda / vähenda helitugevust 10%</string>
@@ -2707,8 +2585,6 @@
         <item quantity="one">%1$d min</item>
         <item quantity="other">%1$d min</item>
     </plurals>
-    <string name="desktop_show_taskbar_progress">Kuva esituse edenemine tegumiribal</string>
-    <string name="desktop_show_taskbar_progress_desc">Kuva praeguse loo edenemine tegumiriba ikoonil</string>
     <string name="tray_hide_miniplayer">Peida minimängija</string>
     <string name="login_webview2_unavailable">Microsoft Edge WebView2 puudub sellest arvutist või on blokeeritud, mistõttu sisselogimisakent ei saa avada. Kasuta sisselogimiseks pääsmikut.</string>
     <string name="import_status_fetching_tracks">Lugude laadimine: %1$d / %2$s…</string>
@@ -2772,7 +2648,6 @@
     <string name="discord_time_left">Jäänud %1$s</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">Vajutasid esitusnuppu.</string>
     <string name="wrapped_time_heading">Hästi veedetud aeg</string>
     <string name="wrapped_year">Sinu %1$s. aasta Wrapped</string>

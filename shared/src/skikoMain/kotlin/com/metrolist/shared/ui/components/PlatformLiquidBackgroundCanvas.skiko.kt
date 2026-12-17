@@ -23,7 +23,6 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import coil3.toBitmap
 import com.metrolist.shared.ui.utils.softwareRendering
-import com.metrolist.shared.utils.isDesktop
 import org.jetbrains.skia.FilterMode
 import org.jetbrains.skia.FilterTileMode
 import org.jetbrains.skia.Image
@@ -463,10 +462,8 @@ private class ArtworkShaderRenderer : RememberObserver {
         if (builder == null || !available || scope.size.width <= 0f || scope.size.height <= 0f) return false
         val w = scope.size.width
         val h = scope.size.height
-        if (!isDesktop) {
-            return drawShader(w, h, active, previous, alpha, time, style) { shaderPaint ->
-                scope.drawIntoCanvas { it.skiaCanvas.drawRect(Rect.makeWH(w, h), shaderPaint) }
-            }
+        return drawShader(w, h, active, previous, alpha, time, style) { shaderPaint ->
+            scope.drawIntoCanvas { it.skiaCanvas.drawRect(Rect.makeWH(w, h), shaderPaint) }
         }
         // Window repaints such as seek bar ticks replay the last snapshot; the shader reruns only when this key changes.
         val key = listOf(w, h, style, alpha, time, softwareRendering)

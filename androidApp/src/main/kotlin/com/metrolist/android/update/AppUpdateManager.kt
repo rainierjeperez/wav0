@@ -26,10 +26,7 @@ import com.metrolist.shared.generated.resources.updates_notification_title
 import com.metrolist.shared.network.sharedOkHttpClient
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.update.APP_REPOSITORY_API
-import com.metrolist.shared.update.NIGHTLY_TAG
 import com.metrolist.shared.update.ReleaseVersion
-import com.metrolist.shared.update.checkNightly
-import com.metrolist.shared.update.followsNightlyUpdates
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -64,10 +61,7 @@ data class GitHubRelease(
     val assets: List<GitHubReleaseAsset> = emptyList(),
 ) {
     val version: String get() = tagName.removePrefix("v")
-    val isNightly: Boolean get() = tagName == NIGHTLY_TAG && !draft
-
-    /** Nightlies share one tag, so their package digest tells them apart. */
-    val updateKey: String get() = if (isNightly) "$NIGHTLY_TAG:${apk?.digest}" else version
+    val updateKey: String get() = version
     val isPublishedStable: Boolean
         get() = !draft && !prerelease && ReleaseVersion.parse(tagName)?.prerelease?.isEmpty() == true
     val apk: GitHubReleaseAsset?
@@ -132,7 +126,6 @@ enum class UpdateFailure { CHECK, NO_APK, DOWNLOAD, DIGEST, INSTALL }
 object AppUpdateManager {
     const val CHANNEL_ID = "updates"
     private const val RELEASES_URL = "$APP_REPOSITORY_API/releases?per_page=50"
-    private const val NIGHTLY_RELEASE_URL = "$APP_REPOSITORY_API/releases/tags/$NIGHTLY_TAG"
     private const val NOTIFICATION_ID = 1400
     private const val INSTALL_RESULT_NOTIFICATION_ID = 1401
     private const val INSTALL_PROMPT_NOTIFICATION_ID = 1402
@@ -320,10 +313,6 @@ object AppUpdateManager {
                         publicReleases.firstOrNull { release ->
                             (crashRecovery || release.isPublishedStable) &&
                                 compareVersions(release.version, currentVersion) > 0
-                        } ?: allReleases.firstOrNull(GitHubRelease::isNightly)?.takeIf { nightly ->
-                            // A crash offers the nightly even on the stable channel, since it may already carry the fix.
-                            (crashRecovery || followsNightlyUpdates(Settings.shared.updateChannel, currentVersion)) &&
-                                isNewNightly(nightly, confirm = !crashRecovery)
                         }
                     if (!crashRecovery) Settings.shared.cachedAvailableUpdateJson = update?.let { json.encodeToString(it) }.orEmpty()
                     val nextState = if (update == null) AppUpdateState.UpToDate(now) else AppUpdateState.Available(update)
@@ -353,31 +342,7 @@ object AppUpdateManager {
         crashRecovery: Boolean = false,
         skipVerification: Boolean = false,
     ) {
-        if (!downloadOnce(context, release, crashRecovery, skipVerification) || !release.isNightly) return
-        // A nightly rebuilt after the check replaced its asset. The fresh digest still comes from the GitHub API,
-        // and the signing-key check still applies to the new package.
-        val fresh = withContext(Dispatchers.IO) { runCatching(::fetchNightlyRelease).getOrNull() } ?: return
-        if (fresh.apk?.digest == null || fresh.updateKey == release.updateKey) return
-        if (!crashRecovery) Settings.shared.cachedAvailableUpdateJson = json.encodeToString(fresh)
-        downloadOnce(context, fresh, crashRecovery, skipVerification)
-    }
-
-    private fun fetchNightlyRelease(): GitHubRelease? {
-        val request =
-            Request
-                .Builder()
-                .url(NIGHTLY_RELEASE_URL)
-                .header("Accept", "application/vnd.github+json")
-                .header("X-GitHub-Api-Version", "2022-11-28")
-                .header("User-Agent", "WAV0/${BuildConfig.VERSION_NAME}")
-                .build()
-        return client
-            .newCall(request)
-            .execute()
-            .use { response ->
-                check(response.isSuccessful) { "GitHub returned ${response.code}" }
-                json.decodeFromString<GitHubRelease>(checkNotNull(response.body).string())
-            }.takeIf(GitHubRelease::isNightly)
+        val _ = downloadOnce(context, release, crashRecovery, skipVerification)
     }
 
     /** Returns true when the package did not match the release's size or digest. */
@@ -482,48 +447,14 @@ object AppUpdateManager {
         context: Context,
         crashRecovery: Boolean = false,
     ): Boolean =
-        installMethod(crashRecovery) != UpdateInstallMethod.SYSTEM ||
-            Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
             context.packageManager.canRequestPackageInstalls()
 
-    fun installMethod(crashRecovery: Boolean = false): UpdateInstallMethod {
-        val method =
-            UpdateInstallMethod.entries.firstOrNull { it.name == Settings.shared.updateInstallMethod } ?: UpdateInstallMethod.SYSTEM
-        // Shizuku hands its binder only to the main process, and crash recovery runs in the :crash process.
-        return if (crashRecovery && method == UpdateInstallMethod.SHIZUKU) UpdateInstallMethod.SYSTEM else method
-    }
-
-    /** Switches the install method after the user grants root or Shizuku access, then claims Metrolist as its own installer. */
-    suspend fun selectInstallMethod(
-        context: Context,
-        method: UpdateInstallMethod,
-    ): PrivilegedAccess {
-        val access = PrivilegedInstaller.requestAccess(method)
-        if (access != PrivilegedAccess.GRANTED) return access
-        Settings.shared.updateInstallMethod = method.name
-        if (method != UpdateInstallMethod.SYSTEM) {
-            withContext(Dispatchers.IO) { PrivilegedInstaller.claimInstaller(method, context.packageName) }
-        }
-        return access
-    }
-
-    /** True when an update can install with no prompt: through root or Shizuku, or on Android 12+ when Metrolist may install apps and owns its updates. */
+    /** True when an update can install with no prompt: on Android 12+ when WAV0 may install apps and owns its updates. */
     fun canInstallWithoutPrompt(context: Context): Boolean =
-        when (installMethod()) {
-            UpdateInstallMethod.ROOT -> {
-                true
-            }
-
-            UpdateInstallMethod.SHIZUKU -> {
-                PrivilegedInstaller.shizukuGranted()
-            }
-
-            UpdateInstallMethod.SYSTEM -> {
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-                    context.packageManager.canRequestPackageInstalls() &&
-                    ownsUpdates(context)
-            }
-        }
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            context.packageManager.canRequestPackageInstalls() &&
+            ownsUpdates(context)
 
     // Android 12+ skips the prompt when an app updates itself, unless Android 14+ gave update ownership to another store.
     @RequiresApi(Build.VERSION_CODES.S)
@@ -550,7 +481,7 @@ object AppUpdateManager {
             try {
                 download(context, release)
             } finally {
-                // A rebuilt nightly replaces the requested release during download; record it even if this job is cancelled.
+                // Record the downloaded release even if this job is cancelled.
                 (mutableState.value as? AppUpdateState.Downloaded)
                     ?.takeIf { it.release.version == release.version }
                     ?.let { backgroundUpdateKey = it.release.updateKey }
@@ -579,13 +510,6 @@ object AppUpdateManager {
                 downloaded.file.delete()
                 mutableState.value = AppUpdateState.Available(downloaded.release)
                 return@withContext false
-            }
-            val method = installMethod(crashRecovery)
-            if (method != UpdateInstallMethod.SYSTEM) {
-                // pm usually replaces this process on success before returning.
-                val installed = PrivilegedInstaller.install(method, context.packageName, downloaded.file)
-                onInstallFinished(context = context, success = installed, crashRecovery = crashRecovery)
-                return@withContext installed
             }
             val installer = context.packageManager.packageInstaller
             var sessionId = -1
@@ -911,22 +835,7 @@ object AppUpdateManager {
     private fun cachedAvailableRelease(): GitHubRelease? =
         runCatching { json.decodeFromString<GitHubRelease>(Settings.shared.cachedAvailableUpdateJson) }
             .getOrNull()
-            ?.takeIf {
-                if (it.isNightly) {
-                    followsNightlyUpdates(Settings.shared.updateChannel, currentVersion) && isNewNightly(it, confirm = true)
-                } else {
-                    it.isPublishedStable && compareVersions(it.version, currentVersion) > 0
-                }
-            }
-
-    private fun isNewNightly(
-        release: GitHubRelease,
-        confirm: Boolean,
-    ): Boolean {
-        val result = checkNightly(currentVersion, release.targetCommit, release.apk?.digest, Settings.shared.installedNightlyDigest)
-        if (confirm) Settings.shared.installedNightlyDigest = result.installedDigest
-        return result.available
-    }
+            ?.takeIf { it.isPublishedStable && compareVersions(it.version, currentVersion) > 0 }
 
     private fun cachedReleases(): List<GitHubRelease> =
         runCatching { json.decodeFromString<List<GitHubRelease>>(Settings.shared.cachedUpdateReleasesJson) }
@@ -1059,9 +968,6 @@ private const val CACHE_SOURCE = "github-releases-metrolist-v1"
 private val PREFERRED_APK_NAMES =
     listOf(
         "WAV0.apk",
-        "Metrolist.apk",
-        "Metrolist-Android-release.apk",
         "androidApp-release.apk",
-        "nightly-Metrolist-Android-release.apk",
     )
 private val BLOCKED_APK_MARKERS = listOf("debug", "unsigned", "unaligned", "test", "benchmark")

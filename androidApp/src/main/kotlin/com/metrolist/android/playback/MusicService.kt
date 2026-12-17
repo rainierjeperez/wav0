@@ -70,7 +70,6 @@ import com.metrolist.android.listentogether.AndroidListenTogetherManager
 import com.metrolist.android.models.PersistPlayerState
 import com.metrolist.android.models.PlaybackPersistenceWriter
 import com.metrolist.android.models.decodePersistPlayerState
-import com.metrolist.android.utils.isAndroidTv
 import com.metrolist.android.widget.EXTRA_WIDGET_COMMAND_TOKEN
 import com.metrolist.android.widget.MetrolistWidgetManager
 import com.metrolist.android.widget.MusicWidgetReceiver
@@ -146,13 +145,11 @@ import com.metrolist.shared.playback.shouldSkipAfterPlaybackFailure
 import com.metrolist.shared.playback.sponsorblock.observeSponsorBlockSkipping
 import com.metrolist.shared.scrobble.ScrobbleManager
 import com.metrolist.shared.scrobble.ScrobbleSessions
-import com.metrolist.shared.settings.AutomotiveSongPlaybackMode
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.settings.MusicVideoQuality
 import com.metrolist.shared.settings.ResumeOnOpenMode
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
-import com.metrolist.shared.settings.getAutomotivePinnedPlaylists
 import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.PodcastLibrary
@@ -222,7 +219,6 @@ import java.util.concurrent.atomic.AtomicLong
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.milliseconds
 import android.provider.Settings as AndroidSettings
-import com.metrolist.shared.generated.resources.Res as SharedRes
 
 private const val QUEUE_RESOLVE_RETRY_DELAY_MS = 350L
 private const val CONTENT_METADATA_TIMEOUT_MS = 2_000L
@@ -322,7 +318,6 @@ class MusicService :
         private const val TAG = "MusicService"
         private const val MUSIC_VIDEO_TAG = "MusicVideo"
         const val ACTION_OPEN_PLAYER = "action_open_player"
-        const val ACTION_REFRESH_AUTOMOTIVE_LIBRARY = "action_refresh_automotive_library"
         private const val HEALTHY_PLAYBACK_THRESHOLD_MS = 30_000L
         private const val MAX_HEALTHY_REQUEST_HISTORY = 64
         private const val MAX_CONSECUTIVE_FAILURE_SKIPS = 3
@@ -388,12 +383,8 @@ class MusicService :
     internal val playbackCommandGeneration: Long get() = playbackCommandEvents.value
     private lateinit var playbackRestoreJob: Job
     private lateinit var automotiveLibrary: AutomotiveMediaLibrary
-    private val automotiveRootChildrenLimit = ConcurrentHashMap<MediaSession.ControllerInfo, Int>()
-    private val automotiveRootBrowsableOnly = ConcurrentHashMap<MediaSession.ControllerInfo, Boolean>()
     private val automotivePlaybackRequestGate =
-        AutomotivePlaybackRequestGate { songs, startIndex, queueTitle, shuffleModeEnabled, playlistPage, songPlaybackMode, replacement ->
-            val intent = automotivePlaybackIntent(songPlaybackMode)
-            val radioSeed = songs.getOrNull(startIndex)?.takeIf { intent.radioSeed }
+        AutomotivePlaybackRequestGate { songs, startIndex, queueTitle, shuffleModeEnabled, playlistPage, replacement ->
             val shuffleEnabled =
                 newQueueShuffleEnabled(
                     requestedShuffle = shuffleModeEnabled,
@@ -409,64 +400,18 @@ class MusicService :
                         DcPlaybackAction.REPLACE_QUEUE,
                         songs = songs,
                         index = startIndex,
-                        title = radioSeed?.let { getString(R.string.song_mix_title, it.title) } ?: queueTitle,
-                        finite = radioSeed == null,
+                        title = queueTitle,
+                        finite = true,
                         enabled = shuffleEnabled,
                         preserveHistory = shuffleModeEnabled != true,
-                        recommendationsLocked = intent.selectedSongOnly,
-                        repeatMode = intent.remoteRepeatMode,
-                        explicitRadioQueue = radioSeed != null,
                     ),
                 )
             ) {
                 queueCoordinator.replaceQueueSession(songs, startIndex, queueTitle, finite = true, playlistPage = playlistPage) {
-                    when {
-                        intent.selectedSongOnly -> queueCoordinator.lockRecommendationsForSelectedSong()
-                        intent.radioSeed -> queueCoordinator.lockRecommendationsForRadioSeed()
-                    }
-                    val initialRequestId = player.latestQueuePlaybackRequestId
                     replacement()
                     if (shuffleEnabled) player.toggleShuffle(preserveHistory = shuffleModeEnabled != true)
                     _shuffleModeEnabled.value = player.isShuffleEnabled
-                    if (songPlaybackMode == AutomotiveSongPlaybackMode.RADIO) {
-                        songs.getOrNull(startIndex)?.let { song ->
-                            val sessionId = queueCoordinator.queueSessionId
-                            pendingRadioJob =
-                                serviceScope.launch {
-                                    awaitAutomotiveRadioSeed(
-                                        song = song,
-                                        initialRequestId = initialRequestId,
-                                        requests = player.queuePlaybackRequests,
-                                        currentSong = player.currentSong,
-                                        isPlaying =
-                                            combine(player.isPlaying, castManager.state) { local, cast ->
-                                                local || (cast.isConnected && cast.isPlaying)
-                                            },
-                                        isPlayingNow = {
-                                            player.isPlaying.value ||
-                                                castManager.state.value.let { cast -> cast.isConnected && cast.isPlaying }
-                                        },
-                                        transitionPending = player.playbackTransitionPending,
-                                        latestRequestId = { player.latestQueuePlaybackRequestId },
-                                        isCurrentSession = { queueCoordinator.queueSessionId == sessionId },
-                                        onAbandoned = { queueCoordinator.releaseRadioSeedLock(sessionId) },
-                                        playMix = { song, playing ->
-                                            queueCoordinator.releaseRadioSeedLock(sessionId)
-                                            _repeatMode.value = Player.REPEAT_MODE_OFF
-                                            playMix(song, startPlaying = playing, remoteRepeatMode = DcRepeatMode.OFF)
-                                        },
-                                    )
-                                }
-                        }
-                    }
                 }
-            } else if (intent.remoteRepeatMode != null) {
-                AndroidDeviceConnect.intercept(
-                    DcPlaybackCommand(
-                        DcPlaybackAction.REPEAT,
-                        repeatMode = intent.remoteRepeatMode,
-                    ),
-                )
             }
         }
     private lateinit var scrobbleManager: ScrobbleManager
@@ -805,7 +750,6 @@ class MusicService :
             .restorePersistedAccounts()
 
         registerVolumeMuteObserver()
-        observeAndroidAutoConnection()
         setupMediaSession()
         observePlaybackEvents()
         observeCastState()
@@ -867,7 +811,7 @@ class MusicService :
             }
         }
         serviceScope.launch {
-            if (!isAndroidTv()) return@launch
+            return@launch
             ProcessLifecycleOwner
                 .get()
                 .lifecycle.currentStateFlow
@@ -905,17 +849,7 @@ class MusicService :
                 .isAtLeast(Lifecycle.State.STARTED)
 
     private fun shouldPauseLocalPlaybackInBackground(): Boolean =
-        isAndroidTv() &&
-            Settings.shared.stopMusicOnTaskClear &&
-            !ProcessLifecycleOwner
-                .get()
-                .lifecycle.currentState
-                .isAtLeast(Lifecycle.State.STARTED) &&
-            !castManager.state.value.isConnected &&
-            !AndroidListenTogetherManager.playbackRequired.value &&
-            AndroidDeviceConnect.manager.state.value.peers.none {
-                it.state == DeviceConnectManager.PeerState.CONNECTED
-            }
+        false
 
     private fun observeListenTogetherForegroundDemand() {
         serviceScope.launch {
@@ -960,27 +894,6 @@ class MusicService :
                 Timber.w(error, "Room foreground promotion was not allowed")
             } else {
                 throw error
-            }
-        }
-    }
-
-    private fun observeAndroidAutoConnection() {
-        serviceScope.launch {
-            val disconnectState = AndroidAutoDisconnectState()
-            androidAutoConnectionTypes(this@MusicService).collect { type ->
-                if (disconnectState.onConnectionTypeChanged(
-                        type,
-                        isRemotePlayback = castManager.state.value.isConnected || AndroidDeviceConnect.manager.remote.isFollowing,
-                    )
-                ) {
-                    automotivePlaybackRequestGate.cancelPendingRequests()
-                    pendingRadioJob?.cancel()
-                    pendingRadioJob = null
-                    queueCoordinator.releaseRadioSeedLockKeepingSeed()
-                    pauseOnMute.cancelResume()
-                    // Pause even after focus loss so its delayed recovery cannot restart on the phone speaker.
-                    player.pause()
-                }
             }
         }
     }
@@ -1530,16 +1443,6 @@ class MusicService :
                             false,
                         ),
                     ),
-                ).setCommandButtonsForMediaItems(
-                    listOf(
-                        CommandButton
-                            .Builder(CommandButton.ICON_QUEUE_ADD)
-                            .setCustomIconResId(R.drawable.ic_notification_queue_add)
-                            .setDisplayName(getString(R.string.add_to_queue))
-                            .setSessionCommand(MediaSessionConstants.CommandAddToQueue)
-                            .setIconUri("android.resource://$packageName/${R.drawable.ic_notification_queue_add}".toUri())
-                            .build(),
-                    ),
                 ).setSessionActivity(sessionActivityPendingIntent)
                 .setMediaButtonPreferences(createMediaButtonPreferences(Settings.shared.replaceSystemPreviousWithLike))
                 .build()
@@ -1550,12 +1453,6 @@ class MusicService :
                     compatSessionToken.value = token
                 }
 
-        serviceScope.launch {
-            (application as App).startup.await()
-            automotiveLibrary.observeLikedSongs { count ->
-                mediaSession?.notifyChildrenChanged(AutomotiveMediaIds.LIKED, count, null)
-            }
-        }
         serviceScope.launch {
             (application as App).startup.await()
             combine(
@@ -1571,7 +1468,7 @@ class MusicService :
             }.distinctUntilChanged()
                 .collect { (_, likeFirst) ->
                     mediaSession?.setMediaButtonPreferences(
-                        createMediaButtonPreferences(likeFirst, createAddToPlaylistButton()),
+                        createMediaButtonPreferences(likeFirst),
                     )
                 }
         }
@@ -2888,15 +2785,6 @@ class MusicService :
             .build()
     }
 
-    private fun createAddToPlaylistButton(): CommandButton =
-        CommandButton
-            .Builder(CommandButton.ICON_PLAYLIST_ADD)
-            .setCustomIconResId(R.drawable.ic_notification_playlist_add)
-            .setDisplayName(getString(R.string.add_to_playlist))
-            .setSessionCommand(MediaSessionConstants.CommandAddToTargetPlaylist)
-            .setEnabled(player.currentSong.value != null)
-            .build()
-
     @UnstableApi
     override fun onUpdateNotificationAsync(
         session: MediaSession,
@@ -2977,29 +2865,6 @@ class MusicService :
         }
         super.onStartCommand(intent, flags, startId)
         if (intent?.action == MusicWidgetReceiver.ACTION_UPDATE_WIDGET) updateWidgetsNow()
-        if (intent?.action == ACTION_REFRESH_AUTOMOTIVE_LIBRARY) {
-            mediaSession?.let { session ->
-                for (browser in session.getSubscribedControllers(AutomotiveMediaIds.ROOT)) {
-                    val count =
-                        automotiveLibrary
-                            .rootChildren(
-                                automotiveRootBrowsableOnly[browser] ?: true,
-                                automotiveRootChildrenLimit[browser] ?: 4,
-                            ).size
-                    session.notifyChildrenChanged(browser, AutomotiveMediaIds.ROOT, count, null)
-                }
-                session.notifyChildrenChanged(
-                    AutomotiveMediaIds.PINNED_PLAYLISTS,
-                    Settings.shared.getAutomotivePinnedPlaylists().size,
-                    null,
-                )
-                session.notifyChildrenChanged(
-                    AutomotiveMediaIds.COLLECTIONS,
-                    automotiveLibrary.rootChildren(browsableOnly = true, childLimit = Int.MAX_VALUE).size,
-                    null,
-                )
-            }
-        }
         if (intent?.getStringExtra(EXTRA_WIDGET_COMMAND_TOKEN) == WIDGET_COMMAND_TOKEN) {
             when (intent.action) {
                 MusicWidgetReceiver.ACTION_PLAY_PAUSE -> {
@@ -3886,8 +3751,6 @@ class MusicService :
                     .add(MediaSessionConstants.CommandToggleLike)
                     .add(MediaSessionConstants.CommandToggleRepeat)
                     .add(MediaSessionConstants.CommandToggleShuffle)
-                    .add(MediaSessionConstants.CommandAddToQueue)
-                    .add(MediaSessionConstants.CommandAddToTargetPlaylist)
                     .build()
             MediaArtworkProvider.allowedPackages += controller.packageName
             return MediaSession.ConnectionResult.accept(
@@ -3914,8 +3777,6 @@ class MusicService :
             session: MediaSession,
             controller: MediaSession.ControllerInfo,
         ) {
-            automotiveRootBrowsableOnly.remove(controller)
-            automotiveRootChildrenLimit.remove(controller)
             if (session.connectedControllers.none { it != controller && it.packageName == controller.packageName }) {
                 MediaArtworkProvider.allowedPackages -= controller.packageName
             }
@@ -3973,38 +3834,6 @@ class MusicService :
             args: Bundle,
         ): ListenableFuture<SessionResult> {
             when (customCommand.customAction) {
-                MediaSessionConstants.ACTION_ADD_TO_TARGET_PLAYLIST -> {
-                    val song = player.currentSong.value
-                    val playlistId = Settings.shared.androidAutoTargetPlaylist
-                    return serviceScope.future {
-                        val result =
-                            addAutomotiveSongToPlaylist(
-                                this@MusicService,
-                                database,
-                                GlobalYouTubeRepository.instance,
-                                playlistId,
-                                song,
-                            )
-                        result.sessionError?.let { Toast.makeText(this@MusicService, it.message, Toast.LENGTH_SHORT).show() }
-                        result
-                    }
-                }
-
-                MediaSessionConstants.ACTION_ADD_TO_QUEUE -> {
-                    return serviceScope.future {
-                        addAutomotiveSongToQueue(
-                            mediaId = args.getString(MediaConstants.EXTRA_KEY_MEDIA_ID),
-                            isPlaybackLocked = { AndroidListenTogetherManager.isGuestPlaybackLocked },
-                            resolve = { item ->
-                                (application as App).startup.await()
-                                playbackRestoreJob.join()
-                                resolveMediaAdditions(listOf(item))
-                            },
-                            append = { items -> session.player.addMediaItems(items) },
-                        )
-                    }
-                }
-
                 MediaSessionConstants.ACTION_TOGGLE_LIKE -> {
                     toggleFavorite()
                 }
@@ -4030,134 +3859,13 @@ class MusicService :
             return Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
         }
 
+        // WAV0: no browsable library (Android Auto is not supported); the root only lets system media
+        // controls connect for playback resumption.
         override fun onGetLibraryRoot(
             session: MediaLibrarySession,
             browser: MediaSession.ControllerInfo,
             params: LibraryParams?,
-        ): ListenableFuture<LibraryResult<MediaItem>> {
-            val browsableOnly =
-                params?.extras?.getBoolean(MediaConstants.EXTRA_KEY_ROOT_CHILDREN_BROWSABLE_ONLY, true) ?: true
-            automotiveRootBrowsableOnly[browser] = browsableOnly
-            automotiveRootChildrenLimit[browser] =
-                params?.extras?.getInt(MediaConstants.EXTRAS_KEY_ROOT_CHILDREN_LIMIT, 4)?.takeIf { it > 0 } ?: 4
-            serviceScope.launch {
-                (application as App).startup.await()
-                automotiveLibrary.refreshLikedSongs()
-            }
-            PlaybackEventLog.info(
-                PlaybackEventKind.PLAYER,
-                "Automotive library root requested.",
-                details =
-                    mapOf(
-                        "browsableOnly" to browsableOnly.toString(),
-                        "maxCommandsForMediaItems" to browser.maxCommandsForMediaItems.toString(),
-                    ),
-            )
-            return Futures.immediateFuture(LibraryResult.ofItem(automotiveLibrary.rootItem, params))
-        }
-
-        override fun onGetChildren(
-            session: MediaLibrarySession,
-            browser: MediaSession.ControllerInfo,
-            parentId: String,
-            page: Int,
-            pageSize: Int,
-            params: LibraryParams?,
-        ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> =
-            serviceScope.future {
-                (application as App).startup.await()
-                if (page < 0 || pageSize <= 0) {
-                    return@future LibraryResult.ofError(SessionError.ERROR_BAD_VALUE, params)
-                }
-                try {
-                    val items =
-                        automotiveLibrary.children(
-                            parentId = parentId,
-                            page = page,
-                            pageSize = pageSize,
-                            rootBrowsableOnly = automotiveRootBrowsableOnly[browser] ?: true,
-                            rootChildLimit = automotiveRootChildrenLimit[browser] ?: 4,
-                        )
-                    Timber.tag(TAG).d(
-                        "Automotive library children loaded root=%s page=%d count=%d",
-                        parentId == AutomotiveMediaIds.ROOT,
-                        page,
-                        items.size,
-                    )
-                    LibraryResult.ofItemList(items, params)
-                } catch (error: CancellationException) {
-                    throw error
-                } catch (error: Exception) {
-                    Timber.tag(TAG).e(error, "Automotive library children failed")
-                    LibraryResult.ofError(SessionError.ERROR_IO, params)
-                }
-            }
-
-        override fun onGetItem(
-            session: MediaLibrarySession,
-            browser: MediaSession.ControllerInfo,
-            mediaId: String,
-        ): ListenableFuture<LibraryResult<MediaItem>> =
-            serviceScope.future {
-                (application as App).startup.await()
-                try {
-                    automotiveLibrary.item(mediaId)?.let { LibraryResult.ofItem(it, null) }
-                        ?: LibraryResult.ofError(SessionError.ERROR_BAD_VALUE)
-                } catch (error: CancellationException) {
-                    throw error
-                } catch (error: Exception) {
-                    Timber.tag(TAG).e(error, "Automotive library item lookup failed")
-                    LibraryResult.ofError(SessionError.ERROR_IO)
-                }
-            }
-
-        override fun onSearch(
-            session: MediaLibrarySession,
-            browser: MediaSession.ControllerInfo,
-            query: String,
-            params: LibraryParams?,
-        ): ListenableFuture<LibraryResult<Void>> =
-            serviceScope.future {
-                (application as App).startup.await()
-                if (query.isBlank()) {
-                    LibraryResult.ofError(SessionError.ERROR_BAD_VALUE, params)
-                } else {
-                    try {
-                        val count = automotiveLibrary.searchSongs(query).size
-                        session.notifySearchResultChanged(browser, query, count, params)
-                        LibraryResult.ofVoid(params)
-                    } catch (error: CancellationException) {
-                        throw error
-                    } catch (error: Exception) {
-                        Timber.tag(TAG).e(error, "Automotive library search failed")
-                        LibraryResult.ofError(SessionError.ERROR_IO, params)
-                    }
-                }
-            }
-
-        override fun onGetSearchResult(
-            session: MediaLibrarySession,
-            browser: MediaSession.ControllerInfo,
-            query: String,
-            page: Int,
-            pageSize: Int,
-            params: LibraryParams?,
-        ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> =
-            serviceScope.future {
-                (application as App).startup.await()
-                if (query.isBlank() || page < 0 || pageSize <= 0) {
-                    LibraryResult.ofError(SessionError.ERROR_BAD_VALUE, params)
-                } else {
-                    try {
-                        LibraryResult.ofItemList(automotiveLibrary.search(query, page, pageSize), params)
-                    } catch (error: CancellationException) {
-                        throw error
-                    } catch (error: Exception) {
-                        Timber.tag(TAG).e(error, "Automotive library search results failed")
-                        LibraryResult.ofError(SessionError.ERROR_IO, params)
-                    }
-                }
-            }
+        ): ListenableFuture<LibraryResult<MediaItem>> = Futures.immediateFuture(LibraryResult.ofItem(automotiveLibrary.rootItem, params))
 
         override fun onAddMediaItems(
             mediaSession: MediaSession,
@@ -4291,33 +3999,11 @@ class MusicService :
                     )
                 }
 
-                val pinnedQueue = requestedItem?.let { automotiveLibrary.resolvePinnedPlaylist(it) }
-                val songQueue =
-                    requestedItem?.let { item ->
-                        resolveAutomotiveSearchSongQueue(
-                            item = item,
-                            library = automotiveLibrary,
-                            mode = Settings.shared.androidAutoSongPlaybackMode,
-                        )
-                    }
-                val individuallyResolvedSongs =
-                    if (mediaItems.size != 1 || (pinnedQueue == null && songQueue == null)) {
-                        mediaItems.map { item ->
-                            if (requestedItem != null && AutomotiveMediaIds.browseSong(item.mediaId) != null && songQueue == null) {
-                                null
-                            } else {
-                                automotiveLibrary.resolveSong(item)
-                            }
-                        }
-                    } else {
-                        emptyList()
-                    }
+                val individuallyResolvedSongs = mediaItems.map { item -> automotiveLibrary.resolveSong(item) }
                 val resolution =
                     resolveAutomotiveSongRequest(
                         requestedItemCount = mediaItems.size,
                         requestedStartIndex = startIndex,
-                        pinnedSongs = pinnedQueue?.songs,
-                        singleItemQueue = songQueue,
                         individuallyResolvedSongs = individuallyResolvedSongs,
                     )
                 val playable =
@@ -4333,18 +4019,7 @@ class MusicService :
                     requestGeneration = requestGeneration,
                     mediaItems = songs.map(automotiveLibrary::playableItem),
                     startIndex = playable?.startIndex ?: startIndex,
-                    startPositionMs =
-                        if (songQueue?.shuffle == true || playable?.retainsRequestedStartPosition == false) {
-                            C.TIME_UNSET
-                        } else {
-                            startPositionMs
-                        },
-                    queueTitle =
-                        pinnedQueue?.title
-                            ?: requestedItem?.takeIf { songQueue != null }?.let { automotiveLibrary.queueTitle(it) },
-                    shuffleModeEnabled = pinnedQueue?.shuffle ?: songQueue?.shuffle?.takeIf { it },
-                    playlistPage = pinnedQueue?.playlistPage ?: songQueue?.playlistPage,
-                    songPlaybackMode = songQueue?.songPlaybackMode,
+                    startPositionMs = if (playable?.retainsRequestedStartPosition == false) C.TIME_UNSET else startPositionMs,
                     canApply = playable != null && !AndroidListenTogetherManager.isGuestPlaybackLocked,
                 )
             }

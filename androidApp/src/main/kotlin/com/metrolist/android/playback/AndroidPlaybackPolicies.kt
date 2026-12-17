@@ -30,78 +30,24 @@ import androidx.media3.session.SessionResult
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
-import com.metrolist.android.MainActivity
-import com.metrolist.android.R
-import com.metrolist.android.cast.AndroidMdnsCastDiscovery
-import com.metrolist.android.constants.MediaSessionConstants
-import com.metrolist.android.deviceconnect.AndroidDeviceConnect
-import com.metrolist.android.listentogether.AndroidListenTogetherManager
 import com.metrolist.android.models.PersistPlayerState
-import com.metrolist.android.models.PersistRadioQueueChip
-import com.metrolist.android.models.PlaybackPersistenceWriter
-import com.metrolist.android.models.playbackPersistenceJson
-import com.metrolist.android.ui.GlobalPlaybackNetworkMonitor
-import com.metrolist.android.widget.EXTRA_WIDGET_COMMAND_TOKEN
-import com.metrolist.android.widget.MetrolistWidgetManager
-import com.metrolist.android.widget.MusicWidgetReceiver
-import com.metrolist.android.widget.WIDGET_COMMAND_TOKEN
-import com.metrolist.innertubex.extraction.AudioQuality
-import com.metrolist.innertubex.extraction.ContentHints
 import com.metrolist.innertubex.extraction.TokenProvider
 import com.metrolist.innertubex.sabr.SabrVideoVariant
-import com.metrolist.innertubex.sabr.findSabrProtocolException
-import com.metrolist.shared.BuildConfig
 import com.metrolist.shared.api.PlaylistPage
-import com.metrolist.shared.api.lastfm.LastFM
-import com.metrolist.shared.cast.CastDevice
-import com.metrolist.shared.cast.CastError
-import com.metrolist.shared.cast.CastMedia
-import com.metrolist.shared.cast.JvmCastManager
-import com.metrolist.shared.cast.shouldHandleCastPlaybackEnd
-import com.metrolist.shared.db.MusicDatabase
-import com.metrolist.shared.deviceconnect.DcPlaybackAction
-import com.metrolist.shared.deviceconnect.DcPlaybackCommand
-import com.metrolist.shared.deviceconnect.DcSyncError
-import com.metrolist.shared.discord.DiscordActivityBuilder
-import com.metrolist.shared.discord.DiscordDefaults
-import com.metrolist.shared.discord.DiscordRpcManager
-import com.metrolist.shared.discord.PresenceStatus
-import com.metrolist.shared.discord.resolveDiscordButtonLabel
-import com.metrolist.shared.model.RadioQueueChip
 import com.metrolist.shared.model.SongItem
-import com.metrolist.shared.model.canSwitchToMusicVideo
 import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.model.isVideoSong
-import com.metrolist.shared.model.previewThumbnailUrl
 import com.metrolist.shared.model.withDownloadsPlayable
 import com.metrolist.shared.playback.MusicQueue
 import com.metrolist.shared.playback.MusicQueueSnapshot
 import com.metrolist.shared.playback.PlaybackCrossfadeState
-import com.metrolist.shared.playback.PlaybackFailure
-import com.metrolist.shared.playback.PlaybackFailureCategory
-import com.metrolist.shared.playback.PlaybackFailureClassifier
-import com.metrolist.shared.playback.PlaybackRecoveryAction
-import com.metrolist.shared.playback.PlaybackRecoveryBudget
-import com.metrolist.shared.playback.PlaybackRecoveryPolicy
-import com.metrolist.shared.playback.QueuePlaybackRequest
-import com.metrolist.shared.playback.findPlaybackHttpStatusCode
 import com.metrolist.shared.playback.isAutoMixQueueSource
 import com.metrolist.shared.playback.isRecommendationGeneratedQueueSource
 import com.metrolist.shared.playback.isRecommendedQueueSource
-import com.metrolist.shared.scrobble.ScrobbleManager
-import com.metrolist.shared.scrobble.ScrobbleSessions
-import com.metrolist.shared.settings.AutomotiveSongPlaybackMode
-import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.settings.MusicVideoQuality
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.youtube.extraction.models.toContentHints
-import com.metrolist.shared.youtube.playback.PlaybackEventKind
-import com.metrolist.shared.youtube.playback.PlaybackEventLog
-import com.metrolist.shared.youtube.playback.PlaybackNetworkStateStore
 import com.metrolist.shared.youtube.playback.PlaybackResource
-import com.metrolist.shared.youtube.playback.StreamResolver
-import com.metrolist.shared.youtube.playback.toPlaybackLogDetails
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -131,9 +77,6 @@ import java.net.InetAddress
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
-import com.metrolist.shared.generated.resources.Res as SharedRes
-import com.metrolist.shared.generated.resources.shuffle as sharedShuffle
-import com.metrolist.shared.generated.resources.start_radio as sharedStartRadio
 
 internal const val NEXT_TRACK_PRELOAD_DELAY_MS = 1_500L
 internal const val NEXT_TRACK_PRELOAD_SETTLE_DELAY_MS = 250L
@@ -530,14 +473,8 @@ internal data class AutomotiveSongResolution(
 internal fun resolveAutomotiveSongRequest(
     requestedItemCount: Int,
     requestedStartIndex: Int,
-    pinnedSongs: List<SongItem>?,
-    singleItemQueue: AutomotiveSongQueue?,
     individuallyResolvedSongs: List<SongItem?>,
 ): AutomotiveSongResolution? {
-    if (requestedItemCount == 1 && pinnedSongs != null) return AutomotiveSongResolution(pinnedSongs, 0)
-    if (requestedItemCount == 1 && singleItemQueue != null) {
-        return AutomotiveSongResolution(singleItemQueue.songs, singleItemQueue.startIndex)
-    }
     if (individuallyResolvedSongs.size != requestedItemCount || individuallyResolvedSongs.any { it == null }) return null
     val songs = individuallyResolvedSongs.filterNotNull()
     if (songs.isEmpty()) return null
@@ -553,7 +490,6 @@ internal sealed interface AutomotiveMediaItemsApplication {
         val replacesQueue: Boolean,
         val shuffleModeEnabled: Boolean?,
         val playlistPage: PlaylistPage?,
-        val songPlaybackMode: AutomotiveSongPlaybackMode? = null,
     ) : AutomotiveMediaItemsApplication
 }
 
@@ -584,10 +520,9 @@ class AutomotivePlaybackRequestGate internal constructor(
         queueTitle: String?,
         shuffleModeEnabled: Boolean?,
         playlistPage: PlaylistPage?,
-        songPlaybackMode: AutomotiveSongPlaybackMode?,
         replacement: () -> Unit,
     ) -> Unit =
-        { _, _, _, _, _, _, replacement -> replacement() },
+        { _, _, _, _, _, replacement -> replacement() },
 ) {
     private data class PendingApplication(
         val generation: Long,
@@ -599,7 +534,6 @@ class AutomotivePlaybackRequestGate internal constructor(
         val replacesQueue: Boolean,
         val shuffleModeEnabled: Boolean?,
         val playlistPage: PlaylistPage?,
-        val songPlaybackMode: AutomotiveSongPlaybackMode? = null,
     )
 
     private var generation = 0L
@@ -638,7 +572,6 @@ class AutomotivePlaybackRequestGate internal constructor(
         replacesQueue: Boolean = true,
         shuffleModeEnabled: Boolean? = null,
         playlistPage: PlaylistPage? = null,
-        songPlaybackMode: AutomotiveSongPlaybackMode? = null,
         canApply: Boolean = true,
     ): MediaSession.MediaItemsWithStartPosition {
         if (!canApply || !isCurrentGeneration(requestGeneration) || mediaItems.isEmpty()) throw CancellationException()
@@ -655,7 +588,6 @@ class AutomotivePlaybackRequestGate internal constructor(
                 replacesQueue = replacesQueue,
                 shuffleModeEnabled = shuffleModeEnabled,
                 playlistPage = playlistPage,
-                songPlaybackMode = songPlaybackMode,
             )
         return MediaSession.MediaItemsWithStartPosition(resolvedItems, startIndex, startPositionMs)
     }
@@ -693,7 +625,6 @@ class AutomotivePlaybackRequestGate internal constructor(
             pending.replacesQueue,
             pending.shuffleModeEnabled,
             pending.playlistPage,
-            pending.songPlaybackMode,
         )
     }
 
@@ -709,7 +640,6 @@ class AutomotivePlaybackRequestGate internal constructor(
             application.queueTitle,
             application.shuffleModeEnabled,
             application.playlistPage,
-            application.songPlaybackMode,
             replacement,
         )
     }

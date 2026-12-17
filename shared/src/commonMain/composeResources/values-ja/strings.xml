@@ -34,7 +34,6 @@
     <string name="reset">リセット</string>
     <string name="details">詳細</string>
     <string name="edit">編集</string>
-    <string name="start_radio">ラジオを再生</string>
     <string name="play">再生</string>
     <string name="play_next">次に再生</string>
     <string name="add_to_queue">キューに追加</string>
@@ -97,7 +96,6 @@
     <string name="repeat_mode_all">キューをリピート</string>
     <string name="settings">設定</string>
     <string name="pure_black">ピュアブラック</string>
-    <string name="squiggly">くねくね</string>
     <string name="action_logout">ログアウト</string>
     <string name="action_login">ログイン</string>
     <string name="audio_quality">音質</string>
@@ -269,14 +267,6 @@
     <string name="playlist_add_progress">%2$d 曲中 %1$d 曲を処理しました</string>
     <string name="playlist_add_stopped">%1$d 曲は追加済み、またはすでに存在します。%2$d 曲は追加を確認できていません。追加済みの曲は保持されています。</string>
     <string name="playlist_add_uncertain">最後のリクエストは成功している可能性があります。再試行する前にプレイリストを確認してください。</string>
-    <string name="upload_sign_in_required">曲をアップロードする前に YouTube Music にログインしてください。</string>
-    <string name="upload_unsupported_type">YouTube Musicはこのファイル形式に対応していません。アップロードする前にMP3、M4A、WMA、FLAC、OGGのいずれかに変換してください。Ogg Opusファイル（.opus）にも対応しています。</string>
-    <string name="upload_empty_file">選択したファイルが空か、サイズを取得できません。</string>
-    <string name="upload_too_large">YouTube Music にアップロードするファイルは 300 MB 未満である必要があります。</string>
-    <string name="upload_http_error">アップロードに失敗しました（%1$d）。</string>
-    <string name="upload_already_exists">この曲はすでに YouTube Music のアップロードにあります。</string>
-    <string name="delete_upload">アップロードを削除</string>
-    <string name="delete_upload_question">このアップロードを YouTube Music から削除しますか？</string>
     <string name="like_all">すべて高評価</string>
     <string name="dislike_all">すべて低評価</string>
     <string name="import_error_playlist_tracks_unavailable">%1$s からプレイリストの曲を読み込めませんでした。プレイリストをエクスポートし、曲の一覧を貼り付けてください。</string>
@@ -309,7 +299,6 @@
     <string name="library_load_failed">ライブラリを読み込めませんでした。接続を確認してから再試行してください。</string>
     <string name="recognition_microphone_permission_description">曲を認識するには、マイクへのアクセスを許可してください。許可を求める画面が表示されなくなった場合は、アプリの設定で許可してください。</string>
     <string name="app_font_reset_confirm">インポートしたフォントを削除し、システムフォントを使用しますか？</string>
-    <string name="android_auto_playlists_load_failed">YouTube のプレイリストをすべて読み込むことができませんでした。</string>
     <string name="import_choose_single_playlist">個別の保存先にインポートするプレイリスト、または高評価した曲を選択してください。</string>
     <string name="import_error_track_limit">選択するプレイリストを減らしてください。1 回にインポートできるのは最大 %1$d 曲です。</string>
     <string name="updates_notification_settings">Android の通知設定</string>
@@ -427,7 +416,6 @@
     <string name="song_cache_location_custom">カスタムフォルダ</string>
     <string name="song_cache_location_custom_desc">Storage Access Framework で選択したカスタムフォルダ</string>
     <string name="settings_appearance_overview">テーマ、フォント、プレーヤーの外観</string>
-    <string name="settings_android_auto_overview">ドライブ用プレイリストとクイック追加先</string>
     <string name="settings_about_overview">貢献者、コミュニティのリンク、ライセンス</string>
     <string name="settings_supported_links_overview">WAV0 で開く YouTube リンクを選択</string>
     <string name="settings_equalizer_overview">音質プリセット、周波数帯域、プロファイル</string>
@@ -453,12 +441,9 @@
     <string name="settings_artist_banner_summary">YouTube、Apple Music、Last.fm または独自のバナー画像を選択</string>
     <string name="settings_auto_playlist_summary">この自動プレイリストをライブラリに表示</string>
     <string name="settings_palette_style_summary">生成されたテーマカラーの組み合わせ方を変更</string>
-    <string name="settings_library_density_summary">ライブラリのグリッドに表示する列数</string>
     <string name="settings_interface_density_summary">アプリ全体の文字、アイコン、操作部品の大きさ</string>
     <string name="settings_initial_tab_summary">アプリ起動時に開くタブを選択</string>
     <string name="settings_bottom_navigation_summary">横幅の広い画面でもナビゲーションを下部に表示</string>
-    <string name="settings_app_layout_summary">ウィンドウ内のコンテンツとプレーヤーの配置を選択</string>
-    <string name="settings_swipe_sensitivity_summary">スワイプで曲が切り替わる感度を調整</string>
     <string name="settings_player_control_summary">展開したプレーヤーにこの操作部品を表示</string>
     <string name="settings_mini_player_control_summary">ミニプレーヤーにこの操作部品を表示</string>
     <string name="settings_mini_player_progress_summary">ミニプレーヤーのカバーの周囲に再生の進行状況を表示</string>
@@ -475,7 +460,6 @@
     <string name="settings_discord_activity_type_summary">Discord での音楽アクティビティの表示方法を選択</string>
     <string name="settings_discord_activity_name_summary">Discord のアクティビティの種類の横に表示する名前</string>
     <string name="settings_discord_link_button_summary">Discord のプロフィールにリンクボタンを表示</string>
-    <string name="settings_quick_add_summary">Android Auto のプレイリストに追加ボタンの追加先</string>
     <string name="settings_room_server_summary">ルームの参加者を接続するサーバーを選択</string>
     <string name="settings_room_blocks_summary">自分のルームへの参加をブロックした人</string>
     <string name="settings_room_help_summary">ルームコード、ホストの操作、曲の提案</string>
@@ -490,7 +474,6 @@
     <string name="settings_thumbnail_shape_summary">展開したプレーヤーのカバーの形を選択</string>
     <string name="settings_audio_quality_summary">高音質ほど通信量と保存容量が増えます</string>
     <string name="settings_resume_prompt_summary">アプリを閉じたときに再生中だった場合にのみ適用されます</string>
-    <string name="settings_player_layout_summary">カバーと再生操作部品の配置を変更</string>
     <string name="settings_filter_q_summary">Q は選択したフィルターの帯域幅や共振の強さを調整します</string>
     <string name="offline_mode">オフラインモード</string>
     <string name="new_releases">新着</string>
@@ -563,7 +546,6 @@
     <string name="music_video_resolution" tools:ignore="MissingTranslation">ビデオの解像度</string>
     <string name="music_video_resolution_desc" tools:ignore="MissingTranslation">このミュージックビデオの解像度を変更する</string>
     <string name="music_video_resolution_current" tools:ignore="MissingTranslation">再生中</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">ミュージックビデオのキャッシュ</string>
     <string name="clear_music_video_cache" tools:ignore="MissingTranslation">ミュージックビデオのキャッシュを削除</string>
     <string name="clear_music_video_cache_desc" tools:ignore="MissingTranslation">キャッシュされた曲と動画の対応情報を削除します</string>
     <string name="clear_all_downloads_dialog">ダウンロードされたすべての音声ファイルを削除しますか?</string>
@@ -575,7 +557,6 @@
     <string name="song_cache_directory">曲のキャッシュディレクトリ</string>
     <string name="storage_in_total">合計: %1$s</string>
     <string name="downloads">ダウンロード</string>
-    <string name="youtube_playlists">YouTube プレイリスト</string>
     <string name="podcasts">ポッドキャスト</string>
     <string name="download_location">ダウンロード場所</string>
     <string name="player_canvas_desc">利用可能な場合、展開したプレイヤーの背景でSpotifyとYouTube Canvasの動画を再生します。ストレージとモバイルデータの使用量が増えます。</string>
@@ -601,35 +582,28 @@
     <string name="lyrics_share_failed">画像の作成またはエクスポートができませんでした。もう一度お試しください。</string>
     <string name="spotify_import_destination_description">YouTube Musicと同期するプレイリストを作成するか、編集できるプレイリストにこれらの曲を追加します。</string>
     <string name="foreign_import_title">他のアプリからインポート</string>
-    <string name="settings_layout_stage">ステージ</string>
     <string name="auto_playlist_top_title">マイトップ100</string>
     <string name="cached_songs_empty">キャッシュ済みの曲はありません</string>
     <string name="settings_search_placeholder">設定を検索</string>
     <string name="tempo_pitch_save_preset">プリセットを保存</string>
     <string name="log_in">ログイン</string>
-    <string name="removed_download">ダウンロードを削除しました</string>
     <string name="equalizer_create_custom">カスタムEQを作成</string>
     <string name="fonts">フォント</string>
     <string name="playlist_rename_action">名前を変更</string>
     <string name="immersive_player_description">プレイヤーが展開されている時にシステムバーを隠します</string>
-    <string name="player_type_modern">モダン</string>
     <string name="clear_artist_alias">アーティストの別名を消去</string>
     <string name="updates_pending_title">保留中のアップデート</string>
-    <string name="android_auto_no_playlists">利用できるプレイリストはありません。</string>
     <string name="device_connect_paired">ペア設定済み</string>
     <string name="menu_account">アカウント</string>
     <string name="ai_setup_model_description">このモデルはOpenRouterの利用上限内で歌詞を無料で翻訳します。1曲に複数回のリクエストが必要なことがあります。詳細設定で有料モデルや他のプロバイダも選択できます。</string>
-    <string name="android_auto_quick_add_playlist_not_set">Android Autoの設定でクイック追加先のプレイリストを選択してください。</string>
     <string name="tray_next_track">次の曲</string>
     <string name="openrouter_signed_in_description">ログインしました。ログイン中はAPIキーを使用しません。</string>
     <string name="configured">設定済み</string>
     <string name="lyrics_romanization_show_romanization">ローマ字を表示</string>
     <string name="clear_recent_searches_question">最近の検索を削除しますか？</string>
     <string name="ai_test_detection_result">検出結果: 翻訳が必要 = %1$s</string>
-    <string name="collection_sort_oldest">古い順</string>
     <string name="updates_checking">アップデートを確認中…</string>
     <string name="library_favorite_songs">お気に入りの曲</string>
-    <string name="android_auto_pinned_playlists_desc">車のホーム画面の先頭に表示し、ワンタップで再生できるプレイリストを6件まで選べます。選択した順に表示されます。</string>
     <string name="hidden_playlists_empty">非表示のライブラリ項目はありません</string>
     <string name="settings_home_section_items">%1$d件</string>
     <string name="album_no_songs">このアルバムには曲がありません</string>
@@ -702,12 +676,10 @@
     <string name="play_latest">最新のエピソードを再生</string>
     <string name="lyrics_editor_later">+0.5秒</string>
     <string name="devtools_render_backend_software">ソフトウェア</string>
-    <string name="lock_queue">キューをロック</string>
     <string name="auto_playlist_liked_subtitle">お気に入りの曲</string>
     <string name="app_font_checking">インストールされたフォントを確認しています…</string>
     <string name="lyrics_show_on_player_desc">再生中の歌詞を1行ずつプレイヤーに表示します</string>
     <string name="import_error_details_title">インポートの詳細とエラー</string>
-    <string name="settings_system_window_frame">システムのウィンドウ枠</string>
     <string name="top_results">上位の検索結果</string>
     <string name="updates_release_unavailable">このリリースには対応するAPKが含まれていません。</string>
     <string name="content_undo_hint">%1$sで元に戻せます。</string>
@@ -740,7 +712,6 @@
     <string name="import_status_fetching_metadata">プレイリストのメタデータを取得しています…</string>
     <string name="discord_rich_presence">リッチプレゼンス</string>
     <string name="lyrics_editor_revert">提供元の歌詞に戻す</string>
-    <string name="settings_floating_search">フローティング検索</string>
     <string name="listen_together_server">サーバー</string>
     <string name="sort_options">並べ替えのオプション</string>
     <string name="hide_explicit_desc">閲覧、検索、再生から、過激な表現を含む楽曲を非表示にする</string>
@@ -777,7 +748,6 @@
     <string name="navigation">ナビゲーション</string>
     <string name="lastfm_now_playing_description">再生中の曲をLast.fmに表示します</string>
     <string name="account_picker_title">YouTubeチャンネルを選択</string>
-    <string name="uploaded_song_to_youtube_music">曲をYouTube Musicにアップロードしました</string>
     <string name="statistics_save_image">統計画像を保存</string>
     <string name="device_connect_rescan">再スキャン</string>
     <string name="listen_together_users">ユーザー</string>
@@ -790,11 +760,9 @@
     <string name="podcast">ポッドキャスト</string>
     <string name="lyrics_provider_better_lyrics_description">単語単位で同期するTTML。対応している場合は歌唱パート、バックコーラス、読み方も表示します</string>
     <string name="restoring_backup">バックアップを復元しています…\nWAV0は自動的に再起動します。</string>
-    <string name="settings_library_grid_columns">ライブラリのグリッド列数</string>
     <string name="spotify_import_alert_title">Spotifyからのインポート</string>
     <string name="remove">削除</string>
     <string name="settings_home_sections_description">ホームに表示するセクションを選択します</string>
-    <string name="uploaded_playlist_name">アップロード済み</string>
     <plurals name="queued_downloads">
         <item quantity="other">ダウンロードを%1$d件キューに追加しました</item>
     </plurals>
@@ -819,7 +787,6 @@
     <string name="downloading_percent">ダウンロード中… %1$d%2$s</string>
     <string name="import_error_no_library_matches">音楽ライブラリに一致する曲が見つかりませんでした</string>
     <string name="themed">テーマに合わせる</string>
-    <string name="queued_song">%1$sをキューに追加しました</string>
     <string name="devtools_render_backend_description">変更は再起動後に有効になります。環境設定およびJVMによるAPIのオーバーライドが優先されます。選択したバックエンドが初期化できない場合、Skikoはフォールバックする可能性があります。</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>
     <string name="cached_audio">キャッシュ済みの音声</string>
@@ -838,7 +805,6 @@
     <string name="search_no_results">検索結果が見つかりませんでした</string>
     <string name="listenbrainz_enable_description">再生した曲をListenBrainzに送信します</string>
     <string name="shortcut_reload_app">アプリを再読み込み</string>
-    <string name="android_auto_play_in_order">順番に再生</string>
     <string name="metroeq_save_as">名前を付けて保存</string>
     <string name="youtube_login_webview_unwritable">WebViewのデータディレクトリに書き込めないため、YouTubeへのログインを開始できません。</string>
     <string name="playback_event_log_raw_empty">再生イベントはまだ記録されていません。曲を再生すると診断情報が記録されます。</string>
@@ -867,9 +833,7 @@
     <string name="language_bulgarian">ブルガリア語</string>
     <string name="menu_redo">やり直す</string>
     <string name="density_extra_large">かなり大きい（150%）</string>
-    <string name="library_cached_songs">キャッシュ済みの曲</string>
     <string name="content_filters_filtering">フィルタリング</string>
-    <string name="spotify_import_error_sign_in_failed">Spotifyへのログインに失敗しました。</string>
     <string name="ai_translation_mode_literal">翻訳</string>
     <string name="appearance_enable_haptic_feedback">触覚フィードバック</string>
     <string name="ai_model_none_found">検索に一致するモデルがありません</string>
@@ -880,7 +844,6 @@
     <string name="updates_notification_text">タップしてアップデートをダウンロードし、インストールします</string>
     <string name="see_all">すべて表示</string>
     <string name="linear">リニア</string>
-    <string name="queue_select_hint">複数選択: OKで曲を選択します。右キーを押すかOKを長押しすると操作メニューが開きます。</string>
     <string name="backup_restore_export_desc">設定、ライブラリのデータベース、プレイリスト、高評価、履歴をZIPファイルにエクスポートします</string>
     <string name="saved">保存済み</string>
     <string name="playlist_url">プレイリストのURLまたはID</string>
@@ -910,7 +873,6 @@
     </plurals>
     <string name="lyrics_editor_sync">現在の再生位置にタイムスタンプを挿入</string>
     <string name="appearance_style">スタイル</string>
-    <string name="slider_style">スライダーのスタイル</string>
     <string name="clear_music_video_cache_dialog" tools:ignore="MissingTranslation">キャッシュされたミュージックビデオの対応情報をすべて削除しますか？</string>
     <string name="openrouter_sign_in_title">ブラウザでログイン</string>
     <string name="player_type_classic">クラシック</string>
@@ -920,7 +882,6 @@
     <string name="import_status_matching_tracks">%2$d曲中%1$d曲目を照合中: %3$s…</string>
     <string name="history_remote_delete_unavailable">ログイン中にこの項目がYouTubeから同期されるまで、YouTube側では削除できません。</string>
     <string name="ai_setup_title">歌詞のAI翻訳を設定</string>
-    <string name="android_auto_local_playlist">保存済みプレイリスト</string>
     <string name="spotify_import_create_new_playlist">YouTube Musicの新しいプレイリストを作成</string>
     <string name="block_screenshots_desc">スクリーンショットや画面録画をブロックします。また、アプリは最近使用したアプリ画面やその他の安全でない表示箇所において、コンテンツを非表示にします。</string>
     <string name="import_error_youtube_dedicated_flow">YouTubeのプレイリストは専用のYouTubeインポート画面からインポートしてください</string>
@@ -931,14 +892,12 @@
     <string name="detail_in_library">ライブラリ内</string>
     <string name="settings_artist_source_custom">カスタム</string>
     <string name="unable_to_load_podcast">ポッドキャストを読み込めません</string>
-    <string name="could_not_queue_download">ダウンロードをキューに追加できませんでした</string>
     <string name="tray_show_miniplayer">ミニプレイヤーを表示</string>
     <string name="menu_show_playing_next">「次に再生」を表示</string>
     <string name="credits_leads_section">リード</string>
     <string name="auto_approve_suggestions">曲の提案を自動承認</string>
     <string name="import_duplicate_playlist_import_anyway">そのままインポート</string>
     <string name="lyrics_provider_lrclib_description">行単位で同期した歌詞や同期なしの歌詞を収録したコミュニティのデータベース</string>
-    <string name="desktop_tray_toggle_on_click">トレイのクリックで表示と非表示を切り替える</string>
     <string name="recognition_failed">認識に失敗しました</string>
     <string name="no">いいえ</string>
     <string name="create_playlist_dialog_title">プレイリストを作成</string>
@@ -949,10 +908,7 @@
     <string name="canvas">Canvas</string>
     <string name="itag">Itag</string>
     <string name="device_connect_account_mismatch">別のアカウント</string>
-    <string name="appearance_mini_player_type">ミニプレイヤーの種類</string>
-    <string name="remove_from_device">デバイスから削除</string>
     <string name="listen_together_how_it_works">使い方</string>
-    <string name="settings_disable_wayland_fix">Waylandのスケール補正を無効にする</string>
     <string name="lyrics_share_content_scale">コンテンツの表示倍率: %1$d%</string>
     <string name="backup_failed">バックアップに失敗しました: %1$s</string>
     <string name="remove_dislike">低評価を取り消す</string>
@@ -960,7 +916,6 @@
     <string name="all">すべて</string>
     <string name="login_window_closed_unfinished">ログインが完了する前にウィンドウが閉じられました。</string>
     <string name="ai_provider_group_gateways">ゲートウェイ</string>
-    <string name="desktop_minimize_to_tray">トレイに最小化</string>
     <string name="menu_help">ヘルプ</string>
     <string name="switch_to_audio">音声に切り替え</string>
     <string name="liquid">リキッド</string>
@@ -973,7 +928,6 @@
     <string name="beta_tag">［ベータ版］</string>
     <string name="density_huge">特大（175%）</string>
     <string name="restore_stage_validating_database">バックアップデータベースの確認</string>
-    <string name="android_auto_pinned_playlists">ピン留めしたドライブ用プレイリスト</string>
     <string name="auto_playlist_downloaded_subtitle">オフラインの曲</string>
     <string name="lyrics_romanization_as_main_description">原文を下に表示します。単語ごとの強調表示は原文のみに適用されます。</string>
     <string name="profiles">プロフィール一覧</string>
@@ -987,10 +941,8 @@
     <string name="device_connect_direct_address">IPアドレスとポート</string>
     <string name="listen_together_how_it_works_bullets">• ルームを作成するとホストになります\n• ルームコードを友達に共有します\n• ゲストはルームコードを使って参加できます\n• 再生を操作できるのはホストだけです</string>
     <string name="density_very_compact">とてもコンパクト（65%）</string>
-    <string name="desktop_minimize_to_tray_desc">ウィンドウを閉じるとWAV0をトレイに最小化します</string>
     <string name="learn_more">詳細を見る</string>
     <string name="lastfm_login_session_invalid">セッションの応答が無効です</string>
-    <string name="slider_track_thickness">スライダーの太さ</string>
     <string name="account_user_icon">ユーザー</string>
     <string name="shortcut_toggle_device_connect">Device Connectパネルの切り替え</string>
     <string name="import_provider_amazon_desc">アカウントを連携するか、Amazon Musicのリンクを貼り付けてください</string>
@@ -1003,7 +955,6 @@
     <string name="menu_pause">一時停止</string>
     <string name="updates_auto_check">アップデートを自動で確認</string>
     <string name="lastfm_invalid_credentials">ユーザー名またはパスワードが無効です。Last.fmの認証情報を確認してください。</string>
-    <string name="desktop_tray_toggle_on_click_desc">トレイアイコンを左クリックするとWAV0のウィンドウが開閉します</string>
     <string name="update_downloading_manager">更新マネージャーをダウンロード中</string>
     <string name="liked_songs_subtitle">お気に入りの曲</string>
     <string name="tray_pause">一時停止</string>
@@ -1049,7 +1000,6 @@
     <string name="updates_version">WAV0のバージョン</string>
     <string name="close_fullscreen_player">全画面プレイヤーを閉じる</string>
     <string name="shortcut_previous_track">前の曲</string>
-    <string name="seek_duration_description">矢印キーで移動する秒数</string>
     <string name="lyrics_offset_earlier">%1$dミリ秒早く</string>
     <string name="apply">適用</string>
     <string name="solid_black">黒一色</string>
@@ -1089,10 +1039,8 @@
     <string name="default_app_storage">デフォルトのアプリストレージ</string>
     <string name="recent_searches">最近の検索</string>
     <string name="miniplayer">ミニプレイヤー</string>
-    <string name="settings_swap_player_controls_description">再生コントロールを中央に、曲情報を左側に表示します</string>
     <string name="playlist_reorder">並べ替え</string>
     <string name="lyrics_romanization_languages_description">漢字のみの中国語の行に正確なピンインを表示するには、AIローマ字変換モードが必要です</string>
-    <string name="android_auto_choose_pinned_playlists">ドライブ用プレイリストを選択</string>
     <string name="client">クライアント</string>
     <string name="removed_dislike">低評価を取り消しました</string>
     <string name="or">または</string>
@@ -1113,7 +1061,6 @@
     <string name="auto_playlist_cached_title">キャッシュ済み</string>
     <string name="lyrics_editor_redo">やり直す</string>
     <string name="update_available">アップデートがあります</string>
-    <string name="player_type_vintage">ヴィンテージ</string>
     <string name="album_type">アルバム</string>
     <string name="import_provider_file_desc">プレイリストファイルをインポート（CSV、TSV、M3U、M3U8、JSON）</string>
     <string name="lyrics_provider_paxsenix_description">PaxsenixがApple Musicを検索し、単語単位で同期した歌詞、バックコーラス、読み方を取得します</string>
@@ -1155,7 +1102,6 @@
     <string name="menu_previous">前へ</string>
     <string name="ai_setup_key_limits">キーの上限を確認</string>
     <string name="token_login_save_failed">トークンの確認と保存ができませんでした。接続とトークンを確認して再試行してください。</string>
-    <string name="settings_app_layout">アプリのレイアウト</string>
     <string name="import_error_no_tracks_to_import">インポートする曲がありません</string>
     <string name="app_data">アプリデータ</string>
     <string name="listen_together_location_custom">カスタム</string>
@@ -1183,7 +1129,6 @@
     <string name="audio_boost">プリアンプ</string>
     <string name="ai_setup_daily_hint">明日もう一度試すか、OpenRouterでクレジットを追加して1日あたりの無料利用上限を引き上げてください。モデルを変更してもこの上限は変わりません。</string>
     <string name="statistics_calendar_mode">カレンダー</string>
-    <string name="queue_multi_select">複数選択</string>
     <string name="automatic_mode">自動モード</string>
     <string name="restore_stage_stopping_app">アプリの復元準備</string>
     <string name="canvas_cache">Canvasのキャッシュ</string>
@@ -1255,8 +1200,6 @@
     <string name="listen_together_create_room_title">ルームを作成</string>
     <string name="remove_from_saved_episodes">保存済みのエピソードから削除</string>
     <string name="lyrics_plus_lighter">加算（Plus lighter）</string>
-    <string name="settings_layouts">レイアウト</string>
-    <string name="unlock_queue">キューのロックを解除</string>
     <string name="add_to_top_of_queue">キューの先頭に追加</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">ミニプレイヤーで動画を再生</string>
     <string name="discord_continue_in_browser">ブラウザでDiscordへのログインを続けてください。完了したらWAV0に戻ってください。</string>
@@ -1314,7 +1257,6 @@
     <string name="rename_playlist_description">プレイリストの名前を変更</string>
     <string name="selected">選択済み</string>
     <string name="theme_palette_content">コンテンツ</string>
-    <string name="slider_standard">標準</string>
     <string name="listenbrainz_connect_title">ListenBrainzと連携</string>
     <string name="settings_sound">サウンド</string>
     <string name="android_auto_youtube_playlist">YouTube プレイリスト</string>
@@ -1324,7 +1266,6 @@
     <string name="blocked_artists">ブロックしたアーティスト</string>
     <string name="ok">OK</string>
     <string name="ai_provider_group_services">翻訳サービス</string>
-    <string name="android_auto_driving_playlists">ドライブ用プレイリスト</string>
     <string name="page_load_failed_with_error">ページを読み込めませんでした: %1$s</string>
     <string name="discord_error_denied">認証はDiscordに拒否されました。</string>
     <string name="song_already_in_playlist">%1$sはすでにこのプレイリストにあります。</string>
@@ -1332,7 +1273,6 @@
     <string name="appearance_mini_player">ミニプレイヤー</string>
     <string name="artwork">アートワーク</string>
     <string name="device_connect_pair_same_account_message">%1$sは同じアカウントを使用しています。このデバイスを承認しますか？</string>
-    <string name="tv_sign_in_warning">Googleのログイン画面はリモコンでは操作しづらい場合があります。方向キーで入力欄に移動できない場合は、キーボードかマウスを接続してください。</string>
     <string name="listen_together_end_session">セッションを終了</string>
     <string name="artist_monthly_audience">月間リスナー数</string>
     <string name="playback_error_unknown">不明な再生エラーが発生しました。</string>
@@ -1352,9 +1292,7 @@
         <item quantity="other">プレイリスト%1$d件</item>
     </plurals>
     <string name="choose_cover_image">画像を選択</string>
-    <string name="settings_floating_search_description">検索画面をスポットライト形式のポップアップで開きます</string>
     <string name="could_not_add_to_playlist">%1$sに追加できませんでした: %2$s</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">トレイアイコンを右クリックするとWAV0のウィンドウが開閉します</string>
     <string name="blocked_artists_empty">ブロックしたアーティストはいません</string>
     <string name="device_connect_beta">ベータ版</string>
     <string name="ai_test_connection">接続テスト</string>
@@ -1362,10 +1300,8 @@
     <string name="clearing_signin_session">未完了のログインセッションを消去しています…</string>
     <string name="menu_about_metrolist">WAV0について</string>
     <string name="about_play_favorite_song">この人のお気に入りの曲を再生しますか？</string>
-    <string name="download_not_found">ダウンロードが見つかりません</string>
     <string name="playback_error_unable_to_play_link">指定されたリンクを再生できません。</string>
     <string name="playback_speed">再生速度</string>
-    <string name="android_auto_pinned_playlist_mode">プレイリストの再生</string>
     <string name="download_filter_not_in_playlist">プレイリストに含まれない</string>
     <string name="menu_set_volume_maximum">音量を最大にする</string>
     <string name="apple_music_login_failed">Apple Musicへのログインに失敗しました</string>
@@ -1408,7 +1344,6 @@
     <string name="settings_content_description">言語、フィード、発見</string>
     <string name="confirm_delete_stored_audio">選択した保存済みの音声ファイルを削除します。</string>
     <string name="language_japanese">日本語</string>
-    <string name="new_label">新規</string>
     <string name="artist_lastfm_biography">Last.fmのアーティスト紹介</string>
     <string name="menu_hide_lyrics">歌詞を非表示</string>
     <string name="history_just_now">たった今</string>
@@ -1466,7 +1401,6 @@
     <string name="discord_disconnected">未接続</string>
     <string name="back_again_to_exit">もう一度戻るボタンを押すと終了します</string>
     <string name="library">ライブラリ</string>
-    <string name="settings_swap_player_controls">再生ボタンと曲情報の位置を入れ替える</string>
     <string name="update_not_published_stable">選択したアップデートは公開済みの安定版ではありません</string>
     <string name="delete_failed">削除に失敗しました</string>
     <string name="open_website">ウェブサイトを開く</string>
@@ -1565,7 +1499,6 @@
     <string name="privacy_policy">プライバシーポリシーを読む</string>
     <string name="import_error_no_tracks_recognized">入力されたテキストまたはリンクから曲を認識できませんでした</string>
     <string name="statistics_top_tracks">トップ曲</string>
-    <string name="appearance_mini_player_swipe_sensitivity">スワイプ感度</string>
     <string name="integration_on_account">オン · %1$s</string>
     <string name="saved_to_library">ライブラリに保存しました</string>
     <string name="no_bio_title">プロフィールがありません</string>
@@ -1640,7 +1573,6 @@
     <string name="favorites">お気に入り</string>
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="background">背景</string>
-    <string name="queue_move_hint">移動: OKで曲をつかむか置き、上下キーで移動します。戻るボタンで終了します。</string>
     <string name="cast_unsupported_stream">この曲にはキャスト対応のストリームがありません。</string>
     <string name="device_has_no_microphone">このデバイスにはマイクがありません。</string>
     <string name="history_refresh">履歴を更新</string>
@@ -1674,7 +1606,6 @@
     <string name="credits_windows_developer">Windowsデベロッパー</string>
     <string name="make_available_offline">オフラインで再生できるようにする</string>
     <string name="settings_about_title">WAV0について</string>
-    <string name="queue_move">移動</string>
     <string name="device_connect_available">利用可能</string>
     <string name="use_search_text">検索テキストを使用</string>
     <string name="export_format_csv_description">表計算ソフト用の曲一覧</string>
@@ -1685,7 +1616,6 @@
     <string name="app_font_picker_desc">TTFファイルかOTFファイルを選択してください。WAV0はアプリ専用の内部ストレージにコピーします。</string>
     <string name="listen_together_username_required">ユーザー名は必須です</string>
     <string name="restore_replaces_data">現在の設定、認証情報、アカウント、ライブラリのデータが置き換わります。WAV0は自動的に再起動します。</string>
-    <string name="settings_disable_wayland_fix_description">Waylandセッションで拡大率の自動検出をオフにします。再起動が必要です。</string>
     <string name="history_deleting_title">履歴から削除中</string>
     <string name="auto_playlist_downloaded_title">ダウンロード済み</string>
     <string name="updates_share_app">アプリを共有</string>
@@ -1743,7 +1673,6 @@
     <string name="hidden_item_type_auto">自動プレイリスト</string>
     <string name="listen_together_host">ホスト</string>
     <string name="import_deezer_picker_description">インポートするプレイリストを選択してください</string>
-    <string name="android_auto_quick_add_playlist">クイック追加先のプレイリスト</string>
     <string name="shortcut_toggle_shuffle">シャッフルの切り替え</string>
     <string name="menu_enter_full_screen">全画面表示にする</string>
     <string name="ai_translation_model">翻訳モデル</string>
@@ -1814,7 +1743,6 @@
     <string name="stopping_after_current_song">現在の曲が終わると停止します</string>
     <string name="restore_stage_reading_settings">旧設定の読み込み</string>
     <string name="cast_playback_failed">キャスト先のデバイスで再生操作を完了できませんでした。</string>
-    <string name="updates_nightly_builds_desc">変更のたびに新しいビルドを入手します。ナイトリービルドは動作が不安定なことがあります。</string>
     <string name="updates_error">アップデートを確認できませんでした</string>
     <string name="ai_translation_trigger">実行条件</string>
     <string name="ai_setup_description">OpenRouterアカウントを作成してログインし、無料モデルを選択してください。</string>
@@ -1828,7 +1756,6 @@
     <string name="music_video_unavailable">ミュージックビデオを再生できませんでした。</string>
     <string name="retry_cleanup">クリーンアップを再試行</string>
     <string name="edit_artist">アーティストを編集</string>
-    <string name="settings_layout_canvas">Canvas</string>
     <string name="remove_recent_search_question">最近の検索を削除しますか？</string>
     <string name="lyrics_romanization_show_original">原文を表示</string>
     <string name="guest">ゲスト</string>
@@ -1843,7 +1770,6 @@
     <string name="seek_feedback_description">%1$s、%2$s</string>
     <string name="import_status_matching_tracks_short">%2$d曲中%1$d曲目を照合中…</string>
     <string name="remove_recent_search_item_action">最近の検索から削除</string>
-    <string name="progress_bar">プログレスバー</string>
     <string name="hidden_home_items_desc">ホームで非表示にしたアーティストやポッドキャストを確認し、再表示できます。スピードダイヤルに自分でピン留めした項目は表示されたままになります。</string>
     <string name="ai_test_connection_description">現在の設定でサンプルの歌詞リクエストを送信します</string>
     <string name="blocked_users">ブロックしたユーザー</string>
@@ -1889,7 +1815,6 @@
     <string name="spotify_track_limit_warning">Spotifyからインポートできるのは各プレイリストの先頭5,000曲までです。</string>
     <string name="import_connect_apple_music_account">Apple Musicアカウントでログイン</string>
     <string name="spotify_import_error_no_playlists">Spotifyのプレイリストが見つかりませんでした。</string>
-    <string name="settings_system_window_frame_description">独自の装飾の代わりにシステムのウィンドウ枠を使用します。再起動が必要です。</string>
     <string name="discord_browser_open_failed">ブラウザを開けませんでした。もう一度開いてみてください。</string>
     <string name="equalizer_invalid_profile">このファイルはパラメトリックEQのプロファイルではありません</string>
     <string name="error_audio_output_unavailable">音声出力を利用できません。システムの音声設定を確認してからもう一度再生してください。</string>
@@ -1920,7 +1845,6 @@
     </plurals>
     <string name="import_amazon_picker_description">インポートするプレイリストを選択してください</string>
     <string name="video_stats_container_format">コンテナ形式</string>
-    <string name="appearance_enable_swipe_to_change_track">アートワークをスワイプしてトラックを変更</string>
     <string name="import_duplicate_playlist_skip">スキップ</string>
     <string name="library_empty">ライブラリは空です</string>
     <string name="cd_account_menu">アカウントメニュー</string>
@@ -1935,7 +1859,6 @@
     <string name="blurred_artwork">ぼかしたアートワーク</string>
     <string name="no_matches">一致する項目がありません</string>
     <string name="ai_models">モデル</string>
-    <string name="library_uploaded_songs">アップロードした曲</string>
     <string name="save_episode">エピソードを保存</string>
     <string name="album_link">アルバムのリンク</string>
     <string name="lastfm_scrobble_percentage">割合: %1$d%2$s</string>
@@ -2019,7 +1942,6 @@
     <string name="show_on_home">ホームに表示</string>
     <string name="lyrics_provider_kugou_description">曲の長さで照合する行単位の同期歌詞（LRC）。特に中国などアジアの音楽に適しています</string>
     <string name="listen_together_android_user">Androidユーザー</string>
-    <string name="sign_in_on_tv">テレビでログイン</string>
     <string name="video_stats_render_latency">描画の遅延</string>
     <string name="discord_error_missing_code">Discordの応答に認証コードが含まれていません。</string>
     <plurals name="stored_remove_selected_title">
@@ -2032,11 +1954,8 @@
     <string name="save_podcast">ポッドキャストを保存</string>
     <string name="ai_model_search">モデルを検索</string>
     <string name="spotify_import_existing_playlists">既存のプレイリスト</string>
-    <string name="android_auto_pinned_playlist_mode_desc">ピン留めしたドライブ用プレイリストの再生方法を選択します</string>
     <string name="ai_setup_step">ステップ %1$d / %2$d</string>
-    <string name="appearance_show_uploaded_playlist">アップロード済みの曲のプレイリスト</string>
     <string name="windows_login_helper">Windowsログインヘルパー</string>
-    <string name="appearance_show_cached_playlist">キャッシュ済みの曲のプレイリスト</string>
     <string name="lyrics_share_auto_fit">自動調整に戻す</string>
     <string name="delete_playlist_confirm">プレイリストを削除しますか？</string>
     <string name="video_stats_date">日付</string>
@@ -2062,10 +1981,8 @@
     <string name="listen_together_settings_description">サーバーとユーザー名を設定</string>
     <string name="devtools_render_backend_direct3d">Direct3D</string>
     <string name="listen_together_add_queue_title">%1$sを追加しますか？</string>
-    <string name="settings_crop_album_art_description">プレイヤーの画面に合わせてアルバムアートを切り抜きます</string>
     <string name="no_bio_hint">このアーティストの紹介文はまだありません。Last.fmのプロフィールを編集して紹介文を追加できます。</string>
     <string name="export_format_m3u_description">YouTube Musicのリンクを含むプレイリストファイル</string>
-    <string name="player_type_expressive">エクスプレッシブ</string>
     <string name="ai_model_load_failed">モデルを読み込めませんでした</string>
     <string name="menu_share">共有</string>
     <string name="close_search">検索を閉じる</string>
@@ -2087,14 +2004,12 @@
     <string name="search_songs">曲を検索</string>
     <string name="lyrics_editor_delete_line">選択した行を削除</string>
     <string name="appearance_show_downloaded_playlist">ダウンロード済みの曲のプレイリスト</string>
-    <string name="song_gestures">曲のジェスチャー</string>
     <string name="menu_keyboard_shortcuts">キーボードショートカット</string>
     <string name="add">追加</string>
     <string name="lyrics_share_artwork_failed">アートワークを読み込めませんでした。単色の背景で共有できます。</string>
     <string name="detail_add_token">トークンを追加</string>
     <string name="sign_in_discord">Discordにログイン</string>
     <string name="ai_test_connection_failed">接続に失敗しました。認証情報とモデルを確認してください。</string>
-    <string name="search_music">音楽を検索</string>
     <string name="statistics_period_summary_no_time">%1$s: %2$s。</string>
     <string name="settings_privacy_description">再生履歴、スクリーンショットの制限</string>
     <string name="block_artist">アーティストをブロック</string>
@@ -2154,7 +2069,6 @@
     <string name="ai_translation_mode_transcribed">発音表記</string>
     <string name="import_action_choose_file">ファイルを選択</string>
     <string name="menu_application_logs">アプリケーションログ</string>
-    <string name="settings_crop_album_art">アルバムアートを切り抜く</string>
     <string name="top_playlist_title">マイトップ100</string>
     <string name="sensitive_backup">機密情報を含むバックアップ</string>
     <string name="import_error_empty_input">入力欄は空にできません</string>
@@ -2164,7 +2078,6 @@
         <item quantity="other">履歴を%1$d件削除しますか？</item>
     </plurals>
     <string name="device_connect_enable">有効にする</string>
-    <string name="updates_nightly_builds">ナイトリービルド</string>
     <string name="album_charts">トップアルバム</string>
     <string name="lyrics_text_color">歌詞の文字色</string>
     <string name="discord_error_connection_failed">Discordに接続できませんでした。WAV0は自動で再試行します。</string>
@@ -2183,7 +2096,6 @@
     <string name="video_id">動画ID</string>
     <string name="privacy_diagnostics">診断</string>
     <string name="credits_creator">Metrolistの作成者</string>
-    <string name="collection_sort_newest">新しい順</string>
     <string name="playlist_removed_from_youtube">このプレイリストはYouTube Musicで利用できなくなったため、ライブラリから削除しました。ダウンロード済みの曲は引き続き利用できます。</string>
     <string name="sync_playlist">プレイリストを同期</string>
     <string name="scrobble_connection_failed">接続に失敗しました</string>
@@ -2206,7 +2118,6 @@
     <string name="discord_logout">ログアウト</string>
     <string name="lyrics_provider_lyrics_plus_description">複数のサービスから単語または行ごとのタイミング、歌唱パート、バックコーラス、読み方を取得します</string>
     <string name="credits">クレジット</string>
-    <string name="android_auto_pinned_playlists_count">ピン留め済み: %1$d/%2$d件</string>
     <string name="done">完了</string>
     <string name="create_backup_dialog_title">WAV0のバックアップを作成</string>
     <string name="menu_back">戻る</string>
@@ -2223,9 +2134,7 @@
     </plurals>
     <string name="duration_three_units">%1$s、%2$s、%3$s</string>
     <string name="switch_to_video">動画に切り替え</string>
-    <string name="matugen_colors_description">Matugen が ~/.config/metrolist/matugen.properties に書き込む壁紙のカラーパレットを使用します</string>
     <string name="duration_two_units">%1$s、%2$s</string>
-    <string name="matugen_colors">Matugen のカラー</string>
     <string name="listen_together_not_configured">Listen Togetherが設定されていません。「設定」の「連携機能」から「Listen Together」を開き、サーバーURLを設定してください。</string>
     <string name="refetch_desc">YouTube Musicから最新のメタデータを取得</string>
     <plurals name="listen_together_blocked_users_count">
@@ -2247,7 +2156,6 @@
     <string name="display_density">表示密度</string>
     <string name="my_top">マイトップ</string>
     <string name="re_listen">もう一度聴く</string>
-    <string name="export_playlist">プレイリストをエクスポート</string>
     <string name="remember_shuffle_and_repeat">シャッフルとリピートを記憶</string>
     <string name="lyrics_auto_scroll">歌詞を自動スクロール</string>
     <string name="listen_together_logs">接続ログ</string>
@@ -2291,7 +2199,6 @@
     <string name="show_more">もっと見る</string>
     <string name="yeah">はい！</string>
     <string name="crossfade_gapless_desc">曲間に空白がないアルバムではクロスフェードしません</string>
-    <string name="upload_failed">アップロードに失敗しました</string>
     <string name="add_to_queue_desc">キューの末尾に追加</string>
     <string name="player_background_style">背景</string>
     <string name="background_color">背景色</string>
@@ -2336,7 +2243,6 @@
     <string name="discord_activity_watching">視聴中</string>
     <string name="try_again">再試行</string>
     <string name="hide_video_songs">動画版の曲を非表示</string>
-    <string name="wavy">波形</string>
     <string name="widget_turntable">ターンテーブル</string>
     <string name="persistent_shuffle_desc">新しい曲やプレイリストを再生してもシャッフル再生状態を維持します</string>
     <string name="prevent_duplicate_tracks_in_queue">キュー内の曲の重複を防ぐ</string>
@@ -2383,7 +2289,6 @@
     <string name="continue_action">続行</string>
     <string name="approve">承認</string>
     <string name="credits_license_desc">WAV0はGPL-3.0ライセンスの下で提供されています</string>
-    <string name="cached_playlist">キャッシュ済み</string>
     <string name="listen_together_disconnected">未接続</string>
     <string name="ai_deepl_formality_more">よりフォーマル</string>
     <string name="listen_together_room_created">ルームを作成しました: %1$s</string>
@@ -2455,7 +2360,6 @@
     <string name="text_color">文字色</string>
     <string name="customize_colors">色をカスタマイズ</string>
     <string name="lyrics">歌詞</string>
-    <string name="slim">スリム</string>
     <string name="information">情報</string>
     <string name="charts">チャート</string>
     <string name="description">説明</string>
@@ -2475,7 +2379,6 @@
     <string name="force_bottom_navbar">ナビゲーションバーを常に下部に表示</string>
     <string name="stopping_at_end_of_playlist">プレイリストの最後で停止します</string>
     <string name="classic_recommendations">従来のおすすめ</string>
-    <string name="classic_recommendations_desc_desktop">Metrolist 13のように、YouTubeがあなた向けに選んだ「次に再生」の曲を順番に再生します</string>
     <string name="queue_youtube_history_when_offline_desc">再生記録をこのデバイスに保存し、接続が回復したらアプリの実行中に送信を再試行します。履歴の記録を停止している間は再生を記録しません。</string>
     <string name="hide_recent_searches">「最近の検索から」を非表示</string>
     <string name="clearing_search_history_progress">検索履歴を削除しています… YouTube Musicに%1$d件の削除を依頼しました</string>
@@ -2486,8 +2389,6 @@
     <string name="integration_off">オフ</string>
     <string name="metro_easter_egg_enabled">🚇 地下鉄へようこそ！足元の隙間にご注意ください。</string>
     <string name="metro_easter_egg_disabled">地下鉄モードを無効にしました</string>
-    <string name="metro_easter_egg_title">地下鉄モード</string>
-    <string name="metro_easter_egg_description">再生位置バーを走るMP14に乗ってみましょう。車両イラストは@ipsumhh（x.com/ipsumhh）作です。</string>
     <string name="devtools_render_backend">描画バックエンド</string>
     <string name="devtools_render_backend_metal">Metal</string>
     <string name="app_font_downloads">フォントをすぐにダウンロード</string>
@@ -2498,18 +2399,6 @@
     <string name="lyrics_provider_limusic_description">該当のYouTube動画に合わせて同期したコミュニティ提供の歌詞</string>
     <string name="lyrics_active_line_above_artwork">アートワークの上に歌詞を表示</string>
     <string name="lyrics_active_line_above_artwork_desc">再生中の歌詞をアルバムアートの下から上に移します</string>
-    <string name="android_auto_show_tracks">曲を表示</string>
-    <string name="android_auto_song_playback_mode">検索結果からの曲の再生</string>
-    <string name="android_auto_song_playback_mode_desc">検索結果で曲を選択したときに再生する内容を選びます</string>
-    <string name="android_auto_play_queue">検索結果のキュー</string>
-    <string name="android_auto_play_single_song">選択した曲のみ</string>
-    <string name="android_auto_play_radio">選択した曲のラジオミックス</string>
-    <string name="android_auto_templates">運転向けの車載画面</string>
-    <string name="android_auto_templates_desc">Android Autoでホームの各セクションと再生専用画面を表示します。オフにすると標準のメディアブラウザを使用します。変更を適用するにはスマートフォンを接続し直してください。</string>
-    <string name="android_auto_voice_search_name_conflict">音声検索での同名候補</string>
-    <string name="android_auto_voice_search_name_conflict_desc">曲名とアーティスト名の両方に一致した場合、その曲とそのアーティストの曲のどちらを再生するか選びます。</string>
-    <string name="android_auto_voice_search_prefer_song">曲を優先</string>
-    <string name="android_auto_voice_search_prefer_artist">アーティストを優先</string>
     <string name="resume_on_open_title">アプリを閉じたときに音楽を再生していた場合</string>
     <string name="resume_on_open_nothing">何もしない</string>
     <string name="resume_on_open_continue">アプリを開いたときに再開</string>
@@ -2532,14 +2421,6 @@
     <string name="fetched_lyrics">取得済みの歌詞</string>
     <string name="clear_fetched_lyrics">取得済みの歌詞を削除</string>
     <string name="clear_fetched_lyrics_confirm">提供元から取得した歌詞をすべて削除しますか？各曲の次回再生時に再取得します。</string>
-    <string name="updates_install_method">アップデートのインストール方法</string>
-    <string name="updates_install_method_desc">rootまたはShizukuを使うと確認なしでアップデートをインストールします。</string>
-    <string name="updates_install_method_system">Androidパッケージインストーラ</string>
-    <string name="updates_install_method_root">root</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">rootアクセスが拒否されたか、利用できません</string>
-    <string name="updates_shizuku_unavailable">Shizukuが実行されていません</string>
-    <string name="updates_shizuku_denied">Shizukuの権限が拒否されました</string>
     <string name="updates_auto_install">アップデートを自動インストール</string>
     <string name="updates_auto_install_desc">何も再生していないときにアップデートをダウンロードしてインストールします。root、Shizuku、またはアプリのインストールを許可したAndroid 12以降が必要です。</string>
     <string name="listenbrainz_server_url">サーバーURL</string>
@@ -2568,7 +2449,6 @@
     <string name="minimum_song_duration_desc">%1$d 秒未満の曲を非表示にします</string>
     <string name="block_ai_slop_artists">AI生成の音楽を非表示</string>
     <string name="block_ai_slop_artists_desc">表示される曲をYouTube Musicで確認し、AI生成と表示された曲を非表示にします。Override92/AiSListに掲載されたアーティストも非表示にします。このリスト（CC BY-NC 4.0）は毎日更新され、オフラインでも利用できます。</string>
-    <string name="slider_standard_buffered">標準（バッファ表示付き）</string>
     <string name="monochrome_player_controls">モノクロの再生コントロール</string>
     <string name="monochrome_player_controls_description">テーマの色の代わりに、ダークモードでは白、ライトモードでは黒のボタンを使います</string>
     <string name="player_actions_at_bottom">プレイヤーの操作ボタンを下部に配置</string>
@@ -2651,8 +2531,6 @@
     <string name="settings_seconds_value">%1$d 秒</string>
     <string name="offset_ms">%1$d ミリ秒</string>
     <string name="go_forward">進む</string>
-    <string name="pin_miniplayer_on_hyprland">すべてのワークスペースにミニプレイヤーを表示</string>
-    <string name="pin_miniplayer_on_hyprland_description">次回ミニプレイヤーを開くときにHyprlandでフローティングウィンドウを固定します</string>
     <string name="shortcut_play_pause">再生 / 一時停止</string>
     <string name="shortcut_seek_backward_forward">5秒戻る / 進む</string>
     <string name="shortcut_volume_up_down">音量を10%上げる / 下げる</string>
@@ -2673,8 +2551,6 @@
     <plurals name="episode_duration_minutes">
         <item quantity="other">%1$d 分</item>
     </plurals>
-    <string name="desktop_show_taskbar_progress">タスクバーに再生位置を表示</string>
-    <string name="desktop_show_taskbar_progress_desc">タスクバーのアイコンに現在の曲の再生状況を表示します</string>
     <string name="tray_hide_miniplayer">ミニプレイヤーを非表示</string>
     <string name="login_webview2_unavailable">このコンピューターにMicrosoft Edge WebView2がないか、ブロックされているため、ログインウィンドウを開けません。トークンでログインしてください。</string>
     <string name="import_status_fetching_tracks">曲を読み込み中: %1$d / %2$s…</string>
@@ -2724,7 +2600,6 @@
     <string name="discord_time_left">残り%1$s</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">あなたが再生ボタンを押しました。</string>
     <string name="wrapped_time_heading">音楽と過ごした大切な時間</string>
     <string name="wrapped_year">%1$s年のあなたのWrapped</string>

@@ -104,14 +104,6 @@
     <string name="playlist_add_progress">Apdorota kūrinių: %1$d iš %2$d</string>
     <string name="playlist_add_stopped">Pridėta arba jau buvo kūrinių: %1$d. Dar nepatvirtintų kūrinių: %2$d. Sėkmingai pridėti kūriniai išsaugoti.</string>
     <string name="playlist_add_uncertain">Paskutinė užklausa galėjo būti sėkminga. Prieš bandydami dar kartą, patikrinkite grojaraštį.</string>
-    <string name="upload_sign_in_required">Prieš įkeldami dainas, prisijunkite prie „YouTube Music“.</string>
-    <string name="upload_unsupported_type">„YouTube Music“ nepalaiko šio failo formato. Prieš įkeldami konvertuokite failą į MP3, M4A, WMA, FLAC arba OGG formatą. Taip pat palaikomi „Ogg Opus“ failai (.opus).</string>
-    <string name="upload_empty_file">Pasirinktas failas tuščias arba jo dydis nežinomas.</string>
-    <string name="upload_too_large">Į „YouTube Music“ įkeliami failai turi būti mažesni nei 300 MB.</string>
-    <string name="upload_http_error">Įkelti nepavyko (%1$d).</string>
-    <string name="upload_already_exists">Ši daina jau yra jūsų YouTube Music įkėlimuose.</string>
-    <string name="delete_upload">Ištrinti įkėlimą</string>
-    <string name="delete_upload_question">Ištrinti šį įkėlimą iš YouTube Music?</string>
     <string name="like_all">Pažymėti visas kaip patinkančias</string>
     <string name="dislike_all">Pažymėti visas kaip nepatinkančias</string>
     <string name="import_error_playlist_tracks_unavailable">Nepavyko įkelti grojaraščio kūrinių iš %1$s. Eksportuokite grojaraštį ir įklijuokite kūrinių sąrašą.</string>
@@ -144,7 +136,6 @@
     <string name="library_load_failed">Nepavyko įkelti bibliotekos. Patikrinkite ryšį ir bandykite dar kartą.</string>
     <string name="recognition_microphone_permission_description">Leiskite naudoti mikrofoną muzikai atpažinti. Jei leidimo užklausa neberodoma, suteikite jį programos nustatymuose.</string>
     <string name="app_font_reset_confirm">Pašalinti importuotą šriftą ir naudoti sistemos šriftą?</string>
-    <string name="android_auto_playlists_load_failed">Nepavyko įkelti visų „YouTube“ grojaraščių.</string>
     <string name="import_choose_single_playlist">Pasirinkite grojaraštį arba patikusias dainas, kurias norite importuoti į atskirą paskirties vietą.</string>
     <string name="import_error_track_limit">Pasirinkite mažiau grojaraščių. Vienu kartu galima importuoti iki %1$d kūrinių.</string>
     <string name="updates_notification_settings">„Android“ pranešimų nustatymai</string>
@@ -286,7 +277,6 @@
     <string name="preview">Peržiūra</string>
     <string name="spotify_import_destination_description">Sukurkite sinchronizuojamą „YouTube Music“ grojaraštį arba pridėkite šias dainas prie grojaraščio, kurį galite redaguoti.</string>
     <string name="foreign_import_title">Importuoti iš kitos programos</string>
-    <string name="settings_layout_stage">Scena</string>
     <string name="auto_playlist_top_title">Mano 100 klausomiausių</string>
     <string name="cached_songs_empty">Podėlyje dainų nėra</string>
     <string name="settings_search_placeholder">Ieškoti nustatymų</string>
@@ -294,31 +284,25 @@
     <string name="log_in">Prisijungti</string>
     <string name="filter_all">Visi</string>
     <string name="storage">Saugykla</string>
-    <string name="removed_download">Atsisiųstas failas pašalintas</string>
     <string name="widget_recognizer_notification_text">Įrašomas garsas dainai atpažinti…</string>
     <string name="equalizer_create_custom">Sukurti pasirinktinį ekvalaizerį</string>
     <string name="dismiss">Uždaryti</string>
     <string name="fonts">Šriftai</string>
     <string name="playlist_rename_action">Pervadinti</string>
     <string name="immersive_player_description">Išskleidus grotuvą slėpti sistemos juostas</string>
-    <string name="player_type_modern">Šiuolaikinis</string>
     <string name="clear_artist_alias">Pašalinti atlikėjo pseudonimą</string>
     <string name="updates_pending_title">Laukiantis atnaujinimas</string>
-    <string name="android_auto_no_playlists">Grojaraščių nėra.</string>
     <string name="device_connect_paired">Susieta</string>
     <string name="menu_account">Paskyra</string>
     <string name="ai_setup_model_description">Šis modelis nemokamai verčia dainų žodžius, kol neviršijamos „OpenRouter“ ribos. Vienai dainai gali prireikti kelių užklausų. Išplėstiniuose nustatymuose galite pasirinkti mokamus modelius ir kitus teikėjus.</string>
-    <string name="android_auto_quick_add_playlist_not_set">„Android Auto“ nustatymuose pasirinkite greito pridėjimo grojaraštį.</string>
     <string name="tray_next_track">Kitas kūrinys</string>
     <string name="openrouter_signed_in_description">Prisijungta. Kol esate prisijungę, programa nenaudoja jūsų API rakto.</string>
     <string name="configured">Sukonfigūruota</string>
     <string name="lyrics_romanization_show_romanization">Rodyti romanizuotą tekstą</string>
     <string name="clear_recent_searches_question">Išvalyti naujausias paieškas?</string>
     <string name="ai_test_detection_result">Aptikimas: ar reikia versti = %1$s</string>
-    <string name="collection_sort_oldest">Seniausi</string>
     <string name="updates_checking">Tikrinama, ar yra atnaujinimų…</string>
     <string name="library_favorite_songs">Mėgstamiausios dainos</string>
-    <string name="android_auto_pinned_playlists_desc">Pasirinkite iki šešių grojaraščių, kurie bus rodomi automobilio pradžios ekrano viršuje ir paleidžiami vienu palietimu. Pasirinkimo tvarka išliks.</string>
     <string name="hidden_playlists_empty">Paslėptų bibliotekos elementų nėra</string>
     <string name="settings_home_section_items">Elementų: %1$d</string>
     <string name="lyrics_text_position_left">Kairėje</string>
@@ -405,13 +389,11 @@
     <string name="lyrics_editor_later">+0,5 s</string>
     <string name="devtools_render_backend_software">Programinis atvaizdavimas</string>
     <string name="radio">Radijas</string>
-    <string name="lock_queue">Užrakinti eilę</string>
     <string name="auto_playlist_liked_subtitle">Mėgstamiausios dainos</string>
     <string name="app_font_checking">Tikrinamas įdiegtas šriftas…</string>
     <string name="reset">Nustatyti iš naujo</string>
     <string name="lyrics_show_on_player_desc">Rodyti dabartinę dainos žodžių eilutę grotuve</string>
     <string name="import_error_details_title">Importavimo informacija ir klaidos</string>
-    <string name="settings_system_window_frame">Sistemos lango rėmelis</string>
     <string name="imported_playlist">Importuotas grojaraštis</string>
     <string name="top_results">Geriausi rezultatai</string>
     <string name="settings_device_connect_overview">Netoliese esantys įrenginiai, susiejimas ir nuotolinis atkūrimas</string>
@@ -450,12 +432,10 @@
     <string name="video_stats_dropped_frames">Praleisti kadrai</string>
     <string name="ai_translation_failed_minute">Pasiekta nemokamų vertimų riba. Palaukite minutę ir bandykite dar kartą.</string>
     <string name="credits_collaborators_section">Bendraautoriai</string>
-    <string name="settings_android_auto_overview">Vairavimo grojaraščiai ir greito pridėjimo paskirties vieta</string>
     <string name="player_canvas_desc">Kai įmanoma, išskleisto grotuvo fone leisti „Spotify“ ir „YouTube Canvas“ vaizdo įrašus. Naudojama daugiau saugyklos vietos ir mobiliųjų duomenų.</string>
     <string name="import_status_fetching_metadata">Gaunami grojaraščio metaduomenys…</string>
     <string name="discord_rich_presence">Rich Presence</string>
     <string name="lyrics_editor_revert">Grąžinti teikėjo dainos žodžius</string>
-    <string name="settings_floating_search">Slankioji paieška</string>
     <string name="listen_together_server">Serveris</string>
     <string name="sort_options">Rikiavimo parinktys</string>
     <string name="lyrics_provided_by">Dainos žodžius pateikė %1$s</string>
@@ -504,7 +484,6 @@
     <string name="last_week">Praėjusią savaitę</string>
     <string name="lastfm_now_playing_description">Rodyti dabar grojantį kūrinį „Last.fm“</string>
     <string name="account_picker_title">Pasirinkite „YouTube“ kanalą</string>
-    <string name="uploaded_song_to_youtube_music">Daina įkelta į „YouTube Music“</string>
     <string name="statistics_save_image">Išsaugoti statistikos vaizdą</string>
     <string name="device_connect_rescan">Ieškoti iš naujo</string>
     <string name="listen_together_users">Naudotojai</string>
@@ -521,12 +500,10 @@
     <string name="play_next_desc">Pridėti į eilės pradžią</string>
     <string name="lyrics_provider_better_lyrics_description">Pagal žodžius sinchronizuotas TTML su atlikėjų vaidmenimis, pritariamuoju vokalu ir transliteracija, jei yra</string>
     <string name="restoring_backup">Atkuriama iš atsarginės kopijos…\n„WAV0“ bus automatiškai paleista iš naujo.</string>
-    <string name="settings_library_grid_columns">Bibliotekos tinklelio stulpeliai</string>
     <string name="spotify_import_alert_title">Importavimas iš „Spotify“</string>
     <string name="ai_provider">Teikėjas</string>
     <string name="remove">Pašalinti</string>
     <string name="settings_home_sections_description">Pasirinkite pradžios puslapyje rodomas skiltis</string>
-    <string name="uploaded_playlist_name">Įkelta</string>
     <string name="import_provider_spotify_desc">Susiekite paskyrą arba įklijuokite „Spotify“ nuorodą</string>
     <string name="settings_view_application_logs">Peržiūrėti programos žurnalus</string>
     <string name="ai_setup_privacy_settings">Atverti privatumo nustatymus</string>
@@ -549,7 +526,6 @@
     <string name="downloading_percent">Atsisiunčiama… %1$d%2$s</string>
     <string name="import_error_no_library_matches">Muzikos bibliotekoje nerasta nė vieno kūrinio atitikmens</string>
     <string name="themed">Pagal temą</string>
-    <string name="queued_song">Į eilę įtraukta „%1$s“</string>
     <string name="create_playlist">Sukurti grojaraštį</string>
     <string name="devtools_render_backend_description">Pakeitimai įsigalios paleidus iš naujo. Aplinkos ir JVM atvaizdavimo API nuostatos turi pirmenybę. Jei pasirinktos posistemės nepavyks paleisti, „Skiko“ gali naudoti kitą.</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>
@@ -570,10 +546,8 @@
     <string name="menu_file">Failas</string>
     <string name="no_downloaded_episodes">Atsisiųstų epizodų nėra</string>
     <string name="search_no_results">Rezultatų nerasta</string>
-    <string name="settings_library_density_summary">Stulpelių skaičius bibliotekos tinklelyje</string>
     <string name="listenbrainz_enable_description">Siųsti išklausytų kūrinių duomenis į „ListenBrainz“</string>
     <string name="shortcut_reload_app">Įkelti programą iš naujo</string>
-    <string name="android_auto_play_in_order">Leisti iš eilės</string>
     <string name="metroeq_save_as">Išsaugoti kaip</string>
     <string name="youtube_login_webview_unwritable">Negalima pradėti prisijungimo prie „YouTube“, nes negalima rašyti į „WebView“ duomenų katalogą.</string>
     <string name="playback_event_log_raw_empty">Atkūrimo įvykių dar neužregistruota. Paleiskite kūrinį, kad būtų surinkti diagnostikos duomenys.</string>
@@ -610,9 +584,7 @@
     <string name="density_extra_large">Labai didelis (150%)</string>
     <string name="settings_share_apk_summary">Bendrinti įdiegtos programos paketą kaip failą</string>
     <string name="podcasts">Tinklalaidės</string>
-    <string name="library_cached_songs">Dainos podėlyje</string>
     <string name="content_filters_filtering">Filtravimas</string>
-    <string name="spotify_import_error_sign_in_failed">Nepavyko prisijungti prie „Spotify“.</string>
     <string name="ai_translation_mode_literal">Vertimas</string>
     <string name="processing">Apdorojama…</string>
     <string name="lyrics_capability_unsynced">Nesinchronizuoti</string>
@@ -629,7 +601,6 @@
     <string name="see_all">Rodyti viską</string>
     <string name="discord_button2_text_default">Apsilankyti „WAV0“ svetainėje</string>
     <string name="linear">Tiesinis</string>
-    <string name="queue_select_hint">Kelių elementų pasirinkimas: spauskite OK, kad pasirinktumėte kūrinius. Norėdami atverti veiksmus, spauskite mygtuką į dešinę arba palaikykite nuspaudę OK.</string>
     <string name="backup_restore_export_desc">Eksportuoti nustatymus, bibliotekos duomenų bazę, grojaraščius, patiktukus ir istoriją į ZIP failą</string>
     <string name="saved">Išsaugota</string>
     <string name="playlist_url">Grojaraščio URL arba ID</string>
@@ -659,7 +630,6 @@
     <string name="scrobble_now_playing">Dabar grojančio kūrinio informacijos atnaujinimai</string>
     <string name="lyrics_editor_sync">Įterpti laiko žymą dabartinėje atkūrimo vietoje</string>
     <string name="appearance_style">Stilius</string>
-    <string name="slider_style">Slankiklio stilius</string>
     <string name="clear_music_video_cache_dialog" tools:ignore="MissingTranslation">Išvalyti visas muzikinių vaizdo klipų sąsajas iš podėlio?</string>
     <string name="openrouter_sign_in_title">Prisijungimas naršyklėje</string>
     <string name="player_type_classic">Klasikinis</string>
@@ -670,7 +640,6 @@
     <string name="import_status_matching_tracks">Ieškoma kūrinio atitikmens (%1$d iš %2$d): %3$s…</string>
     <string name="history_remote_delete_unavailable">Nuotoliniu būdu ištrinti galėsite tik prisijungę ir sinchronizavę šį įrašą iš „YouTube“.</string>
     <string name="ai_setup_title">Nustatyti dainų žodžių vertimą naudojant DI</string>
-    <string name="android_auto_local_playlist">Išsaugotas grojaraštis</string>
     <string name="spotify_import_create_new_playlist">Sukurti naują „YouTube Music“ grojaraštį</string>
     <string name="discord_activity_listening">Klausosi</string>
     <string name="volume">Garso lygis</string>
@@ -687,7 +656,6 @@
     <string name="detail_in_library">Bibliotekoje</string>
     <string name="settings_artist_source_custom">Pasirinktinis</string>
     <string name="unable_to_load_podcast">Nepavyko įkelti tinklalaidės</string>
-    <string name="could_not_queue_download">Nepavyko įtraukti atsisiuntimo į eilę</string>
     <string name="playlist_unavailable">Grojaraštis nepasiekiamas</string>
     <string name="tray_show_miniplayer">Rodyti mažąjį grotuvą</string>
     <string name="menu_show_playing_next">Rodyti, kas gros toliau</string>
@@ -697,7 +665,6 @@
     <string name="import_duplicate_playlist_import_anyway">Vis tiek importuoti</string>
     <string name="lyrics_provider_lrclib_description">Bendruomenės duomenų bazė su pagal eilutes sinchronizuotais arba paprastais dainų tekstais</string>
     <string name="ai_target_language">Vertimo kalba</string>
-    <string name="desktop_tray_toggle_on_click">Slėpti arba rodyti spustelėjus piktogramą pranešimų srityje</string>
     <string name="recognition_failed">Atpažinti nepavyko</string>
     <string name="no">Ne</string>
     <string name="create_playlist_dialog_title">Sukurti grojaraštį</string>
@@ -713,13 +680,10 @@
     <string name="download_location">Atsisiuntimo vieta</string>
     <string name="itag">Itag</string>
     <string name="device_connect_account_mismatch">Kita paskyra</string>
-    <string name="appearance_mini_player_type">Mažojo grotuvo tipas</string>
     <string name="system_equalizer">Sistemos ekvalaizeris</string>
     <string name="appearance_player">Grotuvas</string>
-    <string name="remove_from_device">Pašalinti iš įrenginio</string>
     <string name="playlists">Grojaraščiai</string>
     <string name="listen_together_how_it_works">Kaip tai veikia</string>
-    <string name="settings_disable_wayland_fix">Išjungti „Wayland“ mastelio pataisą</string>
     <string name="lyrics_share_content_scale">Turinio mastelis: %1$d%</string>
     <string name="backup_failed">Nepavyko sukurti atsarginės kopijos: %1$s</string>
     <string name="downloads_finished">Atsisiuntimai baigti</string>
@@ -732,7 +696,6 @@
     <string name="login_window_closed_unfinished">Prisijungimo langas uždarytas nebaigus prisijungti.</string>
     <string name="ai_provider_group_gateways">Tinklų sietuvai</string>
     <string name="settings_mini_player_control_summary">Rodyti šį valdiklį mažajame grotuve</string>
-    <string name="desktop_minimize_to_tray">Suskleisti į pranešimų sritį</string>
     <string name="menu_help">Pagalba</string>
     <string name="privacy_settings_title">Privatumas</string>
     <string name="switch_to_audio">Perjungti į garsą</string>
@@ -751,7 +714,6 @@
     <string name="import_from_file">Importuoti iš failo</string>
     <string name="unknown">Nežinoma</string>
     <string name="settings_translation_formality_summary">Pasirinkite formalų arba neformalų „DeepL“ vertimų stilių</string>
-    <string name="android_auto_pinned_playlists">Prisegti vairavimo grojaraščiai</string>
     <string name="auto_playlist_downloaded_subtitle">Dainos klausytis neprisijungus</string>
     <string name="lyrics_romanization_as_main_description">Apačioje rodyti originalią eilutę. Atskiri žodžiai paryškinami tik originaliame tekste.</string>
     <string name="profiles">Profiliai</string>
@@ -767,10 +729,8 @@
     <string name="device_connect_direct_address">IP adresas ir prievadas</string>
     <string name="listen_together_how_it_works_bullets">• Sukurkite kambarį, kad taptumėte šeimininku\n• Pasidalykite kambario kodu su draugais\n• Svečiai gali prisijungti naudodami kambario kodą\n• Tik šeimininkas gali valdyti atkūrimą</string>
     <string name="density_very_compact">Labai kompaktiškas (65%)</string>
-    <string name="desktop_minimize_to_tray_desc">Uždarius langą „WAV0“ bus suskleista į pranešimų sritį</string>
     <string name="learn_more">Sužinoti daugiau</string>
     <string name="lastfm_login_session_invalid">Netinkamas seanso atsakymas</string>
-    <string name="slider_track_thickness">Slankiklio storis</string>
     <string name="account_user_icon">Naudotojas</string>
     <string name="shortcut_toggle_device_connect">Rodyti arba slėpti įrenginių susiejimo skydelį</string>
     <string name="import_provider_amazon_desc">Susiekite paskyrą arba įklijuokite „Amazon Music“ nuorodą</string>
@@ -786,7 +746,6 @@
     <string name="menu_pause">Pristabdyti</string>
     <string name="updates_auto_check">Automatiškai tikrinti, ar yra atnaujinimų</string>
     <string name="lastfm_invalid_credentials">Netinkamas naudotojo vardas arba slaptažodis. Patikrinkite „Last.fm“ prisijungimo duomenis.</string>
-    <string name="desktop_tray_toggle_on_click_desc">Kairiuoju pelės mygtuku spustelėjus piktogramą pranešimų srityje, „WAV0“ langas bus atvertas arba uždarytas</string>
     <string name="update_downloading_manager">Atsisiunčiama atnaujinimų tvarkytuvė</string>
     <string name="liked_songs_subtitle">Jūsų mėgstamiausios dainos</string>
     <string name="calculating">Skaičiuojama…</string>
@@ -840,7 +799,6 @@
     <string name="shortcut_previous_track">Ankstesnis kūrinys</string>
     <string name="edit">Redaguoti</string>
     <string name="invalid_room_code">Netinkamas kambario kodas</string>
-    <string name="seek_duration_description">Kiek sekundžių persukti rodyklių klavišais</string>
     <string name="lyrics_offset_earlier">%1$d ms anksčiau</string>
     <string name="app_font_system">Kaip sistemoje</string>
     <string name="apply">Taikyti</string>
@@ -890,10 +848,8 @@
     <string name="recent_searches">Naujausios paieškos</string>
     <string name="miniplayer">Mažasis grotuvas</string>
     <string name="skip_silence">Praleisti tylą</string>
-    <string name="settings_swap_player_controls_description">Rodyti grotuvo valdiklius viduryje, o dainos informaciją kairėje</string>
     <string name="playlist_reorder">Keisti tvarką</string>
     <string name="lyrics_romanization_languages_description">Kad vien kinų hieroglifais parašytos eilutės būtų tiksliai perrašytos pinjinu, reikia DI romanizavimo režimo</string>
-    <string name="android_auto_choose_pinned_playlists">Pasirinkti vairavimo grojaraščius</string>
     <string name="client">Kliento programa</string>
     <string name="removed_dislike">Žyma „Nepatinka“ pašalinta</string>
     <string name="or">arba</string>
@@ -907,17 +863,14 @@
     <string name="token_login">Prisijungimas naudojant prieigos raktą</string>
     <string name="app_logs">Programos žurnalai</string>
     <string name="playlist_update_failed">Nepavyko atnaujinti grojaraščio</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">Muzikinių vaizdo klipų podėlis</string>
     <string name="delete_selected_count">Ištrinti (%1$d)</string>
     <string name="stored_sort_last_used">Paskutinį kartą naudota</string>
     <string name="menu_show_lyrics">Rodyti dainos žodžius</string>
-    <string name="upload_failed">Įkelti nepavyko</string>
     <string name="active_lyrics_alignment">Dabartinės dainos žodžių eilutės lygiuotė</string>
     <string name="add_to_queue_desc">Pridėti į eilės pabaigą</string>
     <string name="auto_playlist_cached_title">Podėlyje</string>
     <string name="lyrics_editor_redo">Grąžinti</string>
     <string name="update_available">Yra atnaujinimas</string>
-    <string name="player_type_vintage">Senovinis</string>
     <string name="album_type">Albumas</string>
     <string name="import_provider_file_desc">Importuoti grojaraščių failus (CSV, TSV, M3U, M3U8, JSON)</string>
     <string name="lyrics_provider_paxsenix_description">„Paxsenix“ ieško „Apple Music“ ir gauna pagal žodžius sinchronizuotą tekstą, pritariamojo vokalo žodžius ir transliteraciją</string>
@@ -965,7 +918,6 @@
     <string name="menu_previous">Ankstesnis</string>
     <string name="ai_setup_key_limits">Peržiūrėti rakto ribas</string>
     <string name="token_login_save_failed">Nepavyko patikrinti ir išsaugoti prieigos rakto. Patikrinkite ryšį ir prieigos raktą, tada bandykite dar kartą.</string>
-    <string name="settings_app_layout">Programos išdėstymas</string>
     <string name="import_error_no_tracks_to_import">Nėra importuotinų kūrinių</string>
     <string name="app_data">Programos duomenys</string>
     <string name="listen_together_location_custom">Pasirinktinis</string>
@@ -998,7 +950,6 @@
     <string name="audio_boost">Pirminis stiprintuvas</string>
     <string name="ai_setup_daily_hint">Bandykite rytoj arba papildykite „OpenRouter“ kreditų likutį, kad padidintumėte nemokamų užklausų dienos ribą. Pakeitus modelį ši riba išliks.</string>
     <string name="statistics_calendar_mode">Kalendorius</string>
-    <string name="queue_multi_select">Kelių elementų pasirinkimas</string>
     <string name="create_room">Sukurti kambarį</string>
     <string name="automatic_mode">Automatinis režimas</string>
     <string name="restore_stage_stopping_app">Programa ruošiama duomenims atkurti</string>
@@ -1023,7 +974,6 @@
     <string name="shortcut_toggle_shortcuts">Rodyti arba slėpti sparčiųjų klavišų skydelį</string>
     <string name="select_songs">Pasirinkti dainas</string>
     <string name="wizard_no_models">Modelių nerasta</string>
-    <string name="youtube_playlists">„YouTube“ grojaraščiai</string>
     <string name="no_recognized_songs_yet">Dar nėra atpažintų dainų</string>
     <string name="advanced">Išplėstiniai nustatymai</string>
     <string name="repeat">Kartoti</string>
@@ -1080,12 +1030,9 @@
     <string name="audio_track_playback_params_description">Atkūrimo greičiui valdyti naudoti „Android“ funkciją „AudioTrack“. Keičiant garso aukštį programa automatiškai perjungia programinį apdorojimą. Pakeitus šį nustatymą reikia iš naujo paleisti programą.</string>
     <string name="remove_from_saved_episodes">Pašalinti iš išsaugotų epizodų</string>
     <string name="lyrics_plus_lighter">Šviesinimas sudedant</string>
-    <string name="settings_layouts">Išdėstymai</string>
-    <string name="unlock_queue">Atrakinti eilę</string>
     <string name="add_to_top_of_queue">Pridėti į eilės pradžią</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Leisti vaizdo įrašus mažajame grotuve</string>
     <string name="discord_continue_in_browser">Tęskite prisijungimą prie „Discord“ naršyklėje. Baigę grįžkite į „WAV0“.</string>
-    <string name="settings_app_layout_summary">Pasirinkite, kaip paskirstyti lango vietą turiniui ir grotuvui</string>
     <string name="device_connect_pair_code_message">Patikrinkite, ar įrenginyje „%1$s“ rodomas tas pats kodas, tada patvirtinkite abiejuose įrenginiuose.</string>
     <string name="enable_song_cache_desc">Atkuriamas dainas automatiškai įrašyti į podėlį</string>
     <string name="start">Pradėti</string>
@@ -1142,7 +1089,6 @@
     <string name="rename_playlist_description">Keisti grojaraščio pavadinimą</string>
     <string name="selected">Pasirinkta</string>
     <string name="theme_palette_content">Turinys</string>
-    <string name="slider_standard">Standartinis</string>
     <string name="settings_filter_q_summary">Q reguliuoja pasirinkto filtro plotį arba rezonansą</string>
     <string name="listenbrainz_connect_title">Susieti su „ListenBrainz“</string>
     <string name="settings_sound">Garsas</string>
@@ -1154,7 +1100,6 @@
     <string name="blocked_artists">Užblokuoti atlikėjai</string>
     <string name="ok">Gerai</string>
     <string name="ai_provider_group_services">Vertimo paslaugos</string>
-    <string name="android_auto_driving_playlists">Vairavimo grojaraščiai</string>
     <string name="page_load_failed_with_error">Nepavyko įkelti puslapio: %1$s</string>
     <string name="discord_error_denied">„Discord“ nesuteikė prieigos.</string>
     <string name="song_already_in_playlist">„%1$s“ jau yra šiame grojaraštyje.</string>
@@ -1162,7 +1107,6 @@
     <string name="appearance_mini_player">Mažasis grotuvas</string>
     <string name="artwork">Viršelis</string>
     <string name="device_connect_pair_same_account_message">„%1$s“ naudoja tą pačią paskyrą. Patvirtinti šį įrenginį?</string>
-    <string name="tv_sign_in_warning">Nuotolinio valdymo pultu gali būti sunku naudotis „Google“ prisijungimo puslapiais. Jei krypties mygtukais nepavyksta pasiekti lauko, prijunkite klaviatūrą arba pelę.</string>
     <string name="listen_together_end_session">Baigti seansą</string>
     <string name="artist_monthly_audience">Mėnesio auditorija</string>
     <string name="playback_error_unknown">Nežinoma atkūrimo klaida.</string>
@@ -1180,10 +1124,8 @@
     <string name="ai_deepl_formality">Formalumas</string>
     <string name="shortcuts_navigation_interface">Naršymas ir sąsaja</string>
     <string name="choose_cover_image">Pasirinkti vaizdą</string>
-    <string name="settings_floating_search_description">Atverti paiešką iškylančiajame lange ekrano centre</string>
     <string name="could_not_add_to_playlist">Nepavyko pridėti į „%1$s“: %2$s</string>
     <string name="home_unavailable">Pradžios puslapis nepasiekiamas</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Dešiniuoju pelės mygtuku spustelėjus piktogramą pranešimų srityje, „WAV0“ langas bus atvertas arba uždarytas</string>
     <string name="blocked_artists_empty">Užblokuotų atlikėjų nėra</string>
     <string name="mute">Nutildyti</string>
     <string name="device_connect_beta">Beta</string>
@@ -1195,12 +1137,10 @@
     <string name="retry">Bandyti dar kartą</string>
     <string name="song_cache_location_internal_desc">Paslėpta programos saugykloje</string>
     <string name="about_play_favorite_song">Ar norite paleisti šio žmogaus mėgstamiausią dainą?</string>
-    <string name="download_not_found">Atsisiųstas failas nerastas</string>
     <string name="artists">Atlikėjai</string>
     <string name="queue">Eilė</string>
     <string name="playback_error_unable_to_play_link">Nepavyko paleisti turinio pagal nurodytą nuorodą.</string>
     <string name="playback_speed">Atkūrimo greitis</string>
-    <string name="android_auto_pinned_playlist_mode">Grojaraščių atkūrimas</string>
     <string name="download_filter_not_in_playlist">Nėra grojaraštyje</string>
     <string name="menu_set_volume_maximum">Nustatyti didžiausią garsumą</string>
     <string name="apple_music_login_failed">Nepavyko prisijungti prie „Apple Music“</string>
@@ -1211,7 +1151,6 @@
     <string name="recognize_nearby_music">Atpažinti šalia grojančią muziką</string>
     <string name="import_cancel">Atšaukti importavimą</string>
     <string name="romanize_track">Romanizuoti kūrinio žodžius</string>
-    <string name="settings_swipe_sensitivity_summary">Nustatykite, kaip lengvai perbraukus perjungiamas kūrinys</string>
     <string name="history_playlist_weekly">Populiariausios savaitės dainos</string>
     <string name="link_copied_to_clipboard">Nuoroda nukopijuota į iškarpinę</string>
     <string name="updates_pending_parenthetical">(laukiama atnaujinimo)</string>
@@ -1256,7 +1195,6 @@
     <string name="settings_content_description">Kalba, sklaidos kanalas, atradimai</string>
     <string name="confirm_delete_stored_audio">Pasirinkti saugomi garso failai bus ištrinti.</string>
     <string name="language_japanese">Japonų</string>
-    <string name="new_label">Nauja</string>
     <string name="artist_lastfm_biography">„Last.fm“ biografija</string>
     <string name="menu_hide_lyrics">Slėpti dainos žodžius</string>
     <string name="history_just_now">ką tik</string>
@@ -1329,7 +1267,6 @@
     <string name="discord_disconnected">Atsijungta</string>
     <string name="back_again_to_exit">Norėdami išeiti, dar kartą paspauskite grįžimo mygtuką</string>
     <string name="library">Biblioteka</string>
-    <string name="settings_swap_player_controls">Sukeisti vietomis grotuvo mygtukus ir dainos informaciją</string>
     <string name="login_failed_with_error">Prisijungti nepavyko: %1$s</string>
     <string name="update_not_published_stable">Pasirinktas atnaujinimas nėra paskelbta stabili versija</string>
     <string name="listen_together_sync_volume_desc">Svečių garsumo lygis keičiasi pagal šeimininko nustatytą garsumą</string>
@@ -1408,7 +1345,6 @@
     <string name="ai_setup_verify_description">Pasirinkus „Atlikta“, pasirinktam nemokamam modeliui bus nusiųsta trumpa ištrauka. Vertimas bus įjungtas tik sėkmingai atlikus patikrą.</string>
     <string name="account_keyring_required">Kad galėtų atkurti jūsų paskyrą, „WAV0“ reikia prieigos prie sistemos raktinės. Atrakinkite raktinę. „WAV0“ automatiškai bandys dar kartą.</string>
     <string name="language_chinese">Kinų</string>
-    <string name="settings_quick_add_summary">Grojaraštis, į kurį dainos pridedamos „Android Auto“ mygtuku „Pridėti į grojaraštį“</string>
     <string name="ai_provider_group_custom">Pasirinktiniai galiniai taškai</string>
     <string name="menu_repeat">Kartoti</string>
     <string name="discord_button1_text_default">Klausytis per „YouTube Music“</string>
@@ -1452,8 +1388,6 @@
     <string name="suggested_tracks">Siūloma</string>
     <string name="pure_black">Gryna juoda</string>
     <string name="statistics_top_tracks">Klausomiausi kūriniai</string>
-    <string name="appearance_mini_player_swipe_sensitivity">Braukimo jautrumas</string>
-    <string name="settings_player_layout_summary">Keisti viršelio ir atkūrimo valdiklių išdėstymą</string>
     <string name="integration_on_account">Įjungta · %1$s</string>
     <string name="saved_to_library">Išsaugota bibliotekoje</string>
     <string name="no_bio_title">Biografijos nėra</string>
@@ -1541,7 +1475,6 @@
     <string name="integration_off">Išjungta</string>
     <string name="background">Fonas</string>
     <string name="clear_song_cache">Išvalyti dainų podėlį</string>
-    <string name="queue_move_hint">Perkėlimas: spauskite OK, kad paimtumėte arba padėtumėte kūrinį, krypties mygtukais aukštyn ir žemyn jį perkelkite, o grįžimo mygtuku užbaikite.</string>
     <string name="cast_unsupported_stream">Šiai dainai nėra perduoti tinkamo srauto.</string>
     <string name="download_notification_paused">Atsisiuntimai pristabdyti</string>
     <string name="device_has_no_microphone">Šiame įrenginyje nėra mikrofono.</string>
@@ -1579,7 +1512,6 @@
     <string name="make_available_offline">Paruošti klausytis neprisijungus</string>
     <string name="settings_about_title">Apie „WAV0“</string>
     <string name="lyrics_curated_by">(pateikė %1$s)</string>
-    <string name="queue_move">Perkelti</string>
     <string name="device_connect_available">Pasiekiama</string>
     <string name="widget_recognizer_mic_desc">Atpažinti dainą</string>
     <string name="use_search_text">Naudoti paieškos tekstą</string>
@@ -1593,7 +1525,6 @@
     <string name="app_font_picker_desc">Pasirinkite TTF arba OTF failą. „WAV0“ nukopijuos jį į privačią programos saugyklą.</string>
     <string name="listen_together_username_required">Būtina įvesti naudotojo vardą</string>
     <string name="restore_replaces_data">Bus pakeisti dabartiniai nustatymai, prisijungimo duomenys, paskyros ir bibliotekos duomenys. „WAV0“ bus automatiškai paleista iš naujo.</string>
-    <string name="settings_disable_wayland_fix_description">Išjungti automatinį mastelio aptikimą „Wayland“ seansuose. Reikia paleisti iš naujo.</string>
     <string name="settings_normalization_summary">Suvienodinti dainų garsumą, kad nebūtų staigių pokyčių</string>
     <string name="history_deleting_title">Trinamas istorijos įrašas</string>
     <string name="auto_playlist_downloaded_title">Atsisiųsta</string>
@@ -1672,11 +1603,9 @@
     <string name="bitrate">Bitų sparta</string>
     <string name="listen_together_host">Šeimininkas</string>
     <string name="import_deezer_picker_description">Pasirinkite grojaraščius, kuriuos norite importuoti</string>
-    <string name="android_auto_quick_add_playlist">Greito pridėjimo grojaraštis</string>
     <string name="shortcut_toggle_shuffle">Įjungti arba išjungti maišymą</string>
     <string name="menu_enter_full_screen">Rodyti visame ekrane</string>
     <string name="ai_translation_model">Vertimo modelis</string>
-    <string name="start_radio">Paleisti radiją</string>
     <string name="history_deleting_message">Šalinamas istorijos įrašas…</string>
     <string name="lyrics_editor_shift_all_later">Pavėlinti visas eilutes 0,5 s</string>
     <string name="listen_together_room_code">Kambario kodas</string>
@@ -1761,7 +1690,6 @@
     <string name="stopping_after_current_song">Atkūrimas bus sustabdytas po dabartinės dainos</string>
     <string name="restore_stage_reading_settings">Skaitomi senieji nustatymai</string>
     <string name="cast_playback_failed">Perdavimo įrenginiui nepavyko atlikti šio atkūrimo veiksmo.</string>
-    <string name="updates_nightly_builds_desc">Gaukite naują versiją po kiekvieno pakeitimo. Naktinės versijos gali veikti nestabiliai.</string>
     <string name="updates_error">Nepavyko patikrinti, ar yra atnaujinimų</string>
     <string name="ai_translation_trigger">Paleidimo sąlyga</string>
     <string name="ai_setup_description">Sukurkite „OpenRouter“ paskyrą, prisijunkite ir pasirinkite nemokamą modelį.</string>
@@ -1778,7 +1706,6 @@
     <string name="auto_playlist">Automatinis grojaraštis</string>
     <string name="this_week">Šią savaitę</string>
     <string name="edit_artist">Redaguoti atlikėją</string>
-    <string name="settings_layout_canvas">Drobė</string>
     <string name="remove_recent_search_question">Pašalinti naujausią paiešką?</string>
     <string name="lyrics_romanization_show_original">Rodyti originalą</string>
     <string name="guest">Svečias</string>
@@ -1796,7 +1723,6 @@
     <string name="remove_download">Pašalinti atsisiųstą failą</string>
     <string name="import_status_matching_tracks_short">Ieškoma atitikmenų: %1$d iš %2$d…</string>
     <string name="remove_recent_search_item_action">Pašalinti iš naujausių paieškų</string>
-    <string name="progress_bar">Eigos juosta</string>
     <string name="hidden_home_items_desc">Peržiūrėkite ir vėl rodykite pradžios puslapyje paslėptus atlikėjus ir tinklalaides. Rankiniu būdu prie sparčiosios prieigos prisegti elementai lieka matomi.</string>
     <string name="ai_test_connection_description">Siųsti bandomąją dainos žodžių užklausą naudojant dabartinius nustatymus</string>
     <string name="blocked_users">Užblokuoti naudotojai</string>
@@ -1852,7 +1778,6 @@
     <string name="import_connect_apple_music_account">Prisijungti naudojant „Apple Music“ paskyrą</string>
     <string name="filter_community_playlists">Bendruomenės grojaraščiai</string>
     <string name="spotify_import_error_no_playlists">„Spotify“ grojaraščių nerasta.</string>
-    <string name="settings_system_window_frame_description">Vietoje pasirinktinių lango dekoracijų naudoti sistemos lango rėmelį. Reikia paleisti iš naujo.</string>
     <string name="discord_browser_open_failed">Nepavyko atverti naršyklės. Bandykite ją atverti dar kartą.</string>
     <string name="equalizer_invalid_profile">Šis failas nėra parametrinio ekvalaizerio profilis</string>
     <string name="show_interval_indicator">Intervalo indikatorius</string>
@@ -1887,7 +1812,6 @@
     <string name="enable_song_cache">Dainų podėlis</string>
     <string name="import_amazon_picker_description">Pasirinkite grojaraščius, kuriuos norite importuoti</string>
     <string name="video_stats_container_format">Konteinerio formatas</string>
-    <string name="appearance_enable_swipe_to_change_track">Braukti per viršelį kūriniams perjungti</string>
     <string name="import_duplicate_playlist_skip">Praleisti</string>
     <string name="library_empty">Jūsų biblioteka tuščia</string>
     <string name="cd_account_menu">Paskyros meniu</string>
@@ -1903,7 +1827,6 @@
     <string name="blurred_artwork">Sulietas viršelis</string>
     <string name="no_matches">Atitikmenų nėra</string>
     <string name="ai_models">Modeliai</string>
-    <string name="library_uploaded_songs">Jūsų įkeltos dainos</string>
     <string name="save_episode">Išsaugoti epizodą</string>
     <string name="album_link">Albumo nuoroda</string>
     <string name="listen_together_no_blocked_users">Užblokuotų naudotojų nėra</string>
@@ -2009,7 +1932,6 @@
     <string name="lyrics_provider_kugou_description">Pagal eilutes sinchronizuotas LRC su trukmės patikra, ypač naudingas Kinijos ir kitų Azijos šalių muzikai</string>
     <string name="settings_mini_player_progress_summary">Rodyti atkūrimo eigą aplink mažojo grotuvo viršelį</string>
     <string name="listen_together_android_user">„Android“ naudotojas</string>
-    <string name="sign_in_on_tv">Prisijungti televizoriuje</string>
     <string name="video_stats_render_latency">Atvaizdavimo delsa</string>
     <string name="discord_error_missing_code">„Discord“ atsakyme trūksta prieigos suteikimo kodo.</string>
     <string name="account_webview_remove_failed">Nepavyko pašalinti „WebView“ prisijungimo profilio.</string>
@@ -2020,11 +1942,8 @@
     <string name="save_podcast">Išsaugoti tinklalaidę</string>
     <string name="ai_model_search">Ieškoti modelių</string>
     <string name="spotify_import_existing_playlists">Esami grojaraščiai</string>
-    <string name="android_auto_pinned_playlist_mode_desc">Pasirinkite, kaip paleisti prisegtus vairavimo grojaraščius</string>
     <string name="ai_setup_step">%1$d žingsnis iš %2$d</string>
-    <string name="appearance_show_uploaded_playlist">Įkeltų dainų grojaraštis</string>
     <string name="windows_login_helper">„Windows“ prisijungimo pagalbinė programa</string>
-    <string name="appearance_show_cached_playlist">Podėlyje esančių dainų grojaraštis</string>
     <string name="lyrics_share_auto_fit">Atkurti automatinį dydžio pritaikymą</string>
     <string name="lyrics_capability_line_unsynced">Pagal eilutes ir nesinchronizuoti</string>
     <string name="delete_playlist_confirm">Ištrinti grojaraštį?</string>
@@ -2057,11 +1976,9 @@
     <string name="devtools_render_backend_direct3d">Direct3D</string>
     <string name="settings_about_overview">Bendraautoriai, bendruomenės nuorodos ir licencijos</string>
     <string name="listen_together_add_queue_title">Pridėti „%1$s“?</string>
-    <string name="settings_crop_album_art_description">Apkirpti albumo viršelį, kad tilptų grotuvo sąsajoje</string>
     <string name="no_bio_hint">Šio atlikėjo biografijos dar nėra, bet galite padėti redaguodami jo „Last.fm“ profilį.</string>
     <string name="pause_listen_history">Pristabdyti klausymosi istorijos įrašymą</string>
     <string name="export_format_m3u_description">Grojaraščio failas su „YouTube Music“ nuorodomis</string>
-    <string name="player_type_expressive">Išraiškingas</string>
     <string name="ai_model_load_failed">Nepavyko įkelti modelių</string>
     <string name="menu_share">Bendrinti</string>
     <string name="close_search">Uždaryti paiešką</string>
@@ -2085,7 +2002,6 @@
     <string name="lyrics_editor_delete_line">Ištrinti pasirinktas eilutes</string>
     <string name="share">Bendrinti</string>
     <string name="appearance_show_downloaded_playlist">Atsisiųstų dainų grojaraštis</string>
-    <string name="song_gestures">Dainų valdymas gestais</string>
     <string name="menu_keyboard_shortcuts">Spartieji klavišai</string>
     <string name="add">Pridėti</string>
     <string name="lyrics_share_artwork_failed">Nepavyko įkelti viršelio. Vis tiek galite bendrinti naudodami vienspalvį foną.</string>
@@ -2095,7 +2011,6 @@
     <string name="wizard_multiple_variants">Yra keli variantai</string>
     <string name="sign_in_discord">Prisijungti prie „Discord“</string>
     <string name="ai_test_connection_failed">Prisijungti nepavyko. Patikrinkite prisijungimo duomenis ir modelius.</string>
-    <string name="search_music">Ieškoti muzikos</string>
     <string name="statistics_period_summary_no_time">%1$s: %2$s.</string>
     <string name="settings_privacy_description">Istorija, ekrano kopijų apribojimai</string>
     <string name="block_artist">Blokuoti atlikėją</string>
@@ -2165,12 +2080,10 @@
     <string name="statistics_continuous_mode">Nepertraukiamas</string>
     <string name="credits_lyrics_ui_services">Dainų žodžių sąsaja ir paslaugos</string>
     <string name="statistics_top_artists">Klausomiausi atlikėjai</string>
-    <string name="squiggly">Banguota</string>
     <string name="ai_translation_mode_transcribed">Transkripcija</string>
     <string name="clear_all_downloads">Išvalyti visus atsisiuntimus</string>
     <string name="import_action_choose_file">Pasirinkti failą</string>
     <string name="menu_application_logs">Programos žurnalai</string>
-    <string name="settings_crop_album_art">Apkirpti albumo viršelį</string>
     <string name="top_playlist_title">Mano 100 klausomiausių</string>
     <string name="sensitive_backup">Atsarginė kopija su neskelbtinais duomenimis</string>
     <string name="import_error_empty_input">Įvesties laukas negali būti tuščias</string>
@@ -2179,7 +2092,6 @@
     <string name="settings_notification_access_summary">Pasirinkite, kuriuos „WAV0“ pranešimus leidžia „Android“</string>
     <string name="app_icon_original">Originali</string>
     <string name="device_connect_enable">Įjungti</string>
-    <string name="updates_nightly_builds">Naktinės versijos</string>
     <string name="listen_together_disconnected">Atsijungta</string>
     <string name="album_charts">Populiariausi albumai</string>
     <string name="lyrics_text_color">Dainos žodžių spalva</string>
@@ -2201,7 +2113,6 @@
     <string name="privacy_diagnostics">Diagnostika</string>
     <string name="credits_creator">„Metrolist“ autorius</string>
     <string name="theme_mode">Temos režimas</string>
-    <string name="collection_sort_newest">Naujausi</string>
     <string name="ai_deepl_formality_more">Formaliau</string>
     <string name="error_unknown">Nežinoma klaida</string>
     <string name="playlist_removed_from_youtube">Šis grojaraštis nebepasiekiamas „YouTube Music“, todėl buvo pašalintas iš jūsų bibliotekos. Atsisiųstos dainos tebėra pasiekiamos.</string>
@@ -2232,7 +2143,6 @@
     <string name="lyrics_provider_lyrics_plus_description">Keliomis paslaugomis paremtas šaltinis su žodžių arba eilučių laiko žymomis, atlikėjų vaidmenimis, pritariamuoju vokalu ir transliteracija</string>
     <string name="credits">Padėkos</string>
     <string name="switch_youtube_channel">Perjungti „YouTube“ kanalą</string>
-    <string name="android_auto_pinned_playlists_count">Prisegta: %1$d iš %2$d</string>
     <string name="done">Atlikta</string>
     <string name="create_backup_dialog_title">Kurti „WAV0“ atsarginę kopiją</string>
     <string name="menu_back">Atgal</string>
@@ -2248,9 +2158,7 @@
     <string name="search_episodes">Ieškoti epizodų</string>
     <string name="duration_three_units">%1$s, %2$s, %3$s</string>
     <string name="switch_to_video">Perjungti į vaizdą</string>
-    <string name="matugen_colors_description">Naudoti ekrano fono paletę, kurią „Matugen“ įrašo į ~/.config/metrolist/matugen.properties</string>
     <string name="duration_two_units">%1$s, %2$s</string>
-    <string name="matugen_colors">„Matugen“ spalvos</string>
     <string name="skip_silence_instant">Momentinis tylos praleidimas</string>
     <string name="remember_shuffle_and_repeat">Įsiminti maišymą ir kartojimą</string>
     <string name="lyrics_line_spacing">Tarpai tarp dainos žodžių eilučių</string>
@@ -2273,7 +2181,6 @@
     <string name="persistent_shuffle_title">Nuolatinis maišymas</string>
     <string name="views">Peržiūros</string>
     <string name="hide_video_songs">Slėpti dainų vaizdo versijas</string>
-    <string name="wavy">Banguotas</string>
     <string name="persistent_shuffle_desc">Palikti maišymą įjungtą paleidžiant naujas dainas ar grojaraščius</string>
     <string name="general">Bendrieji nustatymai</string>
     <string name="eq_disabled">Išjungta</string>
@@ -2285,11 +2192,9 @@
     <string name="text_color">Teksto spalva</string>
     <string name="close">Uždaryti</string>
     <string name="display_density">Ekrano tankis</string>
-    <string name="export_playlist">Eksportuoti grojaraštį</string>
     <string name="customize_colors">Tinkinti spalvas</string>
     <string name="subscribed">Prenumeruojama</string>
     <string name="lyrics">Dainų žodžiai</string>
-    <string name="slim">Plonas</string>
     <string name="information">Informacija</string>
     <string name="charts">Populiariausiųjų sąrašai</string>
     <string name="description">Aprašas</string>
@@ -2315,7 +2220,6 @@
     <string name="crossfade">Kūrinių suliejimas</string>
     <string name="seek_seconds_addup">Didėjantis persukimo žingsnis</string>
     <string name="lyrics_romanize_as_main">Rodyti romanizuotus dainos žodžius kaip pagrindinį tekstą</string>
-    <string name="cached_playlist">Podėlyje</string>
     <plurals name="n_selected">
         <item quantity="one">Pasirinkta: %1$d</item>
         <item quantity="few">Pasirinkta: %1$d</item>
@@ -2391,7 +2295,6 @@
     </plurals>
     <string name="classic_recommendations">Klasikinės rekomendacijos</string>
     <string name="classic_recommendations_desc">Sudaryti greito pasirinkimo sąrašą pagal jūsų klausymosi istoriją ir iš eilės leisti jums „YouTube“ siūlomas dainas kaip „Metrolist 13“</string>
-    <string name="classic_recommendations_desc_desktop">Iš eilės leisti jums „YouTube“ siūlomas dainas kaip „Metrolist 13“</string>
     <string name="clearing_search_history">Valoma paieškos istorija…</string>
     <string name="clearing_search_history_progress">Valoma paieškos istorija… „YouTube Music“ pateikta pašalinti: %1$d</string>
     <string name="credits_desktop_lead">Pagrindinis kompiuteriams skirtos versijos kūrėjas</string>
@@ -2402,8 +2305,6 @@
     <string name="discord_browsing">Naršoma</string>
     <string name="metro_easter_egg_enabled">🚇 Sveiki atvykę į metro! Atsargiai, tarpas tarp traukinio ir perono.</string>
     <string name="metro_easter_egg_disabled">Metro režimas išjungtas</string>
-    <string name="metro_easter_egg_title">Metro režimas</string>
-    <string name="metro_easter_egg_description">Važiuokite MP14 traukiniu atkūrimo eigos juosta. Traukinio iliustracijos autorius: @ipsumhh (x.com/ipsumhh).</string>
     <string name="devtools_playback_log_title">Programos įvykių žurnalas</string>
     <string name="devtools_playback_log_count">Užfiksuota įvykių: %1$d</string>
     <string name="devtools_playback_log_cleared">Programos žurnalas išvalytas</string>
@@ -2440,18 +2341,6 @@
         <item quantity="many">Užblokuota %1$d atlikėjų</item>
         <item quantity="other">Užblokuota %1$d atlikėjų</item>
     </plurals>
-    <string name="android_auto_show_tracks">Rodyti kūrinius</string>
-    <string name="android_auto_song_playback_mode">Dainų atkūrimas paieškoje</string>
-    <string name="android_auto_song_playback_mode_desc">Pasirinkite, kas gros spustelėjus dainą paieškos rezultatuose</string>
-    <string name="android_auto_play_queue">Paieškos rezultatų eilė</string>
-    <string name="android_auto_play_single_song">Tik pasirinkta daina</string>
-    <string name="android_auto_play_radio">Radijo rinkinys pagal pasirinktą dainą</string>
-    <string name="android_auto_templates">Vairuotojui pritaikyti automobilio ekranai</string>
-    <string name="android_auto_templates_desc">Rodyti pradžios skiltis ir visą atkūrimo ekraną „Android Auto“. Išjunkite, jei norite naudoti įprastą medijos naršyklę. Kad pakeitimai įsigaliotų, iš naujo prijunkite telefoną.</string>
-    <string name="android_auto_voice_search_name_conflict">Sutampantys pavadinimai ieškant balsu</string>
-    <string name="android_auto_voice_search_name_conflict_desc">Pasirinkite, ką leisti, kai užklausa atitinka ir dainos pavadinimą, ir atlikėjo vardą: tą dainą ar atlikėjo dainas.</string>
-    <string name="android_auto_voice_search_prefer_song">Pirmenybė dainai</string>
-    <string name="android_auto_voice_search_prefer_artist">Pirmenybė atlikėjui</string>
     <string name="resume_on_open_title">Jei uždarant programą grojo muzika</string>
     <string name="resume_on_open_nothing">Nieko nedaryti</string>
     <string name="resume_on_open_continue">Tęsti atvėrus programą</string>
@@ -2499,14 +2388,6 @@
     <string name="clear_fetched_lyrics">Išvalyti gautus dainų žodžius</string>
     <string name="clear_fetched_lyrics_description">Iš naujo gauti dainų žodžius iš dabartinių teikėjų. Jūsų įvesti ir dainoms parinkti žodžiai bei laiko poslinkiai išliks.</string>
     <string name="clear_fetched_lyrics_confirm">Ištrinti visus iš teikėjų gautus dainų žodžius? Jie bus gauti iš naujo kitą kartą leidžiant kiekvieną dainą.</string>
-    <string name="updates_install_method">Atnaujinimų diegimo būdas</string>
-    <string name="updates_install_method_desc">Naudojant „Root“ arba „Shizuku“, atnaujinimai diegiami be patvirtinimo.</string>
-    <string name="updates_install_method_system">„Android“ paketų diegimo programa</string>
-    <string name="updates_install_method_root">Root</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">„Root“ prieiga nesuteikta arba negalima</string>
-    <string name="updates_shizuku_unavailable">„Shizuku“ neveikia</string>
-    <string name="updates_shizuku_denied">„Shizuku“ leidimas nesuteiktas</string>
     <string name="updates_auto_install">Automatiškai diegti atnaujinimus</string>
     <string name="updates_auto_install_desc">Atsisiųsti ir diegti atnaujinimus, kai niekas negroja. Reikia „Root“ prieigos, „Shizuku“ arba 12 ar naujesnės versijos „Android“ su leidimu diegti programas.</string>
     <string name="listenbrainz_server_url">Serverio URL</string>
@@ -2535,7 +2416,6 @@
     <string name="minimum_song_duration_desc">Slėpti trumpesnes nei %1$d sek. dainas</string>
     <string name="block_ai_slop_artists">Slėpti DI sukurtą muziką</string>
     <string name="block_ai_slop_artists_desc">Tikrinti matomas dainas per „YouTube Music“ ir slėpti pažymėtas kaip sukurtas DI. Taip pat slėpti „Override92/AiSList“ sąrašo atlikėjus. Šis pagal CC BY-NC 4.0 licenciją platinamas sąrašas atnaujinamas kasdien ir veikia neprisijungus.</string>
-    <string name="slider_standard_buffered">Standartinis su buferio indikatoriumi</string>
     <plurals name="equalizer_profile_count">
         <item quantity="one">%1$d profilis</item>
         <item quantity="few">%1$d profiliai</item>
@@ -2759,8 +2639,6 @@
         <item quantity="other">Pašalinti %1$d dainų iš šio įrenginio?</item>
     </plurals>
     <string name="go_forward">Eiti pirmyn</string>
-    <string name="pin_miniplayer_on_hyprland">Rodyti mažąjį grotuvą visose darbo srityse</string>
-    <string name="pin_miniplayer_on_hyprland_description">Kitą kartą atvėrus mažąjį grotuvą, „Hyprland“ aplinkoje prisegti slankųjį langą</string>
     <string name="shortcut_play_pause">Leisti / pristabdyti</string>
     <string name="shortcut_seek_backward_forward">Persukti 5 sek. atgal / pirmyn</string>
     <string name="shortcut_volume_up_down">Pagarsinti / pritildyti 10%</string>
@@ -2799,8 +2677,6 @@
         <item quantity="many">%1$d min.</item>
         <item quantity="other">%1$d min.</item>
     </plurals>
-    <string name="desktop_show_taskbar_progress">Rodyti atkūrimo eigą užduočių juostoje</string>
-    <string name="desktop_show_taskbar_progress_desc">Rodyti dabartinio kūrinio atkūrimo eigą užduočių juostos piktogramoje</string>
     <string name="tray_hide_miniplayer">Slėpti mažąjį grotuvą</string>
     <string name="login_webview2_unavailable">Šiame kompiuteryje trūksta „Microsoft Edge WebView2“ arba ji užblokuota, todėl prisijungimo lango atverti negalima. Prisijunkite naudodami prieigos raktą.</string>
     <string name="import_status_fetching_tracks">Įkeliami kūriniai: %1$d / %2$s…</string>
@@ -2864,7 +2740,6 @@
     <string name="discord_time_left">Liko %1$s</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">Paspaudėte „Leisti“.</string>
     <string name="wrapped_time_heading">Prasmingai praleistas laikas</string>
     <string name="wrapped_year">Jūsų %1$s m. „Wrapped“</string>

@@ -44,7 +44,6 @@
     <string name="mix">Mescla</string>
     <string name="details">Detalls</string>
     <string name="edit">Edita</string>
-    <string name="start_radio">Inicia la ràdio</string>
     <string name="play">Reprodueix</string>
     <string name="pause">Pausa</string>
     <string name="play_next">Reprodueix a continuació</string>
@@ -144,7 +143,6 @@
     <string name="lyrics_provided_by">Lletra proporcionada per %1$s</string>
     <string name="lyrics_written_by">Lletra escrita per %1$s</string>
     <string name="lyrics_auto_scroll_btn">Desplaçament automàtic</string>
-    <string name="squiggly">Ondulat</string>
     <string name="action_logout">Finalitza la sessió</string>
     <string name="action_login">Inicia la sessió</string>
     <string name="action_not_now">Ara no</string>
@@ -172,7 +170,6 @@
     <string name="music_video_resolution" tools:ignore="MissingTranslation">Resolució de vídeo</string>
     <string name="music_video_resolution_desc" tools:ignore="MissingTranslation">Canvia la resolució d’aquest vídeo musical</string>
     <string name="music_video_resolution_current" tools:ignore="MissingTranslation">En reproducció</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">Memòria cau de vídeos musicals</string>
     <string name="clear_music_video_cache" tools:ignore="MissingTranslation">Esborra la memòria cau de vídeos musicals</string>
     <string name="clear_music_video_cache_desc" tools:ignore="MissingTranslation">Elimina de la memòria cau les correspondències entre cançons i vídeos</string>
     <string name="image_cache">Memòria cau d’imatges</string>
@@ -195,7 +192,6 @@
     <string name="size_used">%1$s utilitzats</string>
     <string name="storage_in_total">%1$s en total</string>
     <string name="downloads">Descàrregues</string>
-    <string name="youtube_playlists">Llistes de reproducció de YouTube</string>
     <string name="podcasts">Pòdcasts</string>
     <string name="download_location">Ubicació de descàrregues</string>
     <string name="animated_cover_resolution">Qualitat de portada animada</string>
@@ -333,20 +329,15 @@
     <string name="app_font_download_error">No s’ha pogut descarregar %1$s. Comprova la connexió i torna a intentar-ho.</string>
     <string name="app_font_import_custom">Importa un fitxer TTF o OTF</string>
     <string name="appearance_mini_player">Minireproductor</string>
-    <string name="appearance_mini_player_type">Tipus de minireproductor</string>
     <string name="appearance_player">Reproductor</string>
     <string name="appearance_player_style">Estil del reproductor</string>
     <string name="appearance_player_style_description">Reproductor, portada, fons, barra de progrés i colors dels botons</string>
     <string name="layout">Disseny</string>
     <string name="background">Fons</string>
-    <string name="progress_bar">Barra de progrés</string>
     <string name="immersive_player">Reproductor immersiu</string>
     <string name="immersive_player_description">Amaga les barres del sistema mentre el reproductor està expandit</string>
-    <string name="song_gestures">Gestos de cançó</string>
-    <string name="appearance_enable_swipe_to_change_track">Fes lliscar la portada per canviar de pista</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Reprodueix vídeos al minireproductor</string>
     <string name="appearance_play_videos_in_mini_player_desc" tools:ignore="MissingTranslation">Mostra vídeos musicals mentre el minireproductor està contret</string>
-    <string name="appearance_mini_player_swipe_sensitivity">Sensibilitat del lliscament</string>
     <string name="appearance_misc">Miscel·lània</string>
     <string name="appearance_default_open_tab">Pestanya inicial predeterminada</string>
     <string name="appearance_navigation_tabs">Pestanyes de navegació</string>
@@ -363,8 +354,6 @@
     <string name="appearance_show_liked_playlist">Llista de cançons que t’agraden</string>
     <string name="appearance_show_downloaded_playlist">Llista de cançons descarregades</string>
     <string name="appearance_show_top_playlist">Llista de cançons més escoltades</string>
-    <string name="appearance_show_uploaded_playlist">Llista de cançons pujades</string>
-    <string name="appearance_show_cached_playlist">Llista de cançons en memòria cau</string>
     <string name="player_settings_title">Reproductor i àudio</string>
     <string name="lyrics_settings_title">Lletra</string>
     <string name="sources">Fonts</string>
@@ -405,19 +394,8 @@
         <item quantity="many">%1$d d’artistes bloquejats</item>
         <item quantity="other">%1$d artistes bloquejats</item>
     </plurals>
-    <string name="android_auto_pinned_playlists">Llistes fixades per conduir</string>
-    <string name="android_auto_pinned_playlists_desc">Tria fins a sis llistes de reproducció perquè apareguin primer a la pantalla d’inici del cotxe i poder reproduir-les amb un sol toc. Es conserva l’ordre de selecció.</string>
-    <string name="android_auto_pinned_playlists_count">Fixades: %1$d de %2$d</string>
-    <string name="android_auto_choose_pinned_playlists">Tria llistes de reproducció per conduir</string>
-    <string name="android_auto_pinned_playlist_mode">Reproducció de la llista de reproducció</string>
-    <string name="android_auto_pinned_playlist_mode_desc">Tria com comença la reproducció de les llistes fixades per conduir</string>
-    <string name="android_auto_play_in_order">Reprodueix en ordre</string>
-    <string name="android_auto_no_playlists">No hi ha llistes de reproducció disponibles.</string>
-    <string name="android_auto_local_playlist">Llista de reproducció guardada</string>
     <string name="android_auto_youtube_playlist">Llista de reproducció de YouTube</string>
-    <string name="android_auto_driving_playlists">Llistes de reproducció per a conduir</string>
     <string name="my_top_100">El meu top 100</string>
-    <string name="uploaded_playlist_name">Carregat</string>
     <string name="prompt_continue_playback">Pregunta abans de continuar la reproducció</string>
     <string name="continue_playback_title">Vols reprendre la reproducció?</string>
     <string name="continue_playback_message">Vols reprendre la reproducció de «%1$s»?</string>
@@ -530,15 +508,9 @@
     <string name="listen_together_waiting_for_approval">S’està esperant que l’amfitrió aprovi la teva sol·licitud…</string>
     <string name="listen_together_host">Amfitrió</string>
     <string name="player_type">Tipus de reproductor</string>
-    <string name="player_type_modern">Modern</string>
-    <string name="player_type_vintage">Vintatge</string>
     <string name="player_thumbnail_style">Miniatura</string>
     <string name="player_background_style">Fons</string>
     <string name="themed">Adaptat al tema</string>
-    <string name="slider_style">Estil del lliscador</string>
-    <string name="wavy">Ondulat</string>
-    <string name="slim">Prim</string>
-    <string name="slider_track_thickness">Gruix del lliscador</string>
     <string name="playback_speed">Velocitat de reproducció</string>
     <string name="equalizer">Equalitzador</string>
     <string name="adjust_audio_equalizer">Ajusta l’equalitzador d’àudio</string>
@@ -643,14 +615,11 @@
     <string name="clear_section">Esborra %1$s</string>
     <string name="clear_selection">Esborra la selecció</string>
     <string name="client">Client</string>
-    <string name="collection_sort_newest">Més nous</string>
-    <string name="collection_sort_oldest">Més antics</string>
     <string name="compact_rounded">Compacte arrodonit</string>
     <string name="configured">Configurat</string>
     <string name="could_not_add_to_playlist">No s’ha pogut afegir a %1$s: %2$s</string>
     <string name="could_not_finish_adding_song">No s’ha pogut acabar d’afegir %1$s: %2$s</string>
     <string name="could_not_finish_removing_songs">No s’ha pogut completar l’eliminació de cançons: %1$s</string>
-    <string name="could_not_queue_download">No s’ha pogut afegir a la cua de descàrrega</string>
     <string name="deepl_api_key">Clau API de DeepL</string>
     <string name="delete_all_recent_from_searches_question">Vols eliminar totes les cançons de les cerques recents?</string>
     <string name="delete_all_recent_searches_question">Vols eliminar totes les cerques recents?</string>
@@ -667,7 +636,6 @@
     <string name="disliked_song">Cançó marcada amb «No m’agrada»</string>
     <string name="dislike_song">Marca la cançó amb «No m’agrada»</string>
     <string name="done">Fet</string>
-    <string name="download_not_found">Descàrrega no trobada</string>
     <string name="drag_to_reorder">Arrossega per reordenar</string>
     <string name="duplicate_song">Cançó duplicada</string>
     <string name="duration">Durada</string>
@@ -718,11 +686,9 @@
     <string name="language_thai">Tai</string>
     <string name="language_ukrainian">Ucraïnès</string>
     <string name="less_than_one_minute">Menys d’un minut</string>
-    <string name="library_cached_songs">Cançons en memòria cau</string>
     <string name="library_favorite_songs">Cançons favorites</string>
     <string name="library_offline_songs">Cançons sense connexió</string>
     <string name="library_top_songs">Les teves cançons més escoltades</string>
-    <string name="library_uploaded_songs">Les teves cançons pujades</string>
     <string name="listen_together_add_custom_server">Afegeix un servidor personalitzat</string>
     <string name="listen_together_add_queue_title">Vols afegir %1$s?</string>
     <string name="listen_together_server">Servidor</string>
@@ -746,7 +712,6 @@
     <string name="loading">Carregant…</string>
     <string name="local">Local</string>
     <string name="local_file">Fitxer local</string>
-    <string name="lock_queue">Bloqueja la cua</string>
     <string name="login_failed_with_error">Error d’inici de sessió: %1$s</string>
     <string name="lyrics_romanization_as_main_description">Mostra la línia original a sota. El ressaltat per paraula es manté només al text original.</string>
     <string name="lyrics_romanization_detect_cyrillic_per_line">Detecta el ciríl·lic per línia</string>
@@ -787,7 +752,6 @@
     <string name="podcast">Pòdcast</string>
     <string name="profile">Perfil</string>
     <string name="profiles">Perfils</string>
-    <string name="queued_song">S’ha afegit %1$s a la cua</string>
     <string name="recent_from_searches">De les cerques recents</string>
     <string name="recent_searches">Cerques recents</string>
     <string name="recognition_failed">No s’ha pogut reconèixer</string>
@@ -802,10 +766,8 @@
     <string name="remove">Suprimeix</string>
     <string name="remove_all">Suprimeix-ho tot</string>
     <string name="removed_dislike">S’ha tret el «No m’agrada»</string>
-    <string name="removed_download">S’ha eliminat la descàrrega</string>
     <string name="removed_from_library">Eliminat de la biblioteca</string>
     <string name="remove_dislike">Treu el «No m’agrada»</string>
-    <string name="remove_from_device">Suprimeix del dispositiu</string>
     <string name="remove_from_favorites">Suprimeix dels favorits</string>
     <string name="remove_from_recent_question">Vols treure-ho dels elements recents?</string>
     <string name="remove_from_saved_episodes">Suprimeix dels episodis guardats</string>
@@ -836,7 +798,6 @@
     <string name="share_podcast">Comparteix el pòdcast</string>
     <string name="share_song">Comparteix la cançó</string>
     <string name="shuffle_playlist">Reprodueix la llista aleatòriament</string>
-    <string name="sign_in_on_tv">Inicia sessió a la TV</string>
     <string name="sign_in_to_youtube_music">Inicia sessió a YouTube Music</string>
     <string name="choose_youtube_channel">Tria un canal de YouTube</string>
     <string name="choose_youtube_channel_description">Aquest compte de Google té diversos canals. Tria el que vols utilitzar.</string>
@@ -889,15 +850,12 @@
     <string name="tracks">Pistes</string>
     <string name="theme_mode_dark">Fosc</string>
     <string name="theme_mode_light">Clar</string>
-    <string name="tv_sign_in_warning">Les pàgines d’inici de sessió de Google poden ser difícils de fer servir amb un comandament a distància. Connecta un teclat o un ratolí si no pots accedir a algun camp amb els botons de direcció.</string>
     <string name="unable_to_load_podcast">No es pot carregar el pòdcast</string>
     <string name="unable_to_update_podcast">No es pot actualitzar el pòdcast</string>
     <string name="unavailable">No disponible</string>
     <string name="unknown_artist">Artista desconegut</string>
     <string name="unlike">Treu el «M’agrada»</string>
-    <string name="unlock_queue">Desbloqueja la cua</string>
     <string name="upload">Pujar</string>
-    <string name="uploaded_song_to_youtube_music">Cançó pujada a YouTube Music</string>
     <string name="use_search_text">Utilitza el text de cerca</string>
     <string name="use_suggestion">Utilitza el suggeriment</string>
     <string name="song">Cançó</string>
@@ -906,7 +864,6 @@
     <string name="library_sort_updated">Actualitzat</string>
     <string name="library_empty">La teva biblioteca és buida</string>
     <string name="new_playlist">Nova llista de reproducció</string>
-    <string name="new_label">Nou</string>
     <string name="sort_options">Opcions de classificació</string>
     <string name="grid_view">Graella</string>
     <string name="list_view">Llista</string>
@@ -1013,7 +970,6 @@
     <string name="fonts">Fonts</string>
     <string name="liked">M’ha agradat</string>
     <string name="my_top">El meu top</string>
-    <string name="cached_playlist">A la memòria cau</string>
     <string name="cancel">Cancel·la</string>
     <string name="show_more">Mostra’n més</string>
     <string name="show_less">Mostra’n menys</string>
@@ -1024,7 +980,6 @@
         <item quantity="many">%1$d de vegades</item>
     </plurals>
     <string name="seek_duration">Durada del salt de reproducció</string>
-    <string name="seek_duration_description">Segons per saltar amb les fletxes</string>
     <string name="gradient">Degradat</string>
     <string name="prevent_duplicate_tracks_in_queue">Evita pistes duplicades a la cua</string>
     <string name="prevent_duplicate_tracks_in_queue_desc">Si una pista ja és a la cua, elimina la seva entrada anterior quan la tornis a afegir</string>
@@ -1042,7 +997,6 @@
     <string name="persistent_shuffle_desc">Mantén activada la reproducció aleatòria en iniciar noves cançons o llistes de reproducció</string>
     <string name="remember_shuffle_and_repeat">Recorda la reproducció aleatòria i la repetició</string>
     <string name="remember_shuffle_and_repeat_desc">Recorda els modes de reproducció aleatòria i repetició en reiniciar l’aplicació</string>
-    <string name="export_playlist">Exporta la llista de reproducció</string>
     <string name="export_failed">No s’ha pogut exportar la llista de reproducció</string>
     <string name="auto_download_on_like">Descàrrega automàtica en marcar «M’agrada»</string>
     <string name="clear_song_cache_dialog">Estàs segur que vols esborrar totes les cançons en memòria cau?</string>
@@ -1170,7 +1124,6 @@
     <string name="restore_confirm_title">Restaurar la còpia de seguretat?</string>
     <string name="restore_confirm_message">Això restaurarà les dades de l’aplicació des de la còpia de seguretat.</string>
     <string name="uploading">Pujant…</string>
-    <string name="upload_failed">Ha fallat la pujada</string>
     <string name="onboarding_welcome_description">Configura els permisos de privadesa i del sistema abans d’escoltar per primera vegada.</string>
     <string name="onboarding_migration_title">La teva biblioteca v13 és aquí</string>
     <string name="onboarding_migration_description">Hem trobat una base de dades WAV0 independent. Migra les llistes de reproducció, l’historial, els m’agrada i les dades de la biblioteca in situ. L’original es podrà recuperar si la migració falla.</string>
@@ -1246,7 +1199,6 @@
     <string name="spotify_import_loading_library">Carregant la teva biblioteca de Spotify</string>
     <string name="spotify_import_loading_playlists">Carregant les llistes de reproducció de Spotify</string>
     <string name="spotify_import_error_no_playlists">No s’han trobat llistes de reproducció de Spotify.</string>
-    <string name="spotify_import_error_sign_in_failed">Ha fallat l’inici de sessió de Spotify.</string>
     <string name="spotify_import_error_load_playlists">No s’han pogut carregar les llistes de reproducció de Spotify seleccionades.</string>
     <string name="spotify_import_error_no_matched_songs">No s’ha trobat cap coincidència per a les cançons d’aquesta llista de reproducció.</string>
     <string name="spotify_import_error_import_failed">Ha fallat la importació de la llista de reproducció de Spotify.</string>
@@ -1264,19 +1216,7 @@
     <string name="settings_localization">Idioma i regió</string>
     <string name="settings_content_language">Idioma predeterminat del contingut</string>
     <string name="settings_content_country">País predeterminat del contingut</string>
-    <string name="settings_layouts">Disposicions</string>
-    <string name="settings_app_layout">Disposició de l’aplicació</string>
-    <string name="settings_layout_canvas">Canvas</string>
-    <string name="settings_layout_stage">Escenari</string>
-    <string name="settings_floating_search">Cerca flotant</string>
-    <string name="settings_floating_search_description">Obre la cerca en una finestra emergent a l’estil de Spotlight</string>
-    <string name="settings_system_window_frame">Marc de finestra del sistema</string>
-    <string name="settings_system_window_frame_description">Utilitza el marc de finestra del sistema en lloc de les decoracions personalitzades. Requereix un reinici.</string>
-    <string name="settings_crop_album_art">Retalla la caràtula de l’àlbum</string>
-    <string name="settings_crop_album_art_description">Retalla la caràtula de l’àlbum per ajustar-la a la interfície del reproductor</string>
     <string name="settings_solid">Sòlid</string>
-    <string name="settings_swap_player_controls">Intercanvia els botons del reproductor i la informació de la cançó</string>
-    <string name="settings_swap_player_controls_description">Col·loca els controls del reproductor al mig i la informació de la cançó a l’esquerra</string>
     <string name="settings_artist_icon_source">Font de la icona de l’artista</string>
     <string name="settings_artist_banner_source">Font de la capçalera de l’artista</string>
     <string name="settings_artist_source_custom">Personalitzat</string>
@@ -1420,7 +1360,6 @@
     <string name="exit_fullscreen">Sortir de pantalla completa</string>
     <string name="fullscreen">Pantalla completa</string>
     <string name="go_back">Enrere</string>
-    <string name="search_music">Cerca música…</string>
     <string name="clear_search">Neteja la cerca</string>
     <string name="remove_from_search_history">Elimina %1$s de l’historial de cerca</string>
     <string name="downloading">S’està descarregant</string>
@@ -1768,8 +1707,6 @@
     <string name="device_connect_device_type_and_model">%1$s · %2$s</string>
     <string name="device_connect_picker_title">Connecta’t a un dispositiu</string>
     <string name="device_connect_available">Disponible</string>
-    <string name="settings_disable_wayland_fix">Desactivar la correcció d’escala de Wayland</string>
-    <string name="settings_disable_wayland_fix_description">Desactivar la detecció automàtica d’escala per a les sessions de Wayland. Requereix un reinici.</string>
     <string name="shortcut_toggle_device_connect">Commutar el panell de connexió de dispositius</string>
     <string name="device_connect_sync_conflict">Atura la reproducció remota abans de transmetre.</string>
     <string name="device_connect_sync_stale_queue">La cua ha canviat. Torna-ho a intentar.</string>
@@ -1913,14 +1850,6 @@
     <string name="playlist_add_progress">S’han processat %1$d de %2$d pistes</string>
     <string name="playlist_add_stopped">S’han afegit %1$d pistes o ja hi eren; queda per confirmar l’addició de %2$d pistes. S’han conservat les pistes afegides.</string>
     <string name="playlist_add_uncertain">És possible que l’última sol·licitud hagi tingut èxit. Comprova la llista de reproducció abans de tornar-ho a provar.</string>
-    <string name="upload_sign_in_required">Inicia sessió a YouTube Music abans de pujar cançons.</string>
-    <string name="upload_unsupported_type">YouTube Music no admet aquest format de fitxer. Converteix-lo a MP3, M4A, WMA, FLAC o OGG abans de pujar-lo. També s’admeten fitxers Ogg Opus (.opus).</string>
-    <string name="upload_empty_file">El fitxer seleccionat és buit o no se’n pot determinar la mida.</string>
-    <string name="upload_too_large">Els fitxers que pugis a YouTube Music han de tenir una mida inferior a 300 MB.</string>
-    <string name="upload_http_error">Ha fallat la pujada (%1$d).</string>
-    <string name="upload_already_exists">Aquesta cançó ja és a les teves pujades de YouTube Music.</string>
-    <string name="delete_upload">Suprimeix la pujada</string>
-    <string name="delete_upload_question">Vols suprimir aquesta pujada de YouTube Music?</string>
     <string name="like_all">Marca-ho tot amb «M’agrada»</string>
     <string name="dislike_all">Marca-ho tot amb «No m’agrada»</string>
     <string name="download_paused">En pausa</string>
@@ -2041,7 +1970,6 @@
     <string name="library_load_failed">No s’ha pogut carregar la biblioteca. Comprova la connexió i torna-ho a intentar.</string>
     <string name="recognition_microphone_permission_description">Permet l’accés al micròfon per reconèixer música. Si ja no apareix la sol·licitud de permís, activa’l a la configuració de l’aplicació.</string>
     <string name="app_font_reset_confirm">Vols eliminar la font importada i fer servir la font del sistema?</string>
-    <string name="android_auto_playlists_load_failed">No s’han pogut carregar totes les llistes de reproducció de YouTube.</string>
     <string name="import_choose_single_playlist">Tria una llista de reproducció o les cançons que t’han agradat per importar-les a una destinació pròpia.</string>
     <string name="import_error_track_limit">Tria menys llistes de reproducció. Una importació pot contenir fins a %1$d cançons.</string>
     <string name="updates_notification_settings">Configuració de notificacions d’Android</string>
@@ -2130,7 +2058,6 @@
     <string name="episode_played">Reproduït</string>
     <string name="lastfm_service_error">L’inici de sessió a Last.fm no està disponible. Torna-ho a provar més tard.</string>
     <string name="settings_appearance_overview">Tema, fonts i aspecte del reproductor</string>
-    <string name="settings_android_auto_overview">Llistes al cotxe i destinació per afegir ràpidament</string>
     <string name="settings_about_overview">Col·laboradors, enllaços de la comunitat i llicències</string>
     <string name="settings_supported_links_overview">Tria quins enllaços de YouTube s’obren amb WAV0</string>
     <string name="settings_equalizer_overview">Predefinicions de so, bandes de freqüència i perfils</string>
@@ -2156,12 +2083,9 @@
     <string name="settings_artist_banner_summary">Tria imatges de capçalera de YouTube, Apple Music, Last.fm o personalitzades</string>
     <string name="settings_auto_playlist_summary">Mostra aquesta llista automàtica a la biblioteca</string>
     <string name="settings_palette_style_summary">Canvia com l’aplicació combina els colors generats del tema</string>
-    <string name="settings_library_density_summary">Nombre de columnes de la graella de la biblioteca</string>
     <string name="settings_interface_density_summary">Mida del text, les icones i els controls de tota l’aplicació</string>
     <string name="settings_initial_tab_summary">Tria quina pestanya s’obre en iniciar l’aplicació</string>
     <string name="settings_bottom_navigation_summary">Mantén la navegació a la part inferior en pantalles amples</string>
-    <string name="settings_app_layout_summary">Tria com el contingut i el reproductor es reparteixen la finestra</string>
-    <string name="settings_swipe_sensitivity_summary">Ajusta la facilitat per canviar de cançó amb un lliscament</string>
     <string name="settings_player_control_summary">Mostra aquest control al reproductor ampliat</string>
     <string name="settings_mini_player_control_summary">Mostra aquest control al minireproductor</string>
     <string name="settings_mini_player_progress_summary">Mostra el progrés de reproducció al voltant de la imatge del minireproductor</string>
@@ -2178,7 +2102,6 @@
     <string name="settings_discord_activity_type_summary">Tria com Discord descriu la teva activitat musical</string>
     <string name="settings_discord_activity_name_summary">Nom que es mostra al costat del tipus d’activitat a Discord</string>
     <string name="settings_discord_link_button_summary">Mostra un botó amb un enllaç al teu perfil de Discord</string>
-    <string name="settings_quick_add_summary">Llista per al botó Afegeix a la llista d’Android Auto</string>
     <string name="settings_room_server_summary">Tria el servidor que connecta els membres de la sala</string>
     <string name="settings_room_blocks_summary">Persones a qui impedeixes accedir a les teves sales</string>
     <string name="settings_room_help_summary">Codis de sala, controls de l’amfitrió i suggeriments de cançons</string>
@@ -2193,7 +2116,6 @@
     <string name="settings_thumbnail_shape_summary">Tria la forma de les imatges al reproductor ampliat</string>
     <string name="settings_audio_quality_summary">Una qualitat més alta consumeix més dades i emmagatzematge</string>
     <string name="settings_resume_prompt_summary">Només s’aplica si s’estava reproduint música quan es va tancar l’aplicació</string>
-    <string name="settings_player_layout_summary">Canvia la disposició de les imatges i dels controls de reproducció</string>
     <string name="settings_filter_q_summary">Q controla l’amplada o la ressonància del filtre seleccionat</string>
     <string name="settings_reset_to_default">Restableix els valors predeterminats</string>
     <plurals name="download_queue_pending">
@@ -2240,9 +2162,7 @@
     <string name="lyrics_plus_lighter_desc">Aclareix la lletra amb el mode de fusió «plus-lighter» sobre fons líquids</string>
     <string name="privacy_diagnostics">Diagnòstics</string>
     <string name="scrobble_create_account">Crea un compte</string>
-    <string name="player_type_expressive">Expressiu</string>
     <string name="player_type_classic">Clàssic</string>
-    <string name="slider_standard">Estàndard</string>
     <string name="edit_in_metroeq">Edita a MetroEQ</string>
     <string name="updates_share_app">Comparteix l’aplicació</string>
     <string name="updates_share_apk">Comparteix l’APK de l’aplicació</string>
@@ -2385,10 +2305,6 @@
     <string name="statistics_share">Comparteix les estadístiques d’escolta</string>
     <string name="statistics_save_image">Desa la imatge de les estadístiques</string>
     <string name="statistics_share_failed">No s’ha pogut crear ni compartir la imatge de les estadístiques. Torna-ho a provar.</string>
-    <string name="queue_move">Mou</string>
-    <string name="queue_multi_select">Selecció múltiple</string>
-    <string name="queue_move_hint">Mou: prem D’acord per agafar o col·locar una pista, Amunt/Avall per moure-la i Enrere per acabar.</string>
-    <string name="queue_select_hint">Selecció múltiple: prem D’acord per seleccionar pistes. Prem Dreta o mantén premut D’acord per obrir les accions.</string>
     <string name="device_connect_direct_title">Connecta mitjançant l’adreça IP</string>
     <string name="device_connect_direct_address">Adreça IP i port</string>
     <string name="device_connect_direct_hint">Aquest dispositiu escolta al port %1$d. Introdueix la IP de la xarxa local o VPN de l’altre dispositiu i el seu port d’escolta amb el format IPv4:port o [IPv6]:port. Compara el codi de vinculació als dos dispositius.</string>
@@ -2430,8 +2346,6 @@
     <string name="artist_photo_uploaded">Pujada %1$s</string>
     <string name="artist_photo_view_author">Mostra el perfil de Last.fm de qui l’ha pujada</string>
     <string name="artist_photo_details_unavailable">Els detalls de la imatge no estan disponibles</string>
-    <string name="android_auto_quick_add_playlist">Llista de reproducció d’addició ràpida</string>
-    <string name="android_auto_quick_add_playlist_not_set">Tria una llista de reproducció d’addició ràpida a la configuració d’Android Auto.</string>
     <string name="artist_lastfm_listeners">Oients a Last.fm</string>
     <string name="artist_lastfm_scrobbles">Reproduccions registrades a Last.fm</string>
     <string name="artist_lastfm_biography">Biografia de Last.fm</string>
@@ -2502,17 +2416,12 @@
     <string name="switch_to_audio">Canvia a àudio</string>
     <string name="prefer_word_synced_lyrics">Dona preferència a les lletres sincronitzades paraula per paraula</string>
     <string name="prefer_word_synced_lyrics_description">Cerca les marques de temps de cada paraula a les fonts activades abans de fer servir lletres sincronitzades per línies o sense sincronitzar</string>
-    <string name="desktop_minimize_to_tray">Minimitza a la safata del sistema</string>
-    <string name="desktop_minimize_to_tray_desc">En tancar la finestra, WAV0 es minimitzarà a la safata del sistema en lloc de tancar-se</string>
-    <string name="desktop_tray_toggle_on_click">Amaga o mostra en fer clic a la icona de la safata</string>
-    <string name="desktop_tray_toggle_on_click_desc">En fer clic amb el botó esquerre a la icona de la safata, es mostrarà o s’amagarà la finestra de WAV0</string>
     <string name="discord_continue_in_browser">Continua iniciant la sessió al Discord des del navegador. Torna al WAV0 quan hagis acabat.</string>
     <string name="discord_open_browser_again">Torna a obrir</string>
     <string name="discord_browser_open_failed">No s’ha pogut obrir el navegador. Torna-ho a provar.</string>
     <string name="channel_switch_recovery_hint">No s’han pogut carregar els teus canals de YouTube. Torna a iniciar la sessió per actualitzar-la i, després, tria un canal.</string>
     <string name="channel_switch_sign_in_again">Torna a iniciar la sessió</string>
     <string name="channel_switch_browse_hint">Obre el menú de la foto de perfil a la pàgina de YouTube Music, tria el teu canal i selecciona %1$s.</string>
-    <string name="settings_library_grid_columns">Columnes de la quadrícula de la biblioteca</string>
     <string name="youtube_sync_failed">No s’ha pogut sincronitzar amb YouTube Music. Comprova la connexió o torna a iniciar la sessió.</string>
     <string name="playlist_picker_library_order">Ordre de la biblioteca</string>
     <string name="ai_translation_failed">Error en traduir amb IA</string>
@@ -2567,7 +2476,6 @@
     <string name="listen_together_location_custom">Personalitzat</string>
     <string name="auto_download_saved_collections">Descarrega automàticament els àlbums i les llistes de reproducció que desis</string>
     <string name="lyrics_romanization_larger_text_description">Tria si vols veure més gran la lletra o la romanització quan es mostren totes dues.</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">En fer clic amb el botó dret a la icona de la safata, s’obrirà o es tancarà la finestra de WAV0</string>
     <string name="listen_together_custom_server_name">Servidor personalitzat</string>
     <string name="account_keyring_required">WAV0 necessita accedir al clauer del teu sistema per a restaurar el teu compte. Desbloqueja el clauer. WAV0 ho tornarà a intentar automàticament.</string>
     <string name="account_linux_keyring_required">WAV0 necessita un clauer del sistema per restaurar el teu compte. Instal·la libsecret-tools o el paquet de la teva distribució que proporciona secret-tool i assegura’t que el clauer estigui en execució i desbloquejat. WAV0 ho tornarà a intentar automàticament.</string>
@@ -2576,20 +2484,16 @@
     <string name="add_to_library">Afegeix a la biblioteca</string>
     <string name="spotify_import_create_new_local_playlist">Crea una llista de reproducció local nova</string>
     <string name="playlist_lock">Bloqueja</string>
-    <string name="updates_nightly_builds_desc">Obtén una nova versió després de cada canvi. Les versions Nightly poden ser inestables.</string>
     <string name="lyrics_romanization_show_original">Mostra l’original</string>
     <string name="window_title_now_playing">%1$s • %2$s</string>
     <string name="desktop_omarchy_unsupported">WAV0 no funciona a Omarchy. Utilitza una altra distribució de Linux, Windows 10 o posterior, o macOS.</string>
     <string name="listen_together_custom_server_maintainer">Usuari</string>
     <string name="listen_together_location_poland">Polònia</string>
-    <string name="updates_nightly_builds">Versions Nightly</string>
     <string name="sync_playlist">Sincronitza la llista de reproducció</string>
     <string name="search_episodes">Cerca episodis</string>
     <string name="duration_three_units">%1$s, %2$s i %3$s</string>
     <string name="switch_to_video">Canvia a vídeo</string>
-    <string name="matugen_colors_description">Fes servir la paleta del fons de pantalla que Matugen desa a ~/.config/metrolist/matugen.properties</string>
     <string name="duration_two_units">%1$s i %2$s</string>
-    <string name="matugen_colors">Colors de Matugen</string>
     <string name="support_prompt_title">T’agrada l’aplicació?</string>
     <string name="support_prompt_never_show">No ho tornis a mostrar</string>
     <string name="updates_force_install">Instal·la de totes maneres</string>
@@ -2613,15 +2517,12 @@
     <string name="external_activity_unavailable">No hi ha cap aplicació disponible que pugui executar aquesta acció o s’ha denegat l’accés.</string>
     <string name="classic_recommendations">Recomanacions clàssiques</string>
     <string name="classic_recommendations_desc">Crea les seleccions ràpides a partir del teu historial d’escolta i reprodueix en ordre la teva cua personalitzada de YouTube, com a Metrolist 13</string>
-    <string name="classic_recommendations_desc_desktop">Reprodueix en ordre la teva cua personalitzada de YouTube, com a Metrolist 13</string>
     <string name="clearing_search_history">S’està esborrant l’historial de cerques…</string>
     <string name="clearing_search_history_progress">S’està esborrant l’historial de cerques… Cerques enviades a YouTube Music perquè les suprimeixi: %1$d</string>
     <string name="discord_activity_sharing_hint">Si els altres no veuen la música que escoltes, comprova l’opció «Comparteix la meva activitat» als paràmetres de Discord d’aquest compte.</string>
     <string name="discord_browsing">Navegant</string>
     <string name="metro_easter_egg_enabled">🚇 Et donem la benvinguda al metro! Vigila l’espai entre el tren i l’andana.</string>
     <string name="metro_easter_egg_disabled">Mode metro desactivat</string>
-    <string name="metro_easter_egg_title">Mode metro</string>
-    <string name="metro_easter_egg_description">Recorre la barra de progrés de la reproducció amb el tren MP14. Il·lustració del tren de @ipsumhh (x.com/ipsumhh).</string>
     <string name="devtools_playback_log_title">Registre d’esdeveniments de l’aplicació</string>
     <string name="devtools_playback_log_count">Esdeveniments registrats: %1$d</string>
     <string name="devtools_playback_log_cleared">S’ha esborrat el registre de l’aplicació</string>
@@ -2649,18 +2550,6 @@
     <string name="lyrics_provider_limusic_description">Lletres de la comunitat sincronitzades amb el vídeo concret de YouTube</string>
     <string name="lyrics_active_line_above_artwork">Lletra damunt de la portada</string>
     <string name="lyrics_active_line_above_artwork_desc">Mostra la línia activa de la lletra damunt de la portada de l’àlbum en lloc de sota</string>
-    <string name="android_auto_show_tracks">Mostra les pistes</string>
-    <string name="android_auto_song_playback_mode">Reproducció de cançons de la cerca</string>
-    <string name="android_auto_song_playback_mode_desc">Tria què es reprodueix quan toques una cançó dels resultats de la cerca</string>
-    <string name="android_auto_play_queue">Cua de resultats de la cerca</string>
-    <string name="android_auto_play_single_song">Només la cançó seleccionada</string>
-    <string name="android_auto_play_radio">Mescla de ràdio de la cançó seleccionada</string>
-    <string name="android_auto_templates">Pantalles del cotxe adaptades a la conducció</string>
-    <string name="android_auto_templates_desc">Mostra les seccions d’inici i una pantalla de reproducció completa a Android Auto. Desactiva aquesta opció per fer servir el navegador multimèdia estàndard. Torna a connectar el telèfon per aplicar els canvis.</string>
-    <string name="android_auto_voice_search_name_conflict">Conflictes de noms a la cerca de veu</string>
-    <string name="android_auto_voice_search_name_conflict_desc">Si un nom coincideix amb una cançó i un artista, tria si vols reproduir la cançó o les cançons de l’artista.</string>
-    <string name="android_auto_voice_search_prefer_song">Dona prioritat a la cançó</string>
-    <string name="android_auto_voice_search_prefer_artist">Dona prioritat a l’artista</string>
     <string name="resume_on_open_title">Si sonava música en tancar l’aplicació</string>
     <string name="resume_on_open_nothing">No facis res</string>
     <string name="resume_on_open_continue">Reprèn la reproducció en obrir l’aplicació</string>
@@ -2683,14 +2572,6 @@
     <string name="clear_fetched_lyrics">Esborra les lletres obtingudes</string>
     <string name="clear_fetched_lyrics_description">Torna a obtenir les lletres dels proveïdors actuals. Es conserven les lletres pròpies, les que has triat per a cada cançó i els ajustos de sincronització.</string>
     <string name="clear_fetched_lyrics_confirm">Vols suprimir totes les lletres obtingudes dels proveïdors? Es tornaran a obtenir el pròxim cop que es reprodueixi cada cançó.</string>
-    <string name="updates_install_method">Instal·la les actualitzacions amb</string>
-    <string name="updates_install_method_desc">Amb accés d’arrel o amb Shizuku, les actualitzacions s’instal·len sense demanar confirmació.</string>
-    <string name="updates_install_method_system">Instal·lador de paquets d’Android</string>
-    <string name="updates_install_method_root">Accés d’arrel</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">S’ha denegat l’accés d’arrel o no està disponible</string>
-    <string name="updates_shizuku_unavailable">Shizuku no està en execució</string>
-    <string name="updates_shizuku_denied">S’ha denegat el permís de Shizuku</string>
     <string name="updates_auto_install">Instal·la les actualitzacions automàticament</string>
     <string name="updates_auto_install_desc">Descarrega i instal·la les actualitzacions mentre no es reprodueix res. Cal accés d’arrel, Shizuku o Android 12 o posterior amb permís per instal·lar aplicacions.</string>
     <string name="listenbrainz_server_url">URL del servidor</string>
@@ -2716,7 +2597,6 @@
     <string name="teal_invalid_credentials">Comprova l’identificador i la contrasenya d’aplicació</string>
     <string name="hide_playlist_recommendations">Amaga les recomanacions de les llistes de reproducció</string>
     <string name="hide_playlist_recommendations_desc">Amaga les cançons recomanades que apareixen sota les llistes de reproducció</string>
-    <string name="slider_standard_buffered">Estàndard amb memòria intermèdia</string>
     <string name="monochrome_player_controls">Controls monocroms del reproductor</string>
     <string name="monochrome_player_controls_description">Fes servir botons blancs en mode fosc i negres en mode clar en lloc dels colors del tema</string>
     <string name="player_actions_at_bottom">Accions del reproductor a la part inferior</string>
@@ -2783,10 +2663,6 @@
     <string name="account_logout_message">Es tancarà la sessió del teu compte de YouTube Music en aquest dispositiu. El contingut descarregat i el contingut local continuaran disponibles.</string>
     <string name="webview_runtime_unavailable">No s’ha pogut iniciar el navegador integrat. Instal·la o repara Microsoft Edge WebView2 Runtime i reinicia WAV0.</string>
     <string name="go_forward">Endavant</string>
-    <string name="pin_miniplayer_on_hyprland">Mantén el minireproductor visible en tots els espais de treball</string>
-    <string name="pin_miniplayer_on_hyprland_description">Fixa la finestra flotant a Hyprland la pròxima vegada que obris el minireproductor</string>
-    <string name="desktop_show_taskbar_progress">Mostra el progrés de la reproducció a la barra de tasques</string>
-    <string name="desktop_show_taskbar_progress_desc">Mostra el progrés de la pista actual a la icona de la barra de tasques</string>
     <string name="login_webview2_unavailable">No es pot obrir la finestra d’inici de sessió perquè Microsoft Edge WebView2 no està instal·lat o està bloquejat en aquest ordinador. Fes servir l’opció «Inici de sessió amb testimoni» per entrar al compte.</string>
     <string name="lyrics_share_story_style">Personalitza la imatge</string>
     <string name="display_settings">Pantalla</string>
@@ -2822,7 +2698,6 @@
     <string name="discord_time_left">Temps restant: %1$s</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">Has premut el botó de reproducció.</string>
     <string name="wrapped_time_heading">Temps ben aprofitat</string>
     <string name="wrapped_year">El teu Wrapped del %1$s</string>

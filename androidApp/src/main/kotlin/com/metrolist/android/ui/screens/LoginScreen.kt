@@ -72,7 +72,6 @@ import com.metrolist.shared.auth.singleAccountDataSyncId
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.authentication_data_extraction_failed
 import com.metrolist.shared.generated.resources.back
-import com.metrolist.shared.generated.resources.cancel
 import com.metrolist.shared.generated.resources.channel_switch_browse_hint
 import com.metrolist.shared.generated.resources.choose_youtube_channel
 import com.metrolist.shared.generated.resources.choose_youtube_channel_description
@@ -82,20 +81,14 @@ import com.metrolist.shared.generated.resources.error
 import com.metrolist.shared.generated.resources.login_failed_with_error
 import com.metrolist.shared.generated.resources.page_load_failed_with_error
 import com.metrolist.shared.generated.resources.retry
-import com.metrolist.shared.generated.resources.sign_in_on_tv
 import com.metrolist.shared.generated.resources.sign_in_to_youtube_music
 import com.metrolist.shared.generated.resources.switch_youtube_channel
-import com.metrolist.shared.generated.resources.token_login
-import com.metrolist.shared.generated.resources.tv_sign_in_warning
 import com.metrolist.shared.state.SongLikeState
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.AccountPickerList
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
-import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.sanitizeDataSyncId
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.utils.BlockScreenshots
 import com.metrolist.shared.utils.Logger
 import com.metrolist.shared.youtube.logging.YtLogger
@@ -214,9 +207,6 @@ fun LoginScreen(
     var onYouTubeMusic by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     val loginError = stringResource(Res.string.login_failed_with_error, stringResource(Res.string.error))
-    val isTv = LocalIsTv.current
-    var tvWarningAccepted by remember { mutableStateOf(!isTv) }
-    val tvWebViewFocusRequester = remember { FocusRequester() }
 
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
     val popupWebViews = remember { mutableSetOf<WebView>() }
@@ -468,194 +458,136 @@ fun LoginScreen(
                     .fillMaxSize()
                     .padding(paddingValues),
         ) {
-            if (tvWarningAccepted) {
-                AndroidView(
-                    modifier =
-                        Modifier
-                            .fillMaxSize()
-                            .then(
-                                if (isTv) {
-                                    Modifier
-                                        .focusRequester(tvWebViewFocusRequester)
-                                        .onFocusChanged { focusState ->
-                                            if (focusState.hasFocus) {
-                                                webViewRef?.requestFocus(View.FOCUS_DOWN)
-                                            }
-                                        }.focusable()
-                                } else {
-                                    Modifier
-                                },
-                            ),
-                    factory = { webViewContext ->
-                        WebView(webViewContext).apply {
-                            if (isTv) {
-                                isFocusable = true
-                                isFocusableInTouchMode = true
-                                descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
-                                post { requestFocus(View.FOCUS_DOWN) }
-                            }
-                            webViewRef = this
-                            webViewClient =
-                                object : WebViewClient() {
-                                    override fun onPageStarted(
-                                        view: WebView,
-                                        url: String?,
-                                        favicon: Bitmap?,
-                                    ) {
-                                        super.onPageStarted(view, url, favicon)
-                                        isLoading = true
-                                    }
-
-                                    override fun onPageFinished(
-                                        view: WebView,
-                                        url: String?,
-                                    ) {
-                                        isLoading = false
-                                        onPageFinishedForLogin(url)
-                                    }
-
-                                    override fun doUpdateVisitedHistory(
-                                        view: WebView,
-                                        url: String?,
-                                        isReload: Boolean,
-                                    ) {
-                                        super.doUpdateVisitedHistory(view, url, isReload)
-                                        url?.toUri()?.let { onYouTubeMusic = it.scheme == "https" && it.host == "music.youtube.com" }
-                                    }
-
-                                    override fun onReceivedError(
-                                        view: WebView,
-                                        request: WebResourceRequest?,
-                                        error: WebResourceError,
-                                    ) {
-                                        super.onReceivedError(view, request, error)
-                                        Timber.tag("LoginScreen").e(
-                                            "WebView error: ${error.description} (${error.errorCode}) for ${request?.url?.host}",
-                                        )
-                                        if (request?.isForMainFrame != true) return
-                                        scope.launch { errorMessage = getString(Res.string.page_load_failed_with_error, error.description) }
-                                        isLoading = false
-                                    }
-
-                                    override fun shouldOverrideUrlLoading(
-                                        view: WebView,
-                                        request: WebResourceRequest,
-                                    ): Boolean {
-                                        if (!request.isForMainFrame) return false
-                                        return handleNavigation(request.url)
-                                    }
-
-                                    private fun handleNavigation(uri: Uri): Boolean {
-                                        val action = loginNavigationAction(uri.toString(), isPopup = false)
-                                        if (action == LoginNavigationAction.BLOCK) {
-                                            Timber.tag("LoginScreen").w("Blocked sign-in navigation to %s", uri.host)
-                                        }
-                                        return action != LoginNavigationAction.LOAD_IN_CURRENT_WEBVIEW
-                                    }
+            AndroidView(
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .then(
+                            Modifier,
+                        ),
+                factory = { webViewContext ->
+                    WebView(webViewContext).apply {
+                        webViewRef = this
+                        webViewClient =
+                            object : WebViewClient() {
+                                override fun onPageStarted(
+                                    view: WebView,
+                                    url: String?,
+                                    favicon: Bitmap?,
+                                ) {
+                                    super.onPageStarted(view, url, favicon)
+                                    isLoading = true
                                 }
-                            settings.configureForLogin(WebSettings.getDefaultUserAgent(webViewContext))
-                            webChromeClient =
-                                object : WebChromeClient() {
-                                    override fun onCreateWindow(
-                                        view: WebView,
-                                        isDialog: Boolean,
-                                        isUserGesture: Boolean,
-                                        resultMsg: Message,
-                                    ): Boolean {
-                                        val transport = resultMsg.obj as? WebView.WebViewTransport ?: return false
-                                        val popup =
-                                            WebView(view.context).apply {
-                                                settings.configureForLogin(view.settings.userAgentString)
-                                                webViewClient =
-                                                    object : WebViewClient() {
-                                                        override fun onPageStarted(
-                                                            popupView: WebView,
-                                                            url: String?,
-                                                            favicon: Bitmap?,
-                                                        ) {
-                                                            super.onPageStarted(popupView, url, favicon)
-                                                            url?.let {
-                                                                handlePopupNavigation(
-                                                                    parent = view,
-                                                                    popup = popupView,
-                                                                    url = it,
-                                                                )
-                                                            }
-                                                        }
 
-                                                        override fun shouldOverrideUrlLoading(
-                                                            popupView: WebView,
-                                                            request: WebResourceRequest,
-                                                        ): Boolean {
-                                                            if (!request.isForMainFrame) return false
-                                                            return handlePopupNavigation(
+                                override fun onPageFinished(
+                                    view: WebView,
+                                    url: String?,
+                                ) {
+                                    isLoading = false
+                                    onPageFinishedForLogin(url)
+                                }
+
+                                override fun doUpdateVisitedHistory(
+                                    view: WebView,
+                                    url: String?,
+                                    isReload: Boolean,
+                                ) {
+                                    super.doUpdateVisitedHistory(view, url, isReload)
+                                    url?.toUri()?.let { onYouTubeMusic = it.scheme == "https" && it.host == "music.youtube.com" }
+                                }
+
+                                override fun onReceivedError(
+                                    view: WebView,
+                                    request: WebResourceRequest?,
+                                    error: WebResourceError,
+                                ) {
+                                    super.onReceivedError(view, request, error)
+                                    Timber.tag("LoginScreen").e(
+                                        "WebView error: ${error.description} (${error.errorCode}) for ${request?.url?.host}",
+                                    )
+                                    if (request?.isForMainFrame != true) return
+                                    scope.launch { errorMessage = getString(Res.string.page_load_failed_with_error, error.description) }
+                                    isLoading = false
+                                }
+
+                                override fun shouldOverrideUrlLoading(
+                                    view: WebView,
+                                    request: WebResourceRequest,
+                                ): Boolean {
+                                    if (!request.isForMainFrame) return false
+                                    return handleNavigation(request.url)
+                                }
+
+                                private fun handleNavigation(uri: Uri): Boolean {
+                                    val action = loginNavigationAction(uri.toString(), isPopup = false)
+                                    if (action == LoginNavigationAction.BLOCK) {
+                                        Timber.tag("LoginScreen").w("Blocked sign-in navigation to %s", uri.host)
+                                    }
+                                    return action != LoginNavigationAction.LOAD_IN_CURRENT_WEBVIEW
+                                }
+                            }
+                        settings.configureForLogin(WebSettings.getDefaultUserAgent(webViewContext))
+                        webChromeClient =
+                            object : WebChromeClient() {
+                                override fun onCreateWindow(
+                                    view: WebView,
+                                    isDialog: Boolean,
+                                    isUserGesture: Boolean,
+                                    resultMsg: Message,
+                                ): Boolean {
+                                    val transport = resultMsg.obj as? WebView.WebViewTransport ?: return false
+                                    val popup =
+                                        WebView(view.context).apply {
+                                            settings.configureForLogin(view.settings.userAgentString)
+                                            webViewClient =
+                                                object : WebViewClient() {
+                                                    override fun onPageStarted(
+                                                        popupView: WebView,
+                                                        url: String?,
+                                                        favicon: Bitmap?,
+                                                    ) {
+                                                        super.onPageStarted(popupView, url, favicon)
+                                                        url?.let {
+                                                            handlePopupNavigation(
                                                                 parent = view,
                                                                 popup = popupView,
-                                                                url = request.url.toString(),
+                                                                url = it,
                                                             )
                                                         }
                                                     }
-                                            }
-                                        popupWebViews += popup
-                                        transport.webView = popup
-                                        resultMsg.sendToTarget()
-                                        return true
-                                    }
+
+                                                    override fun shouldOverrideUrlLoading(
+                                                        popupView: WebView,
+                                                        request: WebResourceRequest,
+                                                    ): Boolean {
+                                                        if (!request.isForMainFrame) return false
+                                                        return handlePopupNavigation(
+                                                            parent = view,
+                                                            popup = popupView,
+                                                            url = request.url.toString(),
+                                                        )
+                                                    }
+                                                }
+                                        }
+                                    popupWebViews += popup
+                                    transport.webView = popup
+                                    resultMsg.sendToTarget()
+                                    return true
                                 }
-                            isLoading = true
-                            loadUrl(
-                                if (isSwitchingChannel) {
-                                    "https://music.youtube.com"
-                                } else {
-                                    "https://accounts.google.com/ServiceLogin?continue=https%3A%2F%2Fmusic.youtube.com"
-                                },
-                            )
-                        }
-                    },
-                )
-                if (isTv) {
-                    LaunchedEffect(tvWarningAccepted) {
-                        delay(100.milliseconds)
-                        val _ = runCatching { tvWebViewFocusRequester.requestFocus() }
-                        webViewRef?.post { webViewRef?.requestFocus(View.FOCUS_DOWN) }
+                            }
+                        isLoading = true
+                        loadUrl(
+                            if (isSwitchingChannel) {
+                                "https://music.youtube.com"
+                            } else {
+                                "https://accounts.google.com/ServiceLogin?continue=https%3A%2F%2Fmusic.youtube.com"
+                            },
+                        )
                     }
-                }
-            }
+                },
+            )
 
-            PopupVisibility(visible = !tvWarningAccepted) {
-                AlertDialog(
-                    onDismissRequest = onNavigateBack,
-                    outlineActions = false,
-                    title = { Text(stringResource(Res.string.sign_in_on_tv)) },
-                    text = { Text(stringResource(Res.string.tv_sign_in_warning)) },
-                    dismissButton = {
-                        Row {
-                            TextButton(
-                                onClick = onNavigateToTokenLogin,
-                                modifier = Modifier.tvFocusHighlight(RoundedCornerShape(100.dp)),
-                                shapes = ButtonDefaults.shapes(),
-                            ) { Text(stringResource(Res.string.token_login)) }
-                            TextButton(
-                                onClick = onNavigateBack,
-                                modifier = Modifier.tvFocusHighlight(RoundedCornerShape(100.dp)),
-                                shapes = ButtonDefaults.shapes(),
-                            ) { Text(stringResource(Res.string.cancel)) }
-                        }
-                    },
-                    confirmButton = {
-                        Button(
-                            onClick = { tvWarningAccepted = true },
-                            modifier =
-                                Modifier.tvFocusHighlight(
-                                    RoundedCornerShape(100.dp),
-                                ),
-                            shapes = ButtonDefaults.shapes(),
-                        ) { Text(stringResource(Res.string.continue_action)) }
-                    },
-                )
-            }
-
-            if (tvWarningAccepted && isLoading && loginStage != LoginStage.SelectingAccount) {
+            if (isLoading && loginStage != LoginStage.SelectingAccount) {
                 ContainedLoadingIndicator(
                     modifier = Modifier.align(Alignment.Center),
                 )

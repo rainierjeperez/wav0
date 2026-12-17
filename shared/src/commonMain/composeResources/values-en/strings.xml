@@ -86,14 +86,6 @@
     <string name="playlist_add_progress">Processed %1$d of %2$d tracks</string>
     <string name="playlist_add_stopped">%1$d tracks completed or already present; %2$d tracks remain unconfirmed. Completed additions were kept.</string>
     <string name="playlist_add_uncertain">The last request may have succeeded. Check the playlist before retrying.</string>
-    <string name="upload_sign_in_required">Sign in to YouTube Music before uploading songs.</string>
-    <string name="upload_unsupported_type">Unsupported file type. Use mp3, m4a, wma, flac, or ogg.</string>
-    <string name="upload_empty_file">The selected file is empty or its size is unavailable.</string>
-    <string name="upload_too_large">YouTube Music uploads must be smaller than 300 MB.</string>
-    <string name="upload_http_error">Upload failed (%1$d).</string>
-    <string name="upload_already_exists">This song is already in your YouTube Music uploads.</string>
-    <string name="delete_upload">Delete upload</string>
-    <string name="delete_upload_question">Delete this upload from YouTube Music?</string>
     <string name="credits_collaborators_section">Collaborators</string>
     <string name="credits_leads_section">Leads</string>
     <string name="credits_creator_section">Creator</string>
@@ -146,7 +138,6 @@
     <string name="library_load_failed">Could not load your library. Check your connection and try again.</string>
     <string name="recognition_microphone_permission_description">Allow microphone access to recognize music. If the permission prompt no longer appears, enable it in app settings.</string>
     <string name="app_font_reset_confirm">Remove the imported font and use the system font?</string>
-    <string name="android_auto_playlists_load_failed">Could not load all YouTube playlists.</string>
     <string name="import_choose_single_playlist">Choose a playlist or liked songs to import into its own destination.</string>
     <string name="import_error_track_limit">Choose fewer playlists. One import can contain up to %1$d tracks.</string>
     <string name="updates_notification_settings">Android notification settings</string>
@@ -264,7 +255,6 @@
     <string name="lastfm_service_error">Last.fm sign-in is unavailable. Please try again later.</string>
 
     <string name="settings_appearance_overview">Theme, fonts and player appearance</string>
-    <string name="settings_android_auto_overview">Driving playlists and quick-add destination</string>
     <string name="settings_about_overview">Contributors, community links and licenses</string>
     <string name="settings_supported_links_overview">Choose which YouTube links open in WAV0</string>
     <string name="settings_equalizer_overview">Sound presets, frequency bands and profiles</string>
@@ -290,12 +280,9 @@
     <string name="settings_artist_banner_summary">Choose YouTube, Apple Music, Last.fm or custom banner images</string>
     <string name="settings_auto_playlist_summary">Show this automatic playlist in your library</string>
     <string name="settings_palette_style_summary">Change how the app combines generated theme colors</string>
-    <string name="settings_library_density_summary">Number of columns in the library grid</string>
     <string name="settings_interface_density_summary">Size of text, icons and controls across the app</string>
     <string name="settings_initial_tab_summary">Choose which tab opens when the app starts</string>
     <string name="settings_bottom_navigation_summary">Keep navigation at the bottom on wide screens</string>
-    <string name="settings_app_layout_summary">Choose how content and the player share the window</string>
-    <string name="settings_swipe_sensitivity_summary">Adjust how easily a swipe changes tracks</string>
     <string name="settings_player_control_summary">Show this control in the expanded player</string>
     <string name="settings_mini_player_control_summary">Show this control in the mini player</string>
     <string name="settings_mini_player_progress_summary">Show playback progress around the mini player's artwork</string>
@@ -312,7 +299,6 @@
     <string name="settings_discord_activity_type_summary">Choose how Discord labels your music activity</string>
     <string name="settings_discord_activity_name_summary">Name shown beside the activity type on Discord</string>
     <string name="settings_discord_link_button_summary">Show a link button on your Discord profile</string>
-    <string name="settings_quick_add_summary">Playlist for the Add to playlist button in Android Auto</string>
     <string name="settings_room_server_summary">Choose the server that connects room members</string>
     <string name="settings_room_blocks_summary">People you block from joining your rooms</string>
     <string name="settings_room_help_summary">Room codes, host controls and song suggestions</string>
@@ -327,6 +313,5 @@
     <string name="settings_thumbnail_shape_summary">Choose the shape of artwork in the expanded player</string>
     <string name="settings_audio_quality_summary">Higher quality uses more data and storage</string>
     <string name="settings_resume_prompt_summary">Ask before resuming the saved queue when the app starts</string>
-    <string name="settings_player_layout_summary">Change the arrangement of artwork and playback controls</string>
     <string name="settings_filter_q_summary">Q controls the width or resonance of the selected filter</string>
 </resources>

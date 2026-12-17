@@ -40,10 +40,8 @@ import com.metrolist.shared.generated.resources.subtitles
 import com.metrolist.shared.generated.resources.video_viewer
 import com.metrolist.shared.model.RepeatMode
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.navigationPopupSource
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -111,7 +109,7 @@ fun PlayerConnectedButtonGroup(
                     checked = repeatMode != RepeatMode.OFF,
                 )
             },
-            onCastClick?.takeIf { !LocalIsTv.current && Settings.shared.isPlayerCastButtonVisible }?.let {
+            onCastClick?.takeIf { Settings.shared.isPlayerCastButtonVisible }?.let {
                 PlayerControlAction(
                     icon = MetrolistIcons.Outlined.Cast,
                     contentDescription = stringResource(Res.string.cast),
@@ -189,8 +187,7 @@ fun PlayerConnectedButtonGroup(
                         modifier =
                             Modifier
                                 .navigationPopupSource()
-                                .then(if (action.text != null) Modifier.widthIn(min = buttonWidth) else Modifier.width(buttonWidth))
-                                .tvFocusHighlight(playerGroupButtonShapes(leading, trailing).shape, bringIntoView = false),
+                                .then(if (action.text != null) Modifier.widthIn(min = buttonWidth) else Modifier.width(buttonWidth)),
                     ) {
                         if (action.text != null) {
                             Text(

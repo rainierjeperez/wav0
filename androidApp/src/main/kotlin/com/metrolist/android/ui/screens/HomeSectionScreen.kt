@@ -55,7 +55,6 @@ import com.metrolist.shared.ui.screens.HomeShelfBuilder
 import com.metrolist.shared.ui.screens.homeContentText
 import com.metrolist.shared.ui.screens.pageKey
 import com.metrolist.shared.ui.screens.toHomeSection
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.youtube.playback.PlaybackNetworkStateStore
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -203,7 +202,7 @@ internal fun HomeSectionActions(
         ) {
             Button(
                 onClick = onPlayAll,
-                modifier = Modifier.weight(1f).tvFocusHighlight(),
+                modifier = Modifier.weight(1f),
                 shapes = ButtonDefaults.shapes(),
             ) {
                 Icon(MetrolistIcons.Default.PlayArrow, contentDescription = null)
@@ -212,7 +211,7 @@ internal fun HomeSectionActions(
             }
             FilledTonalButton(
                 onClick = onShuffle,
-                modifier = Modifier.weight(1f).tvFocusHighlight(),
+                modifier = Modifier.weight(1f),
                 shapes = ButtonDefaults.shapes(),
             ) {
                 Icon(MetrolistIcons.Rounded.Shuffle, contentDescription = null)

@@ -88,7 +88,6 @@ import com.metrolist.shared.constants.GridTileSpacing
 import com.metrolist.shared.constants.currentGridCells
 import com.metrolist.shared.constants.gridTileColumns
 import com.metrolist.shared.generated.resources.Res
-import com.metrolist.shared.generated.resources.display_density
 import com.metrolist.shared.generated.resources.filter_downloaded
 import com.metrolist.shared.generated.resources.filter_library
 import com.metrolist.shared.generated.resources.library_albums_liked_empty
@@ -121,7 +120,6 @@ import com.metrolist.shared.settings.HiddenLibraryItemKey
 import com.metrolist.shared.settings.HiddenLibraryItemType
 import com.metrolist.shared.settings.LibraryContentSort
 import com.metrolist.shared.settings.LibraryFilterType
-import com.metrolist.shared.settings.LibraryGridColumnsRange
 import com.metrolist.shared.settings.LibraryGridPinch
 import com.metrolist.shared.settings.LibrarySorting
 import com.metrolist.shared.settings.Settings
@@ -153,16 +151,13 @@ import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
 import com.metrolist.shared.ui.menu.trackPressPosition
 import com.metrolist.shared.ui.navigation.AdaptiveWidthBreakpoint
 import com.metrolist.shared.ui.navigation.LocalRootContentActive
-import com.metrolist.shared.ui.navigation.LocalUseDesktopUi
 import com.metrolist.shared.ui.navigation.blockInput
 import com.metrolist.shared.ui.navigation.widthBreakpoint
 import com.metrolist.shared.ui.player.staticConnectedLeadingButtonShapes
 import com.metrolist.shared.ui.player.staticConnectedTrailingButtonShapes
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.ui.utils.DragScrollableGrid
 import com.metrolist.shared.ui.utils.desktopArrowScroll
 import com.metrolist.shared.utils.containsNormalized
-import com.metrolist.shared.utils.isDesktop
 import com.metrolist.shared.utils.normalizeForSearch
 import com.metrolist.shared.viewmodels.LibraryPresentation
 import com.metrolist.shared.viewmodels.LibraryPresentationInput
@@ -298,8 +293,7 @@ fun LibraryContent(
     val sortType = LibrarySortType.valueOf(sorting.sort.name)
     val sortDirection = sorting.direction
     val gridColumns = Settings.shared.libraryGridColumns
-    val useDesktopUi = LocalUseDesktopUi.current
-    val pinchColumns = if (useGridItemSize && !useDesktopUi) Settings.shared.libraryPinchColumns else 0
+    val pinchColumns = if (useGridItemSize) Settings.shared.libraryPinchColumns else 0
     val contentFilterVersion by BlockedContent.version.collectAsStateWithLifecycle()
     val effectiveFilter = selectedFilter.takeUnless { it == LibraryFilter.PODCASTS && Settings.shared.hidePodcasts }
     val effectiveSortType = sortType.takeIf { it.isAvailableFor(effectiveFilter) } ?: LibrarySortType.RECENTLY_ADDED
@@ -518,7 +512,7 @@ fun LibraryContent(
         val motionScheme = MaterialTheme.motionScheme
         val artworkBounds = remember(motionScheme) { BoundsTransform { _, _ -> motionScheme.defaultSpatialSpec<Rect>() } }
         // The pinch sits outside the transition so a gesture survives the grid it started on being replaced.
-        SharedTransitionLayout(Modifier.fillMaxSize().libraryGridPinch(isGridView && !useDesktopUi, useGridItemSize)) {
+        SharedTransitionLayout(Modifier.fillMaxSize().libraryGridPinch(isGridView, useGridItemSize)) {
             AnimatedContent(
                 targetState = currentLayout,
                 transitionSpec = { fadeIn(motionScheme.defaultEffectsSpec()) togetherWith fadeOut(motionScheme.fastEffectsSpec()) },
@@ -703,7 +697,7 @@ fun LibraryContent(
                                             enabled = reorderEnabled,
                                             onDragStarted = { haptics.perform(HapticEvent.DRAG_START) },
                                             dragGestureDetector =
-                                                if (isDesktop) DragGestureDetector.Press else DragGestureDetector.LongPress,
+                                                DragGestureDetector.LongPress,
                                         )
                                     itemContainer(
                                         HiddenLibraryItem.from(item),
@@ -871,15 +865,7 @@ private fun LibraryHeader(
                             SplitButtonDefaults.TonalLeadingButton(
                                 onClick = { sortExpanded = true },
                                 modifier =
-                                    Modifier
-                                        .tvFocusHighlight(
-                                            RoundedCornerShape(
-                                                topStart = 24.dp,
-                                                bottomStart = 24.dp,
-                                                topEnd = 4.dp,
-                                                bottomEnd = 4.dp,
-                                            ),
-                                        ).menuAnchorSemantics(sortExpanded),
+                                    Modifier.menuAnchorSemantics(sortExpanded),
                             ) {
                                 Text(
                                     text = text.sortLabels.getValue(sortType),
@@ -901,15 +887,7 @@ private fun LibraryHeader(
                                 },
                                 enabled = sortType != LibrarySortType.MANUAL,
                                 modifier =
-                                    Modifier
-                                        .tvFocusHighlight(
-                                            RoundedCornerShape(
-                                                topStart = 4.dp,
-                                                bottomStart = 4.dp,
-                                                topEnd = 24.dp,
-                                                bottomEnd = 24.dp,
-                                            ),
-                                        ).clip(
+                                    Modifier.clip(
                                             RoundedCornerShape(
                                                 topStart = 4.dp,
                                                 bottomStart = 4.dp,
@@ -958,7 +936,7 @@ private fun LibraryHeader(
                 }
                 FilledTonalIconButton(
                     onClick = onSearchToggle,
-                    modifier = Modifier.size(40.dp).tvFocusHighlight(CircleShape),
+                    modifier = Modifier.size(40.dp),
                     colors =
                         IconButtonDefaults.filledTonalIconButtonColors(
                             containerColor =
@@ -982,26 +960,6 @@ private fun LibraryHeader(
                     )
                 }
             }
-            if (isDesktop && isGridView) {
-                Box(Modifier.trackPressPosition { gridSizeMenuOffset = it.round() }) {
-                    FilledTonalIconButton(
-                        onClick = { gridSizeExpanded = true },
-                        modifier = Modifier.size(40.dp).tvFocusHighlight(CircleShape).menuAnchorSemantics(gridSizeExpanded),
-                        shapes = IconButtonDefaults.shapes(),
-                    ) {
-                        Icon(MetrolistIcons.Outlined.Tune, contentDescription = stringResource(Res.string.display_density))
-                    }
-                    ExpressiveSelectionMenu(
-                        expanded = gridSizeExpanded,
-                        onDismissRequest = { gridSizeExpanded = false },
-                        anchorOffset = gridSizeMenuOffset,
-                        options = LibraryGridColumnsRange.toList(),
-                        selectedOption = Settings.shared.libraryGridColumns,
-                        optionLabel = { it.toString() },
-                        onOptionSelected = { Settings.shared.libraryGridColumns = it },
-                    )
-                }
-            }
             ButtonGroup(
                 overflowIndicator = { menuState -> ButtonGroupDefaults.OverflowIndicator(menuState) },
                 horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
@@ -1017,7 +975,7 @@ private fun LibraryHeader(
                                 checked = isGridView == grid,
                                 interactionSource = interactionSource,
                                 onCheckedChange = { onGridViewChange(grid) },
-                                modifier = Modifier.size(40.dp).animateWidth(interactionSource, 12.dp).tvFocusHighlight(shapes.shape),
+                                modifier = Modifier.size(40.dp).animateWidth(interactionSource, 12.dp),
                                 shapes = shapes,
                                 contentPadding = PaddingValues(0.dp),
                             ) {

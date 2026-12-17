@@ -28,7 +28,6 @@ val ModernMiniPlayerHorizontalPadding = 12.dp
 val ModernMiniPlayerBottomSpacing = 6.dp
 val QueuePeekHeight = 64.dp
 
-val ListItemHeight = 64.dp
 val ListThumbnailSize = 48.dp
 val SmallGridThumbnailHeight = 104.dp
 val GridThumbnailHeight = 128.dp

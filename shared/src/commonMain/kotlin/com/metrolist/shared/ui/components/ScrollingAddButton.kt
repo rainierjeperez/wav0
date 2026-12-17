@@ -33,10 +33,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.navigationPopupSource
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 
 private val FabScrollDistance = 48.dp
 
@@ -145,14 +143,12 @@ fun ScrollingAddButton(
     visible: Boolean = true,
     content: @Composable () -> Unit = {},
 ) {
-    val isTv = LocalIsTv.current
     val effects = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.fastSpatialSpec<IntOffset>()
     val labelSpatial = MaterialTheme.motionScheme.fastSpatialSpec<IntSize>()
     // WAV0: phones show only the + icon; the label stays for TV focus.
-    val expanded = isTv
     AnimatedVisibility(
-        visible = visible && (isTv || state != ScrollingFabState.Hidden),
+        visible = visible && (state != ScrollingFabState.Hidden),
         modifier = modifier,
         enter = fadeIn(effects) + slideInVertically(spatial) { it / 2 },
         exit = fadeOut(effects) + slideOutVertically(spatial) { it / 2 },
@@ -164,15 +160,15 @@ fun ScrollingAddButton(
                     Modifier
                         .navigationPopupSource(
                             FloatingActionButtonDefaults.shape,
-                        ).tvFocusHighlight(FloatingActionButtonDefaults.shape),
+                        ),
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = if (expanded) 16.dp else 0.dp),
+                    modifier = Modifier.padding(horizontal = 0.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(MetrolistIcons.Default.Add, contentDescription = label.takeUnless { expanded })
+                    Icon(MetrolistIcons.Default.Add, contentDescription = label.takeUnless { false })
                     AnimatedVisibility(
-                        visible = expanded,
+                        visible = false,
                         enter = expandHorizontally(labelSpatial, expandFrom = Alignment.Start) + fadeIn(effects),
                         exit = shrinkHorizontally(labelSpatial, shrinkTowards = Alignment.Start) + fadeOut(effects),
                     ) {

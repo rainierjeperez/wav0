@@ -53,23 +53,17 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.metrolist.shared.constants.ThumbnailCornerRadius
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.collectionPlayCounts
 import com.metrolist.shared.db.entities.CachedAudioEntity
-import com.metrolist.shared.db.entities.KIND_CACHE
 import com.metrolist.shared.db.entities.KIND_DOWNLOAD
 import com.metrolist.shared.db.entities.toSongItem
 import com.metrolist.shared.db.mostPlayedHistorySongs
 import com.metrolist.shared.db.refreshHistoryPlaylist
-import com.metrolist.shared.db.refreshUploadedSongs
 import com.metrolist.shared.generated.resources.Res
-import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.cancel
-import com.metrolist.shared.generated.resources.delete
 import com.metrolist.shared.generated.resources.error
 import com.metrolist.shared.generated.resources.hide_from_library_local
-import com.metrolist.shared.generated.resources.library_empty
 import com.metrolist.shared.generated.resources.more_options
 import com.metrolist.shared.generated.resources.new_playlist
 import com.metrolist.shared.generated.resources.play
@@ -87,7 +81,6 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.SortDirection
 import com.metrolist.shared.model.TopPlaylistPeriod
 import com.metrolist.shared.model.YTItem
-import com.metrolist.shared.model.canEdit
 import com.metrolist.shared.model.defaultDirection
 import com.metrolist.shared.model.filterForPlaylistSearch
 import com.metrolist.shared.model.isReordering
@@ -120,13 +113,10 @@ import com.metrolist.shared.ui.components.LibraryItemContainer
 import com.metrolist.shared.ui.components.LoadingScreen
 import com.metrolist.shared.ui.components.ModalBottomSheet
 import com.metrolist.shared.ui.components.PlaylistOrderControls
-import com.metrolist.shared.ui.components.PopupContent
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.components.RefreshIndicator
 import com.metrolist.shared.ui.components.ScrollingAddButton
-import com.metrolist.shared.ui.components.SongListItem
 import com.metrolist.shared.ui.components.SongSelectionControls
-import com.metrolist.shared.ui.components.SongSwipeActions
 import com.metrolist.shared.ui.components.TopPlaylistOrderControls
 import com.metrolist.shared.ui.components.libraryCover
 import com.metrolist.shared.ui.components.rememberDownloadPlaylistFilter
@@ -422,8 +412,7 @@ internal fun MobileSongCollectionScreen(
     val storedPlaylist by remember(database, localPlaylistId) {
         localPlaylistId?.let { database.dao().playlist(it) } ?: flowOf(null)
     }.collectAsState(null)
-    val isStoredCollection = localPlaylistId == null && type in setOf("downloaded", "cached")
-    val isCachedCollection = localPlaylistId == null && type == "cached"
+    val isStoredCollection = localPlaylistId == null && type == "downloaded"
     val isLikedCollection = localPlaylistId == null && type == "liked"
     val isTopCollection = localPlaylistId == null && type == "top100"
     var topPeriod by remember(type) { mutableStateOf(TopPlaylistPeriod.ALL_TIME) }
@@ -434,13 +423,11 @@ internal fun MobileSongCollectionScreen(
     val defaultCollectionSort =
         when {
             type == "downloaded" -> Settings.shared.downloadedCollectionSort
-            type == "cached" -> Settings.shared.cachedCollectionSort
             else -> CollectionSort.NEWEST
         }
     val defaultCollectionDirection =
         when {
             type == "downloaded" -> Settings.shared.downloadedCollectionSortDirection
-            type == "cached" -> Settings.shared.cachedCollectionSortDirection
             else -> SortDirection.DESCENDING
         }
     val collectionSorting =
@@ -451,13 +438,9 @@ internal fun MobileSongCollectionScreen(
         )
     val collectionSort =
         collectionSorting.sort.let { saved ->
-            if (isCachedCollection || saved != CollectionSort.MANUAL) saved else CollectionSort.NEWEST
+            if (saved != CollectionSort.MANUAL) saved else CollectionSort.NEWEST
         }
     val collectionDirection = collectionSorting.direction
-    val cachedCustomOrder =
-        remember(isCachedCollection, Settings.shared.cachedSongsCustomOrder) {
-            if (isCachedCollection) Settings.shared.cachedSongsOrder() else emptyList()
-        }
     val countIds =
         remember(isStoredCollection, collectionSort, collectionEntries) {
             if (isStoredCollection && collectionSort == CollectionSort.MOST_PLAYED) collectionEntries.map { it.songId } else emptyList()
@@ -517,26 +500,6 @@ internal fun MobileSongCollectionScreen(
     LaunchedEffect(type, localPlaylistId, database, retryGeneration, topPeriod.takeIf { isTopCollection }) {
         isLoading = true
         loadError = false
-        if (type == "uploaded" && localPlaylistId == null) {
-            launch {
-                try {
-                    withContext(Dispatchers.IO) {
-                        database.refreshUploadedSongs(GlobalYouTubeRepository.instance, force = retryGeneration > 0)
-                    }
-                } catch (exception: CancellationException) {
-                    throw exception
-                } catch (_: Exception) {
-                    loadError = true
-                } finally {
-                    isLoading = false
-                }
-            }
-            database.dao().uploadedSongsByNameAsc().collect { stored ->
-                loadedSongs = stored.map { it.toSongItem() }
-                if (stored.isNotEmpty()) isLoading = false
-            }
-            return@LaunchedEffect
-        }
         loadedSongs =
             try {
                 val loaded =
@@ -581,19 +544,6 @@ internal fun MobileSongCollectionScreen(
                                         loadedSongs = songs
                                         isLoading = false
                                     }
-                                return@LaunchedEffect
-                            }
-
-                            "cached" -> {
-                                database.dao().cachedAudioByKind(KIND_CACHE).collect { entries ->
-                                    val storedSongs = database.dao().getSongsByIds(entries.map { it.songId }).associateBy { it.id }
-                                    collectionEntries = entries
-                                    loadedSongs =
-                                        entries.map { entry ->
-                                            entry.toSongItem(storedSongs[entry.songId])
-                                        }
-                                    isLoading = false
-                                }
                                 return@LaunchedEffect
                             }
 
@@ -666,13 +616,11 @@ internal fun MobileSongCollectionScreen(
             playlistSortDirection,
             playlistReorderMode,
             isStoredCollection,
-            isCachedCollection,
             metadata,
             downloadFilterState,
             collectionQuery,
             collectionSort,
             collectionDirection,
-            cachedCustomOrder,
             artistAliases,
         ) {
             if (playbackValues == null) {
@@ -686,7 +634,6 @@ internal fun MobileSongCollectionScreen(
                     collectionQuery,
                     collectionSort,
                     collectionDirection,
-                    customOrder = if (isCachedCollection) cachedCustomOrder else emptyList(),
                     artistAliases = artistAliases,
                 ) {
                     metadata[it.id]
@@ -775,8 +722,6 @@ internal fun MobileSongCollectionScreen(
                     "liked" -> MetrolistIcons.Filled.Favorite
                     "downloaded" -> MetrolistIcons.Outlined.Download
                     "top100" -> MetrolistIcons.AutoMirrored.Outlined.TrendingUp
-                    "cached" -> MetrolistIcons.Outlined.Cached
-                    "uploaded" -> MetrolistIcons.Outlined.Backup
                     "podcasts" -> MetrolistIcons.Filled.Podcasts
                     "SE" -> MetrolistIcons.AutoMirrored.Outlined.QueueMusic
                     else -> MetrolistIcons.AutoMirrored.Rounded.QueueMusic
@@ -977,12 +922,7 @@ internal fun MobileSongCollectionScreen(
                             Column {
                                 CollectionFilterBar(
                                     showSearch = false,
-                                    text =
-                                        collectionFilterBarText(
-                                            includeManual =
-                                                isCachedCollection &&
-                                                    (collectionSort == CollectionSort.MANUAL || cachedCustomOrder.isNotEmpty()),
-                                        ),
+                                    text = collectionFilterBarText(),
                                     query = collectionQuery,
                                     onQueryChange = { collectionQuery = it },
                                     sort = collectionSort,

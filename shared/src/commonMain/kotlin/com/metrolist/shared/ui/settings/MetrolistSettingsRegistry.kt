@@ -70,10 +70,7 @@ fun rememberMetrolistSettingsRegistry(
                                     ),
                                 )
                             }
-                            if (host.platform == SettingsPlatform.DESKTOP) {
-                                add(Res.string.music_video_cache)
-                            }
-                            if (host.platform == SettingsPlatform.ANDROID || host.platform == SettingsPlatform.DESKTOP) {
+                            if (host.platform == SettingsPlatform.ANDROID) {
                                 addAll(
                                     listOf(
                                         Res.string.change_folder,
@@ -98,17 +95,6 @@ fun rememberMetrolistSettingsRegistry(
                             Res.string.import_provider_tidal,
                             Res.string.import_provider_amazon,
                             Res.string.import_provider_youtube,
-                        )
-                    }
-
-                    SettingsPageId.ANDROID_AUTO -> {
-                        listOf(
-                            Res.string.android_auto_templates,
-                            Res.string.android_auto_pinned_playlists,
-                            Res.string.android_auto_pinned_playlist_mode,
-                            Res.string.android_auto_song_playback_mode,
-                            Res.string.android_auto_voice_search_name_conflict,
-                            Res.string.android_auto_quick_add_playlist,
                         )
                     }
 
@@ -189,13 +175,6 @@ fun rememberMetrolistSettingsRegistry(
         SettingsTone.PURPLE,
     )
     customPage(
-        SettingsPageId.ANDROID_AUTO,
-        stringResource(Res.string.android_auto_title),
-        stringResource(Res.string.settings_android_auto_overview),
-        MetrolistIcons.Outlined.Settings,
-        SettingsTone.ORANGE,
-    )
-    customPage(
         SettingsPageId.STORAGE,
         stringResource(Res.string.storage),
         host.storageSummary,
@@ -274,7 +253,6 @@ fun rememberMetrolistSettingsRegistry(
         stringResource(Res.string.settings_application_about),
         *listOf(
             SettingsPageId.UPDATES,
-            SettingsPageId.ANDROID_AUTO,
             SettingsPageId.SUPPORTED_LINKS,
             SettingsPageId.ABOUT,
             SettingsPageId.DEVTOOLS,

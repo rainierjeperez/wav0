@@ -25,7 +25,6 @@ import com.metrolist.shared.generated.resources.mini_player_unsubscribe_artist
 import com.metrolist.shared.generated.resources.remove_from_favorites
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.icons.MetrolistIcons
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -84,7 +83,7 @@ private fun MiniPlayerActionButton(
 ) {
     OutlinedIconButton(
         onClick = onClick,
-        modifier = Modifier.size(48.dp).tvFocusHighlight(CircleShape, scale = 1.08f, borderWidth = 4.dp),
+        modifier = Modifier.size(48.dp),
         shapes = IconButtonDefaults.shapes(shape = CircleShape),
         border = BorderStroke(1.dp, borderColor),
         colors = IconButtonDefaults.outlinedIconButtonColors(contentColor = contentColor),

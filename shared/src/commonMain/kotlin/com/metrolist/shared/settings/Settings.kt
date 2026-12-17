@@ -20,11 +20,6 @@ import com.metrolist.shared.constants.AiSlopBlocklistUpdatedAtKey
 import com.metrolist.shared.constants.AlbumFilter
 import com.metrolist.shared.constants.AlbumFilterKey
 import com.metrolist.shared.constants.AndroidActiveFontIdKey
-import com.metrolist.shared.constants.AndroidAutoPinnedPlaylistPlaybackModeKey
-import com.metrolist.shared.constants.AndroidAutoPinnedPlaylistsJsonKey
-import com.metrolist.shared.constants.AndroidAutoSongPlaybackModeKey
-import com.metrolist.shared.constants.AndroidAutoTargetPlaylistKey
-import com.metrolist.shared.constants.AndroidAutoVoiceSearchNameConflictKey
 import com.metrolist.shared.constants.AndroidCustomFontFileKey
 import com.metrolist.shared.constants.AndroidCustomFontNameKey
 import com.metrolist.shared.constants.AndroidLastStorageAuditKey
@@ -50,9 +45,6 @@ import com.metrolist.shared.constants.BlockAiSlopArtistsKey
 import com.metrolist.shared.constants.BlockedArtistsUndoHintShownKey
 import com.metrolist.shared.constants.BlockedSongsUndoHintShownKey
 import com.metrolist.shared.constants.BlockedUsersUndoHintShownKey
-import com.metrolist.shared.constants.CachedCollectionSortDirectionKey
-import com.metrolist.shared.constants.CachedCollectionSortKey
-import com.metrolist.shared.constants.CachedSongsCustomOrderKey
 import com.metrolist.shared.constants.CanvasCacheSizeKey
 import com.metrolist.shared.constants.CarLightsAutoConnectKey
 import com.metrolist.shared.constants.CarLightsCentralRoleKey
@@ -228,7 +220,6 @@ import com.metrolist.shared.constants.TealPdsUrlKey
 import com.metrolist.shared.constants.TealUseNowPlayingKey
 import com.metrolist.shared.constants.TempoPitchPresetsJsonKey
 import com.metrolist.shared.constants.TokenLoginWarningDismissedKey
-import com.metrolist.shared.constants.UpdateInstallMethodKey
 import com.metrolist.shared.constants.UseLegacyShuffleKey
 import com.metrolist.shared.constants.VarispeedKey
 import com.metrolist.shared.constants.VideoViewerVisibleKey
@@ -431,7 +422,7 @@ class Settings(
     val isPlayerCastButtonVisible: Boolean
         get() = (castEnabled || deviceConnectEnabled) && showPlayerCastButton
     var playerBackgroundStyle by preference(PlayerBackgroundStyle.SOLID)
-    var sliderStyle by preference(SliderStyle.DEFAULT)
+    val sliderStyle: SliderStyle get() = SliderStyle.DEFAULT
     var sliderTrackThicknessDp by preference(SliderTrackThicknessDpKey, 5f)
     var playbackSpeed by preference(PlaybackSpeedKey, 1f)
     var playbackPitch by preference(PlaybackPitchKey, 1f)
@@ -460,8 +451,7 @@ class Settings(
     var equalizerActiveProfileId by preference(EqualizerActiveProfileIdKey, "")
     var equalizerEnabled by preference(EqualizerEnabledKey, false)
     var audioBoostDb by preference(AudioBoostDbKey, 0f)
-    var playerType by preference(PlayerType.MODERN)
-    var miniPlayerType by preference(MiniPlayerType.EXPRESSIVE)
+    val miniPlayerType: MiniPlayerType get() = MiniPlayerType.EXPRESSIVE
     var useRoundedRectPlayButton by preference(false)
     var playerActionsAtBottom by preference(PlayerActionsAtBottomKey, false)
     var monochromePlayerControls by preference(MonochromePlayerControlsKey, false)
@@ -505,20 +495,6 @@ class Settings(
     var useLegacyShuffle by preference(UseLegacyShuffleKey, true)
     var rememberShuffleAndRepeat by preference(true)
     var shuffleEnabled by preference(false)
-    var androidAutoTargetPlaylist by preference(AndroidAutoTargetPlaylistKey, "")
-    var androidAutoPinnedPlaylistsJson by preference(AndroidAutoPinnedPlaylistsJsonKey, "[]")
-    var androidAutoPinnedPlaylistPlaybackMode by preference(
-        AndroidAutoPinnedPlaylistPlaybackModeKey,
-        AutomotivePinnedPlaylistPlaybackMode.IN_ORDER,
-    )
-    var androidAutoSongPlaybackMode by preference(
-        AndroidAutoSongPlaybackModeKey,
-        AutomotiveSongPlaybackMode.QUEUE,
-    )
-    var androidAutoVoiceSearchNameConflict by preference(
-        AndroidAutoVoiceSearchNameConflictKey,
-        AutomotiveVoiceSearchNameConflict.PREFER_SONG,
-    )
     var carLightsEnabled by preference(CarLightsEnabledKey, false)
     var carLightsAutoConnect by preference(CarLightsAutoConnectKey, true)
     var carLightsDeviceAddress by preference(CarLightsDeviceAddressKey, "")
@@ -678,8 +654,6 @@ class Settings(
     var showLikedPlaylist by preference(true)
     var showDownloadedPlaylist by preference(true)
     var showTopPlaylist by preference(true)
-    var showUploadedPlaylist by preference(true)
-    var showCachedPlaylist by preference(true)
 
     var songCacheEnabled by preference(true)
     var maxSongCacheSize by preference(1024)
@@ -697,12 +671,7 @@ class Settings(
 
     var checkForUpdates by preference(true)
     var updateNotifications by preference(true)
-    var updateChannel by preference("")
-
-    /** Android only: name of the update install method (SYSTEM, ROOT or SHIZUKU). */
-    var updateInstallMethod by preference(UpdateInstallMethodKey, "SYSTEM")
     var autoInstallUpdates by preference(AutoInstallUpdatesKey, false)
-    var installedNightlyDigest by preference("")
     var lastUpdateCheckTimestamp by preference(0L)
     var lastUpdateCheckAttemptTimestamp by preference(0L)
     var lastRunAppVersion by preference("")
@@ -794,8 +763,8 @@ class Settings(
     var deviceConnectDefaultDeviceId by preference(DeviceConnectDefaultDeviceIdKey, "")
     var deviceConnectServerPort by preference(DeviceConnectServerPortKey, 0)
 
-    var swipeThumbnail by preference(true)
-    var swipeSensitivity by preference(73f)
+    val swipeThumbnail: Boolean get() = true
+    val swipeSensitivity: Float get() = 73f
     var swipeToRemoveFromQueue by preference(SwipeToRemoveFromQueueKey, false)
     var autoLoadMore by preference(true)
     var classicRecommendations by preference(ClassicRecommendationsKey, false)
@@ -864,21 +833,8 @@ class Settings(
     var playlistSongSortDirection by preference(SortDirection.ASCENDING)
     var likedSongSort by preference(LikedSongSortKey, PlaylistSongSort.DATE_ADDED)
     var likedSongSortDirection by preference(LikedSongSortDirectionKey, SortDirection.DESCENDING)
-    var cachedCollectionSort by preference(CachedCollectionSortKey, CollectionSort.NEWEST)
-    var cachedCollectionSortDirection by preference(CachedCollectionSortDirectionKey, SortDirection.DESCENDING)
-    var cachedSongsCustomOrder by preference(CachedSongsCustomOrderKey, "[]")
-
-    fun cachedSongsOrder(): List<String> =
-        runCatching { Json.decodeFromString<List<String>>(cachedSongsCustomOrder) }.getOrDefault(emptyList())
-
-    fun setCachedSongsOrder(order: List<String>) {
-        cachedSongsCustomOrder = Json.encodeToString(order.distinct())
-    }
 
     /** Resolves the persisted sort option for the cached collection. */
-    fun cachedCollectionSorting(): SavedPlaylistCollectionSorting =
-        playlistCollectionSorting("special:cached", cachedCollectionSort, cachedCollectionSortDirection)
-
     var downloadedCollectionSort by preference(DownloadedCollectionSortKey, CollectionSort.NEWEST)
     var downloadedCollectionSortDirection by preference(DownloadedCollectionSortDirectionKey, SortDirection.DESCENDING)
     private var collectionCoversJson by preference(CollectionCoversKey, "{}")
@@ -1515,7 +1471,6 @@ class Settings(
                     "cachedAvailableUpdateJson",
                     "cachedUpdateReleasesJson",
                     "pendingUpdateReleaseJson",
-                    "installedNightlyDigest",
                     "lastUpdateCheckTime",
                     DevtoolsUnlockedKey,
                     MetroEasterEggUnlockedKey,

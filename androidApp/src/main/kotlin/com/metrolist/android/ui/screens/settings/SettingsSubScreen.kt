@@ -64,13 +64,11 @@ import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.beta_tag
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.CollapsingTopAppBar
 import com.metrolist.shared.ui.components.singleLineMarquee
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.settings.LocalSettingsPageHasTopBar
 import com.metrolist.shared.ui.settings.rememberSettingsPageScrollBehavior
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.ui.utils.segmentedGroupShape
 import org.jetbrains.compose.resources.stringResource
 
@@ -238,7 +236,6 @@ internal fun SettingsSubScreenItemRow(
     isFirst: Boolean = false,
     isLast: Boolean = false,
 ) {
-    val isTv = LocalIsTv.current
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
     val shape = segmentedGroupShape(isFirst, isLast, isPressed)
@@ -263,7 +260,7 @@ internal fun SettingsSubScreenItemRow(
                     .background(
                         color = backgroundColor,
                         shape = shape,
-                    ).tvFocusHighlight(shape)
+                    )
                     .then(
                         if (item.checked != null) {
                             Modifier.toggleable(
@@ -340,14 +337,12 @@ internal fun SettingsSubScreenItemRow(
 
             item.trailingContent?.let { trailing ->
                 Spacer(modifier = Modifier.width(8.dp))
-                CompositionLocalProvider(LocalSettingsRowIsTv provides isTv) { trailing() }
+                run { trailing() }
             }
         }
         item.menuContent?.invoke(this)
     }
 }
-
-internal val LocalSettingsRowIsTv = staticCompositionLocalOf { false }
 
 data class SettingsSubScreenItem(
     val title: String,

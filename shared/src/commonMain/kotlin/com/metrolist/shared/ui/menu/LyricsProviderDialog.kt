@@ -76,7 +76,6 @@ import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.GroupedListItem
 import com.metrolist.shared.ui.components.loadingShimmer
 import com.metrolist.shared.ui.icons.MetrolistIcons
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
 import com.metrolist.shared.utils.formatDuration
 import org.jetbrains.compose.resources.stringResource
@@ -132,7 +131,6 @@ fun LyricsProviderDialog(
                                         modifier =
                                             Modifier
                                                 .fillMaxWidth()
-                                                .tvFocusHighlight()
                                                 .clickable { search.toggle(group.provider) }
                                                 .padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
                                         verticalAlignment = Alignment.CenterVertically,
@@ -195,7 +193,6 @@ private fun LyricsResultCard(
             Modifier
                 .fillMaxWidth()
                 .animateContentSize()
-                .tvFocusHighlight()
                 .clickable(onClick = onSelect)
                 .padding(12.dp),
         ) {
@@ -251,7 +248,7 @@ private fun ExpandButton(
         onClick = onClick,
         shapes = IconButtonDefaults.shapes(),
         colors = IconButtonDefaults.iconButtonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-        modifier = Modifier.tvFocusHighlight().semantics { stateDescription = state },
+        modifier = Modifier.semantics { stateDescription = state },
     ) {
         Icon(
             if (expanded) MetrolistIcons.Outlined.KeyboardArrowUp else MetrolistIcons.Outlined.KeyboardArrowDown,

@@ -719,10 +719,6 @@ interface SongDao {
     ): Int
 
     @Transaction
-    @Query("SELECT * FROM song WHERE isUploaded = 1 AND inLibrary IS NOT NULL ORDER BY COALESCE(customTitle, title), id")
-    fun uploadedSongsByNameAsc(): Flow<List<Song>>
-
-    @Transaction
     @Query("SELECT * FROM song WHERE isEpisode = 1 AND isDownloaded = 1 ORDER BY dateDownload")
     fun downloadedPodcastEpisodesByCreateDateAsc(): Flow<List<Song>>
 

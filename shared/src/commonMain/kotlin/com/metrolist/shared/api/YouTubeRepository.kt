@@ -27,7 +27,6 @@ import com.metrolist.shared.api.YouTubeResponseParser.parseBrowseResponse
 import com.metrolist.shared.api.YouTubeResponseParser.parseIntegerCount
 import com.metrolist.shared.api.YouTubeResponseParser.parseItem
 import com.metrolist.shared.api.YouTubeResponseParser.parseUploadedSongItems
-import com.metrolist.shared.api.YouTubeResponseParser.parseUploadedSongRenderer
 import com.metrolist.shared.api.YouTubeResponseParser.playlistSuggestionReloadToken
 import com.metrolist.shared.api.YouTubeResponseParser.primitiveText
 import com.metrolist.shared.api.YouTubeResponseParser.runText
@@ -102,7 +101,6 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.youTubeLanguage
 import com.metrolist.shared.utils.Logger
-import com.metrolist.shared.viewmodels.LIBRARY_REFRESH_TTL_MILLIS
 import com.metrolist.shared.youtube.logging.YtLogger
 import com.metrolist.shared.youtube.playback.PlaybackEventKind
 import com.metrolist.shared.youtube.playback.PlaybackEventLog
@@ -214,27 +212,10 @@ internal data class SongVoteBatchResult(
     val succeededIds: List<String>,
 )
 
-data class UploadSongResult(
-    val success: Boolean,
-    val failure: UploadFailure? = null,
-    val httpStatus: Int? = null,
-)
-
-enum class UploadFailure {
-    SIGN_IN_REQUIRED,
-    UNSUPPORTED_TYPE,
-    EMPTY_FILE,
-    TOO_LARGE,
-    ALREADY_UPLOADED,
-    HTTP,
-    UNKNOWN,
-}
-
 data class LibraryItemsResult(
     val items: List<YTItem>,
     val complete: Boolean,
     val unresolvedPlaylistEditabilityIds: Set<String> = emptySet(),
-    val uploadedSongs: List<SongItem>? = null,
 )
 
 fun Map<String, List<YTItem>>.playlistSongs(): List<SongItem> {
@@ -335,12 +316,6 @@ class YouTubeRepository(
 ) {
     companion object {
         private const val TAG = "YouTubeRepository"
-        private const val UPLOAD_TRACKS_BROWSE_ID = "FEmusic_library_privately_owned_tracks"
-        private const val MAX_UPLOAD_BYTES = 314_572_800L
-        private const val HTTP_CONFLICT = 409
-        private const val UPLOAD_PROCESSING_POLLS = 12
-        private val UPLOAD_PROCESSING_POLL_INTERVAL = 10.seconds
-        val SUPPORTED_UPLOAD_EXTENSIONS = setOf("mp3", "m4a", "wma", "flac", "ogg", "opus")
     }
 
     class PlaybackTrackingSession internal constructor(
@@ -610,7 +585,6 @@ class YouTubeRepository(
         val results =
             coroutineScope {
                 listOf(
-                    UPLOAD_TRACKS_BROWSE_ID,
                     "FEmusic_liked_videos",
                     "FEmusic_liked_albums",
                     "FEmusic_library_corpus_artists",
@@ -621,11 +595,6 @@ class YouTubeRepository(
                             Result.success(
                                 if (browseId == "FEmusic_liked_playlists") {
                                     getPlaylistLibraryResult(requestSession)
-                                } else if (browseId == UPLOAD_TRACKS_BROWSE_ID) {
-                                    LibraryItemsResult(
-                                        getLibraryUploadSongsResult(limit = null, force = force).getOrThrow(),
-                                        complete = true,
-                                    )
                                 } else {
                                     getAllBrowseItems(browseId, requestSession = requestSession, includeRecommendations = false).let {
                                         LibraryItemsResult(it.items, it.complete)
@@ -664,18 +633,11 @@ class YouTubeRepository(
                 }
             }
         requireCurrentSession(requestSession)
-        val uploadedSongs =
-            results
-                .first()
-                .getOrNull()
-                ?.items
-                ?.filterIsInstance<SongItem>()
-        val uploadedIds = uploadedSongs?.mapTo(mutableSetOf()) { it.id }
+        // WAV0: uploaded music is not supported, so uploaded tracks never enter the library.
         return LibraryItemsResult(
-            items = items.filterNot { it is SongItem && it.isUploaded && uploadedIds != null && it.id !in uploadedIds },
+            items = items.filterNot { it is SongItem && it.isUploaded },
             complete = results.all { it.getOrNull()?.complete == true },
             unresolvedPlaylistEditabilityIds = unresolvedPlaylistEditabilityIds,
-            uploadedSongs = uploadedSongs,
         )
     }
 
@@ -710,151 +672,6 @@ class YouTubeRepository(
             requireCurrentSession(requestSession)
             ParsedPage(next.sections.values.flatten(), next.continuation, next.continuationAmbiguous)
         }
-    }
-
-    suspend fun getLibraryUploadSongs(limit: Int? = 100): List<SongItem> = getLibraryUploadSongsResult(limit).getOrDefault(emptyList())
-
-    private class UploadRefresh(
-        val session: InnerTube.SessionSnapshot,
-        val completion: CompletableDeferred<Result<List<SongItem>>> = CompletableDeferred(),
-        var completedAt: Long? = null,
-    )
-
-    private val uploadRefreshLock = SynchronizedObject()
-    private var uploadRefresh: UploadRefresh? = null
-
-    private fun invalidateUploadedSongs() = synchronized(uploadRefreshLock) { uploadRefresh = null }
-
-    suspend fun getLibraryUploadSongsResult(
-        limit: Int? = 100,
-        force: Boolean = true,
-    ): Result<List<SongItem>> {
-        if (limit != null) return loadLibraryUploadSongs(limit)
-        val session = innerTube.sessionSnapshot()
-        while (true) {
-            currentCoroutineContext().ensureActive()
-            requireCurrentSession(session)
-            val (refresh, ownsRefresh) =
-                synchronized(uploadRefreshLock) {
-                    val active = uploadRefresh?.takeIf { it.session == session }
-                    val age = active?.completedAt?.let { nowMs() - it }
-                    if (active != null && (age == null || (!force && age in 0 until LIBRARY_REFRESH_TTL_MILLIS))) {
-                        active to false
-                    } else {
-                        UploadRefresh(session).also { uploadRefresh = it } to true
-                    }
-                }
-            if (!ownsRefresh) {
-                try {
-                    return refresh.completion.await().also { requireCurrentSession(session) }
-                } catch (e: CancellationException) {
-                    currentCoroutineContext().ensureActive()
-                    requireCurrentSession(session)
-                    continue
-                }
-            }
-            try {
-                val result = loadLibraryUploadSongs(limit = null)
-                requireCurrentSession(session)
-                currentCoroutineContext().ensureActive()
-                synchronized(uploadRefreshLock) {
-                    if (uploadRefresh !== refresh) throw CancellationException("Uploads changed during refresh")
-                    if (result.isSuccess) refresh.completedAt = nowMs() else uploadRefresh = null
-                }
-                refresh.completion.complete(result)
-                return result
-            } finally {
-                if (!refresh.completion.isCompleted) {
-                    synchronized(uploadRefreshLock) {
-                        if (uploadRefresh === refresh) uploadRefresh = null
-                    }
-                    refresh.completion.cancel()
-                }
-            }
-        }
-    }
-
-    private suspend fun loadLibraryUploadSongs(limit: Int?): Result<List<SongItem>> =
-        try {
-            if (limit == 0) return Result.success(emptyList())
-            val requestSession = innerTube.sessionSnapshot()
-            check(innerTube.hasSapCookieAuth(requestSession)) { "Upload browse requires authentication" }
-
-            suspend fun browseUploads(continuation: String? = null): BrowseResponse {
-                requireCurrentSession(requestSession)
-                return readAccountBrowse(requestSession, UPLOAD_TRACKS_BROWSE_ID, continuation != null) {
-                    innerTube.browse(
-                        YouTubeClient.WEB_REMIX,
-                        browseId = UPLOAD_TRACKS_BROWSE_ID.takeIf { continuation == null },
-                        continuation = continuation,
-                        setLogin = true,
-                    )
-                }.also { requireCurrentSession(requestSession) }
-            }
-            val songs = mutableListOf<SongItem>()
-            val response = browseUploads()
-            check(response.contents != null) { "Missing upload library contents" }
-            val shelves = response.uploadShelfObjects()
-            shelves.forEach { shelf ->
-                songs += parseUploadedSongItems(shelf["contents"].asArray())
-            }
-            if (songs.isEmpty()) {
-                val roots =
-                    listOfNotNull(
-                        response.contents?.singleColumnBrowseResultsRenderer,
-                        response.contents?.twoColumnBrowseResultsRenderer,
-                        response.contents?.sectionListRenderer,
-                    )
-                roots.forEach { root ->
-                    root.findAllObjects("musicResponsiveListItemRenderer").forEach { renderer ->
-                        parseUploadedSongRenderer(renderer)?.let(songs::add)
-                    }
-                }
-            }
-
-            fun uploadContinuation(page: BrowseResponse): String? {
-                val tokens =
-                    page.uploadShelfObjects().flatMap { it.findContinuationTokens() }.toSet() +
-                        parseBrowseResponse(page).continuationBranches.map { it.token }
-                check(tokens.size <= 1) { "Ambiguous upload continuations" }
-                return tokens.singleOrNull()
-            }
-            var continuation = uploadContinuation(response)
-            val seen = mutableSetOf<String>()
-            while (continuation != null && (limit == null || songs.size < limit)) {
-                check(seen.add(continuation)) { "Upload continuation cycle" }
-                val continuationResponse = browseUploads(continuation)
-                val continuationShelves = continuationResponse.uploadShelfObjects()
-                check(continuationShelves.isNotEmpty()) { "Missing upload continuation shelf" }
-                continuationShelves.forEach { shelf ->
-                    songs += parseUploadedSongItems(shelf["contents"].asArray())
-                }
-                continuation = uploadContinuation(continuationResponse)
-            }
-
-            val distinctSongs = songs.distinctBy { it.id }
-            Result.success(if (limit == null) distinctSongs else distinctSongs.take(limit))
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            YtLogger.e(TAG, "getLibraryUploadSongs failed type=${e::class.simpleName ?: "unknown"}")
-            Result.failure(e)
-        }
-
-    suspend fun awaitProcessedUpload(
-        knownIds: Set<String>,
-        onUpdate: (List<SongItem>) -> Unit = {},
-    ): List<SongItem>? {
-        var processed: List<SongItem>? = null
-        repeat(UPLOAD_PROCESSING_POLLS) {
-            delay(UPLOAD_PROCESSING_POLL_INTERVAL)
-            val songs = getLibraryUploadSongsResult(limit = null).getOrNull() ?: return@repeat
-            if (songs.any { it.id !in knownIds }) {
-                processed = songs
-                onUpdate(songs)
-            }
-        }
-        return processed
     }
 
     private suspend fun offlineArtist(channelId: String): ArtistPageResult =
@@ -2168,19 +1985,6 @@ class YouTubeRepository(
     suspend fun unlikeVideo(videoId: String): Boolean =
         runSongVote { session -> innerTube.unlikeVideo(YouTubeClient.WEB_REMIX, videoId, session) }
 
-    suspend fun deleteUploadedSong(entityId: String): Boolean =
-        try {
-            invalidateUploadedSongs()
-            runSongVote { innerTube.deletePrivatelyOwnedEntity(YouTubeClient.WEB_REMIX, entityId) }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            YtLogger.e(TAG, "deleteUploadedSong failed (${e::class.simpleName})")
-            false
-        } finally {
-            invalidateUploadedSongs()
-        }
-
     private suspend fun runSongVote(request: suspend (InnerTube.SessionSnapshot) -> HttpResponse): Boolean =
         runSongVote(innerTube.sessionSnapshot(), request)
 
@@ -2208,53 +2012,6 @@ class YouTubeRepository(
         check(response.status.isSuccess()) { "Song vote failed with HTTP ${response.status.value}" }
         return true
     }
-
-    suspend fun uploadSong(
-        fileName: String,
-        contentLength: Long,
-        content: () -> ByteReadChannel,
-    ): UploadSongResult =
-        try {
-            if (!innerTube.hasSapCookieAuth()) {
-                return UploadSongResult(false, UploadFailure.SIGN_IN_REQUIRED)
-            }
-            val extension = fileName.substringAfterLast('.', missingDelimiterValue = "").lowercase()
-            if (extension !in SUPPORTED_UPLOAD_EXTENSIONS) {
-                return UploadSongResult(false, UploadFailure.UNSUPPORTED_TYPE)
-            }
-            if (contentLength <= 0L) {
-                return UploadSongResult(
-                    false,
-                    UploadFailure.EMPTY_FILE,
-                )
-            }
-            if (contentLength >= MAX_UPLOAD_BYTES) {
-                return UploadSongResult(false, UploadFailure.TOO_LARGE)
-            }
-
-            invalidateUploadedSongs()
-            val response =
-                try {
-                    innerTube.uploadSong(fileName, contentLength, content)
-                } finally {
-                    invalidateUploadedSongs()
-                }
-            val status = response.status.value
-            response.bodyAsChannel().cancel(null)
-            if (status in 200..299) {
-                UploadSongResult(true)
-            } else if (status == HTTP_CONFLICT) {
-                // YouTube rejects files whose processed copy is already in the account's uploads.
-                UploadSongResult(false, UploadFailure.ALREADY_UPLOADED, status)
-            } else {
-                UploadSongResult(false, UploadFailure.HTTP, status)
-            }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            YtLogger.e(TAG, "uploadSong failed (${e::class.simpleName})")
-            UploadSongResult(false, UploadFailure.UNKNOWN)
-        }
 
     private val historyOperations =
         YouTubeHistoryOperations(

@@ -95,6 +95,15 @@ data class HistoryAlbumStatistic(
     val artistNames: List<String> = emptyList(),
 )
 
+private const val YOUTUBE_DAY_MS = 86_400_000L
+
+/**
+ * Listening time of a play. A YouTube history row has no measured time, so it is estimated as the song's full length.
+ */
+private const val PLAY_TIME_MS =
+    "CASE WHEN e.playTimeKnown THEN e.playTime WHEN e.source = 'YOUTUBE' THEN " +
+        "MAX(COALESCE(CASE WHEN h.eventId IS NOT NULL THEN h.duration ELSE s.duration END, 0), 0) * 1000 ELSE 0 END"
+
 private const val HISTORY_LOCAL_DAY = "strftime('%Y-%m-%d', e.timestamp / 1000, 'unixepoch', 'localtime')"
 
 private fun historyStatsQuery(
@@ -107,13 +116,9 @@ private fun historyStatsQuery(
     suffixArgs: List<String> = emptyList(),
     mergeSourcesByDay: Boolean = false,
     includeExcluded: Boolean = false,
-    wav0PlaysOnly: Boolean = false,
 ): RoomRawQuery {
     val args = mutableListOf<Any>(sinceMs, untilMs)
     val filters = mutableListOf("e.timestamp BETWEEN ? AND ?")
-    // WAV0: statistics count only what was played in the app. YouTube history has only date groups
-    // ("this week") and one row per song, which put plays on wrong days and without listening time.
-    if (wav0PlaysOnly) filters += "e.source != 'YOUTUBE'"
     if (!includeExcluded) {
         filters += "NOT EXISTS (SELECT 1 FROM history_stat_exclusion b WHERE b.kind = 'song' AND b.value = e.songId)"
         filters +=
@@ -138,16 +143,18 @@ private fun historyStatsQuery(
     val tables = "JOIN song s ON s.id = e.songId LEFT JOIN history_snapshot h ON h.eventId = e.id"
     val sql =
         if (mergeSourcesByDay) {
-            // YouTube's date groups cannot identify individual local plays. Keep the larger count without deleting either source.
+            // The account's YouTube Music history holds plays from every device, but only in date groups ("this week").
+            // A group runs from its start to the start of the next newer group. Inside it, a YouTube row counts only
+            // when YouTube lists the song more times than WAV0 recorded it here, so a local play and its copy count once.
             // Android's system SQLite on API 24 does not support window functions.
-            "WITH eligible AS (SELECT e.*, $HISTORY_LOCAL_DAY AS localDay FROM event e $tables WHERE $where), " +
-                "local_counts AS (SELECT songId, localDay, COUNT(*) AS playCount FROM eligible " +
-                "WHERE source != 'YOUTUBE' GROUP BY songId, localDay), " +
-                "merged AS (SELECT e.* FROM eligible e LEFT JOIN local_counts l ON l.songId = e.songId AND l.localDay = e.localDay " +
-                "WHERE e.source != 'YOUTUBE' OR l.playCount IS NULL OR " +
-                "(SELECT COUNT(*) FROM eligible r WHERE r.songId = e.songId AND r.localDay = e.localDay AND r.source = 'YOUTUBE' AND " +
-                "(r.timestamp > e.timestamp OR (r.timestamp = e.timestamp AND " +
-                "(r.remoteOrder > e.remoteOrder OR (r.remoteOrder = e.remoteOrder AND r.id >= e.id))))) > l.playCount) " +
+            "WITH eligible AS (SELECT e.*, CASE WHEN e.source = 'YOUTUBE' THEN COALESCE(" +
+                "(SELECT MIN(n.timestamp) FROM event n WHERE n.source = 'YOUTUBE' AND n.timestamp > e.timestamp), " +
+                "e.timestamp + $YOUTUBE_DAY_MS) END AS groupEnd FROM event e $tables WHERE $where), " +
+                "merged AS (SELECT e.* FROM eligible e WHERE e.source != 'YOUTUBE' OR " +
+                "(SELECT COUNT(*) FROM eligible r WHERE r.songId = e.songId AND r.source = 'YOUTUBE' AND r.timestamp = e.timestamp AND " +
+                "(r.remoteOrder > e.remoteOrder OR (r.remoteOrder = e.remoteOrder AND r.id >= e.id))) > " +
+                "(SELECT COUNT(*) FROM eligible l WHERE l.songId = e.songId AND l.source != 'YOUTUBE' AND " +
+                "l.timestamp >= e.timestamp AND l.timestamp < e.groupEnd)) " +
                 "$select FROM merged e $tables $suffix"
         } else {
             "$select FROM event e $tables WHERE $where $suffix"
@@ -289,7 +296,7 @@ private suspend fun MusicDatabase.statGroups(
                 CASE WHEN h.eventId IS NOT NULL THEN h.albumId ELSE s.albumId END AS albumId,
                 CASE WHEN h.eventId IS NOT NULL THEN h.thumbnailUrl ELSE s.thumbnailUrl END AS thumbnailUrl,
                 CASE WHEN h.eventId IS NOT NULL THEN h.duration ELSE s.duration END AS duration,
-                COUNT(*) AS playCount, SUM(CASE WHEN e.playTimeKnown THEN e.playTime ELSE 0 END) AS playTimeMs,
+                COUNT(*) AS playCount, SUM($PLAY_TIME_MS) AS playTimeMs,
                 SUM(CASE WHEN e.playTimeKnown AND e.playTime > 0 THEN 1 ELSE 0 END) AS measuredPlayCount,
                 MAX(e.id) AS lastEventId, MAX(e.timestamp) AS lastPlayedAt""",
                 sinceMs,
@@ -306,7 +313,6 @@ private suspend fun MusicDatabase.statGroups(
                 // Statistics and Wrapped share one play count, so a local play and its synced YouTube copy count once.
                 mergeSourcesByDay = true,
                 includeExcluded = includeExcluded,
-                wav0PlaysOnly = true,
             ),
         )
     }
@@ -455,7 +461,8 @@ private suspend fun MusicDatabase.timeBuckets(
         } else {
             "strftime('$format', e.timestamp / 1000, 'unixepoch')"
         }
-    val precisionFilter = if (hourly) PRECISE_TIME_FILTER else ""
+    // A YouTube group longer than a day ("this week") has no day of its own, so the calendar leaves it out.
+    val precisionFilter = if (hourly) PRECISE_TIME_FILTER else "WHERE (e.source != 'YOUTUBE' OR e.groupEnd - e.timestamp <= $YOUTUBE_DAY_MS)"
     return run {
         dao().historyStatBuckets(
             historyStatsQuery(
@@ -465,7 +472,6 @@ private suspend fun MusicDatabase.timeBuckets(
                 catalogArtistIds,
                 "$precisionFilter GROUP BY bucket ORDER BY bucket",
                 mergeSourcesByDay = !hourly,
-                wav0PlaysOnly = true,
             ),
         )
     }

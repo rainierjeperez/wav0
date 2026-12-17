@@ -54,7 +54,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.SliderStyle
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.playback.retainPlaybackKeyFocus
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -97,7 +96,6 @@ fun PlaybackProgressSlider(
     }
 
     val focused by interactionSource.collectIsFocusedAsState()
-    val isTv = LocalIsTv.current
     val focusColor = MaterialTheme.colorScheme.primary
     if (style == SliderStyle.DEFAULT_BUFFERED) {
         // The Default slider stays stock, so the buffered part only shows on this separate style.
@@ -106,7 +104,6 @@ fun PlaybackProgressSlider(
             modifier
                 .retainPlaybackKeyFocus()
                 .fillMaxWidth()
-                .then(if (isTv && focused) Modifier.border(3.dp, focusColor, RoundedCornerShape(8.dp)) else Modifier)
         if (!showThumb) {
             Slider(
                 state = sliderState,
@@ -141,7 +138,7 @@ fun PlaybackProgressSlider(
                     modifier
                         .retainPlaybackKeyFocus()
                         .fillMaxWidth()
-                        .then(if (isTv && focused) Modifier.border(3.dp, focusColor, RoundedCornerShape(8.dp)) else Modifier),
+                        ,
                 enabled = enabled,
                 onValueChange = onValueChange,
                 onValueChangeFinished = onValueChangeFinished,
@@ -156,7 +153,7 @@ fun PlaybackProgressSlider(
                     modifier
                         .retainPlaybackKeyFocus()
                         .fillMaxWidth()
-                        .then(if (isTv && focused) Modifier.border(3.dp, focusColor, RoundedCornerShape(8.dp)) else Modifier),
+                        ,
                 enabled = enabled,
                 onValueChange = onValueChange,
                 onValueChangeFinished = onValueChangeFinished,
@@ -181,18 +178,9 @@ fun PlaybackProgressSlider(
                 .retainPlaybackKeyFocus()
                 .fillMaxWidth()
                 .height(48.dp)
-                .then(if (focused && !isTv) Modifier.border(1.dp, activeColor) else Modifier)
+                .then(if (focused) Modifier.border(1.dp, activeColor) else Modifier)
                 .drawWithContent {
                     drawContent()
-                    if (isTv && focused) {
-                        val fraction = if (layoutDirection == LayoutDirection.Rtl) 1f - sliderState.value else sliderState.value
-                        drawCircle(
-                            color = focusColor,
-                            radius = 12.dp.toPx(),
-                            center = Offset(size.width * fraction, center.y),
-                            style = Stroke(3.dp.toPx()),
-                        )
-                    }
                 },
         enabled = enabled,
         onValueChange = onValueChange,

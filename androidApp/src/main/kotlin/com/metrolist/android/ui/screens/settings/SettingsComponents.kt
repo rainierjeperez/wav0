@@ -59,11 +59,10 @@ internal fun ExpressiveSwitch(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    val isTvRow = LocalSettingsRowIsTv.current
     SharedExpressiveSwitch(
         checked = checked,
         onCheckedChange = onCheckedChange,
-        modifier = modifier.focusProperties { canFocus = !isTvRow },
+        modifier = modifier.focusProperties { canFocus = true },
         enabled = enabled,
     )
 }

@@ -52,7 +52,6 @@ import com.metrolist.shared.generated.resources.ready_to_migrate
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.state.GlobalYouTubeRepository
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.onboarding.OnboardingPage
@@ -70,23 +69,12 @@ internal fun OnboardingContent(
     onRestore: () -> Unit,
     previousContent: OnboardingPageContent? = null,
 ) {
-    val isTv = LocalIsTv.current
     val preferredActionFocusRequester = remember { FocusRequester() }
-    LaunchedEffect(isTv, content.page, content.isWorking) {
-        if (isTv && !content.isWorking) {
-            withFrameNanos { }
-            preferredActionFocusRequester.requestFocus()
-        }
-    }
     SharedOnboardingContent(
         content = content,
         previousContent = previousContent,
         preferredActionModifier =
-            if (isTv) {
-                Modifier.focusRequester(preferredActionFocusRequester)
-            } else {
-                Modifier
-            },
+            Modifier,
         welcomeContent = { modifier ->
             // The WAV0 mark in the theme's text color, so it reads on light and dark backgrounds.
             Image(

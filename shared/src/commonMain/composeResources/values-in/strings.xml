@@ -42,7 +42,6 @@
     <string name="mix">Mix</string>
     <string name="details">Rincian</string>
     <string name="edit">Ubah</string>
-    <string name="start_radio">Mulai radio</string>
     <string name="play">Putar</string>
     <string name="pause">Jeda</string>
     <string name="play_next">Putar berikutnya</string>
@@ -133,7 +132,6 @@
     <string name="lyrics_provided_by">Lirik disediakan oleh %1$s</string>
     <string name="lyrics_written_by">Ditulis oleh %1$s</string>
     <string name="lyrics_auto_scroll_btn">Gulir otomatis</string>
-    <string name="squiggly">Bergelombang</string>
     <string name="action_logout">Keluar</string>
     <string name="action_login">Masuk</string>
     <string name="action_not_now">Tidak sekarang</string>
@@ -160,7 +158,6 @@
     <string name="music_video_resolution" tools:ignore="MissingTranslation">Resolusi video</string>
     <string name="music_video_resolution_desc" tools:ignore="MissingTranslation">Ubah resolusi video musik ini</string>
     <string name="music_video_resolution_current" tools:ignore="MissingTranslation">Sedang diputar</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">Cache video musik</string>
     <string name="clear_music_video_cache" tools:ignore="MissingTranslation">Hapus cache video musik</string>
     <string name="image_cache">Cache gambar</string>
     <string name="song_cache">Cache lagu</string>
@@ -180,7 +177,6 @@
     <string name="size_used">%1$s terpakai</string>
     <string name="storage_in_total">Total %1$s</string>
     <string name="downloads">Unduhan</string>
-    <string name="youtube_playlists">Playlist YouTube</string>
     <string name="podcasts">Podcast</string>
     <string name="download_location">Lokasi unduhan</string>
     <string name="animated_cover_resolution">Kualitas sampul animasi</string>
@@ -312,8 +308,6 @@
     <string name="layout">Tata letak</string>
     <string name="background">Latar belakang</string>
     <string name="immersive_player">Pemutar imersif</string>
-    <string name="song_gestures">Gestur lagu</string>
-    <string name="appearance_enable_swipe_to_change_track">Geser artwork untuk mengganti lagu</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Putar video di pemutar mini</string>
     <string name="appearance_play_videos_in_mini_player_desc" tools:ignore="MissingTranslation">Tampilkan video musik ketika pemutar mini diciutkan</string>
     <string name="appearance_misc">Lainnya</string>
@@ -330,8 +324,6 @@
     <string name="appearance_show_liked_playlist">Playlist disukai</string>
     <string name="appearance_show_downloaded_playlist">Playlist terunduh</string>
     <string name="appearance_show_top_playlist">Playlist teratas</string>
-    <string name="appearance_show_uploaded_playlist">Playlist terunggah</string>
-    <string name="appearance_show_cached_playlist">Playlist ter-cache</string>
     <string name="player_settings_title">Pemutar dan audio</string>
     <string name="lyrics_settings_title">Lirik</string>
     <string name="sources">Sumber</string>
@@ -358,14 +350,8 @@
     <plurals name="blocked_artists_count">
         <item quantity="other">%1$d artis diblokir</item>
     </plurals>
-    <string name="android_auto_pinned_playlists_count">Disematkan: %1$d dari %2$d</string>
-    <string name="android_auto_play_in_order">Putar sesuai urutan</string>
-    <string name="android_auto_no_playlists">Tidak ada playlist yang tersedia.</string>
-    <string name="android_auto_local_playlist">Playlist yang disimpan</string>
     <string name="android_auto_youtube_playlist">Playlist YouTube</string>
-    <string name="android_auto_driving_playlists">Playlist berkendara</string>
     <string name="my_top_100">100 teratas saya</string>
-    <string name="uploaded_playlist_name">Diunggah</string>
     <string name="prompt_continue_playback">Tanya sebelum melanjutkan pemutaran</string>
     <string name="continue_playback_title">Lanjutkan pemutaran?</string>
     <string name="continue_playback_message">Lanjutkan pemutaran “%1$s”?</string>
@@ -454,13 +440,8 @@
     <string name="listen_together_guest_solo">Keluar dan dengarkan sendiri</string>
     <string name="listen_together_waiting_for_approval">Menunggu host menyetujui permintaan Anda…</string>
     <string name="listen_together_host">Host</string>
-    <string name="player_type_modern">Modern</string>
     <string name="player_thumbnail_style">Thumbnail</string>
     <string name="player_background_style">Latar belakang</string>
-    <string name="slider_style">Gaya slider</string>
-    <string name="wavy">Gelombang</string>
-    <string name="slim">Ramping</string>
-    <string name="slider_track_thickness">Ketebalan slider</string>
     <string name="playback_speed">Kecepatan pemutaran</string>
     <string name="playback_speed_value" translatable="false">%1$s×</string>
     <string name="equalizer">Equalizer</string>
@@ -547,12 +528,9 @@
     <string name="clear_recognition_history_question">Hapus riwayat pengenalan?</string>
     <string name="clear_selection">Hapus pilihan</string>
     <string name="client">Klien</string>
-    <string name="collection_sort_newest">Terbaru</string>
-    <string name="collection_sort_oldest">Terlama</string>
     <string name="could_not_add_to_playlist">Tidak dapat ditambahkan ke %1$s: %2$s</string>
     <string name="could_not_finish_adding_song">Tidak dapat menyelesaikan penambahan %1$s: %2$s</string>
     <string name="could_not_finish_removing_songs">Tidak dapat menyelesaikan penghapusan lagu: %1$s</string>
-    <string name="could_not_queue_download">Tidak dapat mengantrekan unduhan</string>
     <string name="delete_all_recent_from_searches_question">Hapus semua lagu dari pencarian terbaru?</string>
     <string name="delete_all_recent_searches_question">Hapus semua pencarian terbaru?</string>
     <string name="delete_downloaded_audio">Hapus audio yang diunduh</string>
@@ -568,7 +546,6 @@
     <string name="disliked_song">Lagu yang tidak disukai</string>
     <string name="dislike_song">Tandai lagu sebagai tidak disukai</string>
     <string name="done">Selesai</string>
-    <string name="download_not_found">Unduhan tidak ditemukan</string>
     <string name="drag_to_reorder">Seret untuk mengubah urutan</string>
     <string name="duplicate_song">Duplikat lagu</string>
     <string name="duration">Durasi</string>
@@ -615,11 +592,9 @@
     <string name="language_thai">Thai</string>
     <string name="language_ukrainian">Ukraina</string>
     <string name="less_than_one_minute">Kurang dari satu menit</string>
-    <string name="library_cached_songs">Lagu di-cache</string>
     <string name="library_favorite_songs">Lagu favorit</string>
     <string name="library_offline_songs">Lagu offline</string>
     <string name="library_top_songs">Lagu teratas Anda</string>
-    <string name="library_uploaded_songs">Lagu yang Anda unggah</string>
     <string name="listen_together_add_custom_server">Tambahkan server kustom</string>
     <string name="listen_together_add_queue_title">Tambahkan %1$s?</string>
     <string name="listen_together_share_logs">Bagikan log Dengar Bersama</string>
@@ -636,7 +611,6 @@
     <string name="loading">Memuat…</string>
     <string name="local">Lokal</string>
     <string name="local_file">File lokal</string>
-    <string name="lock_queue">Kunci antrean</string>
     <string name="login_failed_with_error">Gagal masuk: %1$s</string>
     <string name="lyrics_romanization_enable_description">Tampilkan cara membaca lirik dalam huruf Latin untuk bahasa seperti Jepang, Korea, atau Rusia</string>
     <string name="lyrics_romanization_languages_description">Baris bahasa Mandarin yang hanya menggunakan hanzi memerlukan mode romanisasi AI untuk menghasilkan pinyin yang akurat</string>
@@ -670,10 +644,8 @@
     <string name="remove">Hapus</string>
     <string name="remove_all">Hapus semua</string>
     <string name="removed_dislike">Tanda tidak suka dihapus</string>
-    <string name="removed_download">Unduhan dihapus</string>
     <string name="removed_from_library">Dihapus dari koleksi</string>
     <string name="remove_dislike">Hapus tanda tidak suka</string>
-    <string name="remove_from_device">Hapus dari perangkat</string>
     <string name="remove_from_favorites">Hapus dari favorit</string>
     <string name="remove_from_recent_question">Hapus dari daftar terbaru?</string>
     <string name="remove_from_saved_episodes">Hapus dari episode tersimpan</string>
@@ -703,7 +675,6 @@
     <string name="share_podcast">Bagikan podcast</string>
     <string name="share_song">Bagikan lagu</string>
     <string name="shuffle_playlist">Acak playlist</string>
-    <string name="sign_in_on_tv">Masuk ke TV</string>
     <string name="sign_in_to_youtube_music">Masuk ke YouTube Music</string>
     <string name="choose_youtube_channel">Pilih channel YouTube</string>
     <string name="choose_youtube_channel_description">Akun Google ini memiliki beberapa channel. Pilih satu yang ingin Anda gunakan.</string>
@@ -749,16 +720,13 @@
     <string name="unable_to_update_podcast">Tidak dapat memperbarui podcast</string>
     <string name="unavailable">Tidak tersedia</string>
     <string name="unknown_artist">Artis tidak dikenal</string>
-    <string name="unlock_queue">Buka kunci antrean</string>
     <string name="upload">Unggah</string>
-    <string name="uploaded_song_to_youtube_music">Lagu diunggah ke YouTube Music</string>
     <string name="song">Lagu</string>
     <string name="video">Video</string>
     <string name="you">Anda</string>
     <string name="library_sort_updated">Diperbarui</string>
     <string name="library_empty">Koleksi Anda kosong</string>
     <string name="new_playlist">Playlist baru</string>
-    <string name="new_label">Baru</string>
     <string name="sort_options">Opsi sortir</string>
     <string name="list_view">Daftar</string>
     <string name="playlist_reorder">Urutkan ulang</string>
@@ -873,8 +841,6 @@
     <string name="settings_localization">Bahasa dan wilayah</string>
     <string name="settings_content_language">Bahasa konten default</string>
     <string name="settings_content_country">Negara konten default</string>
-    <string name="settings_layouts">Tata letak</string>
-    <string name="settings_app_layout">Tata letak aplikasi</string>
     <string name="downloading">Mengunduh</string>
     <string name="more_options_for">Opsi lainnya untuk %1$s</string>
     <string name="press_x_or_esc_to_dismiss">Tekan %1$s ` atau Esc untuk menutup</string>
@@ -936,9 +902,7 @@
     <string name="lyrics_show_on_player_desc">Tampilkan baris lirik saat ini di pemutar</string>
     <string name="discord_rich_presence">Rich presence</string>
     <string name="theme_palette_vibrant">Cerah (Vibrant)</string>
-    <string name="progress_bar">Bilah progres</string>
     <string name="immersive_player_description">Sembunyikan bar sistem saat pemutar diperluas</string>
-    <string name="appearance_mini_player_swipe_sensitivity">Sensitivitas usapan</string>
     <string name="lyrics_provider_better_lyrics_description">TTML tersinkronisasi per kata dengan peran penyanyi, vokal latar, dan transliterasi jika tersedia</string>
     <string name="lyrics_provider_unison_description">Sumber komunitas dengan pencocokan melalui ID YouTube atau metadata. Dapat memberikan lirik tersinkronisasi per kata, per baris, atau lirik biasa.</string>
     <string name="lyrics_provider_paxsenix_description">Paxsenix mencari dan mengambil lirik tersinkronisasi per kata, vokal latar, dan transliterasi dari Apple Music</string>
@@ -951,12 +915,10 @@
     <string name="block_screenshots">Blokir penangkapan layar</string>
     <string name="credits_lyrics_ui_services">UI dan layanan lirik</string>
     <string name="lyrics_change_on_tap_desc">Saat aktif, aplikasi akan pindah ke awal baris yang Anda ketuk. Saat nonaktif, ketukan tidak melakukan apa pun.</string>
-    <string name="appearance_mini_player_type">Tipe pemutar mini</string>
     <string name="lyrics_provider_kugou_description">LRC tersinkronisasi per baris dengan pencocokan durasi, sangat berguna untuk musik Tiongkok dan Asia</string>
     <string name="theme_palette_tonal_spot">Titik tonal</string>
     <string name="theme_palette_fruit_salad">Salad buah (Fruit salad)</string>
     <string name="app_font_downloads">Unduhan font cepat</string>
-    <string name="android_auto_pinned_playlist_mode">Pemutaran playlist</string>
     <string name="lyrics_show_translations">Terjemahan</string>
     <string name="top_tracks">Lagu teratas</string>
     <string name="device_connect_unshareable_queue">Antrean ini mengandung file lokal dan tidak dapat dibagikan.</string>
@@ -1146,8 +1108,6 @@
     <string name="restore_backup_confirm">Pulihkan cadangan?</string>
     <string name="restore">Pulihkan</string>
     <string name="restoring_backup">Memulihkan cadangan Anda…\nWAV0 akan dimulai ulang secara otomatis.</string>
-    <string name="settings_layout_canvas">Kanvas</string>
-    <string name="spotify_import_error_sign_in_failed">Gagal masuk ke Spotify.</string>
     <plurals name="spotify_import_skipped_playlists">
         <item quantity="other">Melewati %1$d playlist Spotify yang tidak memiliki lagu untuk diimpor.</item>
     </plurals>
@@ -1328,8 +1288,6 @@
     <string name="settings_solid">Padat</string>
     <string name="settings_open_log_folder">Buka folder log</string>
     <string name="settings_color_hex">Warna hex</string>
-    <string name="settings_floating_search">Pencarian mengambang</string>
-    <string name="settings_floating_search_description">Buka pencarian di popup Spotlight</string>
     <string name="settings_artist_source_custom">Kustom</string>
     <string name="spotify_login_waiting">Menunggu masuk Spotify…</string>
     <string name="spotify_login_button">Buka halaman masuk Spotify</string>
@@ -1394,10 +1352,6 @@
     <string name="mysterious_fourth_tab">Tab keempat yang misterius</string>
     <string name="lyrics_respect_agent_positioning_desc">Gunakan peran penyanyi untuk menyelaraskan baris lirik, termasuk vokal latar</string>
     <string name="lyrics_behavior">Perilaku lirik</string>
-    <string name="android_auto_pinned_playlists">Playlist berkendara yang disematkan</string>
-    <string name="android_auto_pinned_playlists_desc">Pilih hingga enam playlist untuk ditampilkan pertama kali di layar beranda mobil untuk pemutaran satu ketuk. Urutan pilihannya dipertahankan.</string>
-    <string name="android_auto_choose_pinned_playlists">Pilih playlist berkendara</string>
-    <string name="android_auto_pinned_playlist_mode_desc">Pilih cara playlist berkendara yang disematkan dimulai</string>
     <string name="voice_search_setting_desc">Gunakan tombol mikrofon untuk mencari dengan suara. Tahan item navigasi Pencarian untuk mengenali musik yang sedang terdengar di sekitar.</string>
     <string name="backup_restore_busy">Sedang memproses…</string>
     <string name="backup_sensitive_message">Cadangan berisi kunci API, kredensial akun, cookie autentikasi, token sesi, dan informasi sensitif lainnya. Siapa pun yang memiliki file ini dapat mengakses akun Anda. Simpanlah dengan aman. Jangan pernah membagikannya.</string>
@@ -1415,7 +1369,6 @@
     <string name="block_ai_slop_artists">Sembunyikan musik buatan AI</string>
     <string name="block_ai_slop_artists_desc">Periksa lagu yang ditampilkan melalui YouTube Music dan sembunyikan lagu yang berlabel buatan AI. Sembunyikan juga artis yang tercantum di Override92/AiSList. Daftar berlisensi CC BY-NC 4.0 ini diperbarui setiap hari dan dapat digunakan secara offline.</string>
     <string name="player_type">Tipe pemutar</string>
-    <string name="player_type_vintage">Vintage</string>
     <string name="themed">Tema</string>
     <string name="eq_disabled">Dinonaktifkan</string>
     <string name="no_profiles">Tidak ada profil equalizer</string>
@@ -1524,14 +1477,6 @@
     <string name="playlist_add_progress">%1$d dari %2$d lagu telah diproses</string>
     <string name="playlist_add_stopped">%1$d lagu telah ditambahkan atau sudah ada; penambahan %2$d lagu belum dikonfirmasi. Lagu yang berhasil ditambahkan tetap disimpan.</string>
     <string name="playlist_add_uncertain">Permintaan terakhir mungkin berhasil. Periksa playlist sebelum mencoba lagi.</string>
-    <string name="upload_sign_in_required">Masuk ke YouTube Music sebelum mengunggah lagu.</string>
-    <string name="upload_unsupported_type">YouTube Music tidak mendukung format ini. Ubah ke MP3, M4A, WMA, FLAC, atau OGG sebelum mengunggah. File Ogg Opus (.opus) juga didukung.</string>
-    <string name="upload_empty_file">File yang dipilih kosong atau ukurannya tidak tersedia.</string>
-    <string name="upload_too_large">File yang diunggah ke YouTube Music harus berukuran kurang dari 300 MB.</string>
-    <string name="upload_http_error">Gagal mengunggah (%1$d).</string>
-    <string name="upload_already_exists">Lagu ini sudah ada di unggahan YouTube Music Anda.</string>
-    <string name="delete_upload">Hapus unggahan</string>
-    <string name="delete_upload_question">Hapus unggahan ini dari YouTube Music?</string>
     <string name="like_all">Sukai semua</string>
     <string name="dislike_all">Tandai semua sebagai tidak disukai</string>
     <string name="import_error_playlist_tracks_unavailable">Tidak dapat memuat lagu dalam playlist dari %1$s. Ekspor playlist dan tempel daftar lagunya.</string>
@@ -1564,7 +1509,6 @@
     <string name="library_load_failed">Tidak dapat memuat koleksi Anda. Periksa koneksi Anda dan coba lagi.</string>
     <string name="recognition_microphone_permission_description">Izinkan akses mikrofon untuk mengenali musik. Jika permintaan izin tidak lagi muncul, aktifkan di setelan aplikasi.</string>
     <string name="app_font_reset_confirm">Hapus font yang diimpor dan gunakan font sistem?</string>
-    <string name="android_auto_playlists_load_failed">Tidak dapat memuat semua playlist YouTube.</string>
     <string name="import_choose_single_playlist">Pilih playlist atau lagu yang disukai untuk diimpor ke tujuan tersendiri.</string>
     <string name="import_error_track_limit">Pilih lebih sedikit playlist. Satu impor dapat berisi hingga %1$d lagu.</string>
     <string name="updates_notification_settings">Setelan notifikasi Android</string>
@@ -1722,7 +1666,6 @@
     <string name="blurred_artwork">Sampul buram</string>
     <string name="seek_duration_description_android">Jumlah detik yang dilewati saat mengetuk sampul dua kali atau menggunakan kontrol lompat</string>
     <string name="turntable_widget_description">Widget artwork melingkar dengan kontrol pemutaran</string>
-    <string name="settings_crop_album_art_description">Potong artwork album agar sesuai dengan antarmuka pemutar</string>
     <string name="lyrics_share_artwork_failed">Artwork tidak dapat dimuat. Anda masih dapat berbagi dengan latar belakang polos.</string>
     <string name="ai_test_detection_result">Deteksi: perlu diterjemahkan = %1$s</string>
     <string name="ai_test_translation_result">Contoh terjemahan: %1$s</string>
@@ -1778,7 +1721,6 @@
     <string name="subtitle_text_size">Ukuran teks subtitel video</string>
     <string name="background_color">Warna Latar</string>
     <string name="text_color">Warna teks</string>
-    <string name="search_music">Cari musik</string>
     <string name="crossfade">Crossfade</string>
     <string name="customize_colors">Sesuaikan warna</string>
     <string name="ai_translation_trigger_automatic_description">Deteksi bahasa, lalu terjemahkan hanya saat diperlukan</string>
@@ -1887,8 +1829,6 @@
     <string name="artist_photo_uploaded">Terunggah %1$s</string>
     <string name="artist_photo_view_author">Lihat profil Last.fm pengunggah</string>
     <string name="artist_photo_details_unavailable">Detail gambar tidak tersedia</string>
-    <string name="android_auto_quick_add_playlist">Playlist tambah cepat</string>
-    <string name="android_auto_quick_add_playlist_not_set">Pilih playlist tambah cepat di pengaturan Android Auto.</string>
     <string name="artist_lastfm_listeners">Pendengar Last.fm</string>
     <string name="artist_lastfm_scrobbles">Scrobble Last.fm</string>
     <string name="artist_lastfm_biography">Biografi Last.fm</string>
@@ -1899,7 +1839,6 @@
     <string name="scrobble_create_account">Buat akun</string>
     <string name="listen_together_host_card_title">Jadi host ruangan</string>
     <string name="player_type_classic">Klasik</string>
-    <string name="slider_standard">Standar</string>
     <string name="device_connect_account_unresolved">Identitas akun tidak tersedia. Masuk kembali di kedua perangkat dan pilih saluran YouTube yang sama.</string>
     <string name="openrouter_sign_in_title">Masuk melalui browser</string>
     <string name="deepl_api_key">Kunci API DeepL</string>
@@ -1928,7 +1867,6 @@
     <string name="no_recognized_songs_yet">Belum ada lagu yang dikenali</string>
     <string name="no_song_selected">Tidak ada lagu yang dipilih</string>
     <string name="playlist_metadata_unavailable">Metadata playlist tidak tersedia</string>
-    <string name="queued_song">%1$s ditambahkan ke antrean</string>
     <string name="recognition_network_error">Tidak dapat terhubung ke layanan pengenalan. Periksa koneksi internet Anda dan coba lagi.</string>
     <string name="ai_translation_trigger_manual_description">Gunakan tombol pengalih di menu lirik tiap lagu</string>
     <string name="stored_remove_all_message">Ini menghapus file audio yang tersimpan dari perangkat ini.</string>
@@ -1944,13 +1882,9 @@
     <plurals name="queued_songs">
         <item quantity="other">Antrean %1$d/%2$d lagu</item>
     </plurals>
-    <string name="cached_playlist">Dalam cache</string>
     <string name="seek_duration">Durasi lompat</string>
-    <string name="seek_duration_description">Detik untuk lompat dengan tombol panah</string>
     <string name="foreign_import_unsupported">File ini bukan cadangan dari aplikasi musik yang didukung</string>
     <string name="foreign_import_failed">Impor gagal: %1$s</string>
-    <string name="player_type_expressive">Ekspresif</string>
-    <string name="tv_sign_in_warning">Halaman masuk Google mungkin sulit digunakan dengan remote. Hubungkan keyboard atau mouse jika navigasi D-pad tidak dapat mencapai kolom.</string>
     <string name="use_suggestion">Gunakan saran</string>
     <string name="seek_duration_description_skip_controls">Detik untuk lompat dengan kontrol lompat</string>
     <string name="seek_feedback_seconds">%1$d dtk</string>
@@ -1960,7 +1894,6 @@
     <string name="account_picker_subtitle">Akun Google ini memiliki beberapa saluran. Pilih satu yang ingin digunakan.</string>
     <string name="legacy_shuffle_desc">Pengacakan lama menempatkan lagu saat ini di awal dan juga mengacak lagu yang telah diputar. Matikan untuk mengacak hanya lagu yang akan diputar. Entri yang ditandai sebagai auto-mix atau rekomendasi tetap mempertahankan urutannya di kedua mode.</string>
     <string name="remember_shuffle_and_repeat_desc">Ingat mode acak dan ulang saat aplikasi dimulai ulang</string>
-    <string name="export_playlist">Ekspor playlist</string>
     <string name="export_failed">Gagal ekspor playlist</string>
     <string name="clear_song_cache_dialog">Hapus semua cache lagu?</string>
     <string name="disable">Nonaktifkan</string>
@@ -2013,7 +1946,6 @@
     <string name="restore_confirm_title">Pulihkan cadangan?</string>
     <string name="restore_confirm_message">Tindakan ini akan memulihkan data aplikasi Anda dari cadangan.</string>
     <string name="uploading">Mengunggah…</string>
-    <string name="upload_failed">Gagal mengunggah</string>
     <string name="discord_logout">Keluar</string>
     <string name="app_language_system">Bawaan sistem</string>
     <string name="account_logout_webview_failed">Anda sudah keluar, tetapi profil masuk WebView tidak dapat dihapus.</string>
@@ -2023,14 +1955,6 @@
     <string name="playback_error">Kesalahan pemutaran</string>
     <string name="spotify_webview_not_writable">Login Spotify tidak dapat dimulai karena profil WebView tidak dapat ditulis.</string>
     <string name="spotify_login_open">Halaman masuk terbuka</string>
-    <string name="settings_layout_stage">Stage</string>
-    <string name="settings_system_window_frame">Bingkai jendela sistem</string>
-    <string name="settings_system_window_frame_description">Gunakan bingkai jendela sistem alih-alih dekorasi kustom. Memerlukan mulai ulang.</string>
-    <string name="settings_disable_wayland_fix">Nonaktifkan perbaikan skala Wayland</string>
-    <string name="settings_disable_wayland_fix_description">Nonaktifkan deteksi skala otomatis untuk sesi Wayland. Memerlukan mulai ulang.</string>
-    <string name="settings_crop_album_art">Pangkas sampul album</string>
-    <string name="settings_swap_player_controls">Tukar posisi tombol pemutar dan info lagu</string>
-    <string name="settings_swap_player_controls_description">Letakkan kontrol pemutar di tengah dan info lagu di kiri</string>
     <string name="settings_artist_banner_source">Sumber banner artis</string>
     <string name="player_canvas_desc">Putar video kanvas Spotify dan YouTube di belakang pemutar yang diperluas saat tersedia. Menggunakan lebih banyak penyimpanan dan data seluler.</string>
     <string name="mini_player_play_pause_button">Tombol putar/jeda</string>
@@ -2057,16 +1981,12 @@
     <string name="device_connect_default_device">Perangkat pemutaran default</string>
     <string name="device_connect_default_device_description">Mulai pemutaran di perangkat yang dipasangkan ini saat terhubung. Pilih Tidak Ada untuk menghapus pilihan default.</string>
     <string name="statistics_date_range">%1$s – %2$s</string>
-    <string name="queue_multi_select">Pilih beberapa</string>
-    <string name="queue_move_hint">Pindahkan: tekan OK untuk memilih atau meletakkan lagu, tombol Atas/Bawah untuk memindahkan, dan Kembali untuk selesai.</string>
-    <string name="queue_select_hint">Pilih beberapa: tekan OK untuk memilih lagu. Tekan kanan atau tahan OK untuk membuka tindakan.</string>
     <string name="device_connect_direct_address">Alamat IP dan port</string>
     <string name="download_filter_in_playlist">Dalam playlist</string>
     <string name="download_filter_not_in_playlist">Tidak dalam playlist</string>
     <string name="download_filter_unavailable">Tidak dapat memuat seluruh playlist. Menampilkan semua unduhan. Coba lagi untuk menerapkan filter playlist.</string>
     <string name="statistics_save_image">Simpan gambar statistik</string>
     <string name="statistics_share_failed">Tidak dapat membuat atau membagikan gambar statistik. Coba lagi.</string>
-    <string name="queue_move">Pindahkan</string>
     <string name="listen_together_suggestion_auto_approved">Saran lagu disetujui otomatis</string>
     <string name="album_save_to_account">Simpan di YouTube Music</string>
     <string name="album_saved_to_account">Album disimpan ke akun YouTube Music yang dipilih.</string>
@@ -2298,7 +2218,6 @@
     <string name="lyrics_romanization_syllable_title">Romanisasi suku kata di bawah kata</string>
     <string name="menu_redo">Ulangi</string>
     <string name="settings_appearance_overview">Tema, font, dan tampilan pemutar</string>
-    <string name="settings_android_auto_overview">Playlist di mobil dan tujuan tambah cepat</string>
     <string name="settings_about_overview">Kontributor, tautan komunitas, dan lisensi</string>
     <string name="settings_supported_links_overview">Pilih tautan YouTube yang dibuka di WAV0</string>
     <string name="settings_equalizer_overview">Preset suara, pita frekuensi, dan profil</string>
@@ -2324,12 +2243,9 @@
     <string name="settings_artist_banner_summary">Pilih gambar banner dari YouTube, Apple Music, Last.fm, atau gambar khusus</string>
     <string name="settings_auto_playlist_summary">Tampilkan playlist otomatis ini di koleksi</string>
     <string name="settings_palette_style_summary">Ubah cara aplikasi menggabungkan warna tema yang dihasilkan</string>
-    <string name="settings_library_density_summary">Jumlah kolom dalam kisi koleksi</string>
     <string name="settings_interface_density_summary">Ukuran teks, ikon, dan kontrol di seluruh aplikasi</string>
     <string name="settings_initial_tab_summary">Pilih tab yang dibuka saat aplikasi dimulai</string>
     <string name="settings_bottom_navigation_summary">Pertahankan navigasi di bawah pada layar lebar</string>
-    <string name="settings_app_layout_summary">Pilih pembagian jendela antara konten dan pemutar</string>
-    <string name="settings_swipe_sensitivity_summary">Atur sensitivitas geser untuk mengganti lagu</string>
     <string name="settings_player_control_summary">Tampilkan kontrol ini di pemutar yang diperluas</string>
     <string name="settings_mini_player_control_summary">Tampilkan kontrol ini di pemutar mini</string>
     <string name="settings_mini_player_progress_summary">Tampilkan kemajuan pemutaran di sekeliling sampul pemutar mini</string>
@@ -2346,7 +2262,6 @@
     <string name="settings_discord_activity_type_summary">Pilih cara Discord menyebut aktivitas musik Anda</string>
     <string name="settings_discord_activity_name_summary">Nama yang ditampilkan di samping jenis aktivitas di Discord</string>
     <string name="settings_discord_link_button_summary">Tampilkan tombol tautan di profil Discord Anda</string>
-    <string name="settings_quick_add_summary">Playlist untuk tombol Tambahkan ke playlist di Android Auto</string>
     <string name="settings_room_server_summary">Pilih server yang menghubungkan anggota ruangan</string>
     <string name="settings_room_blocks_summary">Orang yang Anda cegah bergabung ke ruangan Anda</string>
     <string name="settings_room_help_summary">Kode ruangan, kontrol host, dan saran lagu</string>
@@ -2361,7 +2276,6 @@
     <string name="settings_thumbnail_shape_summary">Pilih bentuk sampul di pemutar yang diperluas</string>
     <string name="settings_audio_quality_summary">Kualitas lebih tinggi memakai lebih banyak data dan penyimpanan</string>
     <string name="settings_resume_prompt_summary">Hanya berlaku jika pemutaran sedang berlangsung saat aplikasi ditutup</string>
-    <string name="settings_player_layout_summary">Ubah susunan sampul dan kontrol pemutaran</string>
     <string name="settings_filter_q_summary">Q mengatur lebar atau resonansi filter yang dipilih</string>
     <string name="bottom_sheet_pane_title">Panel bawah</string>
     <string name="lyrics_active_by_real_timing">Sorot lirik sesuai penanda waktunya</string>
@@ -2422,7 +2336,6 @@
     <string name="prefer_word_synced_lyrics">Lebih memilih lirik yang disinkronkan per kata</string>
     <string name="prefer_word_synced_lyrics_description">Cari penanda waktu per kata di sumber yang diaktifkan sebelum menggunakan lirik tersinkronisasi per baris atau lirik biasa</string>
     <string name="channel_switch_browse_hint">Buka menu foto profil di laman YouTube Music dan pilih channel Anda, lalu pilih %1$s.</string>
-    <string name="settings_library_grid_columns">Kolom kisi koleksi</string>
     <string name="ai_setup_model_description">Model ini menerjemahkan lirik Anda secara gratis sesuai dengan batasan OpenRouter. Satu lagu dapat menggunakan lebih dari 1 permintaan. Anda dapat memilih model berbayar dan sumber lain di pengaturan lanjutan.</string>
     <string name="active_lyrics_alignment">Posisi baris lirik yang aktif</string>
     <string name="devtools_render_backend_direct3d">Direct3D</string>
@@ -2458,10 +2371,6 @@
     <string name="devtools_render_backend_description">Perubahan berlaku setelah aplikasi dimulai ulang. Pengaturan API rendering melalui variabel lingkungan dan JVM diprioritaskan. Skiko dapat beralih ke opsi lain jika backend yang dipilih gagal diinisialisasi.</string>
     <string name="ai_setup_privacy_hint">Kebijakan data OpenRouter Anda mengecualikan endpoint untuk model ini. Tinjau opsi model gratis dan penyedia layanan dalam pengaturan privasi OpenRouter, lalu coba lagi.</string>
     <string name="ai_setup_credit_hint">Periksa saldo akun Anda dan batas kredit pada kunci OpenRouter Anda. Kunci OAuth dapat memiliki batasnya sendiri. Coba lagi setelah menyelesaikan masalah batas tersebut.</string>
-    <string name="desktop_minimize_to_tray">Minimalkan ke tray</string>
-    <string name="desktop_minimize_to_tray_desc">Menutup jendela akan meminimalkan WAV0 ke tray, bukan menutupnya</string>
-    <string name="desktop_tray_toggle_on_click">Sembunyikan atau tampilkan saat klik di tray</string>
-    <string name="desktop_tray_toggle_on_click_desc">Mengklik kiri ikon tray akan membuka atau menutup jendela WAV0</string>
     <string name="search_episodes">Cari episode</string>
     <plurals name="days">
         <item quantity="other">%1$d hari</item>
@@ -2469,17 +2378,14 @@
     <string name="duration_three_units">%1$s, %2$s, %3$s</string>
     <string name="switch_to_video">Ganti ke video</string>
     <string name="duration_two_units">%1$s, %2$s</string>
-    <string name="matugen_colors">Warna Matugen</string>
     <string name="content_undo_hint">Kamu dapat membatalkan ini di %1$s.</string>
     <string name="density_extra_large">Ekstra besar (150%)</string>
     <string name="density_huge">Sangat besar (175%)</string>
     <string name="auto_download_saved_collections">Unduh otomatis album dan playlist yang disimpan</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Mengklik kanan ikon tray akan membuka atau menutup jendela WAV0</string>
     <string name="ai_setup_verify_description">Saat Anda memilih Selesai, aplikasi mengirim contoh singkat ke model gratis pilihan Anda. Terjemahan hanya diaktifkan setelah pengujian berhasil.</string>
     <string name="density_massive">Paling besar (200%)</string>
     <string name="content_undo_path">%1$s &gt; %2$s &gt; %3$s</string>
     <string name="spotify_import_create_new_local_playlist">Buat daftar putar lokal baru</string>
-    <string name="updates_nightly_builds_desc">Dapatkan versi baru setelah setiap perubahan. Nightly build mungkin tidak stabil.</string>
     <string name="window_title_now_playing">%1$s • %2$s</string>
     <string name="desktop_omarchy_unsupported">WAV0 tidak berjalan di Omarchy. Gunakan distribusi Linux lain, Windows 10 atau lebih baru, atau macOS.</string>
     <string name="add_to_library">Tambahkan ke koleksi</string>
@@ -2488,11 +2394,9 @@
     <string name="blocked_songs_empty">Tidak ada lagu yang diblokir</string>
     <string name="classic_recommendations">Rekomendasi klasik</string>
     <string name="support_prompt_title">Menikmati aplikasinya?</string>
-    <string name="matugen_colors_description">Gunakan palet wallpaper yang ditulis Matugen ke ~/.config/metrolist/matugen.properties</string>
     <string name="blocked_songs">Lagu yang diblokir</string>
     <string name="blocked_songs_desc">Pulihkan lagu yang Anda tandai tidak suka atau Anda blokir</string>
     <string name="foreign_import_error_generic">Cadangan tidak bisa diimpor</string>
-    <string name="updates_nightly_builds">Build Nightly</string>
     <string name="updates_force_install">Tetap instal</string>
     <string name="ai_api_key_optional">Opsional, model gratis bekerja tanpa kunci</string>
     <string name="lyrics_romanization_larger_text">Teks lebih besar: Romanisasi atau lirik</string>
@@ -2517,7 +2421,6 @@
     <string name="search_online_short">Daring</string>
     <string name="lyrics_search_online_query">Lirik %1$s %2$s</string>
     <string name="classic_recommendations_desc">Bangun Pilihan Cepat dari riwayat mendengarkan Anda dan putar daftar “Berikutnya” YouTube pribadi Anda secara berurutan, seperti Metrolist 13</string>
-    <string name="classic_recommendations_desc_desktop">Putar daftar “Berikutnya” YouTube pribadi Anda secara berurutan, seperti Metrolist 13</string>
     <string name="devtools_playback_log_title">Log peristiwa aplikasi</string>
     <string name="devtools_playback_log_count">%1$d peristiwa terekam</string>
     <string name="devtools_playback_log_cleared">Log aplikasi telah dihapus</string>
@@ -2542,14 +2445,6 @@
     <string name="clear_fetched_lyrics">Hapus lirik yang telah diambil</string>
     <string name="clear_fetched_lyrics_description">Ambil kembali lirik dari penyedia Anda saat ini. Lirik milik Anda, lirik yang Anda pilih untuk sebuah lagu, dan offset lirik tetap tersimpan.</string>
     <string name="clear_fetched_lyrics_confirm">Hapus semua lirik yang diambil dari penyedia? Lirik akan diambil kembali saat setiap lagu diputar berikutnya.</string>
-    <string name="updates_install_method">Instal pembaruan dengan</string>
-    <string name="updates_install_method_desc">Root dan Shizuku menginstal pembaruan tanpa konfirmasi.</string>
-    <string name="updates_install_method_system">Penginstal paket Android</string>
-    <string name="updates_install_method_root">Root</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">Akses root ditolak atau tidak tersedia</string>
-    <string name="updates_shizuku_unavailable">Shizuku tidak berjalan</string>
-    <string name="updates_shizuku_denied">Izin Shizuku ditolak</string>
     <string name="updates_auto_install">Instal pembaruan secara otomatis</string>
     <string name="updates_auto_install_desc">Unduh dan instal pembaruan saat tidak ada yang diputar. Memerlukan root, Shizuku, atau Android 12 dan lebih baru dengan izin untuk menginstal aplikasi.</string>
     <string name="listenbrainz_server_url">URL Server</string>
@@ -2557,7 +2452,6 @@
     <string name="listenbrainz_invalid_server_url">Masukkan alamat http atau https</string>
     <string name="hide_playlist_recommendations">Sembunyikan rekomendasi daftar putar</string>
     <string name="hide_playlist_recommendations_desc">Sembunyikan lagu yang direkomendasikan di bawah daftar putar</string>
-    <string name="slider_standard_buffered">Standar dengan buffer</string>
     <string name="already_in_playlist">Sudah ada</string>
     <string name="no_new_playlist_suggestions">Tidak ada saran daftar putar baru</string>
     <string name="share_song_to_story">Bagikan ke Story</string>
@@ -2663,8 +2557,6 @@
     <string name="app_icon_gradient_dark">Gradien Gelap</string>
     <string name="app_icon_gradient_light">Gradien Terang</string>
     <string name="open_lyrics_settings">Pengaturan lirik</string>
-    <string name="android_auto_voice_search_prefer_song">Utamakan lagu</string>
-    <string name="android_auto_voice_search_prefer_artist">Utamakan artis</string>
     <string name="scrobbling">Scrobbling</string>
     <string name="scrobble_connected_as">Terhubung sebagai %1$s</string>
     <string name="sonosphere_enable_description">Kirim lagu yang diputar ke Sonosphere</string>
@@ -2679,20 +2571,12 @@
     <string name="wrapped_longest_session">Sesi terpanjang Anda</string>
     <string name="cast_add_device_url">Tambahkan perangkat melalui URL</string>
     <string name="cast_keep_app_open">Biarkan WAV0 tetap terbuka agar casting tetap berjalan tanpa hambatan.</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="playlist_cover_youtube">Sinkronkan dengan YouTube Music</string>
     <string name="external_activity_unavailable">Tidak ada aplikasi yang tersedia untuk membuka aksi ini, atau akses ditolak.</string>
     <string name="discord_browsing">Sedang menjelajah</string>
     <string name="theme_palette_dynamic">Dinamis</string>
     <string name="lyrics_active_line_above_artwork">Lirik di atas sampul</string>
     <string name="lyrics_active_line_above_artwork_desc">Tampilkan baris lirik aktif di atas sampul album, bukan di bawahnya</string>
-    <string name="android_auto_song_playback_mode">Pemutaran lagu dari hasil pencarian</string>
-    <string name="android_auto_song_playback_mode_desc">Pilih apa yang akan diputar saat Anda mengeklik lagu di hasil pencarian</string>
-    <string name="android_auto_play_queue">Antrean hasil pencarian</string>
-    <string name="android_auto_play_single_song">Lagu pilihan saja</string>
-    <string name="android_auto_play_radio">Mix radio lagu pilihan</string>
-    <string name="android_auto_templates">Layar mobil terfokus pada pengendara</string>
-    <string name="android_auto_templates_desc">Tampilkan bagian-bagian beranda dan layar pemutaran penuh di Android Auto. Nonaktifkan untuk menggunakan peramban media standar. Hubungkan kembali ponsel Anda untuk menerapkan perubahan.</string>
     <string name="resume_on_open_title">Jika musik sedang diputar saat ditutup</string>
     <string name="resume_on_open_nothing">Jangan lakukan apa pun</string>
     <string name="resume_on_open_continue">Lanjutkan saat aplikasi dibuka</string>
@@ -2719,8 +2603,6 @@
     <string name="discord_logout_message">Anda akan keluar dari Discord dan Rich Presence akan berhenti diperbarui.</string>
     <string name="account_logout_message">Anda akan keluar dari akun YouTube Music di perangkat ini. Konten yang diunduh dan konten lokal akan tetap tersedia.</string>
     <string name="go_forward">Maju</string>
-    <string name="desktop_show_taskbar_progress">Tampilkan progres pemutar pada taskbar</string>
-    <string name="desktop_show_taskbar_progress_desc">Tampilkan progres trek saat ini pada ikon taskbar</string>
     <string name="multiline_song_titles">Judul lagu yang terdiri dari beberapa baris</string>
     <string name="multiline_song_titles_description">Tampilkan judul lagu yang panjang dalam daftar hingga 3 baris agar tidak terpotong</string>
     <string name="youtube_request_failed">Tidak dapat memuat konten dari YouTube Music. Coba lagi.</string>
@@ -2740,8 +2622,6 @@
     <string name="discord_activity_sharing_hint">Jika orang lain tidak dapat melihat musik Anda, periksa opsi Bagikan aktivitas saya di pengaturan Discord untuk akun ini.</string>
     <string name="metro_easter_egg_enabled">🚇 Selamat datang di Metro! Hati-hati dengan celah peron.</string>
     <string name="metro_easter_egg_disabled">Mode Metro dinonaktifkan</string>
-    <string name="metro_easter_egg_title">Mode Metro</string>
-    <string name="metro_easter_egg_description">Naik kereta MP14 di sepanjang bilah progres pemutaran. Ilustrasi kereta oleh @ipsumhh (x.com/ipsumhh).</string>
     <string name="app_icon_aurum_dark">Aurum Gelap</string>
     <string name="app_icon_aurum_light">Aurum Terang</string>
     <string name="app_icon_haze_dark">Haze Gelap</string>
@@ -2756,9 +2636,6 @@
     <string name="app_icon_train_black">Kereta Hitam</string>
     <string name="app_icon_train_white">Kereta Putih</string>
     <string name="lyrics_provider_limusic_description">Lirik dari komunitas yang disinkronkan dengan video YouTube yang sama persis</string>
-    <string name="android_auto_show_tracks">Tampilkan lagu</string>
-    <string name="android_auto_voice_search_name_conflict">Konflik nama dalam pencarian suara</string>
-    <string name="android_auto_voice_search_name_conflict_desc">Jika nama yang dicari cocok dengan judul lagu dan nama artis, pilih apakah akan memutar lagu tersebut atau lagu-lagu artis itu.</string>
     <string name="scrobble_service">Layanan</string>
     <string name="sonosphere_connect_description">Buat token di Sonosphere melalui menu Pengaturan, lalu pilih Aplikasi</string>
     <string name="teal_enable_description">Simpan lagu yang diputar ke akun Atmosphere Anda untuk teal.fm</string>
@@ -2784,8 +2661,6 @@
     <string name="cast_device_description_url_hint">Gunakan URL HTTP deskripsi perangkat pemutar dengan alamat IPv4 privatnya. Nama host tidak didukung.</string>
     <string name="cast_stream_port_unavailable">Tidak dapat membuka port streaming lokal untuk casting. Pastikan jaringan ini tersedia.</string>
     <string name="cast_stream_unreachable">Speaker belum meminta streaming audio. Pastikan firewall Anda mengizinkan koneksi streaming masuk dari speaker dan kedua perangkat berada di jaringan yang sama.</string>
-    <string name="pin_miniplayer_on_hyprland">Tetap tampilkan pemutar mini di semua ruang kerja</string>
-    <string name="pin_miniplayer_on_hyprland_description">Sematkan jendela mengambang di Hyprland saat Anda membuka pemutar mini lagi</string>
     <string name="login_webview2_unavailable">Microsoft Edge WebView2 tidak terpasang atau diblokir di komputer ini sehingga jendela masuk tidak dapat dibuka. Gunakan Masuk dengan Token untuk masuk.</string>
     <string name="display_settings">Tampilan</string>
     <string name="refresh_rate_title">Kecepatan refresh pilihan</string>

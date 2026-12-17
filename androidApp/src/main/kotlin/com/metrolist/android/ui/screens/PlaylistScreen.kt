@@ -145,7 +145,6 @@ import com.metrolist.shared.model.sortedForPlaylist
 import com.metrolist.shared.playback.fromPlaylist
 import com.metrolist.shared.playlist.PlaylistPartiallyUpdatedException
 import com.metrolist.shared.settings.HiddenLibraryItems
-import com.metrolist.shared.settings.SavedPlaylistSongSorting
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongLikeState
@@ -156,10 +155,8 @@ import com.metrolist.shared.ui.components.CollectionLoadingPlaceholder
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.CollectionSongsLoadingPlaceholder
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
-import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.PlaylistCoverImage
 import com.metrolist.shared.ui.components.PlaylistCoverMethodDialog
-import com.metrolist.shared.ui.components.PlaylistOrderControls
 import com.metrolist.shared.ui.components.PopupContent
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.components.SongSelectionControls
@@ -170,10 +167,8 @@ import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.screens.PlaylistContent
 import com.metrolist.shared.ui.screens.playlistContentText
-import com.metrolist.shared.ui.screens.playlistOrderControlsText
 import com.metrolist.shared.ui.selection.rememberSelectionState
 import com.metrolist.shared.ui.theme.uiEnhanced
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.utils.ArtworkPrefetchWindow
 import com.metrolist.shared.utils.ShareUrls
 import kotlinx.coroutines.CancellationException
@@ -765,7 +760,7 @@ fun PlaylistScreen(
                     navigationIcon = {
                         IconButton(
                             onClick = onBackClick,
-                            modifier = Modifier.tvFocusHighlight(CircleShape),
+                            modifier = Modifier,
                             shapes = IconButtonDefaults.shapes(),
                         ) {
                             Icon(
@@ -790,7 +785,7 @@ fun PlaylistScreen(
                                         }
                                     }
                                 },
-                                modifier = Modifier.tvFocusHighlight(CircleShape),
+                                modifier = Modifier,
                                 shapes = IconButtonDefaults.shapes(),
                             ) {
                                 Icon(
@@ -800,7 +795,7 @@ fun PlaylistScreen(
                             }
                         }
                         IconButton(
-                            modifier = Modifier.tvFocusHighlight(CircleShape).navigationPopupSource(),
+                            modifier = Modifier.navigationPopupSource(),
                             onClick = { showMenu = true },
                             shapes = IconButtonDefaults.shapes(),
                         ) {
@@ -1188,7 +1183,7 @@ fun PlaylistScreen(
                                 TextButton(
                                     onClick = { launchCoverPicker() },
                                     enabled = coverReadJob == null,
-                                    modifier = Modifier.tvFocusHighlight(CircleShape),
+                                    modifier = Modifier,
                                     shapes = ButtonDefaults.shapes(),
                                 ) {
                                     Text(stringResource(Res.string.choose_from_library))
@@ -1196,7 +1191,7 @@ fun PlaylistScreen(
                                 if (stagedCoverUri != null || hasStagedCustom) {
                                     TextButton(
                                         onClick = { stageCoverRemoval() },
-                                        modifier = Modifier.tvFocusHighlight(CircleShape),
+                                        modifier = Modifier,
                                         shapes = ButtonDefaults.shapes(),
                                     ) {
                                         Text(stringResource(Res.string.remove_custom_image))

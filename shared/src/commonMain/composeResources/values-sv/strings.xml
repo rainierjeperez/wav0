@@ -43,7 +43,6 @@
     <string name="mix">Mix</string>
     <string name="details">Detaljer</string>
     <string name="edit">Redigera</string>
-    <string name="start_radio">Starta radion</string>
     <string name="play">Spela</string>
     <string name="pause">Pausa</string>
     <string name="play_next">Spela nästa</string>
@@ -137,7 +136,6 @@
     <string name="lyrics_provided_by">Låttext från %1$s</string>
     <string name="lyrics_written_by">Skriven av %1$s</string>
     <string name="lyrics_auto_scroll_btn">Automatisk rullning</string>
-    <string name="squiggly">Vågig</string>
     <string name="action_logout">Logga ut</string>
     <string name="action_login">Logga in</string>
     <string name="action_not_now">Inte nu</string>
@@ -165,7 +163,6 @@
     <string name="music_video_resolution" tools:ignore="MissingTranslation">Videoupplösning</string>
     <string name="music_video_resolution_desc" tools:ignore="MissingTranslation">Ändra upplösningen för den här musikvideon</string>
     <string name="music_video_resolution_current" tools:ignore="MissingTranslation">Spelas just nu</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">Cache för musikvideor</string>
     <string name="clear_music_video_cache" tools:ignore="MissingTranslation">Rensa cache för musikvideor</string>
     <string name="clear_music_video_cache_desc" tools:ignore="MissingTranslation">Ta bort cachade kopplingar mellan låtar och videor</string>
     <string name="image_cache">Bildcache</string>
@@ -188,7 +185,6 @@
     <string name="size_used">%1$s används</string>
     <string name="storage_in_total">Totalt %1$s</string>
     <string name="downloads">Nedladdningar</string>
-    <string name="youtube_playlists">YouTube-spellistor</string>
     <string name="podcasts">Poddar</string>
     <string name="download_location">Nedladdningsplats</string>
     <string name="animated_cover_resolution">Kvalitet på animerat omslag</string>
@@ -326,20 +322,15 @@
     <string name="app_font_download_error">Det gick inte att ladda ned %1$s. Kontrollera anslutningen och försök igen.</string>
     <string name="app_font_import_custom">Importera en TTF- eller OTF-fil</string>
     <string name="appearance_mini_player">Minispelare</string>
-    <string name="appearance_mini_player_type">Typ av minispelare</string>
     <string name="appearance_player">Spelare</string>
     <string name="appearance_player_style">Spelarstil</string>
     <string name="appearance_player_style_description">Spelare, omslag, bakgrunder, reglage, knappfärger</string>
     <string name="layout">Layout</string>
     <string name="background">Bakgrund</string>
-    <string name="progress_bar">Förloppsindikator</string>
     <string name="immersive_player">Uppslukande spelare</string>
     <string name="immersive_player_description">Dölj systemfälten när spelaren är utfälld</string>
-    <string name="song_gestures">Gester för låtar</string>
-    <string name="appearance_enable_swipe_to_change_track">Svep över skivomslaget för att byta låt</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Spela upp videor i minispelaren</string>
     <string name="appearance_play_videos_in_mini_player_desc" tools:ignore="MissingTranslation">Visa musikvideor medan minispelaren är minimerad</string>
-    <string name="appearance_mini_player_swipe_sensitivity">Svepkänslighet</string>
     <string name="appearance_misc">Övrigt</string>
     <string name="appearance_default_open_tab">Standardflik som öppnas</string>
     <string name="appearance_navigation_tabs">Navigeringsflikar</string>
@@ -356,8 +347,6 @@
     <string name="appearance_show_liked_playlist">Visa spellistan med gillade låtar</string>
     <string name="appearance_show_downloaded_playlist">Visa spellistan med nedladdade låtar</string>
     <string name="appearance_show_top_playlist">Visa toppspellista</string>
-    <string name="appearance_show_uploaded_playlist">Visa spellistan med uppladdade låtar</string>
-    <string name="appearance_show_cached_playlist">Visa spellistan med cachade låtar</string>
     <string name="player_settings_title">Spelare och ljud</string>
     <string name="lyrics_settings_title">Låttext</string>
     <string name="sources">Källor</string>
@@ -398,19 +387,8 @@
         <item quantity="one">%1$d artist blockerad</item>
         <item quantity="other">%1$d artister blockerade</item>
     </plurals>
-    <string name="android_auto_pinned_playlists">Fästa spellistor för bilresan</string>
-    <string name="android_auto_pinned_playlists_desc">Välj upp till sex spellistor som ska visas först på bilens startskärm och kunna spelas upp med ett tryck. De visas i den ordning du valde dem.</string>
-    <string name="android_auto_pinned_playlists_count">Fästa: %1$d av %2$d</string>
-    <string name="android_auto_choose_pinned_playlists">Välj spellistor för bilresan</string>
-    <string name="android_auto_pinned_playlist_mode">Uppspelning av spellista</string>
-    <string name="android_auto_pinned_playlist_mode_desc">Välj hur fästa spellistor för bilresan ska starta</string>
-    <string name="android_auto_play_in_order">Spela i ordning</string>
-    <string name="android_auto_no_playlists">Inga spellistor är tillgängliga.</string>
-    <string name="android_auto_local_playlist">Sparad spellista</string>
     <string name="android_auto_youtube_playlist">YouTube-spellista</string>
-    <string name="android_auto_driving_playlists">Spellistor för bilresan</string>
     <string name="my_top_100">Mina 100 mest spelade</string>
-    <string name="uploaded_playlist_name">Uppladdade</string>
     <string name="prompt_continue_playback">Fråga innan uppspelningen fortsätter</string>
     <string name="continue_playback_title">Fortsätta uppspelningen?</string>
     <string name="continue_playback_message">Fortsätta uppspelningen av ”%1$s”?</string>
@@ -520,15 +498,9 @@
     <string name="listen_together_waiting_for_approval">Väntar på att värden ska godkänna din förfrågan…</string>
     <string name="listen_together_host">Värd</string>
     <string name="player_type">Spelartyp</string>
-    <string name="player_type_modern">Modern</string>
-    <string name="player_type_vintage">Retro</string>
     <string name="player_thumbnail_style">Miniatyrbild</string>
     <string name="player_background_style">Bakgrund</string>
     <string name="themed">Temabaserad</string>
-    <string name="slider_style">Skjutreglagestil</string>
-    <string name="wavy">Vågig</string>
-    <string name="slim">Smal</string>
-    <string name="slider_track_thickness">Reglagets tjocklek</string>
     <string name="playback_speed">Uppspelningshastighet</string>
     <string name="playback_speed_value" translatable="false">%1$s×</string>
     <string name="equalizer">Equalizer</string>
@@ -636,14 +608,11 @@
     <string name="clear_section">Rensa %1$s</string>
     <string name="clear_selection">Rensa markering</string>
     <string name="client">Klient</string>
-    <string name="collection_sort_newest">Nyaste</string>
-    <string name="collection_sort_oldest">Äldst</string>
     <string name="compact_rounded">Kompakt och rundad</string>
     <string name="configured">Konfigurerad</string>
     <string name="could_not_add_to_playlist">Kunde inte lägga till i %1$s: %2$s</string>
     <string name="could_not_finish_adding_song">Kunde inte slutföra tillägget av %1$s: %2$s</string>
     <string name="could_not_finish_removing_songs">Kunde inte slutföra borttagning av låtar: %1$s</string>
-    <string name="could_not_queue_download">Det gick inte att lägga nedladdningen i kö</string>
     <string name="deepl_api_key">DeepL-API-nyckel</string>
     <string name="delete_all_recent_from_searches_question">Radera alla låtar från senaste sökningar?</string>
     <string name="delete_all_recent_searches_question">Ta bort alla senaste sökningar?</string>
@@ -660,7 +629,6 @@
     <string name="disliked_song">Låt jag inte gillar</string>
     <string name="dislike_song">Ogilla låt</string>
     <string name="done">Klar</string>
-    <string name="download_not_found">Nedladdningen hittades inte</string>
     <string name="drag_to_reorder">Dra för att ändra ordning</string>
     <string name="duplicate_song">Dubblett av låt</string>
     <string name="duration">Varaktighet</string>
@@ -697,7 +665,6 @@
     <string name="history_remove_item_message">Ta bort %1$s från din lyssningshistorik.</string>
     <string name="history_sort_listening_time">Lyssningstid</string>
     <string name="home_load_item_failed">Kunde inte läsa in %1$s</string>
-    <string name="hours_and_minutes" translatable="false">%1$s %2$s</string>
     <string name="itag">Itag</string>
     <string name="language_arabic">Arabiska</string>
     <string name="language_belarusian">Belarusiska</string>
@@ -715,11 +682,9 @@
     <string name="language_thai">Thailändska</string>
     <string name="language_ukrainian">Ukrainska</string>
     <string name="less_than_one_minute">Mindre än en minut</string>
-    <string name="library_cached_songs">Cachade låtar</string>
     <string name="library_favorite_songs">Favoritlåtar</string>
     <string name="library_offline_songs">Offlinelåtar</string>
     <string name="library_top_songs">Dina mest spelade låtar</string>
-    <string name="library_uploaded_songs">Dina uppladdade låtar</string>
     <string name="listen_together_add_custom_server">Lägg till en anpassad server</string>
     <string name="listen_together_add_queue_title">Lägg till %1$s?</string>
     <string name="listen_together_server">Server</string>
@@ -743,7 +708,6 @@
     <string name="loading">Laddar…</string>
     <string name="local">Lokal</string>
     <string name="local_file">Lokal fil</string>
-    <string name="lock_queue">Lås kö</string>
     <string name="login_failed_with_error">Inloggningen misslyckades: %1$s</string>
     <string name="lyrics_romanization_as_main_description">Visar originalraden undertill. Markering på ordnivå kvarstår endast på originaltexten.</string>
     <string name="lyrics_romanization_detect_cyrillic_per_line">Identifiera kyrillisk skrift rad för rad</string>
@@ -784,7 +748,6 @@
     <string name="podcast">Podd</string>
     <string name="profile">Profil</string>
     <string name="profiles">Profiler</string>
-    <string name="queued_song">Köade %1$s</string>
     <string name="recent_from_searches">Från senaste sökningar</string>
     <string name="recent_searches">Senaste sökningar</string>
     <string name="recognition_failed">Identifieringen misslyckades</string>
@@ -798,10 +761,8 @@
     <string name="remove">Ta bort</string>
     <string name="remove_all">Ta bort allt</string>
     <string name="removed_dislike">Ogillamarkeringen har tagits bort</string>
-    <string name="removed_download">Nedladdning borttagen</string>
     <string name="removed_from_library">Borttagen från biblioteket</string>
     <string name="remove_dislike">Ta bort ogillamarkering</string>
-    <string name="remove_from_device">Ta bort från enheten</string>
     <string name="remove_from_favorites">Ta bort från favoriter</string>
     <string name="remove_from_recent_question">Ta bort från senaste?</string>
     <string name="remove_from_saved_episodes">Ta bort från sparade avsnitt</string>
@@ -832,7 +793,6 @@
     <string name="share_podcast">Dela podd</string>
     <string name="share_song">Dela låt</string>
     <string name="shuffle_playlist">Blanda spellista</string>
-    <string name="sign_in_on_tv">Logga in på TV</string>
     <string name="sign_in_to_youtube_music">Logga in på YouTube Music</string>
     <string name="choose_youtube_channel">Välj en YouTube-kanal</string>
     <string name="choose_youtube_channel_description">Detta Google-konto har flera kanaler. Välj den du vill använda.</string>
@@ -885,15 +845,12 @@
     <string name="tracks">Låtar</string>
     <string name="theme_mode_dark">Mörk</string>
     <string name="theme_mode_light">Ljus</string>
-    <string name="tv_sign_in_warning">Googles inloggningssidor kan vara svåra att använda med en fjärrkontroll. Anslut ett tangentbord eller en mus om du inte når ett fält med styrkorset.</string>
     <string name="unable_to_load_podcast">Det gick inte att läsa in podden</string>
     <string name="unable_to_update_podcast">Det gick inte att uppdatera podden</string>
     <string name="unavailable">Ej tillgänglig</string>
     <string name="unknown_artist">Okänd artist</string>
     <string name="unlike">Ta bort gillamarkering</string>
-    <string name="unlock_queue">Lås upp kö</string>
     <string name="upload">Ladda upp</string>
-    <string name="uploaded_song_to_youtube_music">Laddade upp låten till YouTube Music</string>
     <string name="use_search_text">Använd söktext</string>
     <string name="use_suggestion">Använd förslag</string>
     <string name="song">Låt</string>
@@ -902,7 +859,6 @@
     <string name="library_sort_updated">Uppdaterad</string>
     <string name="library_empty">Ditt bibliotek är tomt</string>
     <string name="new_playlist">Ny spellista</string>
-    <string name="new_label">Ny</string>
     <string name="sort_options">Sorteringsalternativ</string>
     <string name="grid_view">Rutnät</string>
     <string name="list_view">Lista</string>
@@ -990,7 +946,6 @@
     <string name="fonts">Typsnitt</string>
     <string name="liked">Gillade</string>
     <string name="my_top">Mina mest spelade</string>
-    <string name="cached_playlist">Cachad</string>
     <string name="cancel">Avbryt</string>
     <string name="show_more">Visa mer</string>
     <string name="show_less">Visa mindre</string>
@@ -1000,7 +955,6 @@
         <item quantity="other">%1$d gånger</item>
     </plurals>
     <string name="seek_duration">Hoppintervall</string>
-    <string name="seek_duration_description">Sekunder att hoppa över med piltangenterna</string>
     <string name="gradient">Färgövergång</string>
     <string name="prevent_duplicate_tracks_in_queue">Förhindra duplicerade låtar i kön</string>
     <string name="prevent_duplicate_tracks_in_queue_desc">Om en låt redan finns i kön, ta bort den gamla posten när du lägger till den igen</string>
@@ -1018,7 +972,6 @@
     <string name="persistent_shuffle_desc">Håll slumpblandning aktiverad när du startar nya låtar eller spellistor</string>
     <string name="remember_shuffle_and_repeat">Kom ihåg blandning och upprepning</string>
     <string name="remember_shuffle_and_repeat_desc">Kom ihåg blandnings- och upprepningsläge när du startar om appen</string>
-    <string name="export_playlist">Exportera spellista</string>
     <string name="export_failed">Misslyckades med att exportera spellista</string>
     <string name="auto_download_on_like">Ladda ned automatiskt när du gillar</string>
     <string name="clear_song_cache_dialog">Är du säker på att du vill rensa alla cachade låtar?</string>
@@ -1144,7 +1097,6 @@
     <string name="restore_confirm_title">Återställ säkerhetskopia?</string>
     <string name="restore_confirm_message">Detta återställer appens data från säkerhetskopian.</string>
     <string name="uploading">Laddar upp…</string>
-    <string name="upload_failed">Uppladdning misslyckades</string>
     <string name="onboarding_welcome_description">Ställ in integritet och systembehörigheter innan din första lyssning.</string>
     <string name="onboarding_migration_title">Ditt v13-bibliotek finns här</string>
     <string name="onboarding_migration_description">Vi hittade en fristående WAV0-databas. Migrera spellistor, historik, gillamarkeringar och biblioteksdata på plats. Du kan återställa originaldatabasen om migreringen misslyckas.</string>
@@ -1220,7 +1172,6 @@
     <string name="spotify_import_loading_library">Laddar ditt Spotify-bibliotek</string>
     <string name="spotify_import_loading_playlists">Laddar Spotify-spellistor</string>
     <string name="spotify_import_error_no_playlists">Inga Spotify-spellistor hittades.</string>
-    <string name="spotify_import_error_sign_in_failed">Spotify-inloggning misslyckades.</string>
     <string name="spotify_import_error_load_playlists">Kunde inte ladda de valda Spotify-spellistorna.</string>
     <string name="spotify_import_error_no_matched_songs">Inga låtar från denna spellista kunde matchas.</string>
     <string name="spotify_import_error_import_failed">Import av Spotify-spellista misslyckades.</string>
@@ -1320,7 +1271,6 @@
     <string name="exit_fullscreen">Lämna fullskärm</string>
     <string name="fullscreen">Fullskärm</string>
     <string name="go_back">Gå tillbaka</string>
-    <string name="search_music">Sök musik</string>
     <string name="clear_search">Rensa sökning</string>
     <string name="remove_from_search_history">Ta bort %1$s från sökhistoriken</string>
     <string name="downloading">Laddar ned</string>
@@ -1439,14 +1389,6 @@
     <string name="playlist_add_progress">Bearbetat %1$d av %2$d låtar</string>
     <string name="playlist_add_stopped">%1$d låtar har lagts till eller finns redan; det är ännu inte bekräftat om %2$d låtar har lagts till. Tillagda låtar har behållits.</string>
     <string name="playlist_add_uncertain">Den senaste begäran kan ha lyckats. Kontrollera spellistan innan du försöker igen.</string>
-    <string name="upload_sign_in_required">Logga in på YouTube Music innan du laddar upp låtar.</string>
-    <string name="upload_unsupported_type">YouTube Music stöder inte det här filformatet. Konvertera det till MP3, M4A, WMA, FLAC eller OGG innan du laddar upp det. Ogg Opus-filer (.opus) stöds också.</string>
-    <string name="upload_empty_file">Den valda filen är tom eller så är storleken inte tillgänglig.</string>
-    <string name="upload_too_large">Filer som laddas upp till YouTube Music måste vara mindre än 300 MB.</string>
-    <string name="upload_http_error">Uppladdningen misslyckades (%1$d).</string>
-    <string name="upload_already_exists">Den här låten finns redan bland dina uppladdningar i YouTube Music.</string>
-    <string name="delete_upload">Radera uppladdning</string>
-    <string name="delete_upload_question">Vill du radera den här uppladdningen från YouTube Music?</string>
     <string name="import_error_playlist_tracks_unavailable">Kunde inte läsa in spellistans låtar från %1$s. Exportera spellistan och klistra in låtlistan.</string>
     <string name="import_error_album_tracks_unavailable">Kunde inte läsa in albumets låtar från %1$s. Exportera albumet och klistra in låtlistan.</string>
     <string name="verified_artists">Verifierade artister</string>
@@ -1477,7 +1419,6 @@
     <string name="library_load_failed">Det gick inte att läsa in ditt bibliotek. Kontrollera anslutningen och försök igen.</string>
     <string name="recognition_microphone_permission_description">Tillåt mikrofonåtkomst för att känna igen musik. Om behörighetsfrågan inte längre visas kan du aktivera åtkomsten i appinställningarna.</string>
     <string name="app_font_reset_confirm">Vill du ta bort det importerade typsnittet och använda systemtypsnittet?</string>
-    <string name="android_auto_playlists_load_failed">Det gick inte att läsa in alla YouTube-spellistor.</string>
     <string name="import_choose_single_playlist">Välj en spellista eller gillade låtar att importera till ett eget mål.</string>
     <string name="import_error_track_limit">Välj färre spellistor. En import kan innehålla högst %1$d låtar.</string>
     <string name="updates_notification_settings">Androids aviseringsinställningar</string>
@@ -1568,7 +1509,6 @@
     <string name="episode_played">Spelat</string>
     <string name="lastfm_service_error">Inloggning på Last.fm är inte tillgänglig. Försök igen senare.</string>
     <string name="settings_appearance_overview">Tema, typsnitt och spelarens utseende</string>
-    <string name="settings_android_auto_overview">Spellistor i bilen och mål för snabbtillägg</string>
     <string name="settings_about_overview">Bidragsgivare, gemenskapslänkar och licenser</string>
     <string name="settings_supported_links_overview">Välj vilka YouTube-länkar som öppnas i WAV0</string>
     <string name="settings_equalizer_overview">Ljudförinställningar, frekvensband och profiler</string>
@@ -1594,12 +1534,9 @@
     <string name="settings_artist_banner_summary">Välj bannerbilder från YouTube, Apple Music, Last.fm eller egna bilder</string>
     <string name="settings_auto_playlist_summary">Visa den här automatiska spellistan i biblioteket</string>
     <string name="settings_palette_style_summary">Ändra hur appen kombinerar de genererade temafärgerna</string>
-    <string name="settings_library_density_summary">Antal kolumner i bibliotekets rutnät</string>
     <string name="settings_interface_density_summary">Storlek på text, ikoner och kontroller i hela appen</string>
     <string name="settings_initial_tab_summary">Välj vilken flik som öppnas när appen startar</string>
     <string name="settings_bottom_navigation_summary">Behåll navigeringen längst ned på breda skärmar</string>
-    <string name="settings_app_layout_summary">Välj hur innehållet och spelaren delar fönstret</string>
-    <string name="settings_swipe_sensitivity_summary">Justera hur lätt en svepning byter låt</string>
     <string name="settings_player_control_summary">Visa den här kontrollen i den utökade spelaren</string>
     <string name="settings_mini_player_control_summary">Visa den här kontrollen i minispelaren</string>
     <string name="settings_mini_player_progress_summary">Visa uppspelningsförloppet runt minispelarens omslag</string>
@@ -1616,7 +1553,6 @@
     <string name="settings_discord_activity_type_summary">Välj hur Discord beskriver din musikaktivitet</string>
     <string name="settings_discord_activity_name_summary">Namn som visas bredvid aktivitetstypen på Discord</string>
     <string name="settings_discord_link_button_summary">Visa en länkknapp på din Discord-profil</string>
-    <string name="settings_quick_add_summary">Spellista för knappen Lägg till i spellista i Android Auto</string>
     <string name="settings_room_server_summary">Välj servern som ansluter rummets medlemmar</string>
     <string name="settings_room_blocks_summary">Personer som du hindrar från att gå med i dina rum</string>
     <string name="settings_room_help_summary">Rumskoder, värdkontroller och låtförslag</string>
@@ -1631,7 +1567,6 @@
     <string name="settings_thumbnail_shape_summary">Välj formen på omslagen i den utökade spelaren</string>
     <string name="settings_audio_quality_summary">Högre kvalitet använder mer data och lagringsutrymme</string>
     <string name="settings_resume_prompt_summary">Gäller endast om uppspelningen var igång när appen stängdes</string>
-    <string name="settings_player_layout_summary">Ändra placeringen av omslag och uppspelningskontroller</string>
     <string name="settings_filter_q_summary">Q styr bredden eller resonansen hos det valda filtret</string>
     <string name="settings_reset_to_default">Återställ till standard</string>
     <string name="listen_together_how_it_works_body">Lyssna på musik synkroniserat med vänner. Värden styr uppspelningen och gästerna följer med automatiskt.</string>
@@ -1643,7 +1578,6 @@
     <string name="album_saved_to_account">Albumet har sparats på det valda YouTube Music-kontot.</string>
     <string name="lyrics_share_failed">Det gick inte att skapa eller exportera bilden. Försök igen.</string>
     <string name="foreign_import_title">Importera från en annan app</string>
-    <string name="settings_layout_stage">Scen</string>
     <string name="auto_playlist_top_title">Min topp 100</string>
     <string name="cached_songs_empty">Inga cachade låtar</string>
     <string name="tempo_pitch_save_preset">Spara förinställning</string>
@@ -1653,7 +1587,6 @@
     <string name="clear_artist_alias">Ta bort artistalias</string>
     <string name="device_connect_paired">Parkopplad</string>
     <string name="ai_setup_model_description">Den här modellen översätter dina låttexter kostnadsfritt inom OpenRouters gränser. En låt kan kräva mer än en förfrågan. Du kan välja betalda modeller och andra leverantörer i de avancerade inställningarna.</string>
-    <string name="android_auto_quick_add_playlist_not_set">Välj en spellista för snabbtillägg i Android Auto-inställningarna.</string>
     <string name="tray_next_track">Nästa låt</string>
     <string name="openrouter_signed_in_description">Inloggad. Appen ignorerar din API-nyckel så länge du är inloggad.</string>
     <string name="lyrics_romanization_show_romanization">Visa romanisering</string>
@@ -1692,7 +1625,6 @@
     <string name="radio">Radio</string>
     <string name="auto_playlist_liked_subtitle">Favoritlåtar</string>
     <string name="import_error_details_title">Importinformation och fel</string>
-    <string name="settings_system_window_frame">Systemets fönsterram</string>
     <string name="imported_playlist">Importerad spellista</string>
     <string name="content_undo_hint">Du kan ångra detta i %1$s.</string>
     <string name="failed_to_load_logs">Det gick inte att läsa in loggar: %1$s</string>
@@ -1712,7 +1644,6 @@
     <string name="player_canvas_desc">Spela upp Canvas-videor från Spotify och YouTube bakom den utökade spelaren när de finns tillgängliga. Använder mer lagringsutrymme och mobildata.</string>
     <string name="import_status_fetching_metadata">Hämtar spellistans metadata…</string>
     <string name="lyrics_editor_revert">Återställ till leverantörens låttext</string>
-    <string name="settings_floating_search">Flytande sökning</string>
     <string name="import_paste_tidal_prompt">Klistra in en Tidal-länk</string>
     <string name="statistics_custom_dates">Valfri period</string>
     <string name="login_successful_syncing">Inloggad. Synkroniserar…</string>
@@ -1734,7 +1665,6 @@
     <string name="ai_translation_failed">AI-översättningen misslyckades</string>
     <string name="follow_agent_positioning_hints">Följ anvisningarna för sångarnas textplacering</string>
     <string name="restoring_backup">Återställer säkerhetskopian…\nWAV0 startar om automatiskt.</string>
-    <string name="settings_library_grid_columns">Kolumner i bibliotekets rutnät</string>
     <string name="import_provider_spotify_desc">Anslut ditt konto eller klistra in en Spotify-länk</string>
     <string name="settings_view_application_logs">Visa apploggar</string>
     <string name="ai_setup_privacy_settings">Öppna integritetsinställningarna</string>
@@ -1778,7 +1708,6 @@
     <string name="listen_together_room">Rum</string>
     <string name="device_connect_waiting_approval">Väntar på godkännande…</string>
     <string name="linear">Linjär</string>
-    <string name="queue_select_hint">Flerval: tryck på OK för att välja låtar. Tryck åt höger eller håll ned OK för att öppna åtgärder.</string>
     <string name="force_bottom_navbar">Tvinga navigeringsfältet till nederkanten</string>
     <string name="blocked_songs">Blockerade låtar</string>
     <string name="stands_with_palestine">Det här projektet stöder Palestina</string>
@@ -1808,21 +1737,18 @@
     <string name="credits_leads_section">Ansvariga</string>
     <string name="auto_approve_suggestions">Godkänn låtförslag automatiskt</string>
     <string name="import_duplicate_playlist_import_anyway">Importera ändå</string>
-    <string name="desktop_tray_toggle_on_click">Dölj eller visa vid klick i systemfältet</string>
     <string name="create_playlist_dialog_title">Skapa spellista</string>
     <string name="video_stats_close">[x]</string>
     <string name="canvas">Canvas</string>
     <string name="widget_recognizer_description">Identifiera låtar som spelas i närheten direkt från hemskärmen</string>
     <string name="system_equalizer">Systemets equalizer</string>
     <string name="listen_together_how_it_works">Så fungerar det</string>
-    <string name="settings_disable_wayland_fix">Inaktivera skalningskorrigering för Wayland</string>
     <string name="lyrics_share_content_scale">Innehållsskala: %1$d%</string>
     <string name="edit_playlist_cover">Redigera spellistans omslag</string>
     <string name="tray_hide_window">Dölj fönster</string>
     <string name="all">Alla</string>
     <string name="login_window_closed_unfinished">Inloggningsfönstret stängdes innan inloggningen slutfördes.</string>
     <string name="ai_provider_group_gateways">Gateway-tjänster</string>
-    <string name="desktop_minimize_to_tray">Minimera till systemfältet</string>
     <string name="switch_to_audio">Byt till ljud</string>
     <string name="shortcut_cycle_repeat">Växla upprepningsläge</string>
     <string name="deezer_login_failed">Inloggningen på Deezer misslyckades</string>
@@ -1836,7 +1762,6 @@
     <string name="device_connect_direct_address">IP-adress och port</string>
     <string name="listen_together_how_it_works_bullets">• Skapa ett rum för att bli värd\n• Dela rumskoden med vänner\n• Gäster kan ansluta med rumskoden\n• Endast värden kan styra uppspelningen</string>
     <string name="density_very_compact">Mycket kompakt (65%)</string>
-    <string name="desktop_minimize_to_tray_desc">När fönstret stängs minimeras WAV0 till systemfältet</string>
     <string name="learn_more">Läs mer</string>
     <string name="lastfm_login_session_invalid">Ogiltigt sessionssvar</string>
     <string name="shortcut_toggle_device_connect">Visa/dölj panelen Enhetsanslutning</string>
@@ -1845,7 +1770,6 @@
     <string name="downloads_empty">Inga pågående nedladdningar</string>
     <string name="listenbrainz_connect_failed">Anslutningen misslyckades</string>
     <string name="lastfm_invalid_credentials">Ogiltigt användarnamn eller lösenord. Kontrollera dina inloggningsuppgifter för Last.fm.</string>
-    <string name="desktop_tray_toggle_on_click_desc">Vänsterklicka på ikonen i systemfältet för att öppna eller stänga WAV0-fönstret</string>
     <string name="update_downloading_manager">Hämtar uppdateringshanteraren</string>
     <string name="liked_songs_subtitle">Dina favoritlåtar</string>
     <string name="choose_from_library">Välj från biblioteket</string>
@@ -1889,7 +1813,6 @@
     <string name="ai_translation_failed_key">AI-översättningen misslyckades: ogiltig eller utgången nyckel</string>
     <string name="yeah">Javisst!</string>
     <string name="default_app_storage">Appens standardlagring</string>
-    <string name="settings_swap_player_controls_description">Placera uppspelningskontrollerna i mitten och låtinformationen till vänster</string>
     <string name="tray_tooltip_playing">Spelas: %1$s • %2$s</string>
     <string name="metroeq">MetroEQ</string>
     <string name="menu_create_station">Skapa station</string>
@@ -1921,7 +1844,6 @@
     <string name="done_editing">Redigering klar</string>
     <string name="ai_setup_key_limits">Granska nyckelgränser</string>
     <string name="token_login_save_failed">Det gick inte att verifiera och spara token. Kontrollera anslutningen och din token och försök igen.</string>
-    <string name="settings_app_layout">Applayout</string>
     <string name="import_error_no_tracks_to_import">Inga låtar att importera</string>
     <string name="listen_together_location_custom">Anpassad</string>
     <string name="listen_together_now_playing">Spelas nu för alla</string>
@@ -1940,7 +1862,6 @@
     <string name="audio_boost">Förförstärkare</string>
     <string name="ai_setup_daily_hint">Försök i morgon eller fyll på krediter hos OpenRouter för att höja din kostnadsfria dagsgräns. Ett modellbyte kringgår inte den här gränsen.</string>
     <string name="statistics_calendar_mode">Kalender</string>
-    <string name="queue_multi_select">Flerval</string>
     <string name="create_room">Skapa rum</string>
     <string name="canvas_cache">Canvas-cache</string>
     <string name="statistics_date_range">%1$s – %2$s</string>
@@ -1975,7 +1896,6 @@
     <string name="hide_recent_searches">Dölj ”Från senaste sökningar”</string>
     <string name="audio_track_playback_params_description">Använd Androids AudioTrack för uppspelningshastigheten. Vid ändring av tonhöjden växlar appen automatiskt till programvarubearbetning. Inställningen kräver att appen startas om.</string>
     <string name="lyrics_plus_lighter">Plus lighter</string>
-    <string name="settings_layouts">Layouter</string>
     <string name="add_to_top_of_queue">Lägg till först i kön</string>
     <string name="discord_continue_in_browser">Fortsätt logga in på Discord i webbläsaren. Återvänd till WAV0 när du är klar.</string>
     <string name="device_connect_pair_code_message">Bekräfta att koden stämmer överens på %1$s och godkänn sedan på båda enheterna.</string>
@@ -2008,7 +1928,6 @@
     <string name="menu_play_next">Spela härnäst</string>
     <string name="selected">Vald</string>
     <string name="theme_palette_content">Innehåll</string>
-    <string name="slider_standard">Standard</string>
     <string name="settings_sound">Ljud</string>
     <string name="restore_backup_confirm">Återställ säkerhetskopia?</string>
     <string name="ai_provider_group_services">Översättningstjänster</string>
@@ -2022,8 +1941,6 @@
     <string name="device_connect_direct_failed">Det gick inte att ansluta eller slutföra parkopplingen. Kontrollera adressen, lyssningsporten, VPN-åtkomsten och godkännandet av parkopplingen och försök igen.</string>
     <string name="shortcuts_navigation_interface">Navigering och gränssnitt</string>
     <string name="choose_cover_image">Välj bild</string>
-    <string name="settings_floating_search_description">Öppna ett flytande sökfönster</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Högerklicka på ikonen i systemfältet för att öppna eller stänga WAV0-fönstret</string>
     <string name="ai_test_connection">Testa anslutning</string>
     <string name="clearing_signin_session">Rensar den oavslutade inloggningssessionen…</string>
     <string name="about_play_favorite_song">Vill du spela personens favoritlåt?</string>
@@ -2084,7 +2001,6 @@
     <string name="playback_error_message">Uppspelningsfel: %1$s</string>
     <string name="discord_disconnected">Frånkopplad</string>
     <string name="back_again_to_exit">Tryck på bakåt igen för att avsluta</string>
-    <string name="settings_swap_player_controls">Byt plats på uppspelningsknappar och låtinformation</string>
     <string name="update_not_published_stable">Den valda uppdateringen är inte en publicerad stabil version</string>
     <string name="no_logs_available">Inga loggar tillgängliga</string>
     <string name="close_video_fullscreen">Avsluta helskärmsläge för video</string>
@@ -2175,7 +2091,6 @@
     <string name="favorites">Favoriter</string>
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="integration_off">Av</string>
-    <string name="queue_move_hint">Flytta: tryck på OK för att ta tag i eller placera en låt, upp/ned för att flytta den och bakåt för att avsluta.</string>
     <string name="lyrics_share_text_size">Textstorlek: %1$d%</string>
     <string name="spotify_import_create_new_local_playlist">Skapa en ny lokal spellista</string>
     <string name="playlist_cover_removed">Det egna omslaget har tagits bort</string>
@@ -2189,13 +2104,11 @@
     <string name="device_connect_this_device_label">Den här enheten</string>
     <string name="make_available_offline">Gör tillgänglig för uppspelning offline</string>
     <string name="lyrics_curated_by">(inskickad av %1$s)</string>
-    <string name="queue_move">Flytta</string>
     <string name="device_connect_available">Tillgänglig</string>
     <string name="widget_recognizer_mic_desc">Identifiera en låt</string>
     <string name="share_lyrics">Dela låttext</string>
     <string name="ai_setup_view_limits">Kontrollera aktuella gränser</string>
     <string name="restore_replaces_data">Detta ersätter dina aktuella inställningar, inloggningsuppgifter, konton och biblioteksdata. WAV0 startar om automatiskt.</string>
-    <string name="settings_disable_wayland_fix_description">Stäng av automatisk identifiering av skalning i Wayland-sessioner. Kräver omstart.</string>
     <string name="auto_playlist_downloaded_title">Nedladdade</string>
     <string name="updates_share_app">Dela app</string>
     <string name="ai_setup_create_account">Skapa konto</string>
@@ -2227,7 +2140,6 @@
     <string name="device_connect_direct_hint">Den här enheten lyssnar på port %1$d. Ange den andra enhetens LAN- eller VPN-IP-adress och dess lyssningsport som IPv4:port eller [IPv6]:port. Jämför parkopplingskoden på båda enheterna.</string>
     <string name="slider">Reglage</string>
     <string name="import_deezer_picker_description">Välj spellistorna du vill importera</string>
-    <string name="android_auto_quick_add_playlist">Spellista för snabbtillägg</string>
     <string name="shortcut_toggle_shuffle">Aktivera/inaktivera blandning</string>
     <string name="menu_enter_full_screen">Aktivera helskärmsläge</string>
     <string name="lyrics_editor_shift_all_later">Flytta alla rader 0,5 s senare</string>
@@ -2255,14 +2167,12 @@
     <string name="ai_setup_verifying">Testar översättning…</string>
     <string name="lyrics_song_artist">Låtens artist</string>
     <string name="statistics_calendar_year">Kalenderår</string>
-    <string name="updates_nightly_builds_desc">Få en ny version efter varje ändring. Utvecklingsversionerna kan vara instabila.</string>
     <string name="ai_setup_description">Skapa ett OpenRouter-konto, logga in och välj en kostnadsfri modell.</string>
     <string name="now_playing">Spelas nu</string>
     <string name="settings_diagnostic_logging">Diagnostikloggning</string>
     <string name="launching_external_login">Öppnar ett externt inloggningsfönster…</string>
     <string name="retry_cleanup">Försök rensa igen</string>
     <string name="edit_artist">Redigera artist</string>
-    <string name="settings_layout_canvas">Bildyta</string>
     <string name="lyrics_romanization_show_original">Visa original</string>
     <string name="guest">Gäst</string>
     <string name="playlist_picker_library_order">Biblioteksordning</string>
@@ -2296,7 +2206,6 @@
     <string name="listen_together_suggestion_auto_approved">Låtförslaget godkändes automatiskt</string>
     <string name="import_connect_apple_music_account">Logga in med ett Apple Music-konto</string>
     <string name="share_as_text">Dela som text</string>
-    <string name="settings_system_window_frame_description">Använd systemets fönsterram i stället för appens egna fönsterdekorationer. Kräver omstart.</string>
     <string name="discord_browser_open_failed">Det gick inte att öppna webbläsaren. Försök öppna den igen.</string>
     <string name="equalizer_invalid_profile">Filen är inte en parametrisk EQ-profil</string>
     <string name="show_interval_indicator">Intervallindikator</string>
@@ -2391,9 +2300,7 @@
     <string name="top_playlist_empty">Inga låtar ännu</string>
     <string name="devtools_render_backend_direct3d">Direct3D</string>
     <string name="remove_custom_image">Ta bort egen bild</string>
-    <string name="settings_crop_album_art_description">Beskär albumomslag så att de passar spelarens gränssnitt</string>
     <string name="no_bio_hint">Den här artisten har ingen biografi ännu, men du kan hjälpa till genom att redigera artistens Last.fm-profil.</string>
-    <string name="player_type_expressive">Uttrycksfull</string>
     <string name="ai_model_load_failed">Det gick inte att läsa in modeller</string>
     <string name="lyrics_color_follow_theme">Följ temat</string>
     <string name="import_destination_favorites">Favoriter</string>
@@ -2440,11 +2347,9 @@
     <string name="statistics_continuous_mode">Löpande</string>
     <string name="import_action_choose_file">Välj fil</string>
     <string name="menu_application_logs">Apploggar</string>
-    <string name="settings_crop_album_art">Beskär albumomslag</string>
     <string name="top_playlist_title">Mina 100 mest spelade</string>
     <string name="sensitive_backup">Säkerhetskopia med känsliga uppgifter</string>
     <string name="import_error_empty_input">Inmatningen får inte vara tom</string>
-    <string name="updates_nightly_builds">Utvecklingsversioner</string>
     <string name="album_charts">Albumtopplista</string>
     <string name="lyrics_text_color">Låttextfärg</string>
     <string name="uploaded_songs_empty_hint">Låtar som du laddar upp till YouTube Music visas här.</string>
@@ -2475,9 +2380,7 @@
     <string name="search_episodes">Sök avsnitt</string>
     <string name="duration_three_units">%1$s, %2$s, %3$s</string>
     <string name="switch_to_video">Byt till video</string>
-    <string name="matugen_colors_description">Använd den bakgrundsbildspalett som Matugen skriver till ~/.config/metrolist/matugen.properties</string>
     <string name="duration_two_units">%1$s, %2$s</string>
-    <string name="matugen_colors">Matugen-färger</string>
     <string name="recently_played">Nyligen spelade</string>
     <plurals name="download_notification_progress">
         <item quantity="one">Laddade ned %1$d av %2$d låt, %3$d misslyckades</item>
@@ -2504,7 +2407,6 @@
     <string name="external_activity_unavailable">Ingen tillgänglig app kan utföra åtgärden eller så nekades åtkomst.</string>
     <string name="classic_recommendations">Klassiska rekommendationer</string>
     <string name="classic_recommendations_desc">Skapa Snabba val utifrån din egen lyssningshistorik och spela upp din personliga YouTube-kö i ordning, som i Metrolist 13</string>
-    <string name="classic_recommendations_desc_desktop">Spela upp din personliga YouTube-kö i ordning, som i Metrolist 13</string>
     <string name="clearing_search_history">Rensar sökhistoriken…</string>
     <string name="clearing_search_history_progress">Rensar sökhistoriken… %1$d poster har skickats till YouTube Music för borttagning</string>
     <string name="support_prompt_title">Gillar du appen?</string>
@@ -2514,8 +2416,6 @@
     <string name="discord_browsing">Bläddrar</string>
     <string name="metro_easter_egg_enabled">🚇 Välkommen till tunnelbanan! Se upp för avståndet mellan vagn och plattform.</string>
     <string name="metro_easter_egg_disabled">Tunnelbaneläget är avstängt</string>
-    <string name="metro_easter_egg_title">Tunnelbaneläge</string>
-    <string name="metro_easter_egg_description">Åk med MP14-tåget längs uppspelningsfältet. Tåget är ritat av @ipsumhh (x.com/ipsumhh).</string>
     <string name="devtools_playback_log_title">Appens händelselogg</string>
     <string name="devtools_playback_log_count">%1$d händelser registrerade</string>
     <string name="devtools_playback_log_cleared">Apploggen har rensats</string>
@@ -2543,18 +2443,6 @@
     <string name="lyrics_provider_limusic_description">Låttexter som användare har synkroniserat med just den här YouTube-videon</string>
     <string name="lyrics_active_line_above_artwork">Låttext ovanför omslaget</string>
     <string name="lyrics_active_line_above_artwork_desc">Visa den aktuella textraden ovanför albumomslaget i stället för under det</string>
-    <string name="android_auto_show_tracks">Visa låtar</string>
-    <string name="android_auto_song_playback_mode">Uppspelning av låtar från sökresultat</string>
-    <string name="android_auto_song_playback_mode_desc">Välj vad som spelas upp när du trycker på en låt i sökresultatet</string>
-    <string name="android_auto_play_queue">Kö med sökresultat</string>
-    <string name="android_auto_play_single_song">Endast den valda låten</string>
-    <string name="android_auto_play_radio">Radiomix baserad på den valda låten</string>
-    <string name="android_auto_templates">Föraranpassade vyer</string>
-    <string name="android_auto_templates_desc">Visa startsidans avsnitt och en fullständig uppspelningsvy i Android Auto. Stäng av för att använda standardvyn för mediebläddring. Anslut telefonen igen för att tillämpa ändringen.</string>
-    <string name="android_auto_voice_search_name_conflict">Namnkonflikter vid röstsökning</string>
-    <string name="android_auto_voice_search_name_conflict_desc">Välj om låten eller artistens låtar ska spelas när ett namn matchar både en låt och en artist.</string>
-    <string name="android_auto_voice_search_prefer_song">Prioritera låten</string>
-    <string name="android_auto_voice_search_prefer_artist">Prioritera artisten</string>
     <string name="resume_on_open_title">Om musik spelades när appen stängdes</string>
     <string name="resume_on_open_nothing">Gör ingenting</string>
     <string name="resume_on_open_continue">Fortsätt när appen öppnas</string>
@@ -2578,14 +2466,6 @@
     <string name="clear_fetched_lyrics">Rensa hämtade låttexter</string>
     <string name="clear_fetched_lyrics_description">Hämta låttexterna på nytt från dina nuvarande leverantörer. Dina egna låttexter, texter du valt för en låt och tidsjusteringar behålls.</string>
     <string name="clear_fetched_lyrics_confirm">Vill du ta bort alla låttexter som hämtats från leverantörer? De hämtas igen nästa gång respektive låt spelas.</string>
-    <string name="updates_install_method">Installera uppdateringar med</string>
-    <string name="updates_install_method_desc">Med root eller Shizuku installeras uppdateringar utan att du behöver bekräfta.</string>
-    <string name="updates_install_method_system">Androids paketinstallerare</string>
-    <string name="updates_install_method_root">Root</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">Rootåtkomst nekades eller är inte tillgänglig</string>
-    <string name="updates_shizuku_unavailable">Shizuku körs inte</string>
-    <string name="updates_shizuku_denied">Behörighet till Shizuku nekades</string>
     <string name="updates_auto_install">Installera uppdateringar automatiskt</string>
     <string name="updates_auto_install_desc">Ladda ned och installera uppdateringar när inget spelas upp. Kräver root, Shizuku eller Android 12 eller senare med behörighet att installera appar.</string>
     <string name="listenbrainz_server_url">Server-URL</string>
@@ -2611,7 +2491,6 @@
     <string name="teal_invalid_credentials">Kontrollera ditt användarnamn och applösenord</string>
     <string name="hide_playlist_recommendations">Dölj rekommendationer för spellistor</string>
     <string name="hide_playlist_recommendations_desc">Dölj rekommenderade låtar som visas under spellistor</string>
-    <string name="slider_standard_buffered">Standard med buffert</string>
     <plurals name="equalizer_profile_count">
         <item quantity="one">%1$d profil</item>
         <item quantity="other">%1$d profiler</item>
@@ -2691,8 +2570,6 @@
     <string name="webview_runtime_unavailable">Det gick inte att starta den inbyggda webbläsaren. Installera eller reparera Microsoft Edge WebView2 Runtime och starta sedan om WAV0.</string>
     <string name="settings_seconds_value">%1$d sekunder</string>
     <string name="go_forward">Gå framåt</string>
-    <string name="pin_miniplayer_on_hyprland">Håll minispelaren synlig på alla arbetsytor</string>
-    <string name="pin_miniplayer_on_hyprland_description">Fäst det flytande fönstret i Hyprland nästa gång du öppnar minispelaren</string>
     <string name="shortcut_volume_step">Höj / sänk volymen ett steg</string>
     <string name="shortcut_mute_unmute">Stäng av / slå på ljudet</string>
     <string name="shortcut_toggle_video">Visa eller dölj videoläge / videovisare</string>
@@ -2716,8 +2593,6 @@
         <item quantity="one">%1$d min</item>
         <item quantity="other">%1$d min</item>
     </plurals>
-    <string name="desktop_show_taskbar_progress">Visa uppspelningsförloppet i aktivitetsfältet</string>
-    <string name="desktop_show_taskbar_progress_desc">Visa hur långt det aktuella spåret har spelats på ikonen i aktivitetsfältet</string>
     <string name="tray_hide_miniplayer">Dölj minispelaren</string>
     <string name="login_webview2_unavailable">Microsoft Edge WebView2 saknas eller är blockerat på den här datorn. Därför kan inloggningsfönstret inte öppnas. Använd Token-inloggning för att logga in i stället.</string>
     <string name="import_status_fetching_tracks">Läser in låtar: %1$d / %2$s…</string>
@@ -2779,7 +2654,6 @@
     <string name="discord_time_left">%1$s kvar</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">Du tryckte på play.</string>
     <string name="wrapped_time_heading">Väl använd tid</string>
     <string name="wrapped_year">Din Wrapped för %1$s</string>

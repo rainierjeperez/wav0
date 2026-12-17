@@ -36,7 +36,6 @@ import com.metrolist.shared.generated.resources.edit
 import com.metrolist.shared.generated.resources.edit_artist
 import com.metrolist.shared.generated.resources.edit_song_description
 import com.metrolist.shared.generated.resources.export_album
-import com.metrolist.shared.generated.resources.export_playlist
 import com.metrolist.shared.generated.resources.hide_from_home
 import com.metrolist.shared.generated.resources.hide_from_library
 import com.metrolist.shared.generated.resources.hide_from_library_local
@@ -49,7 +48,6 @@ import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.play_next
 import com.metrolist.shared.generated.resources.play_next_desc
 import com.metrolist.shared.generated.resources.play_oldest_first
-import com.metrolist.shared.generated.resources.remove
 import com.metrolist.shared.generated.resources.remove_all_downloads
 import com.metrolist.shared.generated.resources.remove_download
 import com.metrolist.shared.generated.resources.remove_from_library
@@ -211,7 +209,6 @@ fun songMediaMenuModel(
     isPlayerMenu: Boolean = false,
     leadingPrimaryActions: List<PlayerMenuAction> = emptyList(),
     trailingPrimaryActions: List<PlayerMenuAction> = emptyList(),
-    deleteUploadAction: PlayerMenuAction? = null,
     // WAV0: no "Add to library" in song menus; liked songs and playlists already cover saving music.
     showLibraryAction: Boolean = false,
 ): MediaMenuModel {
@@ -323,7 +320,6 @@ fun songMediaMenuModel(
                     dislikeMenuAction(isDisliked, onDismiss, onDislike).takeIf { isPlayerMenu },
                     blockArtistMenuAction(onDismiss, onBlockArtist).takeIf { isPlayerMenu },
                     download.takeUnless { isPlayerMenu },
-                    deleteUploadAction,
                     onEdit?.takeIf { isPlayerMenu }?.let {
                         PlayerMenuAction(
                             MetrolistIcons.Outlined.Edit,

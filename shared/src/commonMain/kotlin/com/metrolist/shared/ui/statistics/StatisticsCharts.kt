@@ -76,7 +76,6 @@ import com.metrolist.shared.generated.resources.statistics_chart_more
 import com.metrolist.shared.generated.resources.statistics_chart_range
 import com.metrolist.shared.ui.screens.StatisticsPeriod
 import com.metrolist.shared.ui.utils.carouselScroll
-import com.metrolist.shared.utils.isDesktop
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
@@ -348,7 +347,7 @@ internal fun HourlyActivityChart(hourlyStats: Map<Int, Int>) {
                 }
             }
             BoxWithConstraints(Modifier.weight(1f)) {
-                val plotWidth = maxWidth.coerceAtLeast((if (isDesktop) 24.dp else 48.dp) * 24)
+                val plotWidth = maxWidth.coerceAtLeast((48.dp) * 24)
                 val slotWidthPx = with(LocalDensity.current) { (plotWidth / 24).toPx() }
                 LaunchedEffect(hourlyStats, scroll.viewportSize, slotWidthPx) {
                     scroll.scrollTo((slotWidthPx * (selectedHour + 0.5f) - scroll.viewportSize / 2f).toInt().coerceAtLeast(0))

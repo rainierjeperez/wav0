@@ -108,12 +108,10 @@ import com.metrolist.shared.generated.resources.previous
 import com.metrolist.shared.generated.resources.share
 import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.navigationPopupSource
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -195,11 +193,6 @@ internal fun playerOnAccentContentColor(): Color =
 @Composable
 internal fun playerControlContentColor(): Color =
     if (usesAdaptiveMonochromePlayerControls()) adaptivePlayerControlContentColor() else MaterialTheme.colorScheme.onSecondaryContainer
-
-/** Colour of icons that sit on the backdrop without a container of their own. */
-@Composable
-internal fun playerAccentContentColor(): Color =
-    if (usesAdaptiveMonochromePlayerControls()) adaptivePlayerControlContentColor() else MaterialTheme.colorScheme.primary
 
 /**
  * Container color the classic player shares between its audio/video switcher and the cast, collapse and other
@@ -452,7 +445,6 @@ fun PlayerPrimaryControls(
                     Modifier
                         .height(effectiveSideButtonHeight)
                         .pointerHoverIcon(PointerIcon.Hand)
-                        .tvFocusHighlight(sideShape, scale = 1f)
                         .playerControlBlend(),
             ) {
                 Icon(MetrolistIcons.Rounded.SkipPrevious, previousText, modifier = Modifier.size(iconSize))
@@ -485,7 +477,6 @@ fun PlayerPrimaryControls(
                     Modifier
                         .height(buttonHeight)
                         .pointerHoverIcon(PointerIcon.Hand)
-                        .tvFocusHighlight(playShape, scale = 1f, color = centerButtonContentColor)
                         .then(
                             if (playPauseFocusRequester != null) {
                                 Modifier.focusRequester(playPauseFocusRequester)
@@ -544,7 +535,6 @@ fun PlayerPrimaryControls(
                     Modifier
                         .height(effectiveSideButtonHeight)
                         .pointerHoverIcon(PointerIcon.Hand)
-                        .tvFocusHighlight(sideShape, scale = 1f)
                         .playerControlBlend(),
             ) {
                 Icon(MetrolistIcons.Rounded.SkipNext, nextText, modifier = Modifier.size(iconSize))
@@ -748,7 +738,6 @@ fun PlayerLikeShareButtons(
     // WAV0: greys out the lyrics button when the song has no lyrics.
     shareDimmed: Boolean = false,
 ) {
-    val isTv = LocalIsTv.current
 
     var isCopied by remember { mutableStateOf(false) }
     var copyAttempt by remember { mutableStateOf(0L) }
@@ -811,100 +800,93 @@ fun PlayerLikeShareButtons(
                     .height(groupHeight)
                     .playerControlBlend(),
         ) {
-            if (!isTv) {
-                customItem(
-                    buttonGroupContent = {
-                        val shareShape = ButtonGroupDefaults.connectedLeadingButtonShape
-                        Surface(
-                            shape = shareShape,
-                            color = playerInactiveControlContainerColor(),
-                            contentColor = playerControlContentColor(),
-                            modifier =
-                                Modifier
-                                    .size(width = buttonWidth, height = groupHeight)
-                                    .pointerInput(Unit) {
-                                        awaitPointerEventScope {
-                                            while (true) {
-                                                val event = awaitPointerEvent(PointerEventPass.Initial)
-                                                isShiftPressed = event.keyboardModifiers.isShiftPressed
-                                            }
+            customItem(
+                buttonGroupContent = {
+                    val shareShape = ButtonGroupDefaults.connectedLeadingButtonShape
+                    Surface(
+                        shape = shareShape,
+                        color = playerInactiveControlContainerColor(),
+                        contentColor = playerControlContentColor(),
+                        modifier =
+                            Modifier
+                                .size(width = buttonWidth, height = groupHeight)
+                                .pointerInput(Unit) {
+                                    awaitPointerEventScope {
+                                        while (true) {
+                                            val event = awaitPointerEvent(PointerEventPass.Initial)
+                                            isShiftPressed = event.keyboardModifiers.isShiftPressed
                                         }
-                                    }.clip(shareShape)
-                                    .combinedClickable(
-                                        hapticFeedbackEnabled = false,
-                                        interactionSource = shareInteractionSource,
-                                        indication = ripple(),
-                                        onClick = { handleShareClick() },
-                                        onLongClick = onAltShareClick?.let { { handleAltShareClick() } },
-                                    ).tvFocusHighlight(shareShape, scale = 1f)
-                                    .semantics {
-                                        contentDescription = if (isCopied) linkCopiedDesc else shareDesc
-                                        role = Role.Button
-                                        if (onAltShareClick != null) {
-                                            onLongClick {
-                                                handleAltShareClick()
-                                                true
-                                            }
+                                    }
+                                }.clip(shareShape)
+                                .combinedClickable(
+                                    hapticFeedbackEnabled = false,
+                                    interactionSource = shareInteractionSource,
+                                    indication = ripple(),
+                                    onClick = { handleShareClick() },
+                                    onLongClick = onAltShareClick?.let { { handleAltShareClick() } },
+                                )
+                                .semantics {
+                                    contentDescription = if (isCopied) linkCopiedDesc else shareDesc
+                                    role = Role.Button
+                                    if (onAltShareClick != null) {
+                                        onLongClick {
+                                            handleAltShareClick()
+                                            true
                                         }
-                                    },
+                                    }
+                                },
+                    ) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier.fillMaxSize(),
                         ) {
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier = Modifier.fillMaxSize(),
-                            ) {
-                                Icon(
-                                    if (isCopied) MetrolistIcons.Default.Check else shareIcon,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(iconSize),
-                                    tint = LocalContentColor.current.copy(alpha = if (shareDimmed) 0.38f else 1f),
-                                )
-                            }
+                            Icon(
+                                if (isCopied) MetrolistIcons.Default.Check else shareIcon,
+                                contentDescription = null,
+                                modifier = Modifier.size(iconSize),
+                                tint = LocalContentColor.current.copy(alpha = if (shareDimmed) 0.38f else 1f),
+                            )
                         }
-                    },
-                    menuContent = { menuState ->
-                        DropdownMenuItem(
-                            leadingIcon = {
-                                Icon(
-                                    if (isCopied) MetrolistIcons.Default.Check else shareIcon,
-                                    contentDescription = null,
-                                )
-                            },
-                            text = { Text(if (isCopied) stringResource(Res.string.copied) else shareDesc) },
-                            onClick = {
-                                if (isShiftPressed && onAltShareClick != null) {
-                                    handleAltShareClick()
-                                } else {
-                                    handleShareClick()
-                                }
-                                menuState.dismiss()
-                            },
-                        )
-                    },
-                )
-            }
+                    }
+                },
+                menuContent = { menuState ->
+                    DropdownMenuItem(
+                        leadingIcon = {
+                            Icon(
+                                if (isCopied) MetrolistIcons.Default.Check else shareIcon,
+                                contentDescription = null,
+                            )
+                        },
+                        text = { Text(if (isCopied) stringResource(Res.string.copied) else shareDesc) },
+                        onClick = {
+                            if (isShiftPressed && onAltShareClick != null) {
+                                handleAltShareClick()
+                            } else {
+                                handleShareClick()
+                            }
+                            menuState.dismiss()
+                        },
+                    )
+                },
+            )
             customItem(
                 buttonGroupContent = {
                     PlayerGroupToggleButton(
                         checked = isLiked,
                         onCheckedChange = { onLikeClick() },
-                        leading = isTv,
+                        leading = false,
                         trailing = true,
                         height = groupHeight,
                         // WAV0: a liked song shows a gold star on the usual dark button.
-                        keepContainerWhenChecked = !isTv,
+                        keepContainerWhenChecked = true,
                         modifier =
                             Modifier
-                                .width(buttonWidth)
-                                .tvFocusHighlight(
-                                    if (isTv) RoundedCornerShape(50) else ButtonGroupDefaults.connectedTrailingButtonShape,
-                                    scale = 1f,
-                                    color = if (isLiked) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.primary,
-                                ).semantics { contentDescription = likeDesc },
+                                .width(buttonWidth).semantics { contentDescription = likeDesc },
                     ) {
                         Icon(
                             if (isLiked) MetrolistIcons.Default.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
                             contentDescription = null,
-                            tint = if (isLiked && !isTv) WavStarGold else LocalContentColor.current,
+                            tint = if (isLiked) WavStarGold else LocalContentColor.current,
                             modifier = Modifier.size(iconSize),
                         )
                     }

@@ -104,8 +104,6 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.round
 import com.metrolist.shared.generated.resources.*
-import com.metrolist.shared.playlistimport.PlaylistImportProgressIndicator
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.CollapsingTopAppBar
 import com.metrolist.shared.ui.components.ExpressiveSwitch
 import com.metrolist.shared.ui.components.RefreshIndicator
@@ -284,9 +282,6 @@ internal fun SharedSettingsRegistryScreen(
                                     modifier = Modifier.singleLineMarquee(),
                                 )
                             }
-                            if (host.platform == SettingsPlatform.DESKTOP) {
-                                PlaylistImportProgressIndicator()
-                            }
                             IconButton(onClick = host.onClose, shapes = IconButtonDefaults.shapes()) {
                                 Icon(MetrolistIcons.Default.Close, stringResource(Res.string.close))
                             }
@@ -387,7 +382,6 @@ private fun CompactSettingsHome(
     onPageSelected: (SettingsPageId) -> Unit,
     onSearchResultSelected: (SettingsPageId, String?) -> Unit,
 ) {
-    val isTv = LocalIsTv.current
     val contentFocusRequester = remember { FocusRequester() }
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
@@ -395,28 +389,18 @@ private fun CompactSettingsHome(
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
             CollapsingTopAppBar(
-                title = host.title ?: stringResource(Res.string.settings).takeUnless { host.platform == SettingsPlatform.DESKTOP },
+                title = host.title ?: stringResource(Res.string.settings).takeUnless { false },
                 navigationIcon = {
-                    if (host.platform != SettingsPlatform.DESKTOP) {
-                        IconButton(
-                            onClick = host.onClose,
-                            modifier =
-                                Modifier.focusProperties {
-                                    if (isTv) down = contentFocusRequester
-                                },
-                            shapes = IconButtonDefaults.shapes(),
-                        ) {
-                            Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.back))
-                        }
+                    IconButton(
+                        onClick = host.onClose,
+                        modifier =
+                            Modifier,
+                        shapes = IconButtonDefaults.shapes(),
+                    ) {
+                        Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.back))
                     }
                 },
                 actions = {
-                    if (host.platform == SettingsPlatform.DESKTOP) {
-                        PlaylistImportProgressIndicator()
-                        IconButton(onClick = host.onClose, shapes = IconButtonDefaults.shapes()) {
-                            Icon(MetrolistIcons.Default.Close, stringResource(Res.string.close))
-                        }
-                    }
                 },
                 colors =
                     TopAppBarDefaults.topAppBarColors(
@@ -427,7 +411,7 @@ private fun CompactSettingsHome(
             )
         },
     ) { padding ->
-        Box(if (isTv) Modifier.focusRequester(contentFocusRequester).focusGroup() else Modifier) {
+        Box(Modifier) {
             SettingsHomeList(
                 registry = registry,
                 listState = listState,
@@ -477,7 +461,6 @@ private fun CompactSettingsDetail(
     onRefresh: (() -> Unit)? = null,
     platform: SettingsPlatform? = null,
 ) {
-    val isTv = LocalIsTv.current
     val contentFocusRequester = remember { FocusRequester() }
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
@@ -490,18 +473,13 @@ private fun CompactSettingsDetail(
                     IconButton(
                         onClick = onBack,
                         modifier =
-                            Modifier.focusProperties {
-                                if (isTv) down = contentFocusRequester
-                            },
+                            Modifier,
                         shapes = IconButtonDefaults.shapes(),
                     ) {
                         Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.back))
                     }
                 },
                 actions = {
-                    if (platform == SettingsPlatform.DESKTOP) {
-                        PlaylistImportProgressIndicator()
-                    }
                 },
                 colors =
                     TopAppBarDefaults.topAppBarColors(
@@ -512,7 +490,7 @@ private fun CompactSettingsDetail(
             )
         },
     ) { padding ->
-        Box(if (isTv) Modifier.focusRequester(contentFocusRequester).focusGroup() else Modifier) {
+        Box(Modifier) {
             if (page.custom) {
                 Box(
                     modifier =
@@ -729,8 +707,8 @@ private fun SettingsPageList(
         if (highlightedGroupIndex >= 0) listState.scrollToItem(highlightedGroupIndex)
     }
     val hasPreview = page.id == SettingsPageId.LYRICS
-    val fixedPreview = hasPreview && !LocalIsTv.current
-    val effectiveOnRefresh = onRefresh.takeIf { isPullToRefreshSupported && !LocalIsTv.current }
+    val fixedPreview = hasPreview
+    val effectiveOnRefresh = onRefresh.takeIf { isPullToRefreshSupported }
     BoxWithConstraints(Modifier.fillMaxSize().padding(top = if (fixedPreview) contentPadding.calculateTopPadding() else 0.dp)) {
         val previewHeight = minOf(300.dp, maxHeight * 0.4f)
         val listContent: LazyListScope.() -> Unit = {

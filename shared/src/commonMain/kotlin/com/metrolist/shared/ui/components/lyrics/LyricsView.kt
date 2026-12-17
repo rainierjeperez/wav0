@@ -138,7 +138,6 @@ import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.ui.utils.artworkVerticalProgressiveBlur
 import com.metrolist.shared.ui.utils.fadingEdge
 import com.metrolist.shared.ui.utils.supportsNativeBlur
-import com.metrolist.shared.utils.isDesktop
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -283,7 +282,7 @@ fun LyricsView(
     val onToggleSelection: (Int) -> Unit = selection::toggle
     val focusRequester = remember { FocusRequester() }
     LaunchedEffect(isSelectionMode) { if (isSelectionMode) focusRequester.requestFocus() }
-    if (!isDesktop) NavigationBackHandler(enabled = isSelectionMode, onBack = selection::clear)
+    NavigationBackHandler(enabled = isSelectionMode, onBack = selection::clear)
     val currentSongKey = songId?.toString()
     val isLrcSynced = remember(lyrics) { LyricsUtils.hasPlaybackTiming(lyrics) }
     var isAutoScrollEnabled by remember(currentSongKey, lyrics) { mutableStateOf(Settings.shared.lyricsAutoScroll) }
@@ -640,7 +639,7 @@ fun LyricsView(
                         !isFirstPass &&
                         !scrollInCode.value &&
                         abs(consumed.y) > 0.5f &&
-                        (isDragged.value || isDesktop)
+                        (isDragged.value)
                     ) {
                         // WAV0: a manual scroll no longer turns following off; it resumes on release.
                         pendingSeekLineIndex = null

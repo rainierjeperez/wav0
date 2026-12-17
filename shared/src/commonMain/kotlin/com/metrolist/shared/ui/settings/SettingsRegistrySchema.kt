@@ -24,7 +24,6 @@ import androidx.compose.ui.unit.dp
 
 enum class SettingsPlatform {
     ANDROID,
-    DESKTOP,
     IOS,
 }
 
@@ -37,7 +36,6 @@ enum class SettingsPageId {
     CONTENT_HOME,
     LYRICS,
     PRIVACY,
-    ANDROID_AUTO,
     CAR_LIGHTS,
     FONTS,
     PLAYER_STYLE,

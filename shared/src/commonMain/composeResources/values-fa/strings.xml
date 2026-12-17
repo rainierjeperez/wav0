@@ -42,7 +42,6 @@
     <string name="reset">بازنشانی</string>
     <string name="details">جزئیات</string>
     <string name="edit">ویرایش</string>
-    <string name="start_radio">شروع رادیو</string>
     <string name="play">پخش</string>
     <string name="pause">مکث</string>
     <string name="play_next">پخش بعدی</string>
@@ -139,7 +138,6 @@
     <string name="pure_black">مشکی خالص</string>
     <string name="lyrics_provided_by">متن ترانه از %1$s</string>
     <string name="lyrics_written_by">نوشتهٔ %1$s</string>
-    <string name="squiggly">پیچ‌پیچی</string>
     <string name="action_logout">خروج از حساب کاربری</string>
     <string name="action_login">ورود به حساب کاربری</string>
     <string name="action_not_now">الان نه</string>
@@ -361,14 +359,6 @@
     <string name="playlist_add_progress">%1$d آهنگ از %2$d آهنگ پردازش شد</string>
     <string name="playlist_add_stopped">%1$d آهنگ اضافه شده یا از قبل موجود است؛ اضافه‌شدن %2$d آهنگ هنوز تأیید نشده است. آهنگ‌های اضافه‌شده حفظ شدند.</string>
     <string name="playlist_add_uncertain">ممکن است آخرین درخواست موفق بوده باشد. پیش از تلاش دوباره، فهرست‌پخش را بررسی کنید.</string>
-    <string name="upload_sign_in_required">پیش از بارگذاری آهنگ‌ها، وارد حساب خود در YouTube Music شوید.</string>
-    <string name="upload_unsupported_type">YouTube Music از این قالب فایل پشتیبانی نمی‌کند. پیش از بارگذاری، آن را به MP3، M4A، WMA، FLAC یا OGG تبدیل کنید. فایل‌های Ogg Opus با پسوند ‎.opus نیز پشتیبانی می‌شوند.</string>
-    <string name="upload_empty_file">فایل انتخاب‌شده خالی است یا اندازهٔ آن در دسترس نیست.</string>
-    <string name="upload_too_large">اندازهٔ فایل‌های بارگذاری‌شده در YouTube Music باید کمتر از 300 MB باشد.</string>
-    <string name="upload_http_error">بارگذاری ناموفق بود (%1$d).</string>
-    <string name="upload_already_exists">این آهنگ از قبل در بارگذاری‌های YouTube Music شما وجود دارد.</string>
-    <string name="delete_upload">حذف بارگذاری</string>
-    <string name="delete_upload_question">این بارگذاری از YouTube Music حذف شود؟</string>
     <string name="like_all">پسندیدن همه</string>
     <string name="dislike_all">نپسندیدن همه</string>
     <string name="import_error_playlist_tracks_unavailable">بارگیری آهنگ‌های فهرست پخش از %1$s ممکن نشد. از فهرست پخش خروجی بگیرید و فهرست آهنگ‌ها را بچسبانید.</string>
@@ -401,7 +391,6 @@
     <string name="library_load_failed">بارگیری مجموعهٔ شما ممکن نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.</string>
     <string name="recognition_microphone_permission_description">برای شناسایی موسیقی، اجازهٔ دسترسی به میکروفون را بدهید. اگر درخواست مجوز دیگر نمایش داده نمی‌شود، آن را در تنظیمات برنامه فعال کنید.</string>
     <string name="app_font_reset_confirm">قلم درون‌ریزی‌شده حذف شود و از قلم سیستم استفاده شود؟</string>
-    <string name="android_auto_playlists_load_failed">بارگیری همهٔ فهرست‌پخش‌های YouTube ممکن نشد.</string>
     <string name="import_choose_single_playlist">یک فهرست‌پخش یا آهنگ‌های پسندیده‌شده را برای درون‌ریزی در مقصدی جداگانه انتخاب کنید.</string>
     <string name="import_error_track_limit">فهرست‌پخش‌های کمتری انتخاب کنید. هر درون‌ریزی می‌تواند حداکثر %1$d آهنگ داشته باشد.</string>
     <string name="updates_notification_settings">تنظیمات اعلان Android</string>
@@ -520,7 +509,6 @@
     <string name="song_cache_location_custom">پوشه سفارشی</string>
     <string name="song_cache_location_custom_desc">پوشه سفارشی انتخاب‌شده از طریق Storage Access Framework</string>
     <string name="settings_appearance_overview">پوسته، قلم‌ها و ظاهر پخش‌کننده</string>
-    <string name="settings_android_auto_overview">فهرست‌های پخش خودرو و مقصد افزودن سریع</string>
     <string name="settings_about_overview">مشارکت‌کنندگان، پیوندهای انجمن و مجوزها</string>
     <string name="settings_supported_links_overview">انتخاب پیوندهای YouTube که با WAV0 باز می‌شوند</string>
     <string name="settings_equalizer_overview">پیش‌تنظیم‌های صدا، باندهای فرکانسی و نمایه‌ها</string>
@@ -546,12 +534,9 @@
     <string name="settings_artist_banner_summary">انتخاب تصاویر بنر از YouTube، Apple Music، Last.fm یا تصاویر سفارشی</string>
     <string name="settings_auto_playlist_summary">نمایش این فهرست‌پخش خودکار در مجموعهٔ شما</string>
     <string name="settings_palette_style_summary">تغییر روش ترکیب رنگ‌های تولیدشدهٔ پوسته در برنامه</string>
-    <string name="settings_library_density_summary">تعداد ستون‌های نمای شبکه‌ای مجموعه</string>
     <string name="settings_interface_density_summary">اندازهٔ متن، نمادها و کنترل‌ها در سراسر برنامه</string>
     <string name="settings_initial_tab_summary">انتخاب زبانه‌ای که هنگام شروع برنامه باز می‌شود</string>
     <string name="settings_bottom_navigation_summary">نگه داشتن ناوبری در پایین صفحه در نمایشگرهای عریض</string>
-    <string name="settings_app_layout_summary">انتخاب تقسیم پنجره میان محتوا و پخش‌کننده</string>
-    <string name="settings_swipe_sensitivity_summary">تنظیم حساسیت حرکت کشیدن برای عوض کردن آهنگ</string>
     <string name="settings_player_control_summary">نمایش این کنترل در پخش‌کنندهٔ بازشده</string>
     <string name="settings_mini_player_control_summary">نمایش این کنترل در پخش‌کنندهٔ کوچک</string>
     <string name="settings_mini_player_progress_summary">نمایش پیشرفت پخش دور جلد پخش‌کنندهٔ کوچک</string>
@@ -568,7 +553,6 @@
     <string name="settings_discord_activity_type_summary">انتخاب روش توصیف فعالیت موسیقی شما در Discord</string>
     <string name="settings_discord_activity_name_summary">نامی که کنار نوع فعالیت در Discord نمایش داده می‌شود</string>
     <string name="settings_discord_link_button_summary">نمایش دکمهٔ پیوند در نمایهٔ Discord شما</string>
-    <string name="settings_quick_add_summary">فهرست‌پخش مقصد دکمهٔ «افزودن به فهرست‌پخش» در Android Auto</string>
     <string name="settings_room_server_summary">انتخاب سروری که اعضای اتاق را به هم متصل می‌کند</string>
     <string name="settings_room_blocks_summary">افرادی که از پیوستن به اتاق‌هایتان منع کرده‌اید</string>
     <string name="settings_room_help_summary">کدهای اتاق، کنترل‌های میزبان و پیشنهادهای آهنگ</string>
@@ -583,7 +567,6 @@
     <string name="settings_thumbnail_shape_summary">انتخاب شکل جلدها در پخش‌کنندهٔ بازشده</string>
     <string name="settings_audio_quality_summary">کیفیت بالاتر داده و فضای ذخیره‌سازی بیشتری مصرف می‌کند</string>
     <string name="settings_resume_prompt_summary">فقط وقتی اعمال می‌شود که هنگام بستن برنامه پخش فعال بوده باشد</string>
-    <string name="settings_player_layout_summary">تغییر چیدمان جلدها و کنترل‌های پخش</string>
     <string name="settings_filter_q_summary">Q پهنا یا تشدید فیلتر انتخاب‌شده را کنترل می‌کند</string>
     <string name="remove_from_speed_dial">حذف از دسترسی سریع</string>
     <string name="lyrics_auto_scroll_desc">پیمایش خودکار متن همگام با پخش</string>
@@ -603,26 +586,21 @@
     <string name="lyrics_share_failed">ایجاد تصویر یا خروجی گرفتن از آن ممکن نبود. دوباره تلاش کنید.</string>
     <string name="spotify_import_destination_description">فهرست‌پخشی همگام با YouTube Music ایجاد کنید یا این آهنگ‌ها را به فهرست‌پخشی اضافه کنید که می‌توانید ویرایش کنید.</string>
     <string name="foreign_import_title">وارد کردن از برنامه‌ای دیگر</string>
-    <string name="settings_layout_stage">صحنه</string>
     <string name="auto_playlist_top_title">۱۰۰ آهنگ برتر من</string>
     <string name="cached_songs_empty">آهنگی در حافظهٔ پنهان نیست</string>
     <string name="settings_search_placeholder">جستجو در تنظیمات</string>
     <string name="tempo_pitch_save_preset">ذخیرهٔ پیش‌تنظیم</string>
     <string name="log_in">ورود به حساب کاربری</string>
-    <string name="removed_download">دانلود حذف شد</string>
     <string name="widget_recognizer_notification_text">در حال ضبط صدا برای شناسایی آهنگ…</string>
     <string name="equalizer_create_custom">ایجاد میزان‌گر سفارشی</string>
     <string name="fonts">قلم‌ها</string>
     <string name="playlist_rename_action">تغییر نام</string>
     <string name="immersive_player_description">پنهان کردن نوارهای سیستم هنگام باز بودن پخش‌کننده</string>
-    <string name="player_type_modern">مدرن</string>
     <string name="clear_artist_alias">پاک کردن نام مستعار هنرمند</string>
     <string name="updates_pending_title">به‌روزرسانی در انتظار نصب</string>
-    <string name="android_auto_no_playlists">هیچ فهرست‌پخشی در دسترس نیست.</string>
     <string name="device_connect_paired">جفت‌شده</string>
     <string name="menu_account">حساب کاربری</string>
     <string name="ai_setup_model_description">این مدل در محدودهٔ مجاز OpenRouter متن ترانه‌ها را رایگان ترجمه می‌کند. ترجمهٔ یک آهنگ ممکن است به بیش از یک درخواست نیاز داشته باشد. در تنظیمات پیشرفته می‌توانید مدل‌های پولی و ارائه‌دهندگان دیگر را انتخاب کنید.</string>
-    <string name="android_auto_quick_add_playlist_not_set">در تنظیمات Android Auto یک فهرست‌پخش برای افزودن سریع انتخاب کنید.</string>
     <string name="tray_next_track">آهنگ بعدی</string>
     <string name="openrouter_signed_in_description">وارد شدید. تا زمانی که وارد حساب هستید، برنامه کلید API شما را نادیده می‌گیرد.</string>
     <string name="configured">پیکربندی‌شده</string>
@@ -630,10 +608,8 @@
     <string name="clear_recent_searches_question">جستجوهای اخیر پاک شوند؟</string>
     <string name="text_color">رنگ متن</string>
     <string name="ai_test_detection_result">نتیجهٔ تشخیص: نیاز به ترجمه = %1$s</string>
-    <string name="collection_sort_oldest">قدیمی‌ترین</string>
     <string name="updates_checking">در حال بررسی به‌روزرسانی‌ها…</string>
     <string name="library_favorite_songs">آهنگ‌های دلخواه</string>
-    <string name="android_auto_pinned_playlists_desc">حداکثر شش فهرست‌پخش انتخاب کنید تا در ابتدای صفحهٔ اصلی خودرو نمایش داده شوند و با یک ضربه پخش شوند. ترتیب انتخاب شما حفظ می‌شود.</string>
     <string name="settings_home_section_items">%1$d مورد</string>
     <string name="album_no_songs">این آلبوم آهنگی ندارد</string>
     <string name="hidden_from_home">%1$s از صفحهٔ اصلی پنهان شد</string>
@@ -658,7 +634,6 @@
     <string name="fullscreen">تمام‌صفحه</string>
     <string name="re_listen">شنیدن دوباره</string>
     <string name="song_type">آهنگ</string>
-    <string name="export_playlist">خروجی گرفتن از فهرست‌پخش</string>
     <string name="small_album_art">تصویر کوچک آلبوم</string>
     <string name="seek_duration_description_skip_controls">مدت پرش با کنترل‌های پرش به ثانیه</string>
     <string name="delete_playlist">حذف فهرست‌پخش</string>
@@ -703,12 +678,10 @@
     <string name="play_latest">پخش جدیدترین</string>
     <string name="lyrics_editor_later">‎+۰٫۵ ثانیه</string>
     <string name="devtools_render_backend_software">نرم‌افزاری</string>
-    <string name="lock_queue">قفل کردن صف</string>
     <string name="auto_playlist_liked_subtitle">آهنگ‌های دلخواه</string>
     <string name="app_font_checking">در حال بررسی قلم نصب‌شده…</string>
     <string name="lyrics_show_on_player_desc">نمایش خط فعلی ترانه در پخش‌کننده</string>
     <string name="import_error_details_title">جزئیات و خطاهای وارد کردن</string>
-    <string name="settings_system_window_frame">قاب پنجرهٔ سیستم</string>
     <string name="top_results">نتایج برتر</string>
     <string name="updates_release_unavailable">این نسخه فایل APK سازگار ندارد.</string>
     <string name="content_undo_hint">می‌توانید این کار را در %1$s واگرد کنید.</string>
@@ -743,7 +716,6 @@
     <string name="import_status_fetching_metadata">در حال دریافت فرادادهٔ فهرست‌پخش…</string>
     <string name="discord_rich_presence">نمایش جزئیات فعالیت</string>
     <string name="lyrics_editor_revert">بازگشت به متن ترانهٔ ارائه‌دهنده</string>
-    <string name="settings_floating_search">جستجوی شناور</string>
     <string name="listen_together_server">سرور</string>
     <string name="sort_options">گزینه‌های مرتب‌سازی</string>
     <string name="password">گذرواژه</string>
@@ -786,7 +758,6 @@
     <string name="navigation">پیمایش</string>
     <string name="lastfm_now_playing_description">نمایش آهنگ در حال پخش در Last.fm</string>
     <string name="account_picker_title">انتخاب کانال YouTube</string>
-    <string name="uploaded_song_to_youtube_music">آهنگ در YouTube Music بارگذاری شد</string>
     <string name="statistics_save_image">ذخیرهٔ تصویر آمار</string>
     <string name="device_connect_rescan">جستجوی دوباره</string>
     <string name="listen_together_users">کاربران</string>
@@ -800,14 +771,12 @@
     <string name="play_next_desc">افزودن به ابتدای صف شما</string>
     <string name="lyrics_provider_better_lyrics_description">متن TTML با زمان‌بندی واژه‌به‌واژه و در صورت وجود، نقش خوانندگان، هم‌خوانی و نویسه‌گردانی</string>
     <string name="restoring_backup">در حال بازیابی نسخهٔ پشتیبان شما…\nWAV0 خودکار دوباره راه‌اندازی می‌شود.</string>
-    <string name="settings_library_grid_columns">ستون‌های نمای شبکه‌ای مجموعه</string>
     <string name="spotify_import_alert_title">وارد کردن از Spotify</string>
     <string name="ai_provider">ارائه‌دهنده</string>
     <string name="remove">حذف</string>
     <string name="play_pause">پخش/مکث</string>
     <string name="settings_home_sections_description">بخش‌هایی را که در صفحهٔ اصلی نمایش داده می‌شوند انتخاب کنید</string>
     <string name="album_art">تصویر آلبوم</string>
-    <string name="uploaded_playlist_name">بارگذاری‌شده</string>
     <string name="import_provider_spotify_desc">حسابتان را متصل کنید یا پیوند Spotify را جای‌گذاری کنید</string>
     <string name="settings_view_application_logs">مشاهدهٔ گزارش‌های برنامه</string>
     <string name="ai_setup_privacy_settings">باز کردن تنظیمات حریم خصوصی</string>
@@ -828,7 +797,6 @@
     <string name="downloading_percent">در حال دانلود… %1$d%2$s</string>
     <string name="import_error_no_library_matches">هیچ آهنگی با مجموعهٔ موسیقی مطابقت نداشت</string>
     <string name="themed">هماهنگ با پوسته</string>
-    <string name="queued_song">%1$s به صف اضافه شد</string>
     <string name="devtools_render_backend_description">تغییرات پس از راه‌اندازی مجدد اعمال می‌شوند. تنظیمات API رندر در متغیرهای محیطی و JVM اولویت دارند. اگر موتور انتخابی راه‌اندازی نشود، ممکن است Skiko از موتور دیگری استفاده کند.</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>
     <string name="cached_audio">صدای ذخیره‌شده در حافظهٔ پنهان</string>
@@ -848,7 +816,6 @@
     <string name="search_no_results">نتیجه‌ای پیدا نشد</string>
     <string name="listenbrainz_enable_description">ارسال آهنگ‌های پخش‌شده به ListenBrainz</string>
     <string name="shortcut_reload_app">بارگذاری مجدد برنامه</string>
-    <string name="android_auto_play_in_order">پخش به‌ترتیب</string>
     <string name="metroeq_save_as">ذخیره با نام</string>
     <string name="youtube_login_webview_unwritable">ورود به YouTube آغاز نمی‌شود، زیرا نوشتن در پوشهٔ داده‌های WebView آن ممکن نیست.</string>
     <string name="playback_event_log_raw_empty">هنوز رویداد پخشی ثبت نشده است. برای ثبت اطلاعات عیب‌یابی، آهنگی پخش کنید.</string>
@@ -882,9 +849,7 @@
     <string name="no_profiles">نمایه‌ای برای میزان‌گر وجود ندارد</string>
     <string name="podcasts">پادکست‌ها</string>
     <string name="lyrics">متن ترانه</string>
-    <string name="library_cached_songs">آهنگ‌های حافظهٔ پنهان</string>
     <string name="content_filters_filtering">پالایش</string>
-    <string name="spotify_import_error_sign_in_failed">ورود به Spotify ناموفق بود.</string>
     <string name="ai_translation_mode_literal">ترجمه</string>
     <string name="processing">در حال پردازش…</string>
     <string name="lyrics_capability_unsynced">بدون همگام‌سازی</string>
@@ -898,7 +863,6 @@
     <string name="updates_notification_text">برای دانلود و نصب به‌روزرسانی ضربه بزنید</string>
     <string name="see_all">مشاهدهٔ همه</string>
     <string name="linear">خطی</string>
-    <string name="queue_select_hint">انتخاب چندگانه: برای انتخاب آهنگ‌ها OK را فشار دهید. برای باز کردن منوی عملیات، دکمهٔ راست را فشار دهید یا OK را نگه دارید.</string>
     <string name="backup_restore_export_desc">ذخیرهٔ تنظیمات، پایگاه دادهٔ مجموعه، فهرست‌پخش‌ها، پسندیده‌ها و سابقه در یک فایل zip</string>
     <string name="saved">ذخیره‌شده</string>
     <string name="playlist_url">نشانی اینترنتی یا شناسهٔ فهرست‌پخش</string>
@@ -927,7 +891,6 @@
     <string name="scrobble_now_playing">به‌روزرسانی وضعیت «در حال پخش»</string>
     <string name="lyrics_editor_sync">درج برچسب زمانی در موقعیت فعلی پخش</string>
     <string name="appearance_style">سبک</string>
-    <string name="slider_style">سبک نوار لغزنده</string>
     <string name="clear_music_video_cache_dialog" tools:ignore="MissingTranslation">همهٔ نتایج تطبیق موزیک‌ویدیوها از حافظهٔ پنهان پاک شوند؟</string>
     <string name="openrouter_sign_in_title">ورود در مرورگر</string>
     <string name="player_type_classic">کلاسیک</string>
@@ -937,7 +900,6 @@
     <string name="import_status_matching_tracks">در حال تطبیق آهنگ %1$d از %2$d: %3$s…</string>
     <string name="history_remote_delete_unavailable">حذف از راه دور فقط پس از ورود به حساب و همگام‌سازی این مورد از YouTube امکان‌پذیر است.</string>
     <string name="ai_setup_title">راه‌اندازی ترجمهٔ متن ترانه با هوش مصنوعی</string>
-    <string name="android_auto_local_playlist">فهرست‌پخش ذخیره‌شده</string>
     <string name="spotify_import_create_new_playlist">ایجاد فهرست‌پخش جدید در YouTube Music</string>
     <string name="discord_activity_listening">در حال گوش دادن</string>
     <string name="import_error_youtube_dedicated_flow">برای وارد کردن فهرست‌پخش‌های YouTube باید از بخش مخصوص وارد کردن از YouTube استفاده کنید</string>
@@ -951,7 +913,6 @@
     <string name="detail_in_library">در مجموعه</string>
     <string name="settings_artist_source_custom">سفارشی</string>
     <string name="unable_to_load_podcast">بارگذاری پادکست ممکن نیست</string>
-    <string name="could_not_queue_download">افزودن دانلود به صف ممکن نبود</string>
     <string name="playlist_unavailable">فهرست‌پخش در دسترس نیست</string>
     <string name="tray_show_miniplayer">نمایش پخش‌کنندهٔ کوچک</string>
     <string name="menu_show_playing_next">نمایش آهنگ‌های بعدی</string>
@@ -960,7 +921,6 @@
     <string name="import_duplicate_playlist_import_anyway">وارد کردن در هر صورت</string>
     <string name="lyrics_provider_lrclib_description">پایگاه دادهٔ مشارکتی با متن ساده یا هماهنگ‌شدهٔ خط‌به‌خط</string>
     <string name="ai_target_language">زبان مقصد</string>
-    <string name="desktop_tray_toggle_on_click">پنهان کردن یا نمایش با کلیک در سینی سیستم</string>
     <string name="recognition_failed">شناسایی ناموفق بود</string>
     <string name="no">خیر</string>
     <string name="create_playlist_dialog_title">ایجاد فهرست‌پخش</string>
@@ -975,12 +935,9 @@
     <string name="download_location">محل دانلود</string>
     <string name="itag">Itag</string>
     <string name="device_connect_account_mismatch">حساب متفاوت</string>
-    <string name="appearance_mini_player_type">نوع پخش‌کنندهٔ کوچک</string>
     <string name="system_equalizer">میزان‌گر سیستم</string>
     <string name="appearance_player">پخش‌کننده</string>
-    <string name="remove_from_device">حذف از دستگاه</string>
     <string name="listen_together_how_it_works">نحوهٔ کار</string>
-    <string name="settings_disable_wayland_fix">غیرفعال کردن اصلاح مقیاس Wayland</string>
     <string name="lyrics_share_content_scale">مقیاس محتوا: %1$d٪</string>
     <string name="backup_failed">پشتیبان‌گیری ناموفق بود: %1$s</string>
     <string name="remove_dislike">لغو نپسندیدن</string>
@@ -992,13 +949,11 @@
     <string name="song_cache_location">محل حافظهٔ پنهان آهنگ</string>
     <string name="login_window_closed_unfinished">پنجرهٔ ورود پیش از تکمیل فرایند بسته شد.</string>
     <string name="ai_provider_group_gateways">درگاه‌ها</string>
-    <string name="desktop_minimize_to_tray">کمینه کردن در سینی سیستم</string>
     <string name="menu_help">راهنما</string>
     <string name="switch_to_audio">تغییر به صدا</string>
     <string name="liquid">مایع</string>
     <string name="shortcut_cycle_repeat">گردش بین حالت‌های تکرار</string>
     <string name="deezer_login_failed">ورود به Deezer ناموفق بود</string>
-    <string name="slim">باریک</string>
     <string name="keyboard_shortcuts">میان‌برهای صفحه‌کلید</string>
     <string name="token_login_saved">توکن تأیید و ذخیره شد.</string>
     <string name="updates_download_failed">دانلود به‌روزرسانی ممکن نبود.</string>
@@ -1009,7 +964,6 @@
     <string name="density_huge">بسیار بزرگ (۱۷۵٪)</string>
     <string name="restore_stage_validating_database">بررسی پایگاه دادهٔ نسخهٔ پشتیبان</string>
     <string name="import_from_file">وارد کردن از فایل</string>
-    <string name="android_auto_pinned_playlists">فهرست‌پخش‌های سنجاق‌شدهٔ رانندگی</string>
     <string name="auto_playlist_downloaded_subtitle">آهنگ‌های آفلاین</string>
     <string name="lyrics_romanization_as_main_description">خط اصلی را در زیر نشان بده. برجسته‌سازی واژه‌به‌واژه فقط روی متن اصلی انجام می‌شود.</string>
     <string name="profiles">نمایه‌ها</string>
@@ -1023,10 +977,8 @@
     <string name="device_connect_direct_address">نشانی IP و درگاه</string>
     <string name="listen_together_how_it_works_bullets">• برای میزبانی اتاقی بسازید\n• کد اتاق را با دوستانتان به اشتراک بگذارید\n• مهمانان می‌توانند با کد اتاق به آن بپیوندند\n• فقط میزبان می‌تواند پخش را کنترل کند</string>
     <string name="density_very_compact">بسیار فشرده (۶۵٪)</string>
-    <string name="desktop_minimize_to_tray_desc">با بستن پنجره، WAV0 در سینی سیستم کمینه می‌شود</string>
     <string name="learn_more">اطلاعات بیشتر</string>
     <string name="lastfm_login_session_invalid">پاسخ نشست نامعتبر است</string>
-    <string name="slider_track_thickness">ضخامت نوار لغزنده</string>
     <string name="account_user_icon">کاربر</string>
     <string name="shortcut_toggle_device_connect">باز و بسته کردن پنل اتصال دستگاه‌ها</string>
     <string name="import_provider_amazon_desc">حسابتان را متصل کنید یا پیوند Amazon Music را جای‌گذاری کنید</string>
@@ -1041,7 +993,6 @@
     <string name="menu_pause">مکث</string>
     <string name="updates_auto_check">بررسی خودکار به‌روزرسانی‌ها</string>
     <string name="lastfm_invalid_credentials">نام کاربری یا گذرواژه نامعتبر است. اطلاعات ورود به Last.fm را بررسی کنید.</string>
-    <string name="desktop_tray_toggle_on_click_desc">کلیک چپ روی نماد سینی سیستم پنجرهٔ WAV0 را باز یا بسته می‌کند</string>
     <string name="update_downloading_manager">در حال دانلود مدیر به‌روزرسانی</string>
     <string name="liked_songs_subtitle">آهنگ‌های دلخواه شما</string>
     <string name="choose_from_library">انتخاب از مجموعه</string>
@@ -1091,7 +1042,6 @@
     <string name="close_fullscreen_player">بستن پخش‌کنندهٔ تمام‌صفحه</string>
     <string name="shortcut_previous_track">آهنگ قبلی</string>
     <string name="invalid_room_code">کد اتاق نامعتبر است</string>
-    <string name="seek_duration_description">مدت پرش با کلیدهای جهت‌نما به ثانیه</string>
     <string name="lyrics_offset_earlier">%1$d میلی‌ثانیه زودتر</string>
     <string name="apply">اعمال</string>
     <string name="solid_black">سیاه یکدست</string>
@@ -1135,10 +1085,8 @@
     <string name="default_app_storage">حافظهٔ پیش‌فرض برنامه</string>
     <string name="recent_searches">جستجوهای اخیر</string>
     <string name="miniplayer">پخش‌کنندهٔ کوچک</string>
-    <string name="settings_swap_player_controls_description">کنترل‌های پخش‌کننده را وسط و اطلاعات آهنگ را سمت چپ قرار بده</string>
     <string name="playlist_reorder">تغییر ترتیب</string>
     <string name="lyrics_romanization_languages_description">برای نمایش دقیق پین‌یین در خط‌هایی که فقط نویسه‌های هانزی چینی دارند، حالت لاتین‌نویسی با هوش مصنوعی لازم است</string>
-    <string name="android_auto_choose_pinned_playlists">انتخاب فهرست‌پخش‌های رانندگی</string>
     <string name="client">کلاینت</string>
     <string name="removed_dislike">نپسندیدن لغو شد</string>
     <string name="or">یا</string>
@@ -1151,17 +1099,14 @@
     <string name="token_login">ورود با توکن</string>
     <string name="app_logs">گزارش‌های برنامه</string>
     <string name="playlist_update_failed">به‌روزرسانی فهرست‌پخش ناموفق بود</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">حافظهٔ پنهان موزیک‌ویدیو</string>
     <string name="delete_selected_count">حذف (%1$d)</string>
     <string name="stored_sort_last_used">آخرین استفاده</string>
     <string name="menu_show_lyrics">نمایش متن ترانه</string>
-    <string name="upload_failed">بارگذاری ناموفق بود</string>
     <string name="active_lyrics_alignment">تراز خط فعال ترانه</string>
     <string name="add_to_queue_desc">افزودن به انتهای صف شما</string>
     <string name="auto_playlist_cached_title">در حافظهٔ پنهان</string>
     <string name="lyrics_editor_redo">انجام دوباره</string>
     <string name="update_available">به‌روزرسانی در دسترس است</string>
-    <string name="player_type_vintage">قدیمی</string>
     <string name="album_type">آلبوم</string>
     <string name="import_provider_file_desc">وارد کردن فایل‌های فهرست‌پخش (CSV، TSV، M3U، M3U8، JSON)</string>
     <string name="lyrics_provider_paxsenix_description">Paxsenix در Apple Music جستجو می‌کند و متن هماهنگ‌شدهٔ واژه‌به‌واژه، هم‌خوانی و نویسه‌گردانی را دریافت می‌کند</string>
@@ -1210,7 +1155,6 @@
     <string name="menu_previous">قبلی</string>
     <string name="ai_setup_key_limits">بررسی محدودیت‌های کلید</string>
     <string name="token_login_save_failed">تأیید و ذخیرهٔ توکن ممکن نبود. اتصال و توکن خود را بررسی و دوباره تلاش کنید.</string>
-    <string name="settings_app_layout">چیدمان برنامه</string>
     <string name="import_error_no_tracks_to_import">آهنگی برای وارد کردن نیست</string>
     <string name="app_data">داده‌های برنامه</string>
     <string name="listen_together_location_custom">سفارشی</string>
@@ -1241,7 +1185,6 @@
     <string name="audio_boost">پیش‌تقویت‌کننده</string>
     <string name="ai_setup_daily_hint">فردا امتحان کنید یا برای افزایش سقف روزانهٔ رایگان، به حساب OpenRouter اعتبار اضافه کنید. تغییر مدل این محدودیت را برطرف نمی‌کند.</string>
     <string name="statistics_calendar_mode">تقویم</string>
-    <string name="queue_multi_select">انتخاب چندگانه</string>
     <string name="create_room">ایجاد اتاق</string>
     <string name="automatic_mode">حالت خودکار</string>
     <string name="restore_stage_stopping_app">آماده‌سازی برنامه برای بازیابی</string>
@@ -1264,7 +1207,6 @@
     <string name="playback_error_track_unavailable">این آهنگ در دسترس نیست.</string>
     <string name="shortcut_toggle_shortcuts">باز و بسته کردن پنل میان‌برها</string>
     <string name="wizard_no_models">مدلی پیدا نشد</string>
-    <string name="youtube_playlists">فهرست‌پخش‌های YouTube</string>
     <string name="no_recognized_songs_yet">هنوز آهنگی شناسایی نشده است</string>
     <string name="advanced">پیشرفته</string>
     <string name="repeat">تکرار</string>
@@ -1315,8 +1257,6 @@
     <string name="audio_track_playback_params_description">برای سرعت پخش از AudioTrack اندروید استفاده کن. برای تغییر زیر و بمی صدا، برنامه خودکار به پردازش نرم‌افزاری تغییر می‌کند. این تنظیم به راه‌اندازی مجدد برنامه نیاز دارد.</string>
     <string name="remove_from_saved_episodes">حذف از قسمت‌های ذخیره‌شده</string>
     <string name="lyrics_plus_lighter">ترکیب روشن‌تر</string>
-    <string name="settings_layouts">چیدمان‌ها</string>
-    <string name="unlock_queue">باز کردن قفل صف</string>
     <string name="add_to_top_of_queue">افزودن به ابتدای صف شما</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">پخش ویدیو در پخش‌کنندهٔ کوچک</string>
     <string name="discord_continue_in_browser">ورود به Discord را در مرورگر ادامه دهید. پس از پایان به WAV0 برگردید.</string>
@@ -1371,7 +1311,6 @@
     <string name="rename_playlist_description">تغییر نام فهرست‌پخش</string>
     <string name="selected">انتخاب‌شده</string>
     <string name="theme_palette_content">محتوا</string>
-    <string name="slider_standard">استاندارد</string>
     <string name="listenbrainz_connect_title">اتصال به ListenBrainz</string>
     <string name="settings_sound">صدا</string>
     <string name="android_auto_youtube_playlist">فهرست‌پخش YouTube</string>
@@ -1381,14 +1320,12 @@
     <string name="blocked_artists">هنرمندان مسدودشده</string>
     <string name="ok">تأیید</string>
     <string name="ai_provider_group_services">سرویس‌های ترجمه</string>
-    <string name="android_auto_driving_playlists">فهرست‌پخش‌های رانندگی</string>
     <string name="page_load_failed_with_error">بارگذاری صفحه ناموفق بود: %1$s</string>
     <string name="song_already_in_playlist">%1$s از قبل در این فهرست‌پخش است.</string>
     <string name="tray_quit_metrolist">خروج از WAV0</string>
     <string name="appearance_mini_player">پخش‌کنندهٔ کوچک</string>
     <string name="artwork">تصویر</string>
     <string name="device_connect_pair_same_account_message">%1$s از همین حساب استفاده می‌کند. این دستگاه را تأیید می‌کنید؟</string>
-    <string name="tv_sign_in_warning">استفاده از صفحه‌های ورود Google با کنترل از راه دور ممکن است دشوار باشد. اگر با دکمه‌های جهت‌نما به کادری دسترسی ندارید، صفحه‌کلید یا ماوس وصل کنید.</string>
     <string name="listen_together_end_session">پایان نشست</string>
     <string name="artist_monthly_audience">مخاطبان ماهانه</string>
     <string name="playback_error_unknown">خطای ناشناخته در پخش.</string>
@@ -1403,9 +1340,7 @@
     <string name="ai_deepl_formality">میزان رسمی بودن</string>
     <string name="shortcuts_navigation_interface">پیمایش و رابط کاربری</string>
     <string name="choose_cover_image">انتخاب تصویر</string>
-    <string name="settings_floating_search_description">باز کردن جستجو در پنجرهٔ بازشو به سبک Spotlight</string>
     <string name="could_not_add_to_playlist">افزودن به %1$s ممکن نبود: %2$s</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">کلیک راست روی نماد سینی سیستم پنجرهٔ WAV0 را باز یا بسته می‌کند</string>
     <string name="blocked_artists_empty">هنرمند مسدودشده‌ای وجود ندارد</string>
     <string name="mute">قطع صدا</string>
     <string name="device_connect_beta">آزمایشی</string>
@@ -1416,10 +1351,8 @@
     <string name="menu_about_metrolist">دربارهٔ WAV0</string>
     <string name="song_cache_location_internal_desc">پنهان در حافظهٔ برنامه</string>
     <string name="about_play_favorite_song">می‌خواهید آهنگ مورد علاقه‌شان را پخش کنید؟</string>
-    <string name="download_not_found">دانلود پیدا نشد</string>
     <string name="playback_error_unable_to_play_link">پخش پیوند درخواستی ممکن نیست.</string>
     <string name="playback_speed">سرعت پخش</string>
-    <string name="android_auto_pinned_playlist_mode">پخش فهرست‌پخش</string>
     <string name="download_filter_not_in_playlist">خارج از فهرست‌پخش</string>
     <string name="menu_set_volume_maximum">تنظیم صدا روی حداکثر</string>
     <string name="apple_music_login_failed">ورود به Apple Music ناموفق بود</string>
@@ -1467,7 +1400,6 @@
     <string name="already_in_playlist_name">از قبل در %1$s است</string>
     <string name="confirm_delete_stored_audio">فایل‌های صوتی ذخیره‌شدهٔ انتخابی حذف می‌شوند.</string>
     <string name="language_japanese">ژاپنی</string>
-    <string name="new_label">جدید</string>
     <string name="artist_lastfm_biography">زندگی‌نامه در Last.fm</string>
     <string name="menu_hide_lyrics">پنهان کردن متن ترانه</string>
     <string name="history_just_now">همین حالا</string>
@@ -1531,7 +1463,6 @@
     <string name="discord_disconnected">قطع اتصال</string>
     <string name="back_again_to_exit">برای خروج، یک بار دیگر دکمهٔ بازگشت را فشار دهید</string>
     <string name="library">مجموعه</string>
-    <string name="settings_swap_player_controls">جابه‌جایی دکمه‌های پخش‌کننده و اطلاعات آهنگ</string>
     <string name="login_failed_with_error">ورود ناموفق بود: %1$s</string>
     <string name="update_not_published_stable">به‌روزرسانی انتخابی نسخهٔ پایدار منتشرشده نیست</string>
     <string name="listen_together_sync_volume_desc">بلندی صدای مهمانان از تنظیم میزبان پیروی می‌کند</string>
@@ -1640,7 +1571,6 @@
     <string name="import_error_no_tracks_recognized">هیچ آهنگی از متن یا پیوند ارائه‌شده شناسایی نشد</string>
     <string name="prevent_duplicate_tracks_in_queue_desc">هنگام افزودن آهنگی که از قبل در صف است، مورد قبلی را حذف کن</string>
     <string name="statistics_top_tracks">برترین آهنگ‌ها</string>
-    <string name="appearance_mini_player_swipe_sensitivity">حساسیت به کشیدن انگشت</string>
     <string name="integration_on_account">روشن · %1$s</string>
     <string name="saved_to_library">در مجموعه ذخیره شد</string>
     <string name="no_bio_title">زندگی‌نامه در دسترس نیست</string>
@@ -1720,7 +1650,6 @@
     <string name="persistent_shuffle_desc">هنگام شروع آهنگ‌ها یا فهرست‌پخش‌های جدید، پخش تصادفی را روشن نگه دار</string>
     <string name="integration_off">خاموش</string>
     <string name="background">پس‌زمینه</string>
-    <string name="queue_move_hint">جابه‌جایی: برای برداشتن یا گذاشتن آهنگ OK، برای جابه‌جایی آن بالا/پایین و برای پایان بازگشت را فشار دهید.</string>
     <string name="cast_unsupported_stream">این آهنگ جریان صوتی سازگار با پخش روی دستگاه دیگر ندارد.</string>
     <string name="device_has_no_microphone">این دستگاه میکروفون ندارد.</string>
     <string name="history_refresh">به‌روزرسانی سابقه</string>
@@ -1749,7 +1678,6 @@
     <string name="make_available_offline">آماده‌سازی برای پخش آفلاین</string>
     <string name="settings_about_title">دربارهٔ WAV0</string>
     <string name="lyrics_curated_by">(ارسال‌شده توسط %1$s)</string>
-    <string name="queue_move">جابه‌جایی</string>
     <string name="device_connect_available">در دسترس</string>
     <string name="widget_recognizer_mic_desc">شناسایی آهنگ</string>
     <string name="use_search_text">استفاده از متن جستجو</string>
@@ -1762,7 +1690,6 @@
     <string name="app_font_picker_desc">یک فایل TTF یا OTF انتخاب کنید. WAV0 آن را در حافظهٔ خصوصی برنامه کپی می‌کند.</string>
     <string name="listen_together_username_required">نام کاربری الزامی است</string>
     <string name="restore_replaces_data">با این کار تنظیمات، اطلاعات ورود، حساب‌ها و داده‌های فعلی مجموعهٔ شما جایگزین می‌شوند. WAV0 خودکار دوباره راه‌اندازی می‌شود.</string>
-    <string name="settings_disable_wayland_fix_description">تشخیص خودکار مقیاس را در نشست‌های Wayland خاموش کن. به راه‌اندازی مجدد نیاز دارد.</string>
     <string name="history_deleting_title">در حال حذف مورد از سابقه</string>
     <string name="auto_playlist_downloaded_title">دانلودشده</string>
     <string name="updates_share_app">اشتراک‌گذاری برنامه</string>
@@ -1828,7 +1755,6 @@
     <string name="hidden_item_type_auto">فهرست‌پخش خودکار</string>
     <string name="listen_together_host">میزبان</string>
     <string name="import_deezer_picker_description">فهرست‌پخش‌هایی را که می‌خواهید وارد کنید انتخاب کنید</string>
-    <string name="android_auto_quick_add_playlist">فهرست‌پخش افزودن سریع</string>
     <string name="shortcut_toggle_shuffle">تغییر وضعیت پخش تصادفی</string>
     <string name="menu_enter_full_screen">ورود به حالت تمام‌صفحه</string>
     <string name="ai_translation_model">مدل ترجمه</string>
@@ -1902,7 +1828,6 @@
     <string name="stopping_after_current_song">توقف پس از آهنگ فعلی</string>
     <string name="restore_stage_reading_settings">خواندن تنظیمات قدیمی</string>
     <string name="cast_playback_failed">دستگاه پخش نتوانست این فرمان پخش را اجرا کند.</string>
-    <string name="updates_nightly_builds_desc">پس از هر تغییر نسخهٔ جدیدی دریافت کنید. نسخه‌های شبانه ممکن است ناپایدار باشند.</string>
     <string name="updates_error">بررسی به‌روزرسانی‌ها ممکن نبود</string>
     <string name="ai_translation_trigger">نحوهٔ فعال‌سازی</string>
     <string name="ai_setup_description">حساب OpenRouter بسازید، وارد شوید و مدلی رایگان انتخاب کنید.</string>
@@ -1917,7 +1842,6 @@
     <string name="retry_cleanup">تلاش دوباره برای پاک‌سازی</string>
     <string name="auto_playlist">فهرست‌پخش خودکار</string>
     <string name="edit_artist">ویرایش هنرمند</string>
-    <string name="settings_layout_canvas">بوم</string>
     <string name="remove_recent_search_question">جستجوی اخیر حذف شود؟</string>
     <string name="lyrics_romanization_show_original">نمایش متن اصلی</string>
     <string name="guest">مهمان</string>
@@ -1933,7 +1857,6 @@
     <string name="choose_youtube_channel">انتخاب کانال YouTube</string>
     <string name="import_status_matching_tracks_short">در حال تطبیق %1$d از %2$d…</string>
     <string name="remove_recent_search_item_action">حذف از جستجوهای اخیر</string>
-    <string name="progress_bar">نوار پیشرفت</string>
     <string name="hidden_home_items_desc">هنرمندان و پادکست‌های پنهان‌شده از صفحهٔ اصلی را ببینید و دوباره نمایش دهید. مواردی که خودتان در دسترسی سریع سنجاق کرده‌اید همچنان دیده می‌شوند.</string>
     <string name="ai_test_connection_description">ارسال نمونهٔ درخواست متن ترانه با تنظیمات فعلی شما</string>
     <string name="blocked_users">کاربران مسدودشده</string>
@@ -1982,7 +1905,6 @@
     <string name="import_connect_apple_music_account">ورود با حساب Apple Music</string>
     <string name="spotify_import_error_no_playlists">هیچ فهرست‌پخشی در Spotify پیدا نشد.</string>
     <string name="share_as_text">اشتراک‌گذاری به‌صورت متن</string>
-    <string name="settings_system_window_frame_description">استفاده از قاب پنجرهٔ سیستم به‌جای تزئینات سفارشی. به راه‌اندازی مجدد نیاز دارد.</string>
     <string name="discord_browser_open_failed">باز کردن مرورگر ممکن نبود. دوباره برای باز کردن آن تلاش کنید.</string>
     <string name="equalizer_invalid_profile">این فایل نمایهٔ میزان‌گر پارامتری نیست</string>
     <string name="error_audio_output_unavailable">خروجی صدا در دسترس نیست. تنظیمات صدای سیستم را بررسی کنید و دوباره پخش را امتحان کنید.</string>
@@ -2011,7 +1933,6 @@
     <string name="playlist_link">پیوند فهرست‌پخش</string>
     <string name="import_amazon_picker_description">فهرست‌پخش‌هایی را که می‌خواهید وارد کنید انتخاب کنید</string>
     <string name="video_stats_container_format">قالب محفظه</string>
-    <string name="appearance_enable_swipe_to_change_track">برای تعویض آهنگ، انگشتتان را روی تصویر بکشید</string>
     <string name="import_duplicate_playlist_skip">رد شدن</string>
     <string name="library_empty">مجموعهٔ شما خالی است</string>
     <string name="cd_account_menu">منوی حساب</string>
@@ -2028,7 +1949,6 @@
     <string name="blurred_artwork">تصویر تار</string>
     <string name="no_matches">مورد مطابقی وجود ندارد</string>
     <string name="ai_models">مدل‌ها</string>
-    <string name="library_uploaded_songs">آهنگ‌های بارگذاری‌شدهٔ شما</string>
     <string name="save_episode">ذخیرهٔ قسمت</string>
     <string name="album_link">پیوند آلبوم</string>
     <string name="listen_together_no_blocked_users">کاربر مسدودشده‌ای وجود ندارد</string>
@@ -2120,7 +2040,6 @@
     <string name="show_on_home">نمایش در صفحهٔ اصلی</string>
     <string name="lyrics_provider_kugou_description">متن LRC هماهنگ‌شدهٔ خط‌به‌خط با تطبیق مدت آهنگ، به‌ویژه مناسب موسیقی چینی و آسیایی</string>
     <string name="listen_together_android_user">کاربر اندروید</string>
-    <string name="sign_in_on_tv">ورود در تلویزیون</string>
     <string name="video_stats_render_latency">تأخیر رندر</string>
     <string name="account_webview_remove_failed">حذف نمایهٔ ورود WebView ممکن نبود.</string>
     <string name="spotify_import_imported_none">وارد کردن هیچ‌یک از فهرست‌پخش‌های انتخابی Spotify ممکن نبود.</string>
@@ -2129,11 +2048,8 @@
     <string name="save_podcast">ذخیرهٔ پادکست</string>
     <string name="ai_model_search">جستجوی مدل‌ها</string>
     <string name="spotify_import_existing_playlists">فهرست‌پخش‌های موجود</string>
-    <string name="android_auto_pinned_playlist_mode_desc">نحوهٔ شروع فهرست‌پخش‌های سنجاق‌شدهٔ رانندگی را انتخاب کنید</string>
     <string name="ai_setup_step">مرحلهٔ %1$d از %2$d</string>
-    <string name="appearance_show_uploaded_playlist">فهرست‌پخش بارگذاری‌شده‌ها</string>
     <string name="windows_login_helper">دستیار ورود ویندوز</string>
-    <string name="appearance_show_cached_playlist">فهرست‌پخش آهنگ‌های حافظهٔ پنهان</string>
     <string name="lyrics_share_auto_fit">بازنشانی به اندازهٔ خودکار</string>
     <string name="lyrics_capability_line_unsynced">خط و بدون همگام‌سازی</string>
     <string name="delete_playlist_confirm">فهرست‌پخش حذف شود؟</string>
@@ -2163,11 +2079,9 @@
     <string name="devtools_render_backend_direct3d">Direct3D</string>
     <string name="remove_custom_image">حذف تصویر سفارشی</string>
     <string name="listen_together_add_queue_title">%1$s اضافه شود؟</string>
-    <string name="settings_crop_album_art_description">برش تصویر آلبوم متناسب با رابط پخش‌کننده</string>
     <string name="no_bio_hint">این هنرمند هنوز زندگی‌نامه‌ای ندارد. می‌توانید با ویرایش نمایهٔ او در Last.fm کمک کنید.</string>
     <string name="lyrics_romanize_as_main">لاتین‌نویسی به‌عنوان متن اصلی ترانه</string>
     <string name="export_format_m3u_description">فایل فهرست‌پخش با پیوندهای YouTube Music</string>
-    <string name="player_type_expressive">بیانگر</string>
     <string name="ai_model_load_failed">بارگذاری مدل‌ها ممکن نبود</string>
     <string name="menu_share">اشتراک‌گذاری</string>
     <string name="close_search">بستن جستجو</string>
@@ -2189,7 +2103,6 @@
     <string name="search_songs">جستجوی آهنگ‌ها</string>
     <string name="lyrics_editor_delete_line">حذف خط‌های انتخاب‌شده</string>
     <string name="appearance_show_downloaded_playlist">فهرست‌پخش دانلودشده‌ها</string>
-    <string name="song_gestures">حرکت‌های لمسی آهنگ</string>
     <string name="menu_keyboard_shortcuts">میان‌برهای صفحه‌کلید</string>
     <string name="add">افزودن</string>
     <string name="lyrics_share_artwork_failed">بارگذاری تصویر ممکن نبود. همچنان می‌توانید متن را با پس‌زمینهٔ یکدست به اشتراک بگذارید.</string>
@@ -2197,7 +2110,6 @@
     <string name="wizard_multiple_variants">چند گونه در دسترس است</string>
     <string name="sign_in_discord">ورود به Discord</string>
     <string name="ai_test_connection_failed">اتصال ناموفق بود. اطلاعات ورود و مدل‌های خود را بررسی کنید.</string>
-    <string name="search_music">جستجوی موسیقی</string>
     <string name="statistics_period_summary_no_time">%1$s: %2$s.</string>
     <string name="block_artist">مسدود کردن هنرمند</string>
     <string name="cached_songs_title">آهنگ‌های حافظهٔ پنهان</string>
@@ -2261,14 +2173,12 @@
     <string name="ai_translation_mode_transcribed">آوانویسی</string>
     <string name="import_action_choose_file">انتخاب فایل</string>
     <string name="menu_application_logs">گزارش‌های برنامه</string>
-    <string name="settings_crop_album_art">برش تصویر آلبوم</string>
     <string name="top_playlist_title">۱۰۰ آهنگ برتر من</string>
     <string name="sensitive_backup">نسخهٔ پشتیبان حاوی اطلاعات حساس</string>
     <string name="import_error_empty_input">ورودی نمی‌تواند خالی باشد</string>
     <string name="stored_remove_selected_message">فایل‌های صوتی ذخیره‌شدهٔ انتخابی حذف می‌شوند.</string>
     <string name="app_icon_original">اصلی</string>
     <string name="device_connect_enable">فعال کردن</string>
-    <string name="updates_nightly_builds">نسخه‌های شبانه</string>
     <string name="listen_together_disconnected">قطع اتصال</string>
     <string name="album_charts">آلبوم‌های برتر</string>
     <string name="lyrics_text_color">رنگ متن ترانه</string>
@@ -2285,7 +2195,6 @@
     <string name="chip_content_description">%1$s، برچسب قابل انتخاب</string>
     <string name="video_id">شناسهٔ ویدیو</string>
     <string name="privacy_diagnostics">عیب‌یابی</string>
-    <string name="collection_sort_newest">جدیدترین</string>
     <string name="ai_deepl_formality_more">رسمی‌تر</string>
     <string name="playlist_removed_from_youtube">این فهرست‌پخش دیگر در YouTube Music در دسترس نیست و از مجموعهٔ شما حذف شد. آهنگ‌های دانلودشده همچنان در دسترس‌اند.</string>
     <string name="sync_playlist">همگام‌سازی فهرست‌پخش</string>
@@ -2314,7 +2223,6 @@
     <string name="lyrics_provider_lyrics_plus_description">منبع متصل به چند سرویس با زمان‌بندی واژه یا خط، نقش خوانندگان، هم‌خوانی و نویسه‌گردانی</string>
     <string name="credits">دست‌اندرکاران</string>
     <string name="switch_youtube_channel">تغییر کانال YouTube</string>
-    <string name="android_auto_pinned_playlists_count">سنجاق‌شده: %1$d از %2$d</string>
     <string name="done">انجام شد</string>
     <string name="create_backup_dialog_title">ایجاد نسخهٔ پشتیبان WAV0</string>
     <string name="menu_back">بازگشت</string>
@@ -2330,9 +2238,7 @@
     <string name="search_episodes">جستجوی قسمت‌ها</string>
     <string name="duration_three_units">%1$s، %2$s، %3$s</string>
     <string name="switch_to_video">تغییر به ویدیو</string>
-    <string name="matugen_colors_description">استفاده از پالت تصویر زمینه که Matugen در ‎~/.config/metrolist/matugen.properties‎ می‌نویسد</string>
     <string name="duration_two_units">%1$s، %2$s</string>
-    <string name="matugen_colors">رنگ‌های Matugen</string>
     <string name="display_density">تراکم نمایش</string>
     <string name="lyrics_auto_scroll">پیمایش خودکار متن ترانه</string>
     <string name="prevent_duplicate_tracks_in_queue">جلوگیری از تکرار آهنگ‌ها در صف</string>
@@ -2341,11 +2247,9 @@
     <string name="enable_song_cache">حافظهٔ پنهان آهنگ</string>
     <string name="close">بستن</string>
     <string name="show_more">نمایش بیشتر</string>
-    <string name="wavy">موج‌دار</string>
     <string name="show_less">نمایش کمتر</string>
     <string name="seek_seconds_addup">پرش افزایشی</string>
     <string name="charts">جدول‌های برترین‌ها</string>
-    <string name="cached_playlist">در حافظهٔ پنهان</string>
     <string name="lyrics_line_spacing">فاصلهٔ خط‌های متن ترانه</string>
     <string name="lyrics_text_size">اندازهٔ متن ترانه</string>
     <string name="recently_played">پخش‌های اخیر</string>
@@ -2370,7 +2274,6 @@
     <string name="external_activity_unavailable">برنامه‌ای برای انجام این کار وجود ندارد یا اجازهٔ دسترسی داده نشد.</string>
     <string name="classic_recommendations">پیشنهادهای کلاسیک</string>
     <string name="classic_recommendations_desc">مانند Metrolist 13، انتخاب‌های سریع را بر اساس سابقهٔ شنیدن شما بساز و پیشنهادهای بعدی YouTube را به ترتیب شخصی‌سازی‌شده برای شما پخش کن</string>
-    <string name="classic_recommendations_desc_desktop">مانند Metrolist 13، پیشنهادهای بعدی YouTube را به ترتیب شخصی‌سازی‌شده برای شما پخش کن</string>
     <string name="clearing_search_history">در حال پاک کردن تاریخچهٔ جستجو…</string>
     <string name="clearing_search_history_progress">در حال پاک کردن تاریخچهٔ جستجو… درخواست حذف %1$d مورد به YouTube Music ارسال شد</string>
     <string name="support_prompt_title">از برنامه لذت می‌برید؟</string>
@@ -2380,8 +2283,6 @@
     <string name="discord_browsing">در حال مرور</string>
     <string name="metro_easter_egg_enabled">🚇 به مترو خوش آمدید! مراقب فاصلهٔ بین قطار و سکو باشید.</string>
     <string name="metro_easter_egg_disabled">حالت مترو غیرفعال شد</string>
-    <string name="metro_easter_egg_title">حالت مترو</string>
-    <string name="metro_easter_egg_description">با قطار MP14 روی نوار پیشرفت پخش سفر کنید. طراح قطار: ‎@ipsumhh (x.com/ipsumhh)‎.</string>
     <string name="devtools_playback_log_title">گزارش رویدادهای برنامه</string>
     <string name="devtools_playback_log_count">%1$d رویداد ثبت شد</string>
     <string name="devtools_playback_log_cleared">گزارش برنامه پاک شد</string>
@@ -2416,18 +2317,6 @@
         <item quantity="one">%1$d هنرمند مسدود شد</item>
         <item quantity="other">%1$d هنرمند مسدود شد</item>
     </plurals>
-    <string name="android_auto_show_tracks">نمایش آهنگ‌ها</string>
-    <string name="android_auto_song_playback_mode">پخش آهنگ از جستجو</string>
-    <string name="android_auto_song_playback_mode_desc">انتخاب کنید با کلیک روی آهنگی در نتایج جستجو چه چیزی پخش شود</string>
-    <string name="android_auto_play_queue">صف نتایج جستجو</string>
-    <string name="android_auto_play_single_song">فقط آهنگ انتخابی</string>
-    <string name="android_auto_play_radio">میکس رادیویی آهنگ انتخابی</string>
-    <string name="android_auto_templates">صفحه‌های خودرو ویژهٔ راننده</string>
-    <string name="android_auto_templates_desc">بخش‌های صفحهٔ اصلی و صفحهٔ کامل پخش را در Android Auto نمایش بده. برای استفاده از مرورگر رسانهٔ استاندارد، این گزینه را خاموش کنید. برای اعمال تغییرات، گوشی را دوباره وصل کنید.</string>
-    <string name="android_auto_voice_search_name_conflict">تداخل نام‌ها در جستجوی صوتی</string>
-    <string name="android_auto_voice_search_name_conflict_desc">وقتی نامی هم با آهنگ و هم با هنرمند مطابقت دارد، انتخاب کنید که آن آهنگ پخش شود یا آهنگ‌های هنرمند.</string>
-    <string name="android_auto_voice_search_prefer_song">اولویت با آهنگ</string>
-    <string name="android_auto_voice_search_prefer_artist">اولویت با هنرمند</string>
     <string name="resume_on_open_title">اگر هنگام بستن برنامه موسیقی در حال پخش بود</string>
     <string name="resume_on_open_nothing">هیچ کاری نکن</string>
     <string name="resume_on_open_continue">ادامهٔ پخش با باز شدن برنامه</string>
@@ -2467,14 +2356,6 @@
     <string name="clear_fetched_lyrics">پاک کردن متن ترانه‌های دریافت‌شده</string>
     <string name="clear_fetched_lyrics_description">متن ترانه‌ها را دوباره از ارائه‌دهندگان فعلی دریافت کن. متن‌های خودتان، متن‌هایی که برای آهنگ‌ها انتخاب کرده‌اید و تنظیمات جابه‌جایی زمان متن‌ها حفظ می‌شوند.</string>
     <string name="clear_fetched_lyrics_confirm">همهٔ متن‌های دریافت‌شده از ارائه‌دهندگان حذف شوند؟ دفعهٔ بعد که هر آهنگ پخش شود، متن آن دوباره دریافت می‌شود.</string>
-    <string name="updates_install_method">نصب به‌روزرسانی‌ها با</string>
-    <string name="updates_install_method_desc">روت و Shizuku به‌روزرسانی‌ها را بدون پرسش نصب می‌کنند.</string>
-    <string name="updates_install_method_system">نصب‌کنندهٔ بستهٔ اندروید</string>
-    <string name="updates_install_method_root">روت</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">دسترسی روت رد شده یا در دسترس نیست</string>
-    <string name="updates_shizuku_unavailable">Shizuku در حال اجرا نیست</string>
-    <string name="updates_shizuku_denied">مجوز Shizuku رد شد</string>
     <string name="updates_auto_install">نصب خودکار به‌روزرسانی‌ها</string>
     <string name="updates_auto_install_desc">وقتی چیزی پخش نمی‌شود، به‌روزرسانی‌ها را دانلود و نصب کن. به روت، Shizuku یا اندروید ۱۲ و جدیدتر با مجوز نصب برنامه نیاز است.</string>
     <string name="listenbrainz_server_url">نشانی اینترنتی سرور</string>
@@ -2503,7 +2384,6 @@
     <string name="minimum_song_duration_desc">پنهان کردن آهنگ‌های کوتاه‌تر از %1$d ثانیه</string>
     <string name="block_ai_slop_artists">پنهان کردن موسیقی ساخته‌شده با هوش مصنوعی</string>
     <string name="block_ai_slop_artists_desc">آهنگ‌های نمایان را در YouTube Music بررسی کن و موارد دارای برچسب «ساخته‌شده با هوش مصنوعی» را پنهان کن. هنرمندان فهرست Override92/AiSList را هم پنهان کن. این فهرست با مجوز CC BY-NC 4.0 روزانه به‌روز می‌شود و آفلاین هم کار می‌کند.</string>
-    <string name="slider_standard_buffered">استاندارد با نمایش بافر</string>
     <plurals name="equalizer_profile_count">
         <item quantity="one">%1$d نمایه</item>
         <item quantity="other">%1$d نمایه</item>
@@ -2677,8 +2557,6 @@
         <item quantity="other">%1$d آهنگ از این دستگاه حذف شود؟</item>
     </plurals>
     <string name="go_forward">رفتن به جلو</string>
-    <string name="pin_miniplayer_on_hyprland">پخش‌کنندهٔ کوچک را در همهٔ فضاهای کاری نمایان نگه دار</string>
-    <string name="pin_miniplayer_on_hyprland_description">دفعهٔ بعد که پخش‌کنندهٔ کوچک را باز می‌کنید، پنجرهٔ شناور در Hyprland سنجاق شود</string>
     <string name="shortcut_play_pause">پخش / مکث</string>
     <string name="shortcut_seek_backward_forward">پرش ۵ ثانیه به عقب / جلو</string>
     <string name="shortcut_volume_up_down">افزایش / کاهش ۱۰٪ صدا</string>
@@ -2709,8 +2587,6 @@
         <item quantity="one">%1$d دقیقه</item>
         <item quantity="other">%1$d دقیقه</item>
     </plurals>
-    <string name="desktop_show_taskbar_progress">نمایش پیشرفت پخش در نوار وظیفه</string>
-    <string name="desktop_show_taskbar_progress_desc">نمایش پیشرفت پخش آهنگ فعلی روی نماد نوار وظیفه</string>
     <string name="tray_hide_miniplayer">پنهان کردن پخش‌کنندهٔ کوچک</string>
     <string name="login_webview2_unavailable">Microsoft Edge WebView2 روی این رایانه نصب نیست یا مسدود شده است، بنابراین پنجرهٔ ورود باز نمی‌شود. از «ورود با توکن» استفاده کنید.</string>
     <string name="import_status_fetching_tracks">در حال بارگذاری آهنگ‌ها: %1$d / %2$s…</string>
@@ -2768,7 +2644,6 @@
     <string name="discord_time_left">%1$s باقی مانده</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">دکمهٔ پخش را زدید.</string>
     <string name="wrapped_time_heading">وقتتان به‌خوبی گذشت</string>
     <string name="wrapped_year">Wrapped سال %1$s شما</string>

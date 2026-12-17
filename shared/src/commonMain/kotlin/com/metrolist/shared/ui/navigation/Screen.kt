@@ -144,9 +144,6 @@ sealed class Screen : NavKey {
     data object History : Screen()
 
     @Serializable
-    data object AndroidAuto : Screen()
-
-    @Serializable
     data object Storage : Screen()
 
     @Serializable

@@ -29,7 +29,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.metrolist.shared.utils.isDesktop
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -39,7 +38,7 @@ fun Modifier.desktopArrowScroll(
     horizontal: Boolean = false,
     enabled: Boolean = true,
 ): Modifier {
-    if (!isDesktop) return this
+    return this
     val scrollEnabled by rememberUpdatedState(enabled)
     val focusRequester = remember { FocusRequester() }
     val scope = rememberCoroutineScope()

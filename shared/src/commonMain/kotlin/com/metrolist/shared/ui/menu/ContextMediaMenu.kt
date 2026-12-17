@@ -106,7 +106,6 @@ import com.metrolist.shared.ui.components.playbackMarquee
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.theme.ComponentShapes
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
-import com.metrolist.shared.utils.isDesktop
 import org.jetbrains.compose.resources.stringResource
 
 @Stable
@@ -139,7 +138,7 @@ class CursorContextMenuState {
         secondary: Boolean = true,
     ) {
         isMouseInput = pointerType == PointerType.Mouse
-        offset = if (isDesktop && !secondary) DpOffset.Zero else with(density) { DpOffset(position.x.toDp(), position.y.toDp()) }
+        offset = with(density) { DpOffset(position.x.toDp(), position.y.toDp()) }
     }
 }
 
@@ -154,9 +153,6 @@ fun Modifier.contextMenuAnchor(state: CursorContextMenuState): Modifier =
         var origin by remember { mutableStateOf(Offset.Zero) }
         onGloballyPositioned { origin = it.localToWindow(Offset.Zero) }
             .onPreviewKeyEvent { event ->
-                if (isDesktop && event.type == KeyEventType.KeyDown) {
-                    state.updateCursor(Offset.Zero, density, PointerType.Unknown)
-                }
                 false
             }.pointerInput(state, density, origin) {
                 awaitPointerEventScope {
@@ -290,10 +286,6 @@ fun CursorDropdownMenu(
     tonalElevation: Dp = 0.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    if (isDesktop) {
-        DesktopDropdownMenu(expanded, offset, onDismissRequest, modifier, sidePlacementWidth, tonalElevation, content)
-        return
-    }
     if (offset == DpOffset.Zero && animated) {
         DropdownMenu(
             expanded = expanded,
@@ -657,7 +649,7 @@ fun ExpressiveMenuActionGroup(
     groupCount: Int,
 ) {
     DropdownMenuGroup(
-        shapes = MenuDefaults.groupShape(if (isDesktop) 0 else groupIndex, if (isDesktop) 1 else groupCount),
+        shapes = MenuDefaults.groupShape(groupIndex, groupCount),
         modifier = Modifier.fillMaxWidth(),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         tonalElevation = 0.dp,
@@ -683,8 +675,8 @@ fun ExpressiveMenuActionGroup(
                     groupedMenuItemShapes(
                         index,
                         actions.size,
-                        if (isDesktop) 0 else groupIndex,
-                        if (isDesktop) 1 else groupCount,
+                        groupIndex,
+                        groupCount,
                     ).shape,
                 leadingIcon = {
                     PlayerMenuActionIcon(action, Modifier.size(22.dp))

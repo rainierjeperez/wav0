@@ -66,25 +66,16 @@ import com.metrolist.android.ui.component.rememberMetroEqProfilePicker
 import com.metrolist.android.ui.download.rememberDownloadPermissionGate
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.generated.resources.Res
-import com.metrolist.shared.generated.resources.action_download
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.blocked_artists_count
-import com.metrolist.shared.generated.resources.could_not_queue_download
 import com.metrolist.shared.generated.resources.disliked_song
-import com.metrolist.shared.generated.resources.download_not_found
-import com.metrolist.shared.generated.resources.equalizer
-import com.metrolist.shared.generated.resources.listen_together
 import com.metrolist.shared.generated.resources.music_video_quality_auto
 import com.metrolist.shared.generated.resources.music_video_quality_resolution
 import com.metrolist.shared.generated.resources.music_video_resolution
 import com.metrolist.shared.generated.resources.music_video_resolution_current
 import com.metrolist.shared.generated.resources.music_video_resolution_desc
-import com.metrolist.shared.generated.resources.percent_symbol
 import com.metrolist.shared.generated.resources.playback_speed
-import com.metrolist.shared.generated.resources.queued_song
-import com.metrolist.shared.generated.resources.remove_download
 import com.metrolist.shared.generated.resources.removed_dislike
-import com.metrolist.shared.generated.resources.removed_download
 import com.metrolist.shared.generated.resources.song_details
 import com.metrolist.shared.generated.resources.suggested_to_host
 import com.metrolist.shared.generated.resources.system_equalizer_unavailable
@@ -100,12 +91,9 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.settings.targetHeight
 import com.metrolist.shared.state.SongLikeState
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.LocalPlayerAppColorScheme
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.PlayerMenuActionGroup
-import com.metrolist.shared.ui.components.PlayerMenuPrimaryActions
-import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.components.TempoPitchControls
 import com.metrolist.shared.ui.components.isDislikedAsState
 import com.metrolist.shared.ui.components.rememberModalSheetState
@@ -113,22 +101,15 @@ import com.metrolist.shared.ui.equalizer.EqualizerDialog
 import com.metrolist.shared.ui.equalizer.MetroEqSheet
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.ExpressiveMediaMenuHeader
-import com.metrolist.shared.ui.menu.albumNavigationMenuAction
 import com.metrolist.shared.ui.menu.artistLinksText
 import com.metrolist.shared.ui.menu.artistNavigationMenuAction
 import com.metrolist.shared.ui.menu.blockArtistMenuAction
 import com.metrolist.shared.ui.menu.dislikeMenuAction
-import com.metrolist.shared.ui.menu.equalizerMenuAction
-import com.metrolist.shared.ui.menu.rememberDeleteUploadAction
-import com.metrolist.shared.ui.menu.songPrimaryActions
 import com.metrolist.shared.ui.menu.suggestToHostMenuAction
-import com.metrolist.shared.ui.menu.tempoPitchMenuAction
 import com.metrolist.shared.ui.navigation.NavigationBackHandler
 import com.metrolist.shared.ui.navigation.acceptsInput
 import com.metrolist.shared.ui.navigation.blockInput
 import com.metrolist.shared.ui.navigation.rememberNavigationMotion
-import com.metrolist.shared.ui.theme.ComponentShapes
-import com.metrolist.shared.utils.formatPlaybackSpeed
 import com.metrolist.shared.viewmodels.PlayerViewModel
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
@@ -169,7 +150,6 @@ fun PlayerMenu(
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val database: MusicDatabase = koinInject()
-    val deleteUploadAction = currentSong?.toSongItem()?.let { rememberDeleteUploadAction(it, database, onDismiss) }
     val downloadManager: SongDownloadManager = koinInject()
     val audioCacheManager: AudioCacheManager = koinInject()
     val requireDownloadNotifications = rememberDownloadPermissionGate()
@@ -187,14 +167,13 @@ fun PlayerMenu(
     val currentPlaybackResource by playerConnection?.currentPlaybackResource?.collectAsState() ?: remember { mutableStateOf(null) }
 
     val addToPlaylist = LocalPlaylistAdder.current
-    val isTv = LocalIsTv.current
     val menuSheetState = rememberModalSheetState()
     var showPlaybackSpeed by remember { mutableStateOf(false) }
     var showEqualizer by remember { mutableStateOf(false) }
     val playerSession = LocalPlayerSession.current
     if (showEqualizer) {
         EqualizerDialog(
-            onDismiss = { if (isTv) showEqualizer = false else onDismiss() },
+            onDismiss = { onDismiss()},
             rememberProfilePicker = { onPicked -> rememberMetroEqProfilePicker(onPicked) },
             onOpenSystemEqualizer = {
                 if (!launchSystemEqualizer(context, playerConnection?.audioSessionId ?: 0) {
@@ -205,30 +184,26 @@ fun PlayerMenu(
                 }
             },
             metroEqContent =
-                if (isTv) {
-                    null
-                } else {
-                    { close, searchAutoEq ->
-                        MetroEqSheet(
-                            onDismiss = close,
+                { close, searchAutoEq ->
+                    MetroEqSheet(
+                        onDismiss = close,
+                        varispeed = Settings.shared.varispeed,
+                        rememberProfilePicker = { onPicked -> rememberMetroEqProfilePicker(onPicked) },
+                        initialAutoEqSearch = searchAutoEq,
+                    ) { onBack ->
+                        TempoPitchControls(
+                            speed = playbackSpeed,
+                            pitch = playbackPitch,
+                            onSpeedChange = onPlaybackSpeedChange,
+                            onPitchChange = onPlaybackPitchChange,
+                            speedEnabled = !isInListenTogetherRoom,
                             varispeed = Settings.shared.varispeed,
-                            rememberProfilePicker = { onPicked -> rememberMetroEqProfilePicker(onPicked) },
-                            initialAutoEqSearch = searchAutoEq,
-                        ) { onBack ->
-                            TempoPitchControls(
-                                speed = playbackSpeed,
-                                pitch = playbackPitch,
-                                onSpeedChange = onPlaybackSpeedChange,
-                                onPitchChange = onPlaybackPitchChange,
-                                speedEnabled = !isInListenTogetherRoom,
-                                varispeed = Settings.shared.varispeed,
-                                onDone = onBack,
-                            )
-                        }
+                            onDone = onBack,
+                        )
                     }
                 },
         )
-        if (!isTv) return
+        return
     }
     var showVideoResolution by remember { mutableStateOf(false) }
     var downloadRefreshKey by remember { mutableIntStateOf(0) }
@@ -265,7 +240,7 @@ fun PlayerMenu(
             )
         } else {
             val motion = rememberNavigationMotion()
-            NavigationBackHandler(enabled = showPlaybackSpeed && !isTv) { showPlaybackSpeed = false }
+            NavigationBackHandler(enabled = showPlaybackSpeed) { showPlaybackSpeed = false }
             AnimatedContent(
                 targetState = showPlaybackSpeed,
                 transitionSpec = { motion.transition(isPop = !targetState) },
@@ -313,91 +288,8 @@ fun PlayerMenu(
                             }
 
                             // WAV0: on phones this lives in the swipe-up panel, the player or Settings.
-                            if (isTv) {
-                                item {
-                                    Card(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        shape = RoundedCornerShape(28.dp),
-                                        colors =
-                                            CardDefaults.cardColors(
-                                                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                                            ),
-                                    ) {
-                                        Column(
-                                            modifier = Modifier.padding(20.dp),
-                                            verticalArrangement = Arrangement.spacedBy(12.dp),
-                                        ) {
-                                            Text(
-                                                text = stringResource(Res.string.volume),
-                                                style = MaterialTheme.typography.titleMedium,
-                                                fontWeight = FontWeight.Bold,
-                                            )
-
-                                            Row(
-                                                verticalAlignment = Alignment.CenterVertically,
-                                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                            ) {
-                                                val percentSymbol = stringResource(Res.string.percent_symbol)
-                                                val volumeLabelStyle =
-                                                    MaterialTheme.typography.labelLarge.copy(
-                                                        fontWeight = FontWeight.Bold,
-                                                        fontFeatureSettings = "tnum",
-                                                    )
-                                                val textMeasurer = rememberTextMeasurer()
-                                                val volumeLabelWidth =
-                                                    with(LocalDensity.current) {
-                                                        textMeasurer
-                                                            .measure(100.toString() + percentSymbol, volumeLabelStyle)
-                                                            .size.width
-                                                            .toDp()
-                                                    }
-                                                val sliderState = rememberSliderState(value = volume)
-                                                sliderState.value = volume
-                                                Slider(
-                                                    state = sliderState,
-                                                    onValueChange = onVolumeChange,
-                                                    modifier = Modifier.weight(1f),
-                                                    colors =
-                                                        SliderDefaults.colors(
-                                                            thumbColor = appColorScheme.primary,
-                                                            activeTrackColor = appColorScheme.primary,
-                                                            inactiveTrackColor = appColorScheme.onSurfaceVariant.copy(alpha = 0.3f),
-                                                        ),
-                                                )
-
-                                                Text(
-                                                    text = (volume.coerceIn(0f, 1f) * 100).roundToInt().toString() + percentSymbol,
-                                                    modifier = Modifier.width(volumeLabelWidth),
-                                                    style = volumeLabelStyle,
-                                                    textAlign = TextAlign.End,
-                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                )
-                                            }
-                                        }
-                                    }
-                                }
-                            }
 
                             // WAV0: on phones this lives in the swipe-up panel, the player or Settings.
-                            if (isTv) {
-                                item {
-                                    PlayerMenuPrimaryActions(
-                                        actions =
-                                            songPrimaryActions(
-                                                onDismiss = onDismiss,
-                                                isGuest = isGuest,
-                                                onAddToPlaylist = {
-                                                    currentSong?.toSongItem()?.let { song ->
-                                                        addToPlaylist(listOf(song))
-                                                        onDismiss()
-                                                    }
-                                                },
-                                                onShare = playerViewModel::shareSong,
-                                                onAltShare = { playerViewModel.copySongLink() },
-                                            ),
-                                    )
-                                }
-                            }
 
                             if (isGuest) {
                                 item {
@@ -413,20 +305,12 @@ fun PlayerMenu(
                                 }
                             }
 
-                            deleteUploadAction?.let { action ->
-                                item { PlayerMenuActionGroup(actions = listOf(action)) }
-                            }
-
                             item {
                                 PlayerMenuActionGroup(
                                     actions =
                                         buildList {
-                                            if (isTv) artistAction?.let(::add)
-                                            if (isTv) albumNavigationMenuAction(
-                                                onDismiss,
-                                                currentSong?.albumId?.let { albumId -> { onNavigateToAlbum(albumId) } },
-                                                currentSong?.album?.takeIf { it.isNotBlank() },
-                                            )?.let(::add)
+
+
                                             add(
                                                 PlayerMenuAction(
                                                     icon = MetrolistIcons.Outlined.Info,
@@ -458,65 +342,7 @@ fun PlayerMenu(
                                 PlayerMenuActionGroup(
                                     actions =
                                         buildList {
-                                            if (isTv) add(
-                                                PlayerMenuAction(
-                                                    icon =
-                                                        if (isDownloaded) {
-                                                            MetrolistIcons.Outlined.OfflinePin
-                                                        } else {
-                                                            MetrolistIcons.Outlined.Download
-                                                        },
-                                                    title =
-                                                        stringResource(
-                                                            if (isDownloaded) Res.string.remove_download else Res.string.action_download,
-                                                        ),
-                                                    onClick = {
-                                                        val song = currentSong?.toSongItem()
-                                                        if (song != null) {
-                                                            if (isDownloaded) {
-                                                                coroutineScope.launch {
-                                                                    val removed = downloadManager.removeDownload(song)
-                                                                    Toast
-                                                                        .makeText(
-                                                                            context,
-                                                                            getString(
-                                                                                if (removed) {
-                                                                                    Res.string.removed_download
-                                                                                } else {
-                                                                                    Res.string.download_not_found
-                                                                                },
-                                                                            ),
-                                                                            Toast.LENGTH_SHORT,
-                                                                        ).show()
-                                                                    downloadRefreshKey++
-                                                                    onDismiss()
-                                                                }
-                                                            } else {
-                                                                requireDownloadNotifications {
-                                                                    coroutineScope.launch {
-                                                                        val ok = downloadManager.download(song)
-                                                                        Toast
-                                                                            .makeText(
-                                                                                context,
-                                                                                if (ok) {
-                                                                                    getString(
-                                                                                        Res.string.queued_song,
-                                                                                        song.title,
-                                                                                    )
-                                                                                } else {
-                                                                                    getString(Res.string.could_not_queue_download)
-                                                                                },
-                                                                                Toast.LENGTH_SHORT,
-                                                                            ).show()
-                                                                        if (ok) downloadRefreshKey++
-                                                                    }
-                                                                }
-                                                                onDismiss()
-                                                            }
-                                                        }
-                                                    },
-                                                ),
-                                            )
+
                                             dislikeMenuAction(
                                                 isDisliked,
                                                 onDismiss,
@@ -546,46 +372,8 @@ fun PlayerMenu(
                             }
 
                             // WAV0: on phones this lives in the swipe-up panel, the player or Settings.
-                            if (isTv) {
-                                if (Settings.shared.listenTogetherEnabled) {
-                                    item {
-                                        PlayerMenuActionGroup(
-                                            actions =
-                                                listOf(
-                                                    PlayerMenuAction(
-                                                        icon = MetrolistIcons.Default.Groups,
-                                                        title = stringResource(Res.string.listen_together),
-                                                        onClick = {
-                                                            onDismiss()
-                                                            onNavigateToListenTogether()
-                                                        },
-                                                    ),
-                                                ),
-                                        )
-                                    }
-                                }
-                            }
 
                             // WAV0: on phones this lives in the swipe-up panel, the player or Settings.
-                            if (isTv) {
-                                item {
-                                    PlayerMenuActionGroup(
-                                        actions =
-                                            listOfNotNull(
-                                                equalizerMenuAction(onOpen = {
-                                                    if (isTv) {
-                                                        showEqualizer = true
-                                                    } else {
-                                                        coroutineScope.launch {
-                                                            if (menuSheetState.hide()) showEqualizer = true
-                                                        }
-                                                    }
-                                                }),
-                                                tempoPitchMenuAction(Settings.shared.varispeed) { showPlaybackSpeed = true },
-                                            ),
-                                    )
-                                }
-                            }
                         }
                     }
                 }

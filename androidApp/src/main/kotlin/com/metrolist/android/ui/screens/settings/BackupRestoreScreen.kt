@@ -212,7 +212,6 @@ import com.metrolist.shared.ui.components.PopupContent
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.menu.CsvColumnMappingDialog
 import com.metrolist.shared.ui.navigation.navigationPopupSource
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -1253,12 +1252,12 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        TextButton(onClick = onBack, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ButtonDefaults.shapes()) {
+                        TextButton(onClick = onBack, modifier = Modifier, shapes = ButtonDefaults.shapes()) {
                             Text(stringResource(Res.string.back))
                         }
                         Spacer(Modifier.weight(1f))
                         Button(
-                            modifier = Modifier.tvFocusHighlight(CircleShape),
+                            modifier = Modifier,
                             enabled =
 
                                 selectedDestinationPlaylist != null ||

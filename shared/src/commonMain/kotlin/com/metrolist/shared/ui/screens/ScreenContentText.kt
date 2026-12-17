@@ -10,7 +10,6 @@ import com.metrolist.shared.generated.resources.artist_play_all
 import com.metrolist.shared.generated.resources.artists
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.browse
-import com.metrolist.shared.generated.resources.cached_playlist
 import com.metrolist.shared.generated.resources.cancel
 import com.metrolist.shared.generated.resources.clear
 import com.metrolist.shared.generated.resources.clear_recent_from_searches_question
@@ -18,8 +17,6 @@ import com.metrolist.shared.generated.resources.clear_recent_searches_question
 import com.metrolist.shared.generated.resources.clear_search_history
 import com.metrolist.shared.generated.resources.clear_section
 import com.metrolist.shared.generated.resources.collection_sort_most_played
-import com.metrolist.shared.generated.resources.collection_sort_newest
-import com.metrolist.shared.generated.resources.collection_sort_oldest
 import com.metrolist.shared.generated.resources.delete
 import com.metrolist.shared.generated.resources.delete_all_recent_from_searches_question
 import com.metrolist.shared.generated.resources.delete_all_recent_searches_question
@@ -37,13 +34,11 @@ import com.metrolist.shared.generated.resources.grid_view
 import com.metrolist.shared.generated.resources.history_sort_listening_time
 import com.metrolist.shared.generated.resources.home_unavailable
 import com.metrolist.shared.generated.resources.keep_listening
-import com.metrolist.shared.generated.resources.library_cached_songs
 import com.metrolist.shared.generated.resources.library_empty
 import com.metrolist.shared.generated.resources.library_favorite_songs
 import com.metrolist.shared.generated.resources.library_offline_songs
 import com.metrolist.shared.generated.resources.library_sort_updated
 import com.metrolist.shared.generated.resources.library_top_songs
-import com.metrolist.shared.generated.resources.library_uploaded_songs
 import com.metrolist.shared.generated.resources.liked
 import com.metrolist.shared.generated.resources.list_view
 import com.metrolist.shared.generated.resources.loading
@@ -55,7 +50,6 @@ import com.metrolist.shared.generated.resources.more_options
 import com.metrolist.shared.generated.resources.most_viewed_videos
 import com.metrolist.shared.generated.resources.my_top_100
 import com.metrolist.shared.generated.resources.n_track
-import com.metrolist.shared.generated.resources.new_label
 import com.metrolist.shared.generated.resources.new_releases
 import com.metrolist.shared.generated.resources.other_versions
 import com.metrolist.shared.generated.resources.play
@@ -108,7 +102,6 @@ import com.metrolist.shared.generated.resources.title
 import com.metrolist.shared.generated.resources.top_results
 import com.metrolist.shared.generated.resources.track
 import com.metrolist.shared.generated.resources.tracks
-import com.metrolist.shared.generated.resources.uploaded_playlist_name
 import com.metrolist.shared.generated.resources.use_search_text
 import com.metrolist.shared.generated.resources.use_suggestion
 import com.metrolist.shared.generated.resources.verified_artists
@@ -196,8 +189,7 @@ fun libraryContentText() =
     )
 
 @Composable
-fun libraryAutoPlaylists(hasNewUploads: Boolean = false): List<LibraryAutoPlaylist> {
-    val newLabel = stringResource(Res.string.new_label)
+fun libraryAutoPlaylists(): List<LibraryAutoPlaylist> {
     val playlists =
         buildList {
             if (Settings.shared.showLikedPlaylist) {
@@ -230,27 +222,6 @@ fun libraryAutoPlaylists(hasNewUploads: Boolean = false): List<LibraryAutoPlayli
                     ),
                 )
             }
-            if (Settings.shared.showCachedPlaylist) {
-                add(
-                    LibraryAutoPlaylist(
-                        "cached",
-                        stringResource(Res.string.cached_playlist),
-                        stringResource(Res.string.library_cached_songs),
-                        MetrolistIcons.Outlined.Cached,
-                    ),
-                )
-            }
-            if (Settings.shared.showUploadedPlaylist) {
-                add(
-                    LibraryAutoPlaylist(
-                        "uploaded",
-                        stringResource(Res.string.uploaded_playlist_name),
-                        stringResource(Res.string.library_uploaded_songs),
-                        MetrolistIcons.Outlined.CloudUpload,
-                        badge = newLabel.takeIf { hasNewUploads },
-                    ),
-                )
-            }
         }
     return remember(playlists) { playlists }
 }
@@ -258,7 +229,6 @@ fun libraryAutoPlaylists(hasNewUploads: Boolean = false): List<LibraryAutoPlayli
 @Composable
 fun collectionFilterBarText(
     includeClear: Boolean = false,
-    includeManual: Boolean = false,
 ) = CollectionFilterBarText(
     searchLabel = stringResource(Res.string.stored_search_songs),
     sortLabels =
@@ -270,14 +240,11 @@ fun collectionFilterBarText(
             put(CollectionSort.SIZE, stringResource(Res.string.file_size))
             put(CollectionSort.LAST_USED, stringResource(Res.string.stored_sort_last_used))
             put(CollectionSort.MOST_PLAYED, stringResource(Res.string.collection_sort_most_played))
-            if (includeManual) {
-                put(CollectionSort.MANUAL, stringResource(Res.string.manual))
-            }
         },
     sortOptions = stringResource(Res.string.sort_options),
     clear = stringResource(Res.string.clear).takeIf { includeClear },
-    reorder = if (includeManual) stringResource(Res.string.playlist_reorder) else "",
-    lock = if (includeManual) stringResource(Res.string.playlist_lock) else "",
+    reorder = "",
+    lock = "",
 )
 
 @Composable

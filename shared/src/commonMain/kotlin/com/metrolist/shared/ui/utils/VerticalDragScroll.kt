@@ -23,7 +23,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.unit.dp
-import com.metrolist.shared.utils.isDesktop
 
 private fun Modifier.verticalMouseDragScroll(
     state: ScrollableState,
@@ -31,11 +30,7 @@ private fun Modifier.verticalMouseDragScroll(
     flingBehavior: FlingBehavior,
     reverseDirection: Boolean = false,
 ): Modifier =
-    if (isDesktop && enabled) {
-        mouseDragScroll(state, horizontal = false, flingBehavior = flingBehavior, reverseDirection = reverseDirection)
-    } else {
-        this
-    }
+    this
 
 fun Modifier.verticalScrollWithDrag(
     state: ScrollState,

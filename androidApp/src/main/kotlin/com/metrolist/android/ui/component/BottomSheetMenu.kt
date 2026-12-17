@@ -55,12 +55,9 @@ import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.LocalPlayerImmersiveMode
 import com.metrolist.shared.ui.components.ModalBottomSheet
-import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.theme.ComponentShapes
-import com.metrolist.android.ui.component.DensityAwareDialog as Dialog
 import com.metrolist.shared.ui.components.ModalSheetState as SheetState
 import com.metrolist.shared.ui.components.rememberModalSheetState as rememberBottomSheetState
 
@@ -119,60 +116,25 @@ fun AdaptiveModalBottomSheet(
     gesturesEnabled: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    if (LocalIsTv.current) {
-        Dialog(onDismissRequest = onDismissRequest) {
+    ModalBottomSheet(
+        onDismissRequest = onDismissRequest,
+        modifier = modifier.ignoreHeldActivationRelease(),
+        sheetState = sheetState,
+        sheetMaxWidth = sheetMaxWidth,
+        shape = shape,
+        containerColor = containerColor,
+        contentColor = contentColor,
+        tonalElevation = tonalElevation,
+        scrimColor = scrimColor,
+        dragHandle = dragHandle,
+        contentWindowInsets = contentWindowInsets,
+        properties = properties,
+        gesturesEnabled = gesturesEnabled,
+        content = {
             ApplyPlayerImmersiveMode()
-            val initialFocusRequester = remember { FocusRequester() }
-            LaunchedEffect(Unit) {
-                withFrameNanos { }
-                withFrameNanos { }
-                initialFocusRequester.requestFocus()
-            }
-            Surface(
-                modifier =
-                    modifier
-                        .ignoreHeldActivationRelease()
-                        .fillMaxWidth()
-                        .widthIn(max = sheetMaxWidth)
-                        .heightIn(max = 640.dp),
-                shape = shape,
-                color = containerColor,
-                contentColor = contentColor,
-                tonalElevation = tonalElevation,
-            ) {
-                Column(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .focusRequester(initialFocusRequester)
-                            .focusGroup()
-                            .focusRestorer()
-                            .padding(24.dp),
-                    content = content,
-                )
-            }
-        }
-    } else {
-        ModalBottomSheet(
-            onDismissRequest = onDismissRequest,
-            modifier = modifier.ignoreHeldActivationRelease(),
-            sheetState = sheetState,
-            sheetMaxWidth = sheetMaxWidth,
-            shape = shape,
-            containerColor = containerColor,
-            contentColor = contentColor,
-            tonalElevation = tonalElevation,
-            scrimColor = scrimColor,
-            dragHandle = dragHandle,
-            contentWindowInsets = contentWindowInsets,
-            properties = properties,
-            gesturesEnabled = gesturesEnabled,
-            content = {
-                ApplyPlayerImmersiveMode()
-                content()
-            },
-        )
-    }
+            content()
+        },
+    )
 }
 
 @Stable
@@ -263,45 +225,6 @@ fun BottomSheetMenu(
     background: Color = MaterialTheme.colorScheme.surfaceContainerLow,
 ) {
     val sheetState = rememberBottomSheetState(SheetValue.Hidden)
-    val isTv = LocalIsTv.current
-
-    if (isTv) {
-        PopupVisibility(visible = state.isVisible) {
-            Dialog(onDismissRequest = state::dismiss) {
-                ApplyPlayerImmersiveMode()
-                val initialFocusRequester = remember { FocusRequester() }
-                LaunchedEffect(Unit) {
-                    withFrameNanos { }
-                    withFrameNanos { }
-                    initialFocusRequester.requestFocus()
-                }
-                Surface(
-                    modifier =
-                        modifier
-                            .ignoreHeldActivationRelease()
-                            .fillMaxWidth()
-                            .widthIn(max = 720.dp)
-                            .heightIn(max = 640.dp),
-                    shape = ComponentShapes.MenuExteriorShape,
-                    color = background,
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                ) {
-                    Column(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .focusRequester(initialFocusRequester)
-                                .focusGroup()
-                                .focusRestorer()
-                                .padding(horizontal = 20.dp, vertical = 24.dp),
-                    ) {
-                        state.content(this)
-                    }
-                }
-            }
-        }
-        return
-    }
 
     AnimatedBottomSheet(
         isVisible = state.isVisible,

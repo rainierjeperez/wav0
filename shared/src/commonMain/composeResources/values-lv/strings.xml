@@ -102,14 +102,6 @@
     <string name="playlist_add_progress">Apstrādātie ieraksti: %1$d no %2$d</string>
     <string name="playlist_add_stopped">Pievienotas vai jau sarakstā esošas dziesmas: %1$d; dziesmas, kuru pievienošana vēl nav apstiprināta: %2$d. Pievienotās dziesmas ir saglabātas.</string>
     <string name="playlist_add_uncertain">Pēdējais pieprasījums, iespējams, bija veiksmīgs. Pirms mēģini vēlreiz, pārbaudi atskaņošanas sarakstu.</string>
-    <string name="upload_sign_in_required">Pirms dziesmu augšupielādes pieraksties pakalpojumā YouTube Music.</string>
-    <string name="upload_unsupported_type">YouTube Music neatbalsta šo faila formātu. Pirms augšupielādes pārveido failu MP3, M4A, WMA, FLAC vai OGG formātā. Tiek atbalstīti arī Ogg Opus faili (.opus).</string>
-    <string name="upload_empty_file">Atlasītais fails ir tukšs vai tā izmērs nav pieejams.</string>
-    <string name="upload_too_large">Pakalpojumā YouTube Music augšupielādētajiem failiem jābūt mazākiem par 300 MB.</string>
-    <string name="upload_http_error">Augšupielāde neizdevās (%1$d).</string>
-    <string name="upload_already_exists">Šī dziesma jau ir tavās YouTube Music augšupielādēs.</string>
-    <string name="delete_upload">Dzēst augšupielādi</string>
-    <string name="delete_upload_question">Vai dzēst šo augšupielādi no YouTube Music?</string>
     <string name="import_error_playlist_tracks_unavailable">Neizdevās ielādēt atskaņošanas saraksta dziesmas no %1$s. Eksportē atskaņošanas sarakstu un ielīmē dziesmu sarakstu.</string>
     <string name="import_error_album_tracks_unavailable">Neizdevās ielādēt albuma dziesmas no %1$s. Eksportē albumu un ielīmē dziesmu sarakstu.</string>
     <string name="verified_artists">Apstiprināti izpildītāji</string>
@@ -140,7 +132,6 @@
     <string name="library_load_failed">Neizdevās ielādēt bibliotēku. Pārbaudi savienojumu un mēģini vēlreiz.</string>
     <string name="recognition_microphone_permission_description">Atļauj piekļuvi mikrofonam, lai atpazītu mūziku. Ja atļaujas pieprasījums vairs netiek rādīts, piešķir atļauju lietotnes iestatījumos.</string>
     <string name="app_font_reset_confirm">Noņemt importēto fontu un izmantot sistēmas fontu?</string>
-    <string name="android_auto_playlists_load_failed">Neizdevās ielādēt visus YouTube atskaņošanas sarakstus.</string>
     <string name="import_choose_single_playlist">Izvēlies atskaņošanas sarakstu vai dziesmas, kas tev patīk, lai tās importētu atsevišķā galamērķī.</string>
     <string name="import_error_track_limit">Izvēlies mazāk atskaņošanas sarakstu. Maksimālais ierakstu skaits vienā importēšanas reizē: %1$d.</string>
     <string name="updates_notification_settings">Android paziņojumu iestatījumi</string>
@@ -282,7 +273,6 @@
     <string name="preview">Priekšskatījums</string>
     <string name="spotify_import_destination_description">Izveido sinhronizētu YouTube Music atskaņošanas sarakstu vai pievieno šīs dziesmas sarakstam, ko vari rediģēt.</string>
     <string name="foreign_import_title">Importēt no citas lietotnes</string>
-    <string name="settings_layout_stage">Skatuve</string>
     <string name="auto_playlist_top_title">Mans tops 100</string>
     <string name="cached_songs_empty">Kešatmiņā nav dziesmu</string>
     <string name="settings_search_placeholder">Meklēt iestatījumos</string>
@@ -290,21 +280,17 @@
     <string name="log_in">Pierakstīties</string>
     <string name="filter_all">Visi</string>
     <string name="storage">Krātuve</string>
-    <string name="removed_download">Lejupielāde noņemta</string>
     <string name="widget_recognizer_notification_text">Ieraksta skaņu, lai atpazītu dziesmu…</string>
     <string name="equalizer_create_custom">Izveidot pielāgotu ekvalaizeru</string>
     <string name="dismiss">Aizvērt</string>
     <string name="fonts">Fonti</string>
     <string name="playlist_rename_action">Pārdēvēt</string>
     <string name="immersive_player_description">Slēpt sistēmas joslas, kad atskaņotājs ir izvērsts</string>
-    <string name="player_type_modern">Mūsdienīgs</string>
     <string name="clear_artist_alias">Notīrīt izpildītāja aizstājvārdu</string>
     <string name="updates_pending_title">Gaidošs atjauninājums</string>
-    <string name="android_auto_no_playlists">Nav pieejamu atskaņošanas sarakstu.</string>
     <string name="device_connect_paired">Savienots pārī</string>
     <string name="menu_account">Konts</string>
     <string name="ai_setup_model_description">Šis modelis tulko dziesmu vārdus bez maksas, ievērojot OpenRouter limitus. Vienai dziesmai var būt vajadzīgi vairāki pieprasījumi. Papildu iestatījumos vari izvēlēties maksas modeļus un citus pakalpojumu sniedzējus.</string>
-    <string name="android_auto_quick_add_playlist_not_set">Android Auto iestatījumos izvēlies atskaņošanas sarakstu ātrai pievienošanai.</string>
     <string name="tray_next_track">Nākamais ieraksts</string>
     <string name="openrouter_signed_in_description">Pierakstīšanās izdevās. Kamēr esi pierakstījies, lietotne neizmanto tavu API atslēgu.</string>
     <string name="configured">Konfigurēts</string>
@@ -312,10 +298,8 @@
     <string name="clear_recent_searches_question">Notīrīt nesenos meklējumus?</string>
     <string name="text_color">Teksta krāsa</string>
     <string name="ai_test_detection_result">Noteikšanas rezultāts: nepieciešams tulkojums = %1$s</string>
-    <string name="collection_sort_oldest">Vecākie</string>
     <string name="updates_checking">Meklē atjauninājumus…</string>
     <string name="library_favorite_songs">Izlases dziesmas</string>
-    <string name="android_auto_pinned_playlists_desc">Izvēlies līdz sešiem sarakstiem, ko automašīnas sākumekrānā rādīt pirmos un atskaņot ar vienu pieskārienu. Tie būs redzami atlases secībā.</string>
     <string name="hidden_playlists_empty">Bibliotēkā nav paslēptu vienumu</string>
     <string name="settings_home_section_items">Vienumu skaits: %1$d</string>
     <string name="lyrics_text_position_left">Pa kreisi</string>
@@ -349,7 +333,6 @@
     <string name="re_listen">Klausīties vēlreiz</string>
     <string name="song_type">Dziesma</string>
     <string name="save">Saglabāt</string>
-    <string name="export_playlist">Eksportēt atskaņošanas sarakstu</string>
     <string name="small_album_art">Mazs albuma vāks</string>
     <string name="downloaded_songs">Lejupielādētās dziesmas</string>
     <string name="seek_duration_description_skip_controls">Cik sekunžu pārtīt ar pārtīšanas vadīklām</string>
@@ -406,13 +389,11 @@
     <string name="lyrics_editor_later">+0,5 s</string>
     <string name="devtools_render_backend_software">Programmatūras renderēšana</string>
     <string name="radio">Radio</string>
-    <string name="lock_queue">Bloķēt rindu</string>
     <string name="auto_playlist_liked_subtitle">Izlases dziesmas</string>
     <string name="app_font_checking">Pārbauda instalēto fontu…</string>
     <string name="reset">Atiestatīt</string>
     <string name="lyrics_show_on_player_desc">Rādīt atskaņotājā pašreizējo dziesmas rindiņu</string>
     <string name="import_error_details_title">Informācija par importēšanu un kļūdas</string>
-    <string name="settings_system_window_frame">Sistēmas loga rāmis</string>
     <string name="imported_playlist">Importēts atskaņošanas saraksts</string>
     <string name="top_results">Labākie rezultāti</string>
     <string name="settings_device_connect_overview">Tuvumā esošās ierīces, savienošana pārī un attālā atskaņošana</string>
@@ -452,12 +433,10 @@
     <string name="video_stats_dropped_frames">Izlaistie kadri</string>
     <string name="ai_translation_failed_minute">Sasniegts bezmaksas tulkojumu limits. Uzgaidi minūti un mēģini vēlreiz.</string>
     <string name="credits_collaborators_section">Līdzstrādnieki</string>
-    <string name="settings_android_auto_overview">Atskaņošanas saraksti braucieniem un ātrās pievienošanas galamērķis</string>
     <string name="player_canvas_desc">Izvērstā atskaņotāja fonā atskaņot Spotify un YouTube Canvas videoklipus, ja tie ir pieejami. Tas aizņem vairāk vietas un patērē vairāk mobilo datu.</string>
     <string name="import_status_fetching_metadata">Iegūst atskaņošanas saraksta metadatus…</string>
     <string name="discord_rich_presence">Rich Presence</string>
     <string name="lyrics_editor_revert">Atjaunot avota piedāvātos dziesmas vārdus</string>
-    <string name="settings_floating_search">Peldoša meklēšana</string>
     <string name="listen_together_server">Serveris</string>
     <string name="sort_options">Kārtošanas opcijas</string>
     <string name="lyrics_provided_by">Dziesmas vārdus nodrošina %1$s</string>
@@ -511,7 +490,6 @@
     <string name="integrations">Integrācijas</string>
     <string name="lastfm_now_playing_description">Rādīt pašlaik atskaņoto ierakstu pakalpojumā Last.fm</string>
     <string name="account_picker_title">Izvēlēties YouTube kanālu</string>
-    <string name="uploaded_song_to_youtube_music">Dziesma augšupielādēta pakalpojumā YouTube Music</string>
     <string name="statistics_save_image">Saglabāt statistikas attēlu</string>
     <string name="device_connect_rescan">Meklēt vēlreiz</string>
     <string name="listen_together_users">Lietotāji</string>
@@ -528,14 +506,12 @@
     <string name="play_next_desc">Pievienot rindas sākumā</string>
     <string name="lyrics_provider_better_lyrics_description">Pa vārdiem sinhronizēts TTML ar dziedātāju lomām, fona vokālu un transliterāciju, ja šie dati pieejami</string>
     <string name="restoring_backup">Atjauno datus no dublējuma…\nWAV0 automātiski restartēsies.</string>
-    <string name="settings_library_grid_columns">Bibliotēkas režģa kolonnas</string>
     <string name="spotify_import_alert_title">Importēšana no Spotify</string>
     <string name="ai_provider">Pakalpojuma sniedzējs</string>
     <string name="remove">Noņemt</string>
     <string name="play_pause">Atskaņot vai pauzēt</string>
     <string name="settings_home_sections_description">Izvēlies, kuras sadaļas rādīt sākumlapā</string>
     <string name="album_art">Albuma vāks</string>
-    <string name="uploaded_playlist_name">Augšupielādēts</string>
     <string name="import_provider_spotify_desc">Savieno savu kontu vai ielīmē Spotify saiti</string>
     <string name="settings_view_application_logs">Skatīt lietotnes žurnālus</string>
     <string name="ai_setup_privacy_settings">Atvērt konfidencialitātes iestatījumus</string>
@@ -558,7 +534,6 @@
     <string name="downloading_percent">Lejupielādē… %1$d%2$s</string>
     <string name="import_error_no_library_matches">Nevienam ierakstam mūzikas bibliotēkā neizdevās atrast atbilstību</string>
     <string name="themed">Atbilstoši motīvam</string>
-    <string name="queued_song">Rindai pievienots “%1$s”</string>
     <string name="create_playlist">Izveidot atskaņošanas sarakstu</string>
     <string name="devtools_render_backend_description">Izmaiņas stāsies spēkā pēc restartēšanas. Vides un JVM renderēšanas API iestatījumiem ir priekšroka. Ja izvēlēto programmu neizdodas inicializēt, Skiko var izmantot citu.</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>
@@ -579,10 +554,8 @@
     <string name="menu_file">Fails</string>
     <string name="no_downloaded_episodes">Nav lejupielādētu epizožu</string>
     <string name="search_no_results">Nav atrasts neviens rezultāts</string>
-    <string name="settings_library_density_summary">Kolonnu skaits bibliotēkas režģī</string>
     <string name="listenbrainz_enable_description">Nosūtīt atskaņoto ierakstu datus uz ListenBrainz</string>
     <string name="shortcut_reload_app">Pārlādēt lietotni</string>
-    <string name="android_auto_play_in_order">Atskaņot secīgi</string>
     <string name="metroeq_save_as">Saglabāt kā</string>
     <string name="youtube_login_webview_unwritable">Nevar sākt pierakstīšanos pakalpojumā YouTube, jo tā WebView datu direktorijā nevar ierakstīt datus.</string>
     <string name="playback_event_log_raw_empty">Vēl nav reģistrēts neviens atskaņošanas notikums. Atskaņo ierakstu, lai iegūtu diagnostikas datus.</string>
@@ -621,9 +594,7 @@
     <string name="settings_share_apk_summary">Kopīgot instalētās lietotnes pakotni kā failu</string>
     <string name="podcasts">Aplādes</string>
     <string name="lyrics">Dziesmas vārdi</string>
-    <string name="library_cached_songs">Kešatmiņā saglabātās dziesmas</string>
     <string name="content_filters_filtering">Filtrēšana</string>
-    <string name="spotify_import_error_sign_in_failed">Neizdevās pierakstīties pakalpojumā Spotify.</string>
     <string name="ai_translation_mode_literal">Tulkojums</string>
     <string name="processing">Apstrādā…</string>
     <string name="lyrics_capability_unsynced">Bez sinhronizācijas</string>
@@ -640,7 +611,6 @@
     <string name="see_all">Skatīt visu</string>
     <string name="discord_button2_text_default">Apmeklēt WAV0 vietni</string>
     <string name="linear">Lineārs</string>
-    <string name="queue_select_hint">Vairākatlase: nospied OK, lai atlasītu ierakstus. Nospied pogu pa labi vai turi nospiestu OK, lai atvērtu darbību izvēlni.</string>
     <string name="backup_restore_export_desc">Eksportēt iestatījumus, bibliotēkas datubāzi, atskaņošanas sarakstus, atzīmes “Patīk” un vēsturi ZIP failā</string>
     <string name="saved">Saglabāts</string>
     <string name="playlist_url">Atskaņošanas saraksta URL vai ID</string>
@@ -671,7 +641,6 @@
     <string name="scrobble_now_playing">Pašlaik atskaņotā ieraksta atjauninājumi</string>
     <string name="lyrics_editor_sync">Ievietot pašreizējās atskaņošanas pozīcijas laikspiedolu</string>
     <string name="appearance_style">Stils</string>
-    <string name="slider_style">Slīdņa stils</string>
     <string name="clear_music_video_cache_dialog" tools:ignore="MissingTranslation">Notīrīt visus kešatmiņā saglabātos mūzikas videoklipu atrašanas rezultātus?</string>
     <string name="openrouter_sign_in_title">Pierakstīšanās pārlūkprogrammā</string>
     <string name="player_type_classic">Klasisks</string>
@@ -682,7 +651,6 @@
     <string name="import_status_matching_tracks">Meklē ieraksta atbilstību (%1$d no %2$d): %3$s…</string>
     <string name="history_remote_delete_unavailable">Attālā dzēšana būs pieejama, kad pēc pierakstīšanās šis vienums būs sinhronizēts no YouTube.</string>
     <string name="ai_setup_title">Iestatīt dziesmu vārdu tulkošanu ar MI</string>
-    <string name="android_auto_local_playlist">Saglabāts atskaņošanas saraksts</string>
     <string name="spotify_import_create_new_playlist">Izveidot jaunu YouTube Music atskaņošanas sarakstu</string>
     <string name="discord_activity_listening">Klausās</string>
     <string name="volume">Skaļums</string>
@@ -699,7 +667,6 @@
     <string name="detail_in_library">Bibliotēkā</string>
     <string name="settings_artist_source_custom">Pielāgots</string>
     <string name="unable_to_load_podcast">Neizdevās ielādēt aplādi</string>
-    <string name="could_not_queue_download">Neizdevās pievienot lejupielādi rindai</string>
     <string name="playlist_unavailable">Atskaņošanas saraksts nav pieejams</string>
     <string name="tray_show_miniplayer">Rādīt mazo atskaņotāju</string>
     <string name="menu_show_playing_next">Rādīt nākamos ierakstus</string>
@@ -709,7 +676,6 @@
     <string name="import_duplicate_playlist_import_anyway">Tomēr importēt</string>
     <string name="lyrics_provider_lrclib_description">Kopienas datubāze ar pa rindiņām sinhronizētiem vai nesinhronizētiem dziesmu vārdiem</string>
     <string name="ai_target_language">Mērķvaloda</string>
-    <string name="desktop_tray_toggle_on_click">Paslēpt vai rādīt, noklikšķinot uz ikonas teknē</string>
     <string name="recognition_failed">Atpazīšana neizdevās</string>
     <string name="no">Nē</string>
     <string name="create_playlist_dialog_title">Izveidot atskaņošanas sarakstu</string>
@@ -725,13 +691,10 @@
     <string name="download_location">Lejupielādes vieta</string>
     <string name="itag">Itag</string>
     <string name="device_connect_account_mismatch">Cits konts</string>
-    <string name="appearance_mini_player_type">Mazā atskaņotāja veids</string>
     <string name="system_equalizer">Sistēmas ekvalaizers</string>
     <string name="appearance_player">Atskaņotājs</string>
-    <string name="remove_from_device">Noņemt no ierīces</string>
     <string name="playlists">Atskaņošanas saraksti</string>
     <string name="listen_together_how_it_works">Kā tas darbojas</string>
-    <string name="settings_disable_wayland_fix">Atspējot Wayland mērogošanas labojumu</string>
     <string name="lyrics_share_content_scale">Satura mērogs: %1$d%</string>
     <string name="backup_failed">Dublēšana neizdevās: %1$s</string>
     <string name="downloads_finished">Lejupielāde beigusies</string>
@@ -745,14 +708,12 @@
     <string name="login_window_closed_unfinished">Pierakstīšanās logs aizvērts pirms pierakstīšanās pabeigšanas.</string>
     <string name="ai_provider_group_gateways">Vārtejas</string>
     <string name="settings_mini_player_control_summary">Rādīt šo vadīklu mazajā atskaņotājā</string>
-    <string name="desktop_minimize_to_tray">Minimizēt sistēmas teknē</string>
     <string name="menu_help">Palīdzība</string>
     <string name="privacy_settings_title">Konfidencialitāte</string>
     <string name="switch_to_audio">Pārslēgt uz audio</string>
     <string name="liquid">Plūstošs</string>
     <string name="shortcut_cycle_repeat">Pārslēgt atkārtošanas režīmu</string>
     <string name="deezer_login_failed">Neizdevās pierakstīties pakalpojumā Deezer</string>
-    <string name="slim">Plāns</string>
     <string name="keyboard_shortcuts">Īsinājumtaustiņi</string>
     <string name="token_login_saved">Pilnvara pārbaudīta un saglabāta.</string>
     <string name="updates_download_failed">Neizdevās lejupielādēt atjauninājumu.</string>
@@ -765,7 +726,6 @@
     <string name="import_from_file">Importēt no faila</string>
     <string name="unknown">Nav zināms</string>
     <string name="settings_translation_formality_summary">Izvēlies formālu vai ikdienišķu valodu DeepL tulkojumos</string>
-    <string name="android_auto_pinned_playlists">Piespraustie atskaņošanas saraksti braucieniem</string>
     <string name="auto_playlist_downloaded_subtitle">Bezsaistē pieejamās dziesmas</string>
     <string name="lyrics_romanization_as_main_description">Zemāk rādīt oriģinālo rindiņu. Atsevišķus vārdus izceļ tikai oriģināltekstā.</string>
     <string name="profiles">Profili</string>
@@ -781,10 +741,8 @@
     <string name="device_connect_direct_address">IP adrese un ports</string>
     <string name="listen_together_how_it_works_bullets">• Izveido istabu, lai kļūtu par tās vadītāju\n• Kopīgo istabas kodu ar draugiem\n• Viesi var pievienoties ar istabas kodu\n• Tikai vadītājs var kontrolēt atskaņošanu</string>
     <string name="density_very_compact">Ļoti kompakts (65%)</string>
-    <string name="desktop_minimize_to_tray_desc">Aizverot logu, WAV0 tiks minimizēta sistēmas teknē</string>
     <string name="learn_more">Uzzināt vairāk</string>
     <string name="lastfm_login_session_invalid">Nederīga sesijas atbilde</string>
-    <string name="slider_track_thickness">Slīdņa biezums</string>
     <string name="account_user_icon">Lietotājs</string>
     <string name="shortcut_toggle_device_connect">Rādīt vai slēpt ierīču savienošanas paneli</string>
     <string name="import_provider_amazon_desc">Savieno savu kontu vai ielīmē Amazon Music saiti</string>
@@ -800,7 +758,6 @@
     <string name="menu_pause">Pauzēt</string>
     <string name="updates_auto_check">Automātiski meklēt atjauninājumus</string>
     <string name="lastfm_invalid_credentials">Nederīgs lietotājvārds vai parole. Pārbaudi savus Last.fm piekļuves datus.</string>
-    <string name="desktop_tray_toggle_on_click_desc">Ar peles kreiso pogu noklikšķinot uz ikonas teknē, tiks atvērts vai aizvērts WAV0 logs</string>
     <string name="update_downloading_manager">Lejupielādē atjauninājumu pārvaldnieku</string>
     <string name="liked_songs_subtitle">Tavas iecienītākās dziesmas</string>
     <string name="choose_from_library">Izvēlēties no bibliotēkas</string>
@@ -857,7 +814,6 @@
     <string name="shortcut_previous_track">Iepriekšējais ieraksts</string>
     <string name="edit">Rediģēt</string>
     <string name="invalid_room_code">Nederīgs istabas kods</string>
-    <string name="seek_duration_description">Cik sekunžu pārtīt ar bulttaustiņiem</string>
     <string name="lyrics_offset_earlier">%1$d ms agrāk</string>
     <string name="app_font_system">Sistēmas noklusējums</string>
     <string name="apply">Lietot</string>
@@ -910,10 +866,8 @@
     <string name="recent_searches">Nesenie meklējumi</string>
     <string name="miniplayer">Mazais atskaņotājs</string>
     <string name="skip_silence">Izlaist klusumu</string>
-    <string name="settings_swap_player_controls_description">Novietot atskaņotāja vadīklas vidū un informāciju par dziesmu kreisajā pusē</string>
     <string name="playlist_reorder">Mainīt secību</string>
     <string name="lyrics_romanization_languages_description">Lai precīzi atveidotu piņjiņā rindiņas, kurās ir tikai ķīniešu rakstzīmes, jāizmanto MI latinizācija</string>
-    <string name="android_auto_choose_pinned_playlists">Izvēlēties atskaņošanas sarakstus braucieniem</string>
     <string name="client">Klients</string>
     <string name="removed_dislike">Atzīme “Nepatīk” noņemta</string>
     <string name="or">vai</string>
@@ -927,17 +881,14 @@
     <string name="token_login">Pierakstīšanās ar pilnvaru</string>
     <string name="app_logs">Lietotnes žurnāli</string>
     <string name="playlist_update_failed">Neizdevās atjaunināt atskaņošanas sarakstu</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">Mūzikas videoklipu kešatmiņa</string>
     <string name="delete_selected_count">Dzēst (%1$d)</string>
     <string name="stored_sort_last_used">Pēdējā lietošanas reize</string>
     <string name="menu_show_lyrics">Rādīt dziesmas vārdus</string>
-    <string name="upload_failed">Augšupielāde neizdevās</string>
     <string name="active_lyrics_alignment">Aktīvās rindiņas līdzinājums</string>
     <string name="add_to_queue_desc">Pievienot rindas beigās</string>
     <string name="auto_playlist_cached_title">Kešatmiņā</string>
     <string name="lyrics_editor_redo">Atcelt atsaukšanu</string>
     <string name="update_available">Pieejams atjauninājums</string>
-    <string name="player_type_vintage">Retro</string>
     <string name="album_type">Albums</string>
     <string name="import_provider_file_desc">Importēt atskaņošanas sarakstu failus (CSV, TSV, M3U, M3U8, JSON)</string>
     <string name="lyrics_provider_paxsenix_description">Paxsenix meklē pakalpojumā Apple Music un iegūst pa vārdiem sinhronizētus dziesmu vārdus, fona vokālu un transliterāciju</string>
@@ -988,7 +939,6 @@
     <string name="menu_previous">Iepriekšējais</string>
     <string name="ai_setup_key_limits">Pārskatīt atslēgas limitus</string>
     <string name="token_login_save_failed">Neizdevās pārbaudīt un saglabāt pilnvaru. Pārbaudi savienojumu un pilnvaru, pēc tam mēģini vēlreiz.</string>
-    <string name="settings_app_layout">Lietotnes izkārtojums</string>
     <string name="import_error_no_tracks_to_import">Nav importējamu ierakstu</string>
     <string name="app_data">Lietotnes dati</string>
     <string name="listen_together_location_custom">Pielāgota</string>
@@ -1023,7 +973,6 @@
     <string name="audio_boost">Priekšpastiprinātājs</string>
     <string name="ai_setup_daily_hint">Mēģini rīt vai papildini OpenRouter kredītu atlikumu, lai palielinātu dienas bezmaksas pieprasījumu limitu. Modeļa maiņa šo limitu neatcels.</string>
     <string name="statistics_calendar_mode">Kalendārs</string>
-    <string name="queue_multi_select">Vairākatlase</string>
     <string name="create_room">Izveidot istabu</string>
     <string name="automatic_mode">Automātiskais režīms</string>
     <string name="restore_stage_stopping_app">Lietotnes sagatavošana atjaunošanai</string>
@@ -1048,7 +997,6 @@
     <string name="shortcut_toggle_shortcuts">Rādīt vai slēpt īsinājumtaustiņu paneli</string>
     <string name="select_songs">Atlasīt dziesmas</string>
     <string name="wizard_no_models">Modeļi nav atrasti</string>
-    <string name="youtube_playlists">YouTube atskaņošanas saraksti</string>
     <string name="no_recognized_songs_yet">Vēl nav atpazītu dziesmu</string>
     <string name="advanced">Papildu iestatījumi</string>
     <string name="repeat">Atkārtot</string>
@@ -1106,12 +1054,9 @@
     <string name="audio_track_playback_params_description">Atskaņošanas ātruma maiņai izmantot Android AudioTrack. Mainot skaņas augstumu, lietotne automātiski pārslēdzas uz apstrādi programmatūrā. Šim iestatījumam nepieciešama lietotnes restartēšana.</string>
     <string name="remove_from_saved_episodes">Noņemt no saglabātajām epizodēm</string>
     <string name="lyrics_plus_lighter">Gaišināšana ar summēšanu</string>
-    <string name="settings_layouts">Izkārtojumi</string>
-    <string name="unlock_queue">Atbloķēt rindu</string>
     <string name="add_to_top_of_queue">Pievienot rindas sākumā</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Atskaņot videoklipus mazajā atskaņotājā</string>
     <string name="discord_continue_in_browser">Turpini pierakstīšanos pakalpojumā Discord pārlūkprogrammā. Kad esi pabeidzis, atgriezies lietotnē WAV0.</string>
-    <string name="settings_app_layout_summary">Izvēlies, kā sadalīt logu starp saturu un atskaņotāju</string>
     <string name="device_connect_pair_code_message">Pārbaudi, vai ierīcē %1$s redzams tāds pats kods, un apstiprini abās ierīcēs.</string>
     <string name="enable_song_cache_desc">Atskaņošanas laikā automātiski saglabāt dziesmas kešatmiņā</string>
     <string name="start">Sākt</string>
@@ -1170,7 +1115,6 @@
     <string name="rename_playlist_description">Mainīt atskaņošanas saraksta nosaukumu</string>
     <string name="selected">Atlasīts</string>
     <string name="theme_palette_content">Saturs</string>
-    <string name="slider_standard">Standarta</string>
     <string name="settings_filter_q_summary">Q nosaka atlasītā filtra platumu vai rezonansi</string>
     <string name="listenbrainz_connect_title">Savienot ar ListenBrainz</string>
     <string name="settings_sound">Skaņa</string>
@@ -1182,7 +1126,6 @@
     <string name="blocked_artists">Bloķētie izpildītāji</string>
     <string name="ok">Labi</string>
     <string name="ai_provider_group_services">Tulkošanas pakalpojumi</string>
-    <string name="android_auto_driving_playlists">Atskaņošanas saraksti braucieniem</string>
     <string name="page_load_failed_with_error">Neizdevās ielādēt lapu: %1$s</string>
     <string name="discord_error_denied">Discord noraidīja autorizāciju.</string>
     <string name="song_already_in_playlist">“%1$s” jau ir šajā atskaņošanas sarakstā.</string>
@@ -1190,7 +1133,6 @@
     <string name="appearance_mini_player">Mazais atskaņotājs</string>
     <string name="artwork">Vāka attēls</string>
     <string name="device_connect_pair_same_account_message">Ierīcē %1$s tiek izmantots tas pats konts. Apstiprināt šo ierīci?</string>
-    <string name="tv_sign_in_warning">Google pierakstīšanās lapas var būt grūti lietot ar tālvadības pulti. Ja ar virzienu pogām nevari sasniegt kādu lauku, pievieno tastatūru vai peli.</string>
     <string name="listen_together_end_session">Beigt sesiju</string>
     <string name="artist_monthly_audience">Klausītāji mēnesī</string>
     <string name="playback_error_unknown">Nezināma atskaņošanas kļūda.</string>
@@ -1208,10 +1150,8 @@
     <string name="ai_deepl_formality">Formalitātes pakāpe</string>
     <string name="shortcuts_navigation_interface">Navigācija un saskarne</string>
     <string name="choose_cover_image">Izvēlēties attēlu</string>
-    <string name="settings_floating_search_description">Atvērt meklēšanu izceltā uznirstošajā logā</string>
     <string name="could_not_add_to_playlist">Neizdevās pievienot sarakstam “%1$s”: %2$s</string>
     <string name="home_unavailable">Sākumlapa nav pieejama</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Ar peles labo pogu noklikšķinot uz ikonas teknē, tiks atvērts vai aizvērts WAV0 logs</string>
     <string name="blocked_artists_empty">Nav bloķētu izpildītāju</string>
     <string name="mute">Izslēgt skaņu</string>
     <string name="device_connect_beta">Beta versija</string>
@@ -1223,12 +1163,10 @@
     <string name="retry">Mēģināt vēlreiz</string>
     <string name="song_cache_location_internal_desc">Paslēpta lietotnes krātuvē</string>
     <string name="about_play_favorite_song">Vai vēlies atskaņot šī cilvēka iecienītāko dziesmu?</string>
-    <string name="download_not_found">Lejupielāde nav atrasta</string>
     <string name="artists">Izpildītāji</string>
     <string name="queue">Rinda</string>
     <string name="playback_error_unable_to_play_link">Neizdevās atskaņot pieprasītās saites saturu.</string>
     <string name="playback_speed">Atskaņošanas ātrums</string>
-    <string name="android_auto_pinned_playlist_mode">Saraksta atskaņošana</string>
     <string name="download_filter_not_in_playlist">Nav atskaņošanas sarakstā</string>
     <string name="menu_set_volume_maximum">Iestatīt maksimālo skaļumu</string>
     <string name="apple_music_login_failed">Neizdevās pierakstīties pakalpojumā Apple Music</string>
@@ -1239,7 +1177,6 @@
     <string name="recognize_nearby_music">Atpazīt tuvumā skanošo mūziku</string>
     <string name="import_cancel">Atcelt importēšanu</string>
     <string name="romanize_track">Atveidot ieraksta vārdus latīņu burtiem</string>
-    <string name="settings_swipe_sensitivity_summary">Pielāgot, cik viegli ar vilkšanas žestu mainīt ierakstu</string>
     <string name="history_playlist_weekly">Nedēļas klausītākās dziesmas</string>
     <string name="link_copied_to_clipboard">Saite kopēta starpliktuvē</string>
     <string name="updates_pending_parenthetical">(gaida atjaunināšanu)</string>
@@ -1286,7 +1223,6 @@
     <string name="settings_content_description">Valoda, plūsma, jaunas mūzikas atklāšana</string>
     <string name="confirm_delete_stored_audio">Atlasītie saglabātie audiofaili tiks dzēsti.</string>
     <string name="language_japanese">Japāņu</string>
-    <string name="new_label">Jauns</string>
     <string name="artist_lastfm_biography">Last.fm biogrāfija</string>
     <string name="menu_hide_lyrics">Paslēpt dziesmas vārdus</string>
     <string name="history_just_now">tikko</string>
@@ -1361,7 +1297,6 @@
     <string name="discord_disconnected">Atvienots</string>
     <string name="back_again_to_exit">Lai izietu, vēlreiz nospied pogu “Atpakaļ”</string>
     <string name="library">Bibliotēka</string>
-    <string name="settings_swap_player_controls">Samainīt vietām atskaņotāja pogas un dziesmas informāciju</string>
     <string name="login_failed_with_error">Pierakstīšanās neizdevās: %1$s</string>
     <string name="update_not_published_stable">Atlasītais atjauninājums nav publicēts stabilais laidiens</string>
     <string name="listen_together_sync_volume_desc">Viesiem ir tāds pats skaļuma līmenis kā vadītājam</string>
@@ -1442,7 +1377,6 @@
     <string name="ai_setup_verify_description">Nospiežot “Gatavs”, tu nosūtīsi īsu paraugu izvēlētajam bezmaksas modelim. Tulkošana ieslēgsies tikai pēc veiksmīgas pārbaudes.</string>
     <string name="account_keyring_required">Lai atjaunotu tavu kontu, lietotnei WAV0 vajadzīga piekļuve sistēmas atslēgu saišķim. Atbloķē to. WAV0 automātiski mēģinās vēlreiz.</string>
     <string name="language_chinese">Ķīniešu</string>
-    <string name="settings_quick_add_summary">Atskaņošanas saraksts Android Auto pogai “Pievienot atskaņošanas sarakstam”</string>
     <string name="ai_provider_group_custom">Pielāgoti galapunkti</string>
     <string name="menu_repeat">Atkārtot</string>
     <string name="discord_button1_text_default">Klausīties pakalpojumā YouTube Music</string>
@@ -1488,8 +1422,6 @@
     <string name="suggested_tracks">Ieteikumi</string>
     <string name="pure_black">Pilnīgi melns</string>
     <string name="statistics_top_tracks">Klausītākie ieraksti</string>
-    <string name="appearance_mini_player_swipe_sensitivity">Vilkšanas jutība</string>
-    <string name="settings_player_layout_summary">Mainīt vāka attēla un atskaņošanas vadīklu izkārtojumu</string>
     <string name="integration_on_account">Ieslēgts · %1$s</string>
     <string name="saved_to_library">Saglabāts bibliotēkā</string>
     <string name="no_bio_title">Biogrāfija nav pieejama</string>
@@ -1568,7 +1500,6 @@
     <string name="hide_video_songs">Slēpt dziesmu video versijas</string>
     <string name="hide_non_musical_videos">Slēpt ar mūziku nesaistītus videoklipus</string>
     <string name="account_update_available">Pieejama v%1$s</string>
-    <string name="wavy">Viļņots</string>
     <string name="spotify_import_error_import_failed">Neizdevās importēt Spotify atskaņošanas sarakstu.</string>
     <string name="delete_playlist_question">Dzēst atskaņošanas sarakstu?</string>
     <string name="add_to_library">Pievienot bibliotēkai</string>
@@ -1582,7 +1513,6 @@
     <string name="integration_off">Izslēgts</string>
     <string name="background">Fons</string>
     <string name="clear_song_cache">Notīrīt dziesmu kešatmiņu</string>
-    <string name="queue_move_hint">Pārvietošana: nospied OK, lai paņemtu vai novietotu ierakstu, augšup vai lejup, lai to pārvietotu, un “Atpakaļ”, lai pabeigtu.</string>
     <string name="cast_unsupported_stream">Šai dziesmai nav ar apraidi saderīgas straumes.</string>
     <string name="download_notification_paused">Lejupielādes pauzētas</string>
     <string name="device_has_no_microphone">Šai ierīcei nav mikrofona.</string>
@@ -1623,7 +1553,6 @@
     <string name="make_available_offline">Padarīt pieejamu atskaņošanai bezsaistē</string>
     <string name="settings_about_title">Par WAV0</string>
     <string name="lyrics_curated_by">(iesniedza %1$s)</string>
-    <string name="queue_move">Pārvietot</string>
     <string name="device_connect_available">Pieejams</string>
     <string name="widget_recognizer_mic_desc">Atpazīt dziesmu</string>
     <string name="use_search_text">Izmantot meklēšanas tekstu</string>
@@ -1638,7 +1567,6 @@
     <string name="app_font_picker_desc">Atlasi TTF vai OTF failu. WAV0 to kopēs lietotnes privātajā krātuvē.</string>
     <string name="listen_together_username_required">Jānorāda lietotājvārds</string>
     <string name="restore_replaces_data">Tiks aizstāti tavi pašreizējie iestatījumi, piekļuves dati, konti un bibliotēkas dati. WAV0 automātiski restartēsies.</string>
-    <string name="settings_disable_wayland_fix_description">Izslēgt automātisku mēroga noteikšanu Wayland sesijās. Nepieciešama restartēšana.</string>
     <string name="settings_normalization_summary">Izlīdzināt dziesmu skaļumu, lai novērstu krasas izmaiņas</string>
     <string name="history_deleting_title">Dzēš vēstures ierakstu</string>
     <string name="auto_playlist_downloaded_title">Lejupielādēts</string>
@@ -1719,11 +1647,9 @@
     <string name="bitrate">Bitu pārraides ātrums</string>
     <string name="listen_together_host">Vadītājs</string>
     <string name="import_deezer_picker_description">Atlasi atskaņošanas sarakstus, ko vēlies importēt</string>
-    <string name="android_auto_quick_add_playlist">Atskaņošanas saraksts ātrai pievienošanai</string>
     <string name="shortcut_toggle_shuffle">Ieslēgt vai izslēgt jaukto secību</string>
     <string name="menu_enter_full_screen">Atvērt pilnekrāna režīmā</string>
     <string name="ai_translation_model">Tulkošanas modelis</string>
-    <string name="start_radio">Sākt radio</string>
     <string name="history_deleting_message">Noņem vēstures ierakstu…</string>
     <string name="lyrics_editor_shift_all_later">Pārbīdīt visas rindiņas par 0,5 s vēlāk</string>
     <string name="listen_together_room_code">Istabas kods</string>
@@ -1812,7 +1738,6 @@
     <string name="stopping_after_current_song">Atskaņošana apstāsies pēc pašreizējās dziesmas</string>
     <string name="restore_stage_reading_settings">Veco iestatījumu lasīšana</string>
     <string name="cast_playback_failed">Apraides ierīce nevarēja pabeigt šo atskaņošanas darbību.</string>
-    <string name="updates_nightly_builds_desc">Saņem jaunu būvējumu pēc katrām izmaiņām. Nakts būvējumi var būt nestabili.</string>
     <string name="updates_error">Neizdevās meklēt atjauninājumus</string>
     <string name="ai_translation_trigger">Aktivizēšana</string>
     <string name="ai_setup_description">Izveido OpenRouter kontu, pieraksties un izvēlies bezmaksas modeli.</string>
@@ -1830,7 +1755,6 @@
     <string name="auto_playlist">Automātisks atskaņošanas saraksts</string>
     <string name="this_week">Šonedēļ</string>
     <string name="edit_artist">Rediģēt izpildītāju</string>
-    <string name="settings_layout_canvas">Kanva</string>
     <string name="remove_recent_search_question">Noņemt neseno meklējumu?</string>
     <string name="lyrics_romanization_show_original">Rādīt oriģinālu</string>
     <string name="guest">Viesis</string>
@@ -1848,7 +1772,6 @@
     <string name="remove_download">Noņemt lejupielādi</string>
     <string name="import_status_matching_tracks_short">Meklē atbilstības: %1$d no %2$d…</string>
     <string name="remove_recent_search_item_action">Noņemt no nesenajiem meklējumiem</string>
-    <string name="progress_bar">Norises josla</string>
     <string name="hidden_home_items_desc">Skatīt sākumlapā paslēptos izpildītājus un aplādes un atkal tos parādīt. Ātrajai piekļuvei manuāli piespraustie vienumi paliek redzami.</string>
     <string name="ai_test_connection_description">Nosūtīt dziesmas vārdu parauga pieprasījumu ar pašreizējiem iestatījumiem</string>
     <string name="blocked_users">Bloķētie lietotāji</string>
@@ -1905,7 +1828,6 @@
     <string name="filter_community_playlists">Kopienas atskaņošanas saraksti</string>
     <string name="spotify_import_error_no_playlists">Spotify atskaņošanas saraksti nav atrasti.</string>
     <string name="share_as_text">Kopīgot kā tekstu</string>
-    <string name="settings_system_window_frame_description">Pielāgota loga noformējuma vietā izmantot sistēmas loga rāmi. Nepieciešama restartēšana.</string>
     <string name="discord_browser_open_failed">Neizdevās atvērt pārlūkprogrammu. Mēģini to atvērt vēlreiz.</string>
     <string name="equalizer_invalid_profile">Šis fails nav parametriskā ekvalaizera profils</string>
     <string name="show_interval_indicator">Intervāla indikators</string>
@@ -1941,7 +1863,6 @@
     <string name="enable_song_cache">Dziesmu kešatmiņa</string>
     <string name="import_amazon_picker_description">Atlasi atskaņošanas sarakstus, ko vēlies importēt</string>
     <string name="video_stats_container_format">Konteinera formāts</string>
-    <string name="appearance_enable_swipe_to_change_track">Vilkt pāri vākam, lai mainītu ierakstu</string>
     <string name="import_duplicate_playlist_skip">Izlaist</string>
     <string name="library_empty">Tava bibliotēka ir tukša</string>
     <string name="cd_account_menu">Konta izvēlne</string>
@@ -1958,7 +1879,6 @@
     <string name="blurred_artwork">Aizmiglots vāka attēls</string>
     <string name="no_matches">Nav atbilstību</string>
     <string name="ai_models">Modeļi</string>
-    <string name="library_uploaded_songs">Tavas augšupielādētās dziesmas</string>
     <string name="save_episode">Saglabāt epizodi</string>
     <string name="album_link">Albuma saite</string>
     <string name="listen_together_no_blocked_users">Nav bloķētu lietotāju</string>
@@ -2066,7 +1986,6 @@
     <string name="lyrics_provider_kugou_description">Pa rindiņām sinhronizēts LRC ar atlasi pēc ilguma. Īpaši noderīgs Ķīnas un citu Āzijas valstu mūzikai</string>
     <string name="settings_mini_player_progress_summary">Rādīt atskaņošanas norisi ap mazā atskaņotāja vāka attēlu</string>
     <string name="listen_together_android_user">Android lietotājs</string>
-    <string name="sign_in_on_tv">Pierakstīties televizorā</string>
     <string name="video_stats_render_latency">Renderēšanas aizkave</string>
     <string name="discord_error_missing_code">Discord atbildē nav autorizācijas koda.</string>
     <string name="account_webview_remove_failed">Neizdevās noņemt WebView pierakstīšanās profilu.</string>
@@ -2077,12 +1996,9 @@
     <string name="save_podcast">Saglabāt aplādi</string>
     <string name="ai_model_search">Meklēt modeļus</string>
     <string name="spotify_import_existing_playlists">Esošie atskaņošanas saraksti</string>
-    <string name="android_auto_pinned_playlist_mode_desc">Izvēlēties, kā sākt atskaņot braucieniem piespraustos sarakstus</string>
     <string name="seek_seconds_addup">Pakāpeniska pārtīšana</string>
     <string name="ai_setup_step">%1$d. darbība no %2$d</string>
-    <string name="appearance_show_uploaded_playlist">Augšupielādēto dziesmu saraksts</string>
     <string name="windows_login_helper">Windows pierakstīšanās palīgs</string>
-    <string name="appearance_show_cached_playlist">Kešatmiņā saglabāto dziesmu saraksts</string>
     <string name="lyrics_share_auto_fit">Atjaunot automātisko ietilpināšanu</string>
     <string name="lyrics_capability_line_unsynced">Pa rindiņām un bez sinhronizācijas</string>
     <string name="delete_playlist_confirm">Dzēst atskaņošanas sarakstu?</string>
@@ -2116,12 +2032,10 @@
     <string name="settings_about_overview">Līdzautori, kopienas saites un licences</string>
     <string name="remove_custom_image">Noņemt pielāgoto attēlu</string>
     <string name="listen_together_add_queue_title">Pievienot “%1$s”?</string>
-    <string name="settings_crop_album_art_description">Apgriezt albuma vāka attēlu, lai tas ietilptu atskaņotāja saskarnē</string>
     <string name="no_bio_hint">Šim izpildītājam vēl nav biogrāfijas. Vari palīdzēt, rediģējot izpildītāja Last.fm profilu.</string>
     <string name="lyrics_romanize_as_main">Izmantot atveidi latīņu burtiem kā pamattekstu</string>
     <string name="pause_listen_history">Pauzēt klausīšanās vēstures saglabāšanu</string>
     <string name="export_format_m3u_description">Atskaņošanas saraksta fails ar YouTube Music saitēm</string>
-    <string name="player_type_expressive">Izteiksmīgs</string>
     <string name="ai_model_load_failed">Neizdevās ielādēt modeļus</string>
     <string name="menu_share">Kopīgot</string>
     <string name="close_search">Aizvērt meklēšanu</string>
@@ -2145,7 +2059,6 @@
     <string name="lyrics_editor_delete_line">Dzēst atlasītās rindiņas</string>
     <string name="share">Kopīgot</string>
     <string name="appearance_show_downloaded_playlist">Lejupielādēto dziesmu saraksts</string>
-    <string name="song_gestures">Dziesmu žesti</string>
     <string name="menu_keyboard_shortcuts">Īsinājumtaustiņi</string>
     <string name="add">Pievienot</string>
     <string name="lyrics_share_artwork_failed">Neizdevās ielādēt vāka attēlu. Joprojām vari kopīgot ar vienkrāsainu fonu.</string>
@@ -2155,7 +2068,6 @@
     <string name="wizard_multiple_variants">Pieejami vairāki varianti</string>
     <string name="sign_in_discord">Pierakstīties pakalpojumā Discord</string>
     <string name="ai_test_connection_failed">Neizdevās izveidot savienojumu. Pārbaudi piekļuves datus un modeļus.</string>
-    <string name="search_music">Meklēt mūziku</string>
     <string name="statistics_period_summary_no_time">%1$s: %2$s.</string>
     <string name="settings_privacy_description">Vēsture, ekrānuzņēmumu ierobežojumi</string>
     <string name="block_artist">Bloķēt izpildītāju</string>
@@ -2219,7 +2131,6 @@
     <string name="audio_quality_high">Augsta</string>
     <string name="start_login_process">Sākt pierakstīšanos</string>
     <string name="lyrics_text_position_right">Pa labi</string>
-    <string name="cached_playlist">Kešatmiņā</string>
     <string name="play_track_by_artist">Atskaņot “%1$s”, izpildītājs: %2$s</string>
     <string name="recognition_no_match_try_clearer_section">Atbilstība nav atrasta. Izmēģini skaļāku vai skaidrāk dzirdamu fragmentu.</string>
     <string name="menu_hide_playing_next">Paslēpt nākamos ierakstus</string>
@@ -2227,12 +2138,10 @@
     <string name="statistics_continuous_mode">Nepārtraukts</string>
     <string name="credits_lyrics_ui_services">Dziesmu vārdu saskarne un pakalpojumi</string>
     <string name="statistics_top_artists">Klausītākie izpildītāji</string>
-    <string name="squiggly">Viļņota</string>
     <string name="ai_translation_mode_transcribed">Transkripcija</string>
     <string name="clear_all_downloads">Notīrīt visas lejupielādes</string>
     <string name="import_action_choose_file">Izvēlēties failu</string>
     <string name="menu_application_logs">Lietotnes žurnāli</string>
-    <string name="settings_crop_album_art">Apgriezt albuma vāku</string>
     <string name="top_playlist_title">Mans tops 100</string>
     <string name="sensitive_backup">Dublējums ar sensitīviem datiem</string>
     <string name="import_error_empty_input">Ievades lauks nedrīkst būt tukšs</string>
@@ -2241,7 +2150,6 @@
     <string name="settings_notification_access_summary">Izvēlies, kurus WAV0 paziņojumus Android atļauj</string>
     <string name="app_icon_original">Sākotnējā</string>
     <string name="device_connect_enable">Iespējot</string>
-    <string name="updates_nightly_builds">Nakts būvējumi</string>
     <string name="listen_together_disconnected">Atvienots</string>
     <string name="album_charts">Populārākie albumi</string>
     <string name="lyrics_text_color">Dziesmas vārdu krāsa</string>
@@ -2263,7 +2171,6 @@
     <string name="privacy_diagnostics">Diagnostika</string>
     <string name="credits_creator">Metrolist autors</string>
     <string name="theme_mode">Motīva režīms</string>
-    <string name="collection_sort_newest">Jaunākie</string>
     <string name="ai_deepl_formality_more">Formālāk</string>
     <string name="error_unknown">Nezināma kļūda</string>
     <string name="playlist_removed_from_youtube">Šis atskaņošanas saraksts vairs nav pieejams pakalpojumā YouTube Music, tāpēc tas tika noņemts no tavas bibliotēkas. Lejupielādētās dziesmas joprojām ir pieejamas.</string>
@@ -2295,7 +2202,6 @@
     <string name="lyrics_provider_lyrics_plus_description">Avots, kas izmanto vairākus pakalpojumus un nodrošina vārdu vai rindiņu laikus, dziedātāju lomas, fona vokālu un transliterāciju</string>
     <string name="credits">Autori</string>
     <string name="switch_youtube_channel">Mainīt YouTube kanālu</string>
-    <string name="android_auto_pinned_playlists_count">Piesprausti: %1$d no %2$d</string>
     <string name="done">Gatavs</string>
     <string name="create_backup_dialog_title">Izveidot WAV0 dublējumu</string>
     <string name="menu_back">Atpakaļ</string>
@@ -2311,9 +2217,7 @@
     <string name="search_episodes">Meklēt epizodes</string>
     <string name="duration_three_units">%1$s, %2$s, %3$s</string>
     <string name="switch_to_video">Pārslēgt uz video</string>
-    <string name="matugen_colors_description">Izmantot fona attēla paleti, ko Matugen ieraksta failā ~/.config/metrolist/matugen.properties</string>
     <string name="duration_two_units">%1$s, %2$s</string>
-    <string name="matugen_colors">Matugen krāsas</string>
     <string name="recently_played">Nesen atskaņots</string>
     <string name="download_cancel_all_confirmation">Atcelt visas rindā esošās lejupielādes? Pabeigtās lejupielādes tiks saglabātas.</string>
     <string name="view_artists">Skatīt izpildītājus</string>
@@ -2329,7 +2233,6 @@
     <string name="external_activity_unavailable">Neviena pieejamā lietotne nevar veikt šo darbību vai arī piekļuve ir liegta.</string>
     <string name="classic_recommendations">Klasiskie ieteikumi</string>
     <string name="classic_recommendations_desc">Veidot ātro izvēli pēc tavas klausīšanās vēstures un secīgi atskaņot tavu personisko YouTube rindu kā lietotnē Metrolist 13</string>
-    <string name="classic_recommendations_desc_desktop">Secīgi atskaņot tavu personisko YouTube rindu kā lietotnē Metrolist 13</string>
     <string name="clearing_search_history">Notīra meklēšanas vēsturi…</string>
     <string name="clearing_search_history_progress">Notīra meklēšanas vēsturi… Dzēšanai pakalpojumā YouTube Music nosūtīts: %1$d</string>
     <string name="credits_desktop_lead">Vadošais datora versijas izstrādātājs</string>
@@ -2340,8 +2243,6 @@
     <string name="discord_browsing">Pārlūkošana</string>
     <string name="metro_easter_egg_enabled">🚇 Laipni lūdzam metro! Uzmanies no spraugas starp vilcienu un peronu.</string>
     <string name="metro_easter_egg_disabled">Metro režīms izslēgts</string>
-    <string name="metro_easter_egg_title">Metro režīms</string>
-    <string name="metro_easter_egg_description">Brauc ar MP14 vilcienu pa atskaņošanas norises joslu. Vilciena attēla autors ir @ipsumhh (x.com/ipsumhh).</string>
     <string name="devtools_playback_log_title">Lietotnes notikumu žurnāls</string>
     <string name="devtools_playback_log_count">Reģistrēto notikumu skaits: %1$d</string>
     <string name="devtools_playback_log_cleared">Lietotnes žurnāls notīrīts</string>
@@ -2372,18 +2273,6 @@
     <string name="lyrics_provider_limusic_description">Kopienas iesniegti dziesmas vārdi, kas sinhronizēti ar konkrēto YouTube videoklipu</string>
     <string name="lyrics_active_line_above_artwork">Dziesmas vārdi virs vāka</string>
     <string name="lyrics_active_line_above_artwork_desc">Rādīt aktīvo dziesmas rindiņu virs albuma vāka, nevis zem tā</string>
-    <string name="android_auto_show_tracks">Rādīt ierakstus</string>
-    <string name="android_auto_song_playback_mode">Dziesmu atskaņošana meklēšanas rezultātos</string>
-    <string name="android_auto_song_playback_mode_desc">Izvēlies, ko atskaņot, noklikšķinot uz dziesmas meklēšanas rezultātos</string>
-    <string name="android_auto_play_queue">Meklēšanas rezultātu rinda</string>
-    <string name="android_auto_play_single_song">Tikai atlasīto dziesmu</string>
-    <string name="android_auto_play_radio">Atlasītās dziesmas radio miksu</string>
-    <string name="android_auto_templates">Vadītājam pielāgoti automašīnas ekrāni</string>
-    <string name="android_auto_templates_desc">Rādīt Android Auto sākumlapas sadaļas un pilnu atskaņošanas ekrānu. Izslēdz, lai izmantotu standarta multivides pārlūku. Lai lietotu izmaiņas, pievieno tālruni vēlreiz.</string>
-    <string name="android_auto_voice_search_name_conflict">Nosaukumu sakritības balss meklēšanā</string>
-    <string name="android_auto_voice_search_name_conflict_desc">Ja nosaukums atbilst gan dziesmai, gan izpildītājam, izvēlies, vai atskaņot konkrēto dziesmu vai izpildītāja dziesmas.</string>
-    <string name="android_auto_voice_search_prefer_song">Dot priekšroku dziesmai</string>
-    <string name="android_auto_voice_search_prefer_artist">Dot priekšroku izpildītājam</string>
     <string name="resume_on_open_title">Ja, aizverot lietotni, skanēja mūzika</string>
     <string name="resume_on_open_nothing">Nedarīt neko</string>
     <string name="resume_on_open_continue">Turpināt, atverot lietotni</string>
@@ -2407,14 +2296,6 @@
     <string name="clear_fetched_lyrics">Notīrīt iegūtos dziesmu vārdus</string>
     <string name="clear_fetched_lyrics_description">Vēlreiz iegūt dziesmu vārdus no pašreizējiem avotiem. Tavi ievadītie vai konkrētai dziesmai atlasītie vārdi un laika nobīdes tiks saglabāti.</string>
     <string name="clear_fetched_lyrics_confirm">Dzēst visus no pakalpojumiem iegūtos dziesmu vārdus? Katras dziesmas vārdus iegūs vēlreiz nākamajā atskaņošanas reizē.</string>
-    <string name="updates_install_method">Atjauninājumu instalēšanas veids</string>
-    <string name="updates_install_method_desc">Ar saknes piekļuvi vai Shizuku atjauninājumus instalē bez apstiprinājuma.</string>
-    <string name="updates_install_method_system">Android pakotņu instalētājs</string>
-    <string name="updates_install_method_root">Saknes piekļuve</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">Saknes piekļuve liegta vai nav pieejama</string>
-    <string name="updates_shizuku_unavailable">Shizuku nedarbojas</string>
-    <string name="updates_shizuku_denied">Shizuku atļauja liegta</string>
     <string name="updates_auto_install">Automātiski instalēt atjauninājumus</string>
     <string name="updates_auto_install_desc">Lejupielādēt un instalēt atjauninājumus, kad nekas netiek atskaņots. Nepieciešama saknes piekļuve, Shizuku vai Android 12 vai jaunāka versija ar atļauju instalēt lietotnes.</string>
     <string name="listenbrainz_server_url">Servera URL</string>
@@ -2443,7 +2324,6 @@
     <string name="minimum_song_duration_desc">Slēpt dziesmas, kuru ilgums ir mazāks par %1$d s</string>
     <string name="block_ai_slop_artists">Slēpt MI ģenerētu mūziku</string>
     <string name="block_ai_slop_artists_desc">Pārbaudīt redzamās dziesmas pakalpojumā YouTube Music un slēpt tās, kas atzīmētas kā MI ģenerētas. Slēpt arī izpildītājus no Override92/AiSList. Šis saraksts ar CC BY-NC 4.0 licenci tiek atjaunināts katru dienu un darbojas bezsaistē.</string>
-    <string name="slider_standard_buffered">Standarta ar buferi</string>
     <string name="monochrome_player_controls">Vienkrāsainas atskaņotāja vadīklas</string>
     <string name="monochrome_player_controls_description">Motīva krāsu vietā tumšajā režīmā izmantot baltas pogas un gaišajā režīmā melnas pogas</string>
     <string name="player_actions_at_bottom">Atskaņotāja darbības apakšā</string>
@@ -2517,8 +2397,6 @@
     <string name="settings_seconds_value">%1$d s</string>
     <string name="offset_ms">%1$d ms</string>
     <string name="go_forward">Pāriet uz priekšu</string>
-    <string name="pin_miniplayer_on_hyprland">Rādīt mazo atskaņotāju visās darbvietās</string>
-    <string name="pin_miniplayer_on_hyprland_description">Nākamreiz atverot mazo atskaņotāju vidē Hyprland, piespraust peldošo logu</string>
     <string name="shortcut_play_pause">Atskaņot / pauzēt</string>
     <string name="shortcut_seek_backward_forward">Pārtīt 5 s atpakaļ / uz priekšu</string>
     <string name="shortcut_volume_up_down">Palielināt / samazināt skaļumu par 10%</string>
@@ -2533,8 +2411,6 @@
     <string name="lastfm_session_expired">Pierakstīties pakalpojumā Last.fm vēlreiz</string>
     <string name="lastfm_session_expired_description">Tava Last.fm sesija vairs nav derīga. Klausījumi tiek saglabāti un tiks nosūtīti pēc pierakstīšanās.</string>
     <string name="cached_songs_subtitle">Straumēšanas laikā kešatmiņā saglabāti %1$s MB</string>
-    <string name="desktop_show_taskbar_progress">Rādīt atskaņošanas norisi uzdevumjoslā</string>
-    <string name="desktop_show_taskbar_progress_desc">Rādīt pašreizējā ieraksta atskaņošanas norisi uzdevumjoslas ikonā</string>
     <string name="tray_hide_miniplayer">Paslēpt mazo atskaņotāju</string>
     <string name="login_webview2_unavailable">Šajā datorā nav Microsoft Edge WebView2 vai tas ir bloķēts, tāpēc nevar atvērt pierakstīšanās logu. Izmanto pierakstīšanos ar pilnvaru.</string>
     <string name="import_status_fetching_tracks">Ielādē ierakstus: %1$d / %2$s…</string>
@@ -2586,7 +2462,6 @@
     <string name="discord_time_left">Atlicis: %1$s</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">Tu nospiedi atskaņošanas pogu.</string>
     <string name="wrapped_time_heading">Labi pavadīts laiks</string>
     <string name="wrapped_year">Tavs %1$s. gada Wrapped</string>

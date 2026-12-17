@@ -55,7 +55,6 @@ import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
 import com.metrolist.shared.ui.menu.trackPressPosition
 import com.metrolist.shared.ui.theme.MdSpacing
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import org.jetbrains.compose.resources.stringResource
 
 data class HistoryFilterBarText(
@@ -160,15 +159,7 @@ fun HistoryFilterBar(
                             SplitButtonDefaults.TonalLeadingButton(
                                 onClick = { sortExpanded = true },
                                 modifier =
-                                    Modifier
-                                        .tvFocusHighlight(
-                                            RoundedCornerShape(
-                                                topStart = 24.dp,
-                                                bottomStart = 24.dp,
-                                                topEnd = 4.dp,
-                                                bottomEnd = 4.dp,
-                                            ),
-                                        ).menuAnchorSemantics(sortExpanded),
+                                    Modifier.menuAnchorSemantics(sortExpanded),
                             ) {
                                 Text(
                                     text = text.sortLabels.getValue(sort),
@@ -194,15 +185,7 @@ fun HistoryFilterBar(
                                     )
                                 },
                                 modifier =
-                                    Modifier
-                                        .tvFocusHighlight(
-                                            RoundedCornerShape(
-                                                topStart = 4.dp,
-                                                bottomStart = 4.dp,
-                                                topEnd = 24.dp,
-                                                bottomEnd = 24.dp,
-                                            ),
-                                        ).clip(
+                                    Modifier.clip(
                                             RoundedCornerShape(
                                                 topStart = 4.dp,
                                                 bottomStart = 4.dp,

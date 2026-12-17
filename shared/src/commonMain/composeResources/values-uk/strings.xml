@@ -37,7 +37,6 @@
     <string name="reset">Скинути</string>
     <string name="details">Детальніше</string>
     <string name="edit">Редагувати</string>
-    <string name="start_radio">Увімкнути радіо</string>
     <string name="play">Відтворити</string>
     <string name="play_next">Відтворити наступним</string>
     <string name="add_to_queue">Додати в чергу</string>
@@ -115,7 +114,6 @@
     <string name="repeat_mode_all">Повторити чергу</string>
     <string name="settings">Параметри</string>
     <string name="pure_black">Режим чистого чорного кольору</string>
-    <string name="squiggly">Хвилястий</string>
     <string name="action_logout">Вийти</string>
     <string name="action_login">Увійти</string>
     <string name="audio_quality">Якість аудіо</string>
@@ -290,14 +288,6 @@
     <string name="playlist_add_progress">Оброблено %1$d з %2$d композицій</string>
     <string name="playlist_add_stopped">Додано або вже було треків: %1$d. Залишилося непідтверджених треків: %2$d. Додані треки збережено.</string>
     <string name="playlist_add_uncertain">Останній запит міг завершитися успішно. Перевірте плейлист перед повторною спробою.</string>
-    <string name="upload_sign_in_required">Увійдіть у YouTube Music, перш ніж завантажувати музику.</string>
-    <string name="upload_unsupported_type">YouTube Music не підтримує цей формат файлу. Перед вивантаженням перетворіть його на MP3, M4A, WMA, FLAC або OGG. Файли Ogg Opus (.opus) також підтримуються.</string>
-    <string name="upload_empty_file">Вибраний файл порожній або його розмір недоступний.</string>
-    <string name="upload_too_large">Розмір файлів для завантаження в YouTube Music має бути меншим за 300 МБ.</string>
-    <string name="upload_http_error">Не вдалося завантажити файл (%1$d).</string>
-    <string name="upload_already_exists">Ця пісня вже є у ваших завантаженнях YouTube Music.</string>
-    <string name="delete_upload">Видалити завантаження</string>
-    <string name="delete_upload_question">Видалити це завантаження з YouTube Music?</string>
     <string name="like_all">Вподобати все</string>
     <string name="dislike_all">Позначити всі як «Не подобається»</string>
     <string name="import_error_playlist_tracks_unavailable">Не вдалося завантажити треки плейліста з %1$s. Експортуйте плейліст і вставте список треків.</string>
@@ -330,7 +320,6 @@
     <string name="library_load_failed">Не вдалося завантажити бібліотеку. Перевірте з'єднання й повторіть спробу.</string>
     <string name="recognition_microphone_permission_description">Дозвольте доступ до мікрофона для розпізнавання музики. Якщо запит на дозвіл більше не з'являється, надайте його в параметрах застосунку.</string>
     <string name="app_font_reset_confirm">Видалити імпортований шрифт і використовувати системний?</string>
-    <string name="android_auto_playlists_load_failed">Не вдалося завантажити всі плейлисти YouTube.</string>
     <string name="import_choose_single_playlist">Виберіть плейлист або улюблені треки для імпорту в окреме місце призначення.</string>
     <string name="import_error_track_limit">Виберіть менше плейлистів. Один імпорт може містити до %1$d треків.</string>
     <string name="updates_notification_settings">Параметри сповіщень Android</string>
@@ -451,7 +440,6 @@
     <string name="song_cache_location_custom">Власна папка</string>
     <string name="song_cache_location_custom_desc">Власна папка, вибрана через Storage Access Framework</string>
     <string name="settings_appearance_overview">Тема, шрифти й оформлення плеєра</string>
-    <string name="settings_android_auto_overview">Плейлисти для поїздок і плейлист для швидкого додавання</string>
     <string name="settings_about_overview">Учасники проєкту, посилання спільноти й ліцензії</string>
     <string name="settings_supported_links_overview">Виберіть, які посилання YouTube відкривати в WAV0</string>
     <string name="settings_equalizer_overview">Готові налаштування звуку, смуги частот і профілі</string>
@@ -477,12 +465,9 @@
     <string name="settings_artist_banner_summary">Виберіть банери з YouTube, Apple Music, Last.fm або власні</string>
     <string name="settings_auto_playlist_summary">Показувати цей автоматичний плейлист у бібліотеці</string>
     <string name="settings_palette_style_summary">Змінити поєднання згенерованих кольорів теми</string>
-    <string name="settings_library_density_summary">Кількість стовпців у сітці бібліотеки</string>
     <string name="settings_interface_density_summary">Розмір тексту, значків та елементів керування в усьому застосунку</string>
     <string name="settings_initial_tab_summary">Виберіть вкладку, яка відкривається під час запуску застосунку</string>
     <string name="settings_bottom_navigation_summary">Залишати навігацію внизу на широких екранах</string>
-    <string name="settings_app_layout_summary">Виберіть розподіл вікна між вмістом і плеєром</string>
-    <string name="settings_swipe_sensitivity_summary">Налаштуйте, наскільки легко рух пальцем перемикає пісню</string>
     <string name="settings_player_control_summary">Показувати цей елемент керування в розгорнутому плеєрі</string>
     <string name="settings_mini_player_control_summary">Показувати цей елемент керування в мініплеєрі</string>
     <string name="settings_mini_player_progress_summary">Показувати перебіг відтворення навколо обкладинки мініплеєра</string>
@@ -499,7 +484,6 @@
     <string name="settings_discord_activity_type_summary">Виберіть, як Discord позначає вашу музичну активність</string>
     <string name="settings_discord_activity_name_summary">Назва поруч із типом активності в Discord</string>
     <string name="settings_discord_link_button_summary">Показувати кнопку з посиланням у профілі Discord</string>
-    <string name="settings_quick_add_summary">Плейлист для кнопки «Додати в плейлист» в Android Auto</string>
     <string name="settings_room_server_summary">Виберіть сервер, який з'єднує учасників кімнати</string>
     <string name="settings_room_blocks_summary">Люди, яким ви забороняєте входити до своїх кімнат</string>
     <string name="settings_room_help_summary">Коди кімнат, керування ведучого й пропозиції пісень</string>
@@ -514,7 +498,6 @@
     <string name="settings_thumbnail_shape_summary">Виберіть форму обкладинок у розгорнутому плеєрі</string>
     <string name="settings_audio_quality_summary">Вища якість потребує більше трафіку й місця</string>
     <string name="settings_resume_prompt_summary">Застосовується, лише якщо під час закриття застосунку тривало відтворення</string>
-    <string name="settings_player_layout_summary">Змінити розташування обкладинок та елементів керування відтворенням</string>
     <string name="settings_filter_q_summary">Q визначає ширину або резонанс вибраного фільтра</string>
     <string name="offline_mode">Автономний режим</string>
     <string name="new_releases">Нові релізи</string>
@@ -568,35 +551,28 @@
     <string name="lyrics_share_failed">Не вдалося створити або експортувати зображення. Спробуйте ще раз.</string>
     <string name="spotify_import_destination_description">Створіть синхронізований плейлист YouTube Music або додайте ці пісні до плейлиста, який можете редагувати.</string>
     <string name="foreign_import_title">Імпорт з іншого застосунку</string>
-    <string name="settings_layout_stage">Сцена</string>
     <string name="auto_playlist_top_title">Мій топ 100</string>
     <string name="cached_songs_empty">Немає кешованих пісень</string>
     <string name="settings_search_placeholder">Пошук у параметрах</string>
     <string name="tempo_pitch_save_preset">Зберегти передналаштування</string>
     <string name="log_in">Увійти</string>
-    <string name="removed_download">Завантаження видалено</string>
     <string name="equalizer_create_custom">Створити власний еквалайзер</string>
     <string name="fonts">Шрифти</string>
     <string name="playlist_rename_action">Перейменувати</string>
     <string name="immersive_player_description">Приховувати системні панелі, коли плеєр розгорнуто</string>
-    <string name="player_type_modern">Сучасний</string>
     <string name="clear_artist_alias">Очистити псевдонім виконавця</string>
     <string name="updates_pending_title">Оновлення очікує встановлення</string>
-    <string name="android_auto_no_playlists">Немає доступних плейлистів.</string>
     <string name="device_connect_paired">Пару створено</string>
     <string name="menu_account">Акаунт</string>
     <string name="ai_setup_model_description">Ця модель безкоштовно перекладає тексти пісень у межах лімітів OpenRouter. Для однієї пісні може знадобитися кілька запитів. У розширених параметрах можна вибрати платні моделі й інших постачальників.</string>
-    <string name="android_auto_quick_add_playlist_not_set">Виберіть плейлист для швидкого додавання в параметрах Android Auto.</string>
     <string name="tray_next_track">Наступний трек</string>
     <string name="openrouter_signed_in_description">Вхід виконано. Поки ви в системі, застосунок ігнорує ваш ключ API.</string>
     <string name="configured">Налаштовано</string>
     <string name="lyrics_romanization_show_romanization">Показувати латинізацію</string>
     <string name="clear_recent_searches_question">Очистити останні пошуки?</string>
     <string name="ai_test_detection_result">Визначення: потрібен переклад = %1$s</string>
-    <string name="collection_sort_oldest">Спочатку найстаріші</string>
     <string name="updates_checking">Перевірка наявності оновлень…</string>
     <string name="library_favorite_songs">Улюблені пісні</string>
-    <string name="android_auto_pinned_playlists_desc">Виберіть до шести плейлистів для запуску одним дотиком. Вони з’являться першими на головному екрані автомобіля в порядку вибору.</string>
     <string name="hidden_playlists_empty">У бібліотеці немає прихованих елементів</string>
     <string name="settings_home_section_items">Елементів: %1$d</string>
     <string name="album_no_songs">У цьому альбомі немає пісень</string>
@@ -667,12 +643,10 @@
     <string name="play_latest">Відтворити найновіше</string>
     <string name="lyrics_editor_later">+0,5 с</string>
     <string name="devtools_render_backend_software">Програмна візуалізація</string>
-    <string name="lock_queue">Заблокувати чергу</string>
     <string name="auto_playlist_liked_subtitle">Улюблені пісні</string>
     <string name="app_font_checking">Перевірка встановленого шрифту…</string>
     <string name="lyrics_show_on_player_desc">Показувати поточний рядок пісні в плеєрі</string>
     <string name="import_error_details_title">Відомості й помилки імпорту</string>
-    <string name="settings_system_window_frame">Системна рамка вікна</string>
     <string name="top_results">Найкращі результати</string>
     <string name="updates_release_unavailable">У цьому випуску немає сумісного APK.</string>
     <string name="content_undo_hint">Цю дію можна скасувати в розділі «%1$s».</string>
@@ -708,7 +682,6 @@
     <string name="import_status_fetching_metadata">Отримання метаданих плейлиста…</string>
     <string name="discord_rich_presence">Розширений статус</string>
     <string name="lyrics_editor_revert">Повернути текст із джерела</string>
-    <string name="settings_floating_search">Пошук у рухомому вікні</string>
     <string name="listen_together_server">Сервер</string>
     <string name="sort_options">Параметри сортування</string>
     <string name="lyrics_provided_by">Джерело тексту пісні: %1$s</string>
@@ -750,7 +723,6 @@
     <string name="navigation">Навігація</string>
     <string name="lastfm_now_playing_description">Показувати поточний трек на Last.fm</string>
     <string name="account_picker_title">Виберіть канал YouTube</string>
-    <string name="uploaded_song_to_youtube_music">Пісню вивантажено в YouTube Music</string>
     <string name="statistics_save_image">Зберегти зображення зі статистикою</string>
     <string name="device_connect_rescan">Шукати знову</string>
     <string name="listen_together_users">Користувачі</string>
@@ -764,11 +736,9 @@
     <string name="play_next_desc">Додати на початок черги</string>
     <string name="lyrics_provider_better_lyrics_description">TTML із синхронізацією за словами, розподілом партій між виконавцями, бек-вокалом і транслітерацією за наявності</string>
     <string name="restoring_backup">Відновлення з резервної копії…\nWAV0 перезапуститься автоматично.</string>
-    <string name="settings_library_grid_columns">Стовпці сітки бібліотеки</string>
     <string name="spotify_import_alert_title">Імпорт зі Spotify</string>
     <string name="remove">Вилучити</string>
     <string name="settings_home_sections_description">Виберіть, які розділи показувати на головній сторінці</string>
-    <string name="uploaded_playlist_name">Вивантажені</string>
     <string name="import_provider_spotify_desc">Під’єднайте акаунт або вставте посилання Spotify</string>
     <string name="settings_view_application_logs">Переглянути журнали застосунку</string>
     <string name="ai_setup_privacy_settings">Відкрити параметри конфіденційності</string>
@@ -791,7 +761,6 @@
     <string name="downloading_percent">Завантаження… %1$d%2$s</string>
     <string name="import_error_no_library_matches">Не вдалося знайти відповідників для жодного треку в музичній бібліотеці</string>
     <string name="themed">У кольорах теми</string>
-    <string name="queued_song">До черги додано «%1$s»</string>
     <string name="devtools_render_backend_description">Зміни набудуть чинності після перезапуску. Налаштування графічного API в середовищі та JVM мають пріоритет. Якщо вибраний засіб не вдасться запустити, Skiko може скористатися іншим.</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>
     <string name="cached_audio">Кешоване аудіо</string>
@@ -811,7 +780,6 @@
     <string name="search_no_results">Нічого не знайдено</string>
     <string name="listenbrainz_enable_description">Надсилати відомості про прослухані треки до ListenBrainz</string>
     <string name="shortcut_reload_app">Перезавантажити застосунок</string>
-    <string name="android_auto_play_in_order">Відтворювати по черзі</string>
     <string name="metroeq_save_as">Зберегти як</string>
     <string name="youtube_login_webview_unwritable">Не вдалося почати вхід у YouTube, оскільки папка даних WebView недоступна для запису.</string>
     <string name="playback_event_log_raw_empty">Подій відтворення ще не записано. Увімкніть трек, щоб зібрати діагностичні дані.</string>
@@ -842,9 +810,7 @@
     <string name="menu_redo">Повторити</string>
     <string name="density_extra_large">Дуже великий (150%)</string>
     <string name="podcasts">Подкасти</string>
-    <string name="library_cached_songs">Кешовані пісні</string>
     <string name="content_filters_filtering">Фільтрування</string>
-    <string name="spotify_import_error_sign_in_failed">Не вдалося ввійти в Spotify.</string>
     <string name="ai_translation_mode_literal">Переклад</string>
     <string name="lyrics_capability_unsynced">Без синхронізації</string>
     <string name="downloaded_episodes">Завантажені випуски</string>
@@ -858,7 +824,6 @@
     <string name="see_all">Переглянути все</string>
     <string name="discord_button2_text_default">Відвідати сайт WAV0</string>
     <string name="linear">Лінійний</string>
-    <string name="queue_select_hint">Множинний вибір: натискайте OK, щоб вибирати треки. Натисніть «Праворуч» або утримуйте OK, щоб відкрити меню дій.</string>
     <string name="backup_restore_export_desc">Експортувати параметри, базу даних бібліотеки, плейлисти, уподобання й історію в ZIP-файл</string>
     <string name="saved">Збережено</string>
     <string name="playlist_url">URL або ідентифікатор плейлиста</string>
@@ -885,7 +850,6 @@
     <string name="scrobble_now_playing">Оновлення статусу «Зараз відтворюється»</string>
     <string name="lyrics_editor_sync">Вставити часову мітку в поточній позиції відтворення</string>
     <string name="appearance_style">Стиль</string>
-    <string name="slider_style">Стиль повзунка</string>
     <string name="clear_music_video_cache_dialog" tools:ignore="MissingTranslation">Очистити всі кешовані дані про відповідність пісень і відео?</string>
     <string name="openrouter_sign_in_title">Вхід у браузері</string>
     <string name="player_type_classic">Класичний</string>
@@ -895,7 +859,6 @@
     <string name="import_status_matching_tracks">Пошук відповідника для треку %1$d із %2$d: %3$s…</string>
     <string name="history_remote_delete_unavailable">Віддалене видалення стане доступним, коли цей запис синхронізується з YouTube після входу в акаунт.</string>
     <string name="ai_setup_title">Налаштувати переклад текстів пісень за допомогою ШІ</string>
-    <string name="android_auto_local_playlist">Збережений плейлист</string>
     <string name="spotify_import_create_new_playlist">Створити новий плейлист YouTube Music</string>
     <string name="discord_activity_listening">Слухає</string>
     <string name="block_screenshots_desc">Заборонити знімки й запис екрана. Застосунок також приховує свій вміст на екрані нещодавніх застосунків та інших незахищених екранах.</string>
@@ -909,7 +872,6 @@
     <string name="detail_in_library">У бібліотеці</string>
     <string name="settings_artist_source_custom">Власний</string>
     <string name="unable_to_load_podcast">Не вдалося завантажити подкаст</string>
-    <string name="could_not_queue_download">Не вдалося додати завантаження до черги</string>
     <string name="playlist_unavailable">Плейлист недоступний</string>
     <string name="tray_show_miniplayer">Показати мініплеєр</string>
     <string name="menu_show_playing_next">Показати «Далі»</string>
@@ -917,7 +879,6 @@
     <string name="auto_approve_suggestions">Автоматично схвалювати запропоновані пісні</string>
     <string name="import_duplicate_playlist_import_anyway">Усе одно імпортувати</string>
     <string name="lyrics_provider_lrclib_description">База даних спільноти зі звичайними текстами й текстами із синхронізацією за рядками</string>
-    <string name="desktop_tray_toggle_on_click">Приховувати або показувати натисканням у лотку</string>
     <string name="recognition_failed">Не вдалося розпізнати</string>
     <string name="no">Ні</string>
     <string name="create_playlist_dialog_title">Створити плейлист</string>
@@ -931,11 +892,8 @@
     <string name="download_location">Розташування завантаження</string>
     <string name="itag">Itag</string>
     <string name="device_connect_account_mismatch">Інший акаунт</string>
-    <string name="appearance_mini_player_type">Тип мініплеєра</string>
     <string name="system_equalizer">Системний еквалайзер</string>
-    <string name="remove_from_device">Видалити з пристрою</string>
     <string name="listen_together_how_it_works">Як це працює</string>
-    <string name="settings_disable_wayland_fix">Вимкнути виправлення масштабу Wayland</string>
     <string name="lyrics_share_content_scale">Масштаб вмісту: %1$d%</string>
     <string name="backup_failed">Не вдалося створити резервну копію: %1$s</string>
     <string name="remove_dislike">Зняти позначку «Не подобається»</string>
@@ -945,7 +903,6 @@
     <string name="song_cache_location">Розташування кешу пісень</string>
     <string name="login_window_closed_unfinished">Вікно входу закрито до завершення входу.</string>
     <string name="ai_provider_group_gateways">Шлюзи</string>
-    <string name="desktop_minimize_to_tray">Згортати в системний лоток</string>
     <string name="menu_help">Довідка</string>
     <string name="switch_to_audio">Перейти до аудіо</string>
     <string name="liquid">Плинне</string>
@@ -959,7 +916,6 @@
     <string name="beta_tag">[БЕТА]</string>
     <string name="density_huge">Величезний (175%)</string>
     <string name="restore_stage_validating_database">Перевірка бази даних резервної копії</string>
-    <string name="android_auto_pinned_playlists">Закріплені плейлисти для поїздок</string>
     <string name="auto_playlist_downloaded_subtitle">Пісні офлайн</string>
     <string name="lyrics_romanization_as_main_description">Показувати оригінальний рядок нижче. Виділення окремих слів працює лише в оригінальному тексті.</string>
     <string name="profiles">Профілі</string>
@@ -973,10 +929,8 @@
     <string name="device_connect_direct_address">IP-адреса й порт</string>
     <string name="listen_together_how_it_works_bullets">• Створіть кімнату, щоб стати ведучим\n• Поділіться кодом кімнати з друзями\n• Гості можуть приєднатися за кодом кімнати\n• Лише ведучий може керувати відтворенням</string>
     <string name="density_very_compact">Дуже компактний (65%)</string>
-    <string name="desktop_minimize_to_tray_desc">Після закриття вікна WAV0 згорнеться в системний лоток</string>
     <string name="learn_more">Докладніше</string>
     <string name="lastfm_login_session_invalid">Недійсна відповідь із даними сеансу</string>
-    <string name="slider_track_thickness">Товщина повзунка</string>
     <string name="account_user_icon">Користувач</string>
     <string name="shortcut_toggle_device_connect">Показати або приховати панель підключення пристроїв</string>
     <string name="import_provider_amazon_desc">Під’єднайте акаунт або вставте посилання Amazon Music</string>
@@ -989,7 +943,6 @@
     <string name="menu_pause">Призупинити</string>
     <string name="updates_auto_check">Автоматично перевіряти наявність оновлень</string>
     <string name="lastfm_invalid_credentials">Неправильне ім’я користувача або пароль. Перевірте облікові дані Last.fm.</string>
-    <string name="desktop_tray_toggle_on_click_desc">Натискання лівою кнопкою миші на значок у лотку відкриває або закриває вікно WAV0</string>
     <string name="update_downloading_manager">Завантаження менеджера оновлень</string>
     <string name="liked_songs_subtitle">Ваші улюблені пісні</string>
     <string name="calculating">Обчислення…</string>
@@ -1037,7 +990,6 @@
     <string name="updates_version">Версія WAV0</string>
     <string name="close_fullscreen_player">Закрити повноекранний плеєр</string>
     <string name="shortcut_previous_track">Попередній трек</string>
-    <string name="seek_duration_description">На скільки секунд перемотувати клавішами зі стрілками</string>
     <string name="lyrics_offset_earlier">На %1$d мс раніше</string>
     <string name="apply">Застосувати</string>
     <string name="solid_black">Суцільний чорний</string>
@@ -1078,10 +1030,8 @@
     <string name="default_app_storage">Стандартне сховище застосунку</string>
     <string name="recent_searches">Останні пошуки</string>
     <string name="miniplayer">Мініплеєр</string>
-    <string name="settings_swap_player_controls_description">Розташувати елементи керування плеєром посередині, а відомості про пісню ліворуч</string>
     <string name="playlist_reorder">Змінити порядок</string>
     <string name="lyrics_romanization_languages_description">Для точного запису піньїнем рядків лише з китайських ієрогліфів потрібен режим латинізації за допомогою ШІ</string>
-    <string name="android_auto_choose_pinned_playlists">Вибрати плейлисти для поїздок</string>
     <string name="client">Клієнт</string>
     <string name="removed_dislike">Позначку «Не подобається» знято</string>
     <string name="or">або</string>
@@ -1095,17 +1045,14 @@
     <string name="token_login">Вхід за токеном</string>
     <string name="app_logs">Журнали застосунку</string>
     <string name="playlist_update_failed">Не вдалося оновити плейлист</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">Кеш музичних відео</string>
     <string name="delete_selected_count">Видалити (%1$d)</string>
     <string name="stored_sort_last_used">Останнє використання</string>
     <string name="menu_show_lyrics">Показати текст пісні</string>
-    <string name="upload_failed">Не вдалося вивантажити</string>
     <string name="active_lyrics_alignment">Вирівнювання поточного рядка</string>
     <string name="add_to_queue_desc">Додати в кінець черги</string>
     <string name="auto_playlist_cached_title">Кешовані</string>
     <string name="lyrics_editor_redo">Повторити</string>
     <string name="update_available">Доступне оновлення</string>
-    <string name="player_type_vintage">Вінтажний</string>
     <string name="album_type">Альбом</string>
     <string name="import_provider_file_desc">Імпорт файлів плейлистів (CSV, TSV, M3U, M3U8, JSON)</string>
     <string name="lyrics_provider_paxsenix_description">Paxsenix шукає в Apple Music тексти із синхронізацією за словами, бек-вокалом і транслітерацією</string>
@@ -1153,7 +1100,6 @@
     <string name="menu_previous">Попередня</string>
     <string name="ai_setup_key_limits">Переглянути ліміти ключа</string>
     <string name="token_login_save_failed">Не вдалося перевірити й зберегти токен. Перевірте з’єднання й токен і спробуйте ще раз.</string>
-    <string name="settings_app_layout">Макет застосунку</string>
     <string name="import_error_no_tracks_to_import">Немає треків для імпорту</string>
     <string name="app_data">Дані застосунку</string>
     <string name="listen_together_location_custom">Власний</string>
@@ -1183,7 +1129,6 @@
     <string name="audio_boost">Попередній підсилювач</string>
     <string name="ai_setup_daily_hint">Спробуйте завтра або поповніть баланс OpenRouter, щоб збільшити денний ліміт безкоштовних запитів. Зміна моделі не скасує цей ліміт.</string>
     <string name="statistics_calendar_mode">Календар</string>
-    <string name="queue_multi_select">Множинний вибір</string>
     <string name="automatic_mode">Автоматичний режим</string>
     <string name="restore_stage_stopping_app">Підготовка застосунку до відновлення</string>
     <string name="canvas_cache">Кеш Canvas</string>
@@ -1205,7 +1150,6 @@
     <string name="playback_error_track_unavailable">Цей трек недоступний.</string>
     <string name="shortcut_toggle_shortcuts">Показати або приховати панель сполучень клавіш</string>
     <string name="select_songs">Оберіть пісні</string>
-    <string name="youtube_playlists">Плейлисти YouTube</string>
     <string name="no_recognized_songs_yet">Розпізнаних пісень поки немає</string>
     <string name="advanced">Додатково</string>
     <string name="repeat">Повтор</string>
@@ -1253,8 +1197,6 @@
     <string name="hide_recent_searches">Приховати «З останніх пошуків»</string>
     <string name="remove_from_saved_episodes">Вилучити зі збережених випусків</string>
     <string name="lyrics_plus_lighter">Адитивне освітлення</string>
-    <string name="settings_layouts">Макети</string>
-    <string name="unlock_queue">Розблокувати чергу</string>
     <string name="add_to_top_of_queue">Додати на початок черги</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Відтворювати відео в мініплеєрі</string>
     <string name="discord_continue_in_browser">Продовжте вхід у Discord у браузері. Після завершення поверніться до WAV0.</string>
@@ -1307,7 +1249,6 @@
     <string name="rename_playlist_description">Змінити назву плейлиста</string>
     <string name="selected">Вибрано</string>
     <string name="theme_palette_content">Вміст</string>
-    <string name="slider_standard">Стандартний</string>
     <string name="listenbrainz_connect_title">Під’єднати ListenBrainz</string>
     <string name="settings_sound">Звук</string>
     <string name="android_auto_youtube_playlist">Плейлист YouTube</string>
@@ -1317,7 +1258,6 @@
     <string name="blocked_artists">Заблоковані виконавці</string>
     <string name="ok">Гаразд</string>
     <string name="ai_provider_group_services">Сервіси перекладу</string>
-    <string name="android_auto_driving_playlists">Плейлисти для поїздок</string>
     <string name="page_load_failed_with_error">Не вдалося завантажити сторінку: %1$s</string>
     <string name="discord_error_denied">Discord відхилив запит на авторизацію.</string>
     <string name="song_already_in_playlist">«%1$s» уже є в цьому плейлисті.</string>
@@ -1325,7 +1265,6 @@
     <string name="appearance_mini_player">Мініплеєр</string>
     <string name="artwork">Обкладинка</string>
     <string name="device_connect_pair_same_account_message">На пристрої «%1$s» використовується той самий акаунт. Схвалити цей пристрій?</string>
-    <string name="tv_sign_in_warning">Сторінками входу в Google може бути важко керувати з пульта. Якщо стрілками не вдається перейти до потрібного поля, під’єднайте клавіатуру або мишу.</string>
     <string name="listen_together_end_session">Завершити сеанс</string>
     <string name="artist_monthly_audience">Щомісячна аудиторія</string>
     <string name="playback_error_unknown">Невідома помилка відтворення.</string>
@@ -1340,9 +1279,7 @@
     <string name="ai_deepl_formality">Рівень формальності</string>
     <string name="shortcuts_navigation_interface">Навігація й інтерфейс</string>
     <string name="choose_cover_image">Вибрати зображення</string>
-    <string name="settings_floating_search_description">Відкривати пошук у спливному вікні Spotlight</string>
     <string name="could_not_add_to_playlist">Не вдалося додати до «%1$s»: %2$s</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Натискання правою кнопкою миші на значок у лотку відкриває або закриває вікно WAV0</string>
     <string name="blocked_artists_empty">Немає заблокованих виконавців</string>
     <string name="device_connect_beta">Бета</string>
     <string name="ai_test_connection">Перевірити з’єднання</string>
@@ -1351,10 +1288,8 @@
     <string name="menu_about_metrolist">Про WAV0</string>
     <string name="song_cache_location_internal_desc">Приховано в сховищі програми</string>
     <string name="about_play_favorite_song">Хочете відтворити їхню улюблену пісню?</string>
-    <string name="download_not_found">Завантаження не знайдено</string>
     <string name="playback_error_unable_to_play_link">Не вдалося відтворити вміст за вказаним посиланням.</string>
     <string name="playback_speed">Швидкість відтворення</string>
-    <string name="android_auto_pinned_playlist_mode">Відтворення плейлистів</string>
     <string name="download_filter_not_in_playlist">Поза плейлистом</string>
     <string name="menu_set_volume_maximum">Установити максимальну гучність</string>
     <string name="apple_music_login_failed">Не вдалося ввійти в Apple Music</string>
@@ -1402,7 +1337,6 @@
     <string name="settings_content_description">Мова, стрічка, пошук нової музики</string>
     <string name="confirm_delete_stored_audio">Вибрані збережені аудіофайли буде видалено.</string>
     <string name="language_japanese">Японська</string>
-    <string name="new_label">Новий</string>
     <string name="artist_lastfm_biography">Біографія на Last.fm</string>
     <string name="menu_hide_lyrics">Приховати текст пісні</string>
     <string name="history_just_now">щойно</string>
@@ -1464,7 +1398,6 @@
     <string name="discord_disconnected">Від’єднано</string>
     <string name="back_again_to_exit">Щоб вийти, натисніть «Назад» ще раз</string>
     <string name="library">Бібліотека</string>
-    <string name="settings_swap_player_controls">Поміняти місцями кнопки плеєра й відомості про пісню</string>
     <string name="login_failed_with_error">Не вдалося ввійти: %1$s</string>
     <string name="update_not_published_stable">Вибране оновлення не є опублікованим стабільним випуском</string>
     <string name="delete_failed">Не вдалося видалити</string>
@@ -1567,7 +1500,6 @@
     <string name="import_error_no_tracks_recognized">Не вдалося розпізнати жодного треку за наданим текстом або посиланням</string>
     <string name="suggested_tracks">Пропозиції</string>
     <string name="statistics_top_tracks">Найпопулярніші треки</string>
-    <string name="appearance_mini_player_swipe_sensitivity">Чутливість до проведення</string>
     <string name="integration_on_account">Увімкнено · %1$s</string>
     <string name="saved_to_library">Збережено в бібліотеці</string>
     <string name="no_bio_title">Біографії немає</string>
@@ -1641,7 +1573,6 @@
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="integration_off">Вимкнено</string>
     <string name="background">Тло</string>
-    <string name="queue_move_hint">Переміщення: натисніть OK, щоб узяти або покласти трек, «Вгору» чи «Вниз», щоб перемістити його, і «Назад», щоб завершити.</string>
     <string name="cast_unsupported_stream">Для цієї пісні немає потоку, сумісного з трансляцією.</string>
     <string name="device_has_no_microphone">На цьому пристрої немає мікрофона.</string>
     <string name="history_refresh">Оновити історію</string>
@@ -1668,7 +1599,6 @@
     <string name="make_available_offline">Зробити доступним для відтворення офлайн</string>
     <string name="settings_about_title">Про WAV0</string>
     <string name="lyrics_curated_by">(надіслав користувач %1$s)</string>
-    <string name="queue_move">Перемістити</string>
     <string name="device_connect_available">Доступні</string>
     <string name="use_search_text">Використати текст запиту</string>
     <string name="export_format_csv_description">Список пісень для електронних таблиць</string>
@@ -1680,7 +1610,6 @@
     <string name="app_font_picker_desc">Виберіть файл TTF або OTF. WAV0 скопіює його в приватне сховище застосунку.</string>
     <string name="listen_together_username_required">Введіть ім’я користувача</string>
     <string name="restore_replaces_data">Поточні параметри, облікові дані, акаунти й дані бібліотеки буде замінено. WAV0 перезапуститься автоматично.</string>
-    <string name="settings_disable_wayland_fix_description">Вимкнути автоматичне визначення масштабу в сеансах Wayland. Потрібен перезапуск.</string>
     <string name="history_deleting_title">Видалення запису з історії</string>
     <string name="auto_playlist_downloaded_title">Завантажені</string>
     <string name="updates_share_app">Поділитися застосунком</string>
@@ -1743,7 +1672,6 @@
     <string name="hidden_item_type_auto">Автоматичний плейлист</string>
     <string name="listen_together_host">Ведучий</string>
     <string name="import_deezer_picker_description">Виберіть плейлисти для імпорту</string>
-    <string name="android_auto_quick_add_playlist">Плейлист для швидкого додавання</string>
     <string name="shortcut_toggle_shuffle">Увімкнути або вимкнути перемішування</string>
     <string name="menu_enter_full_screen">Перейти в повноекранний режим</string>
     <string name="ai_translation_model">Модель перекладу</string>
@@ -1819,7 +1747,6 @@
     <string name="stopping_after_current_song">Відтворення зупиниться після поточної пісні</string>
     <string name="restore_stage_reading_settings">Читання старих параметрів</string>
     <string name="cast_playback_failed">Пристрою трансляції не вдалося виконати цю дію з відтворенням.</string>
-    <string name="updates_nightly_builds_desc">Отримуйте нову збірку після кожної зміни. Нічні збірки можуть працювати нестабільно.</string>
     <string name="updates_error">Не вдалося перевірити наявність оновлень</string>
     <string name="ai_translation_trigger">Умова запуску</string>
     <string name="ai_setup_description">Створіть акаунт OpenRouter, увійдіть і виберіть безкоштовну модель.</string>
@@ -1834,7 +1761,6 @@
     <string name="retry_cleanup">Повторити очищення</string>
     <string name="auto_playlist">Автоматичний плейлист</string>
     <string name="edit_artist">Редагувати виконавця</string>
-    <string name="settings_layout_canvas">Полотно</string>
     <string name="remove_recent_search_question">Вилучити нещодавній запит?</string>
     <string name="lyrics_romanization_show_original">Показувати оригінал</string>
     <string name="guest">Гість</string>
@@ -1850,7 +1776,6 @@
     <string name="choose_youtube_channel">Виберіть канал YouTube</string>
     <string name="import_status_matching_tracks_short">Пошук відповідників: %1$d із %2$d…</string>
     <string name="remove_recent_search_item_action">Вилучити з останніх пошуків</string>
-    <string name="progress_bar">Смуга перебігу</string>
     <string name="hidden_home_items_desc">Переглядайте й повертайте на головну сторінку прихованих виконавців і подкасти. Вручну закріплені елементи швидкого доступу залишаються видимими.</string>
     <string name="ai_test_connection_description">Надіслати пробний запит на текст пісні з поточними параметрами</string>
     <string name="blocked_users">Заблоковані користувачі</string>
@@ -1898,7 +1823,6 @@
     <string name="spotify_track_limit_warning">З кожного плейлиста Spotify можна імпортувати лише перші 5 000 треків.</string>
     <string name="import_connect_apple_music_account">Увійти з акаунтом Apple Music</string>
     <string name="spotify_import_error_no_playlists">Плейлистів Spotify не знайдено.</string>
-    <string name="settings_system_window_frame_description">Використовувати системну рамку вікна замість власного оформлення. Потрібен перезапуск.</string>
     <string name="discord_browser_open_failed">Не вдалося відкрити браузер. Спробуйте відкрити його ще раз.</string>
     <string name="equalizer_invalid_profile">Цей файл не є профілем параметричного еквалайзера</string>
     <string name="error_audio_output_unavailable">Аудіовихід недоступний. Перевірте системні параметри звуку й повторіть спробу відтворення.</string>
@@ -1927,7 +1851,6 @@
     <string name="playlist_link">Посилання на плейлист</string>
     <string name="import_amazon_picker_description">Виберіть плейлисти для імпорту</string>
     <string name="video_stats_container_format">Формат контейнера</string>
-    <string name="appearance_enable_swipe_to_change_track">Гортайте обкладинки, щоб перемикати треки</string>
     <string name="import_duplicate_playlist_skip">Пропустити</string>
     <string name="library_empty">Ваша бібліотека порожня</string>
     <string name="cd_account_menu">Меню акаунта</string>
@@ -1943,7 +1866,6 @@
     <string name="blurred_artwork">Розмита обкладинка</string>
     <string name="no_matches">Збігів немає</string>
     <string name="ai_models">Моделі</string>
-    <string name="library_uploaded_songs">Вивантажені вами пісні</string>
     <string name="save_episode">Зберегти випуск</string>
     <string name="album_link">Посилання на альбом</string>
     <string name="lastfm_scrobble_percentage">Відсоток: %1$d%2$s</string>
@@ -2028,7 +1950,6 @@
     <string name="show_on_home">Показувати на головній сторінці</string>
     <string name="lyrics_provider_kugou_description">LRC із синхронізацією за рядками й добором за тривалістю. Особливо корисно для китайської та іншої азійської музики</string>
     <string name="listen_together_android_user">Користувач Android</string>
-    <string name="sign_in_on_tv">Увійти на телевізорі</string>
     <string name="video_stats_render_latency">Затримка візуалізації</string>
     <string name="discord_error_missing_code">У відповіді Discord немає коду авторизації.</string>
     <string name="account_webview_remove_failed">Не вдалося видалити профіль входу WebView.</string>
@@ -2038,11 +1959,8 @@
     <string name="save_podcast">Зберегти подкаст</string>
     <string name="ai_model_search">Пошук моделей</string>
     <string name="spotify_import_existing_playlists">Наявні плейлисти</string>
-    <string name="android_auto_pinned_playlist_mode_desc">Виберіть, як запускати закріплені плейлисти для поїздок</string>
     <string name="ai_setup_step">Крок %1$d з %2$d</string>
-    <string name="appearance_show_uploaded_playlist">Плейлист вивантажених</string>
     <string name="windows_login_helper">Помічник входу для Windows</string>
-    <string name="appearance_show_cached_playlist">Плейлист кешованих</string>
     <string name="lyrics_share_auto_fit">Відновити автоматичне припасування</string>
     <string name="lyrics_capability_line_unsynced">За рядками й без синхронізації</string>
     <string name="delete_playlist_confirm">Видалити плейлист?</string>
@@ -2070,10 +1988,8 @@
     <string name="listen_together_settings_description">Налаштуйте сервер та ім’я користувача</string>
     <string name="devtools_render_backend_direct3d">Direct3D</string>
     <string name="listen_together_add_queue_title">Додати «%1$s»?</string>
-    <string name="settings_crop_album_art_description">Обрізати обкладинку альбому за розміром інтерфейсу плеєра</string>
     <string name="no_bio_hint">У цього виконавця ще немає біографії. Ви можете допомогти, відредагувавши його профіль на Last.fm.</string>
     <string name="export_format_m3u_description">Файл плейлиста з посиланнями на YouTube Music</string>
-    <string name="player_type_expressive">Виразний</string>
     <string name="ai_model_load_failed">Не вдалося завантажити моделі</string>
     <string name="menu_share">Поділитися</string>
     <string name="close_search">Закрити пошук</string>
@@ -2095,7 +2011,6 @@
     <string name="search_songs">Шукати пісні</string>
     <string name="lyrics_editor_delete_line">Видалити вибрані рядки</string>
     <string name="appearance_show_downloaded_playlist">Плейлист завантажених</string>
-    <string name="song_gestures">Жести для пісень</string>
     <string name="menu_keyboard_shortcuts">Сполучення клавіш</string>
     <string name="add">Додати</string>
     <string name="lyrics_share_artwork_failed">Не вдалося завантажити обкладинку. Ви все одно можете поділитися зображенням з однотонним тлом.</string>
@@ -2103,7 +2018,6 @@
     <string name="detail_add_token">Додати токен</string>
     <string name="sign_in_discord">Увійти в Discord</string>
     <string name="ai_test_connection_failed">Не вдалося підключитися. Перевірте облікові дані й моделі.</string>
-    <string name="search_music">Шукати музику</string>
     <string name="statistics_period_summary_no_time">%1$s: %2$s.</string>
     <string name="settings_privacy_description">Історія, обмеження знімків екрана</string>
     <string name="block_artist">Заблокувати виконавця</string>
@@ -2166,14 +2080,12 @@
     <string name="ai_translation_mode_transcribed">Транскрипція</string>
     <string name="import_action_choose_file">Вибрати файл</string>
     <string name="menu_application_logs">Журнали застосунку</string>
-    <string name="settings_crop_album_art">Обрізати обкладинку альбому</string>
     <string name="top_playlist_title">Мій топ 100</string>
     <string name="sensitive_backup">Резервна копія з конфіденційними даними</string>
     <string name="import_error_empty_input">Поле не може бути порожнім</string>
     <string name="stored_remove_selected_message">Вибрані збережені аудіофайли буде видалено.</string>
     <string name="app_icon_original">Оригінальна</string>
     <string name="device_connect_enable">Увімкнути</string>
-    <string name="updates_nightly_builds">Нічні збірки</string>
     <string name="album_charts">Найпопулярніші альбоми</string>
     <string name="lyrics_text_color">Колір тексту пісні</string>
     <string name="discord_error_connection_failed">Не вдалося під’єднатися до Discord. WAV0 автоматично повторить спробу.</string>
@@ -2193,7 +2105,6 @@
     <string name="privacy_diagnostics">Діагностика</string>
     <string name="credits_creator">Творець Metrolist</string>
     <string name="theme_mode">Режим теми</string>
-    <string name="collection_sort_newest">Спочатку найновіші</string>
     <string name="playlist_removed_from_youtube">Цей плейлист більше не доступний у YouTube Music, тому його вилучено з вашої бібліотеки. Завантажені пісні залишаються доступними.</string>
     <string name="sync_playlist">Синхронізувати плейлист</string>
     <string name="scrobble_connection_failed">Не вдалося підключитися</string>
@@ -2220,7 +2131,6 @@
     <string name="lyrics_provider_lyrics_plus_description">Джерело з кількома сервісами, часовими мітками слів або рядків, розподілом партій, бек-вокалом і транслітерацією</string>
     <string name="credits">Подяки</string>
     <string name="switch_youtube_channel">Змінити канал YouTube</string>
-    <string name="android_auto_pinned_playlists_count">Закріплено: %1$d із %2$d</string>
     <string name="done">Готово</string>
     <string name="create_backup_dialog_title">Створити резервну копію WAV0</string>
     <string name="menu_back">Назад</string>
@@ -2235,9 +2145,7 @@
     <string name="search_episodes">Шукати випуски</string>
     <string name="duration_three_units">%1$s, %2$s, %3$s</string>
     <string name="switch_to_video">Перейти до відео</string>
-    <string name="matugen_colors_description">Використовувати палітру шпалер, яку Matugen записує у ~/.config/metrolist/matugen.properties</string>
     <string name="duration_two_units">%1$s, %2$s</string>
-    <string name="matugen_colors">Кольори Matugen</string>
     <string name="skip_silence_instant">Миттєвий пропуск тиші</string>
     <string name="close">Закрити</string>
     <string name="remember_shuffle_and_repeat">Запам’ятовувати перемішування й повтор</string>
@@ -2270,7 +2178,6 @@
     <string name="recognize_music">Розпізнати музику</string>
     <string name="connect">Підключитися</string>
     <string name="re_listen">Прослухати ще раз</string>
-    <string name="export_playlist">Експортувати плейлист</string>
     <string name="listen_together_logs">Журнали з’єднання</string>
     <string name="no_match_found">Збігів не знайдено</string>
     <string name="ai_provider">Постачальник</string>
@@ -2341,21 +2248,18 @@
     <string name="edit_playlist_cover_note">Для синхронізації обкладинки плейлиста з YouTube Music потрібен акаунт Google із підтвердженим номером телефону.</string>
     <string name="classic_recommendations">Класичні рекомендації</string>
     <string name="classic_recommendations_desc">Формуйте «Швидкий вибір» із власної історії прослуховувань і відтворюйте персональну чергу «Далі» з YouTube по порядку, як у Metrolist 13</string>
-    <string name="classic_recommendations_desc_desktop">Відтворюйте персональну чергу «Далі» з YouTube по порядку, як у Metrolist 13</string>
     <string name="clearing_search_history">Очищення історії пошуку…</string>
     <string name="clearing_search_history_progress">Очищення історії пошуку... %1$d надіслано до YouTube Music для видалення</string>
     <string name="text_color">Колір тексту</string>
     <string name="my_top">Мій топ</string>
     <string name="customize_colors">Налаштувати кольори</string>
     <string name="subscribed">Ви підписані</string>
-    <string name="slim">Тонкий</string>
     <string name="information">Інформація</string>
     <string name="description">Опис</string>
     <string name="background_color">Колір тла</string>
     <string name="likes">Уподобання</string>
     <string name="clear_song_cache_dialog">Очистити всі кешовані пісні?</string>
     <string name="views">Перегляди</string>
-    <string name="wavy">Хвилястий</string>
     <string name="lyrics_animation_style">Стиль анімації окремих слів</string>
     <string name="share_lyrics">Поділитися текстом пісні</string>
     <string name="disable">Вимкнути</string>
@@ -2377,7 +2281,6 @@
     <string name="ai_deepl_formality_more">Формальніше</string>
     <string name="charts">Чарти</string>
     <string name="cancel">Скасувати</string>
-    <string name="cached_playlist">Кешовані</string>
     <string name="lyrics">Текст пісні</string>
     <string name="display_density">Щільність екрана</string>
     <plurals name="downloads_failed_banner">
@@ -2404,8 +2307,6 @@
     <string name="discord_browsing">Перегляд</string>
     <string name="metro_easter_egg_enabled">🚇 Вітаємо в метро! Обережно, між вагоном і платформою є проміжок.</string>
     <string name="metro_easter_egg_disabled">Режим метро вимкнено</string>
-    <string name="metro_easter_egg_title">Режим метро</string>
-    <string name="metro_easter_egg_description">Прокотіться поїздом MP14 уздовж смуги відтворення. Автор зображення поїзда: @ipsumhh (x.com/ipsumhh).</string>
     <string name="devtools_playback_log_title">Журнал подій застосунку</string>
     <string name="devtools_playback_log_count">Записано подій: %1$d</string>
     <string name="devtools_playback_log_cleared">Журнал застосунку очищено</string>
@@ -2442,18 +2343,6 @@
         <item quantity="many">Заблоковано %1$d виконавців</item>
         <item quantity="other">Заблоковано %1$d виконавців</item>
     </plurals>
-    <string name="android_auto_show_tracks">Показати треки</string>
-    <string name="android_auto_song_playback_mode">Відтворення пісень із пошуку</string>
-    <string name="android_auto_song_playback_mode_desc">Виберіть, що відтворювати після натискання на пісню в результатах пошуку</string>
-    <string name="android_auto_play_queue">Черга результатів пошуку</string>
-    <string name="android_auto_play_single_song">Лише вибрана пісня</string>
-    <string name="android_auto_play_radio">Радіомікс за вибраною піснею</string>
-    <string name="android_auto_templates">Екрани для водія</string>
-    <string name="android_auto_templates_desc">Показувати розділи головної сторінки й повний екран відтворення в Android Auto. Вимкніть, щоб користуватися стандартним оглядачем медіафайлів. Під’єднайте телефон повторно, щоб застосувати зміни.</string>
-    <string name="android_auto_voice_search_name_conflict">Збіги назв у голосовому пошуку</string>
-    <string name="android_auto_voice_search_name_conflict_desc">Якщо назва пісні збігається з іменем виконавця, виберіть, що відтворювати: цю пісню чи пісні виконавця.</string>
-    <string name="android_auto_voice_search_prefer_song">Надавати перевагу пісні</string>
-    <string name="android_auto_voice_search_prefer_artist">Надавати перевагу виконавцю</string>
     <string name="resume_on_open_title">Якщо музика грала під час закриття</string>
     <string name="resume_on_open_nothing">Нічого не робити</string>
     <string name="resume_on_open_continue">Продовжити після відкриття застосунку</string>
@@ -2501,14 +2390,6 @@
     <string name="clear_fetched_lyrics">Очистити отримані тексти пісень</string>
     <string name="clear_fetched_lyrics_description">Повторно отримати тексти з поточних джерел. Власні й вибрані вручну тексти та зміщення часу залишаться.</string>
     <string name="clear_fetched_lyrics_confirm">Видалити всі тексти, отримані з джерел? Під час наступного відтворення кожної пісні її текст буде отримано знову.</string>
-    <string name="updates_install_method">Спосіб установлення оновлень</string>
-    <string name="updates_install_method_desc">За допомогою root або Shizuku оновлення встановлюються без запиту.</string>
-    <string name="updates_install_method_system">Системний інсталятор пакетів Android</string>
-    <string name="updates_install_method_root">Root</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">Доступ root заборонено або він недоступний</string>
-    <string name="updates_shizuku_unavailable">Shizuku не запущено</string>
-    <string name="updates_shizuku_denied">У дозволі Shizuku відмовлено</string>
     <string name="updates_auto_install">Автоматично встановлювати оновлення</string>
     <string name="updates_auto_install_desc">Завантажувати й установлювати оновлення, коли нічого не відтворюється. Потрібен доступ root, Shizuku або Android 12 чи новіша версія з дозволом на встановлення застосунків.</string>
     <string name="listenbrainz_server_url">URL сервера</string>
@@ -2537,7 +2418,6 @@
     <string name="minimum_song_duration_desc">Приховувати пісні, коротші за %1$d с</string>
     <string name="block_ai_slop_artists">Приховувати музику, створену ШІ</string>
     <string name="block_ai_slop_artists_desc">Перевіряти видимі пісні в YouTube Music і приховувати позначені як створені ШІ. Також приховувати виконавців зі списку Override92/AiSList. Список за ліцензією CC BY-NC 4.0 оновлюється щодня й працює офлайн.</string>
-    <string name="slider_standard_buffered">Стандартний із буфером</string>
     <plurals name="equalizer_profile_count">
         <item quantity="one">%1$d профіль</item>
         <item quantity="few">%1$d профілі</item>
@@ -2761,8 +2641,6 @@
         <item quantity="other">Видалити %1$d пісень із цього пристрою?</item>
     </plurals>
     <string name="go_forward">Перейти вперед</string>
-    <string name="pin_miniplayer_on_hyprland">Показувати мініплеєр на всіх робочих просторах</string>
-    <string name="pin_miniplayer_on_hyprland_description">Закріпити рухоме вікно в Hyprland під час наступного відкриття мініплеєра</string>
     <string name="shortcut_play_pause">Відтворити / призупинити</string>
     <string name="shortcut_seek_backward_forward">Перемотати назад / уперед на 5 с</string>
     <string name="shortcut_volume_up_down">Збільшити / зменшити гучність на 10%</string>
@@ -2801,8 +2679,6 @@
         <item quantity="many">%1$d хв</item>
         <item quantity="other">%1$d хв</item>
     </plurals>
-    <string name="desktop_show_taskbar_progress">Показувати перебіг відтворення на панелі завдань</string>
-    <string name="desktop_show_taskbar_progress_desc">Показувати перебіг відтворення поточного треку на значку панелі завдань</string>
     <string name="tray_hide_miniplayer">Приховати мініплеєр</string>
     <string name="login_webview2_unavailable">На цьому комп’ютері Microsoft Edge WebView2 відсутній або заблокований, тому вікно входу не відкривається. Скористайтеся входом за токеном.</string>
     <string name="import_status_fetching_tracks">Завантаження треків: %1$d / %2$s…</string>
@@ -2864,7 +2740,6 @@
     <string name="discord_time_left">Залишилося: %1$s</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">Ви натиснули «Відтворити».</string>
     <string name="wrapped_time_heading">Час, проведений із користю</string>
     <string name="wrapped_year">Ваш Wrapped за %1$s рік</string>

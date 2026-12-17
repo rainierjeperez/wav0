@@ -30,7 +30,6 @@ import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.theme.ComponentShapes
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 
 @Composable
 fun Material3MenuGroup(
@@ -87,7 +86,6 @@ private fun Material3MenuItemRow(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .tvFocusHighlight(shape)
                 .navigationPopupSource(shape)
                 .clickable(
                     enabled = item.onClick != null,

@@ -34,12 +34,10 @@ import com.metrolist.shared.generated.resources.suggested_to_host
 import com.metrolist.shared.listentogether.ListenTogetherRoomRole
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.editSongMetadata
-import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.model.resetSongMetadata
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.isDislikedAsState
 import com.metrolist.shared.ui.components.rememberModalSheetState
@@ -48,7 +46,6 @@ import com.metrolist.shared.ui.menu.EditSongDialog
 import com.metrolist.shared.ui.menu.LocalContextMenuAnchor
 import com.metrolist.shared.ui.menu.MediaDownloadState
 import com.metrolist.shared.ui.menu.MediaMenuSheetContent
-import com.metrolist.shared.ui.menu.rememberDeleteUploadAction
 import com.metrolist.shared.ui.menu.songMediaMenuModel
 import com.metrolist.shared.utils.ShareUrls
 import kotlinx.coroutines.Dispatchers
@@ -107,7 +104,6 @@ fun SongMenu(
     var showDetails by remember(song.id) { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val menuSheetState = rememberModalSheetState(confirmValueChange = { it != SheetValue.Hidden || !downloadAction.isConfirming() })
-    val isTv = LocalIsTv.current
     val isMouseInput = LocalContextMenuAnchor.current.isMouseInput
     val showSongDetails: () -> Unit = {
         if (onShowInfo != null) {
@@ -115,7 +111,7 @@ fun SongMenu(
             onDismiss()
         } else {
             scope.launch {
-                if (isTv || isMouseInput || menuSheetState.hide()) showDetails = true
+                if (isMouseInput || menuSheetState.hide()) showDetails = true
             }
         }
     }
@@ -123,7 +119,6 @@ fun SongMenu(
     val model =
         songMediaMenuModel(
             song = song,
-            deleteUploadAction = rememberDeleteUploadAction(song, database, onDismiss),
             onDismiss = { if (!downloadAction.isConfirming()) onDismiss() },
             isLiked = isLiked,
             isDisliked = SongLikeState.isDislikedAsState(song.id),

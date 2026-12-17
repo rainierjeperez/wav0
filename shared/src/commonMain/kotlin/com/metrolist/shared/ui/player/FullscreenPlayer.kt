@@ -107,7 +107,6 @@ import com.metrolist.shared.generated.resources.unknown
 import com.metrolist.shared.model.RepeatMode
 import com.metrolist.shared.playback.LocalPlayerSession
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
 import com.metrolist.shared.ui.components.PlayerConnectedButtonGroup
 import com.metrolist.shared.ui.components.PlayerLikeShareButtons
@@ -364,7 +363,6 @@ private fun FullscreenControlsOverlay(
     onVisibilityChange: (Boolean) -> Unit,
     viewModel: PlayerViewModel,
 ) {
-    val isTv = LocalIsTv.current
     val videoFocusRequester = remember { FocusRequester() }
     val playPauseFocusRequester = remember { FocusRequester() }
     var remoteInteractionVersion by remember { mutableIntStateOf(0) }
@@ -377,15 +375,6 @@ private fun FullscreenControlsOverlay(
             onVisibilityChange(false)
         }
     }
-    LaunchedEffect(isTv, visible, canControlPlayback) {
-        if (isTv) {
-            withFrameNanos { }
-            val _ =
-                runCatching {
-                    if (visible && canControlPlayback) playPauseFocusRequester.requestFocus() else videoFocusRequester.requestFocus()
-                }
-        }
-    }
 
     val currentSecond by viewModel.currentPosition.collectPlaybackDisplayState(contentActive && visible) {
         it.coerceAtLeast(0L) / 1_000L
@@ -396,31 +385,7 @@ private fun FullscreenControlsOverlay(
             Modifier
                 .fillMaxSize()
                 .focusRequester(videoFocusRequester)
-                .onPreviewKeyEvent { event ->
-                    if (!isTv || event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                    when (event.key) {
-                        Key.DirectionUp,
-                        Key.DirectionDown,
-                        Key.DirectionLeft,
-                        Key.DirectionRight,
-                        Key.DirectionCenter,
-                        Key.Enter,
-                        Key.NumPadEnter,
-                        -> {
-                            remoteInteractionVersion++
-                            if (!visible) {
-                                onVisibilityChange(true)
-                                true
-                            } else {
-                                false
-                            }
-                        }
-
-                        else -> {
-                            false
-                        }
-                    }
-                }.clickable(
+                .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
                 ) { onVisibilityChange(!visible) },
@@ -499,7 +464,7 @@ private fun FullscreenControlsOverlay(
                             buttonHeight = 56.dp,
                             showLabels = true,
                             useRoundedRect = Settings.shared.useRoundedRectPlayButton,
-                            playPauseFocusRequester = if (isTv) playPauseFocusRequester else null,
+                            playPauseFocusRequester = null,
                         )
                     }
                 }

@@ -41,7 +41,6 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.add_to_favorites
 import com.metrolist.shared.generated.resources.remove_from_favorites
 import com.metrolist.shared.ui.icons.MetrolistIcons
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -85,7 +84,7 @@ fun CollectionLeadingActions(
     if (download != null) {
         IconButton(
             onClick = download.onToggle,
-            modifier = Modifier.tvFocusHighlight(CircleShape),
+            modifier = Modifier,
             shapes = IconButtonDefaults.shapes(),
         ) {
             Icon(
@@ -98,7 +97,7 @@ fun CollectionLeadingActions(
     if (onFavorite != null) {
         IconButton(
             onClick = onFavorite,
-            modifier = Modifier.tvFocusHighlight(CircleShape),
+            modifier = Modifier,
             shapes = IconButtonDefaults.shapes(),
         ) {
             // WAV0: saving a collection uses the same gold star as liked songs.
@@ -122,14 +121,14 @@ fun CollectionPlayActions(
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         IconButton(
             onClick = onShuffle,
-            modifier = Modifier.tvFocusHighlight(CircleShape),
+            modifier = Modifier,
             shapes = IconButtonDefaults.shapes(),
         ) {
             Icon(MetrolistIcons.Rounded.Shuffle, shuffleLabel, tint = MaterialTheme.colorScheme.onSurface)
         }
         FilledIconButton(
             onClick = onPlayAll,
-            modifier = Modifier.size(56.dp).tvFocusHighlight(CircleShape),
+            modifier = Modifier.size(56.dp),
             shapes = IconButtonDefaults.shapes(),
             colors =
                 IconButtonDefaults.filledIconButtonColors(
@@ -187,7 +186,6 @@ internal fun HeaderPlaybackButtons(
                             .weight(1f)
                             .animateWidth(interactionSource, 12.dp)
                             .height(buttonHeight)
-                            .tvFocusHighlight(shapes.shape)
                     val buttonShapes = ButtonDefaults.shapes(shape = shapes.shape, pressedShape = shapes.pressedShape)
                     val content: @Composable RowScope.() -> Unit = {
                         Icon(icons[index], null, Modifier.size(20.dp))

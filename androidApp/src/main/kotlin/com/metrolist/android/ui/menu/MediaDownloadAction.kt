@@ -83,7 +83,7 @@ internal fun rememberMediaDownloadAction(
             }
 
             is PlaylistItem -> {
-                if (item.id.startsWith("auto:") && item.id != "auto:uploaded") {
+                if (item.id.startsWith("auto:")) {
                     combine(
                         flow { emit(loadSongs().mapTo(mutableSetOf()) { it.id }) },
                         database.dao().cachedAudioIdsByKind(KIND_DOWNLOAD),

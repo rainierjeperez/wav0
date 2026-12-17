@@ -91,14 +91,6 @@
     <string name="playlist_add_progress">Processed %1$d of %2$d tracks</string>
     <string name="playlist_add_stopped">%1$d tracks completed or already present; %2$d tracks remain unconfirmed. Completed additions were kept.</string>
     <string name="playlist_add_uncertain">The last request may have succeeded. Check the playlist before retrying.</string>
-    <string name="upload_sign_in_required">Sign in to YouTube Music before uploading songs.</string>
-    <string name="upload_unsupported_type">YouTube Music does not support this file format. Convert it to MP3, M4A, WMA, FLAC, or OGG before uploading. Ogg Opus files (.opus) are also supported.</string>
-    <string name="upload_empty_file">The selected file is empty or its size is unavailable.</string>
-    <string name="upload_too_large">YouTube Music uploads must be smaller than 300 MB.</string>
-    <string name="upload_http_error">Upload failed (%1$d).</string>
-    <string name="upload_already_exists">This song is already in your YouTube Music uploads.</string>
-    <string name="delete_upload">Delete upload</string>
-    <string name="delete_upload_question">Delete this upload from YouTube Music?</string>
     <string name="credits_collaborators_section">Collaborators</string>
     <string name="credits_leads_section">Leads</string>
     <string name="credits_creator_section">Creator</string>
@@ -144,7 +136,6 @@
     <string name="library_load_failed">Could not load your library. Check your connection and try again.</string>
     <string name="recognition_microphone_permission_description">Allow microphone access to recognize music. If the permission prompt no longer appears, enable it in app settings.</string>
     <string name="app_font_reset_confirm">Remove the imported font and use the system font?</string>
-    <string name="android_auto_playlists_load_failed">Could not load all YouTube playlists.</string>
     <string name="import_choose_single_playlist">Choose a playlist or liked songs to import into its own destination.</string>
     <string name="import_error_track_limit">Choose fewer playlists. One import can contain up to %1$d tracks.</string>
     <string name="updates_notification_settings">Android notification settings</string>
@@ -261,7 +252,6 @@
     <string name="episode_played">Played</string>
     <string name="lastfm_service_error">Last.fm sign-in is unavailable. Please try again later.</string>
     <string name="settings_appearance_overview">Theme, fonts and player appearance</string>
-    <string name="settings_android_auto_overview">Driving playlists and quick-add destination</string>
     <string name="settings_about_overview">Contributors, community links and licences</string>
     <string name="settings_supported_links_overview">Choose which YouTube links open in WAV0</string>
     <string name="settings_equalizer_overview">Sound presets, frequency bands and profiles</string>
@@ -287,12 +277,9 @@
     <string name="settings_artist_banner_summary">Choose YouTube, Apple Music, Last.fm or custom banner images</string>
     <string name="settings_auto_playlist_summary">Show this automatic playlist in your library</string>
     <string name="settings_palette_style_summary">Change how the app combines generated theme colours</string>
-    <string name="settings_library_density_summary">Number of columns in the library grid</string>
     <string name="settings_interface_density_summary">Size of text, icons and controls across the app</string>
     <string name="settings_initial_tab_summary">Choose which tab opens when the app starts</string>
     <string name="settings_bottom_navigation_summary">Keep navigation at the bottom on wide screens</string>
-    <string name="settings_app_layout_summary">Choose how content and the player share the window</string>
-    <string name="settings_swipe_sensitivity_summary">Adjust how easily a swipe changes tracks</string>
     <string name="settings_player_control_summary">Show this control in the expanded player</string>
     <string name="settings_mini_player_control_summary">Show this control in the mini-player</string>
     <string name="settings_mini_player_progress_summary">Show playback progress around the mini-player's artwork</string>
@@ -309,7 +296,6 @@
     <string name="settings_discord_activity_type_summary">Choose how Discord labels your music activity</string>
     <string name="settings_discord_activity_name_summary">Name shown beside the activity type on Discord</string>
     <string name="settings_discord_link_button_summary">Show a link button on your Discord profile</string>
-    <string name="settings_quick_add_summary">Playlist for the Add to playlist button in Android Auto</string>
     <string name="settings_room_server_summary">Choose the server that connects room members</string>
     <string name="settings_room_blocks_summary">People you block from joining your rooms</string>
     <string name="settings_room_help_summary">Room codes, host controls and song suggestions</string>
@@ -324,7 +310,6 @@
     <string name="settings_thumbnail_shape_summary">Choose the shape of artwork in the expanded player</string>
     <string name="settings_audio_quality_summary">Higher quality uses more data and storage</string>
     <string name="settings_resume_prompt_summary">Applies only if playback was active when the app was closed</string>
-    <string name="settings_player_layout_summary">Change the arrangement of artwork and playback controls</string>
     <string name="settings_filter_q_summary">Q controls the width or resonance of the selected filter</string>
     <string name="remove_from_speed_dial">Remove from Speed dial</string>
     <string name="lyrics_auto_scroll_desc">Scroll synced lyrics automatically with playback</string>
@@ -345,7 +330,6 @@
     <string name="preview">Preview</string>
     <string name="spotify_import_destination_description">Create a synced YouTube Music playlist or add these songs to one you can edit.</string>
     <string name="foreign_import_title">Import from another app</string>
-    <string name="settings_layout_stage">Stage</string>
     <string name="auto_playlist_top_title">My top 100</string>
     <string name="cached_songs_empty">No cached songs</string>
     <string name="settings_search_placeholder">Search settings</string>
@@ -353,20 +337,16 @@
     <string name="log_in">Log in</string>
     <string name="filter_all">All</string>
     <string name="storage">Storage</string>
-    <string name="removed_download">Removed download</string>
     <string name="widget_recognizer_notification_text">Recording audio to identify the song…</string>
     <string name="dismiss">Dismiss</string>
     <string name="fonts">Fonts</string>
     <string name="playlist_rename_action">Rename</string>
     <string name="immersive_player_description">Hide system bars while the player is expanded</string>
-    <string name="player_type_modern">Modern</string>
     <string name="clear_artist_alias">Clear artist alias</string>
     <string name="updates_pending_title">Pending update</string>
-    <string name="android_auto_no_playlists">No playlists are available.</string>
     <string name="device_connect_paired">Paired</string>
     <string name="menu_account">Account</string>
     <string name="ai_setup_model_description">This model translates your lyrics for free within OpenRouter's limits. A song can use more than one request. You can choose paid models and other providers in the advanced settings.</string>
-    <string name="android_auto_quick_add_playlist_not_set">Choose a quick-add playlist in Android Auto settings.</string>
     <string name="tray_next_track">Next track</string>
     <string name="openrouter_signed_in_description">Signed in. The app ignores your API key while you stay signed in.</string>
     <string name="configured">Configured</string>
@@ -374,10 +354,8 @@
     <string name="clear_recent_searches_question">Clear recent searches?</string>
     <string name="text_color">Text colour</string>
     <string name="ai_test_detection_result">Detection: needs translation = %1$s</string>
-    <string name="collection_sort_oldest">Oldest</string>
     <string name="updates_checking">Checking for updates…</string>
     <string name="library_favorite_songs">Favourite songs</string>
-    <string name="android_auto_pinned_playlists_desc">Choose up to six playlists to show first on the car home screen for one-tap playback. Their selection order is preserved.</string>
     <string name="hidden_playlists_empty">No hidden library items</string>
     <string name="settings_home_section_items">Items: %1$d</string>
     <string name="lyrics_text_position_left">Left</string>
@@ -408,7 +386,6 @@
     <string name="re_listen">Listen again</string>
     <string name="song_type">Song</string>
     <string name="save">Save</string>
-    <string name="export_playlist">Export playlist</string>
     <string name="small_album_art">Small album art</string>
     <string name="downloaded_songs">Downloaded songs</string>
     <string name="seek_duration_description_skip_controls">Seconds to skip with the skip controls</string>
@@ -463,13 +440,11 @@
     <string name="lyrics_editor_later">+0.5s</string>
     <string name="devtools_render_backend_software">Software</string>
     <string name="radio">Radio</string>
-    <string name="lock_queue">Lock queue</string>
     <string name="auto_playlist_liked_subtitle">Favourite songs</string>
     <string name="app_font_checking">Checking installed font…</string>
     <string name="reset">Reset</string>
     <string name="lyrics_show_on_player_desc">Show the current lyric line in the player</string>
     <string name="import_error_details_title">Import details &amp; errors</string>
-    <string name="settings_system_window_frame">System window frame</string>
     <string name="imported_playlist">Imported playlist</string>
     <string name="top_results">Top results</string>
     <string name="updates_release_unavailable">This release does not include a compatible APK.</string>
@@ -509,7 +484,6 @@
     <string name="import_status_fetching_metadata">Fetching playlist metadata…</string>
     <string name="discord_rich_presence">Rich Presence</string>
     <string name="lyrics_editor_revert">Revert to provider lyrics</string>
-    <string name="settings_floating_search">Floating search</string>
     <string name="listen_together_server">Server</string>
     <string name="sort_options">Sort options</string>
     <string name="lyrics_provided_by">Lyrics provided by %1$s</string>
@@ -565,7 +539,6 @@
     <string name="integrations">Integrations</string>
     <string name="lastfm_now_playing_description">Show the currently playing track on Last.fm</string>
     <string name="account_picker_title">Choose a YouTube channel</string>
-    <string name="uploaded_song_to_youtube_music">Uploaded song to YouTube Music</string>
     <string name="statistics_save_image">Save statistics image</string>
     <string name="device_connect_rescan">Rescan</string>
     <string name="listen_together_users">Users</string>
@@ -582,14 +555,12 @@
     <string name="play_next_desc">Add to the top of your queue</string>
     <string name="lyrics_provider_better_lyrics_description">Word-synced TTML with singer roles, background vocals, and transliterations when available</string>
     <string name="restoring_backup">Restoring your backup…\nWAV0 will restart automatically.</string>
-    <string name="settings_library_grid_columns">Library grid columns</string>
     <string name="spotify_import_alert_title">Spotify import</string>
     <string name="ai_provider">Provider</string>
     <string name="remove">Remove</string>
     <string name="play_pause">Play/pause</string>
     <string name="settings_home_sections_description">Choose which sections appear on the home page</string>
     <string name="album_art">Album art</string>
-    <string name="uploaded_playlist_name">Uploaded</string>
     <string name="import_provider_spotify_desc">Connect your account or paste a Spotify link</string>
     <string name="settings_view_application_logs">View application logs</string>
     <string name="ai_setup_privacy_settings">Open privacy settings</string>
@@ -612,7 +583,6 @@
     <string name="downloading_percent">Downloading… %1$d%2$s</string>
     <string name="import_error_no_library_matches">Could not match any tracks to the music library</string>
     <string name="themed">Themed</string>
-    <string name="queued_song">Queued %1$s</string>
     <string name="create_playlist">Create playlist</string>
     <string name="devtools_render_backend_description">Changes take effect after a restart. Environment and JVM render API overrides take priority. Skiko may fall back if the selected backend cannot initialize.</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>
@@ -635,7 +605,6 @@
     <string name="search_no_results">No results found</string>
     <string name="listenbrainz_enable_description">Submit played tracks to ListenBrainz</string>
     <string name="shortcut_reload_app">Reload application</string>
-    <string name="android_auto_play_in_order">Play in order</string>
     <string name="youtube_login_webview_unwritable">YouTube login cannot start because its WebView data directory is not writable.</string>
     <string name="playback_event_log_raw_empty">No playback events recorded yet. Play a track to capture diagnostics.</string>
     <string name="discord_button_2">Button 2</string>
@@ -667,9 +636,7 @@
     <string name="no_profiles">No equalizer profiles</string>
     <string name="podcasts">Podcasts</string>
     <string name="lyrics">Lyrics</string>
-    <string name="library_cached_songs">Cached songs</string>
     <string name="content_filters_filtering">Filtering</string>
-    <string name="spotify_import_error_sign_in_failed">Spotify sign-in failed.</string>
     <string name="ai_translation_mode_literal">Translation</string>
     <string name="processing">Processing…</string>
     <string name="lyrics_capability_unsynced">Unsynced</string>
@@ -686,7 +653,6 @@
     <string name="see_all">See all</string>
     <string name="discord_button2_text_default">Visit WAV0</string>
     <string name="linear">Linear</string>
-    <string name="queue_select_hint">Multi-select: press OK to select tracks. Press Right or hold OK to open actions.</string>
     <string name="backup_restore_export_desc">Export settings, library database, playlists, likes, and history to a ZIP file</string>
     <string name="saved">Saved</string>
     <string name="playlist_url">Playlist URL or ID</string>
@@ -718,7 +684,6 @@
     <string name="scrobble_now_playing">Now Playing updates</string>
     <string name="lyrics_editor_sync">Insert timestamp at current playback position</string>
     <string name="appearance_style">Style</string>
-    <string name="slider_style">Slider style</string>
     <string name="clear_music_video_cache_dialog" tools:ignore="MissingTranslation">Clear all cached music video resolutions?</string>
     <string name="openrouter_sign_in_title">Browser sign-in</string>
     <string name="player_type_classic">Classic</string>
@@ -729,7 +694,6 @@
     <string name="import_status_matching_tracks">Matching track %1$d of %2$d: %3$s…</string>
     <string name="history_remote_delete_unavailable">You can't delete this item from YouTube until it syncs from YouTube while you're signed in.</string>
     <string name="ai_setup_title">Set up AI lyrics translation</string>
-    <string name="android_auto_local_playlist">Saved playlist</string>
     <string name="spotify_import_create_new_playlist">Create a new YouTube Music playlist</string>
     <string name="discord_activity_listening">Listening</string>
     <string name="volume">Volume</string>
@@ -746,7 +710,6 @@
     <string name="detail_in_library">In library</string>
     <string name="settings_artist_source_custom">Custom</string>
     <string name="unable_to_load_podcast">Unable to load podcast</string>
-    <string name="could_not_queue_download">Could not queue download</string>
     <string name="playlist_unavailable">Playlist is unavailable</string>
     <string name="tray_show_miniplayer">Show mini-player</string>
     <string name="menu_show_playing_next">Show Up next</string>
@@ -755,7 +718,6 @@
     <string name="import_duplicate_playlist_import_anyway">Import anyway</string>
     <string name="lyrics_provider_lrclib_description">Community database with line-synced or plain lyrics</string>
     <string name="ai_target_language">Target language</string>
-    <string name="desktop_tray_toggle_on_click">Show or hide the window when you click the tray icon</string>
     <string name="recognition_failed">Recognition failed</string>
     <string name="no">No</string>
     <string name="create_playlist_dialog_title">Create playlist</string>
@@ -770,13 +732,10 @@
     <string name="download_location">Download location</string>
     <string name="itag">Itag</string>
     <string name="device_connect_account_mismatch">Different account</string>
-    <string name="appearance_mini_player_type">Mini-player type</string>
     <string name="system_equalizer">System equalizer</string>
     <string name="appearance_player">Player</string>
-    <string name="remove_from_device">Remove from device</string>
     <string name="playlists">Playlists</string>
     <string name="listen_together_how_it_works">How it works</string>
-    <string name="settings_disable_wayland_fix">Disable Wayland scale fix</string>
     <string name="lyrics_share_content_scale">Content scale: %1$d%</string>
     <string name="backup_failed">Backup failed: %1$s</string>
     <string name="downloads_finished">Downloads finished</string>
@@ -789,14 +748,12 @@
     <string name="song_cache_location">Song cache location</string>
     <string name="login_window_closed_unfinished">The login window closed before sign-in was complete.</string>
     <string name="ai_provider_group_gateways">Gateways</string>
-    <string name="desktop_minimize_to_tray">Minimize to tray</string>
     <string name="menu_help">Help</string>
     <string name="privacy_settings_title">Privacy</string>
     <string name="switch_to_audio">Switch to audio</string>
     <string name="liquid">Liquid</string>
     <string name="shortcut_cycle_repeat">Cycle repeat mode</string>
     <string name="deezer_login_failed">Deezer sign-in failed</string>
-    <string name="slim">Slim</string>
     <string name="keyboard_shortcuts">Keyboard shortcuts</string>
     <string name="token_login_saved">Token verified and saved.</string>
     <string name="updates_download_failed">The update could not be downloaded.</string>
@@ -808,7 +765,6 @@
     <string name="restore_stage_validating_database">Checking the backup database</string>
     <string name="import_from_file">Import from file</string>
     <string name="unknown">Unknown</string>
-    <string name="android_auto_pinned_playlists">Pinned driving playlists</string>
     <string name="auto_playlist_downloaded_subtitle">Offline songs</string>
     <string name="lyrics_romanization_as_main_description">Show the original line below. Word-level highlighting stays on the original text only.</string>
     <string name="profiles">Profiles</string>
@@ -824,10 +780,8 @@
     <string name="device_connect_direct_address">IP address and port</string>
     <string name="listen_together_how_it_works_bullets">• Create a room to become the host\n• Share your room code with friends\n• Guests can join using the room code\n• Only the host can control playback</string>
     <string name="density_very_compact">Very compact (65%)</string>
-    <string name="desktop_minimize_to_tray_desc">Closing the window will minimize WAV0 to the tray instead</string>
     <string name="learn_more">Learn more</string>
     <string name="lastfm_login_session_invalid">Invalid session response</string>
-    <string name="slider_track_thickness">Slider thickness</string>
     <string name="account_user_icon">User</string>
     <string name="shortcut_toggle_device_connect">Toggle Device Connect panel</string>
     <string name="import_provider_amazon_desc">Connect your account or paste an Amazon Music link</string>
@@ -843,7 +797,6 @@
     <string name="menu_pause">Pause</string>
     <string name="updates_auto_check">Automatically check for updates</string>
     <string name="lastfm_invalid_credentials">Invalid username or password. Check your Last.fm credentials.</string>
-    <string name="desktop_tray_toggle_on_click_desc">Left-clicking the tray icon will open or close the WAV0 window</string>
     <string name="update_downloading_manager">Downloading update manager</string>
     <string name="liked_songs_subtitle">Your favourite songs</string>
     <string name="top_tracks">Top tracks</string>
@@ -901,7 +854,6 @@
     <string name="shortcut_previous_track">Previous track</string>
     <string name="edit">Edit</string>
     <string name="invalid_room_code">Invalid room code</string>
-    <string name="seek_duration_description">Seconds to skip with arrow keys</string>
     <string name="lyrics_offset_earlier">%1$d ms earlier</string>
     <string name="app_font_system">System default</string>
     <string name="apply">Apply</string>
@@ -951,10 +903,8 @@
     <string name="recent_searches">Recent searches</string>
     <string name="miniplayer">Mini-player</string>
     <string name="skip_silence">Skip silence</string>
-    <string name="settings_swap_player_controls_description">Place player controls in the middle and song information on the left</string>
     <string name="playlist_reorder">Reorder</string>
     <string name="lyrics_romanization_languages_description">For accurate pinyin, use AI romanization for lines that contain only Chinese characters</string>
-    <string name="android_auto_choose_pinned_playlists">Choose driving playlists</string>
     <string name="client">Client</string>
     <string name="removed_dislike">Removed dislike</string>
     <string name="or">or</string>
@@ -967,17 +917,14 @@
     <string name="token_login">Token login</string>
     <string name="app_logs">Application logs</string>
     <string name="playlist_update_failed">Playlist update failed</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">Music video cache</string>
     <string name="delete_selected_count">Delete (%1$d)</string>
     <string name="stored_sort_last_used">Last used</string>
     <string name="menu_show_lyrics">Show lyrics</string>
-    <string name="upload_failed">Upload failed</string>
     <string name="active_lyrics_alignment">Active lyric line alignment</string>
     <string name="add_to_queue_desc">Add to the bottom of your queue</string>
     <string name="auto_playlist_cached_title">Cached</string>
     <string name="lyrics_editor_redo">Redo</string>
     <string name="update_available">Update available</string>
-    <string name="player_type_vintage">Vintage</string>
     <string name="artist_latest_release">Latest release</string>
     <string name="album_type">Album</string>
     <string name="import_provider_file_desc">Import playlist files (CSV, TSV, M3U, M3U8, JSON)</string>
@@ -1029,7 +976,6 @@
     <string name="menu_previous">Previous</string>
     <string name="ai_setup_key_limits">Review key limits</string>
     <string name="token_login_save_failed">Could not verify and save the token. Check your connection and token, then try again.</string>
-    <string name="settings_app_layout">App layout</string>
     <string name="import_error_no_tracks_to_import">No tracks to import</string>
     <string name="app_data">App data</string>
     <string name="listen_together_location_custom">Custom</string>
@@ -1063,7 +1009,6 @@
     <string name="music_video_quality_desc" tools:ignore="MissingTranslation">Default resolution for music videos</string>
     <string name="ai_setup_daily_hint">Try tomorrow or add credits in OpenRouter to raise your free daily limit. Changing models will not bypass this limit.</string>
     <string name="statistics_calendar_mode">Calendar</string>
-    <string name="queue_multi_select">Multi-select</string>
     <string name="create_room">Create room</string>
     <string name="automatic_mode">Automatic mode</string>
     <string name="restore_stage_stopping_app">Preparing the app for restore</string>
@@ -1088,7 +1033,6 @@
     <string name="shortcut_toggle_shortcuts">Toggle shortcuts sheet</string>
     <string name="select_songs">Select songs</string>
     <string name="wizard_no_models">No models found</string>
-    <string name="youtube_playlists">YouTube playlists</string>
     <string name="no_recognized_songs_yet">No recognized songs yet</string>
     <string name="advanced">Advanced</string>
     <string name="repeat">Repeat</string>
@@ -1141,8 +1085,6 @@
     <string name="audio_track_playback_params_description">Use Android's AudioTrack for playback speed. For pitch changes, the app switches automatically to software processing. This setting requires an app restart.</string>
     <string name="remove_from_saved_episodes">Remove from saved episodes</string>
     <string name="lyrics_plus_lighter">Plus lighter</string>
-    <string name="settings_layouts">Layouts</string>
-    <string name="unlock_queue">Unlock queue</string>
     <string name="add_to_top_of_queue">Add to the top of your queue</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Play videos in mini-player</string>
     <string name="discord_continue_in_browser">Continue signing in to Discord in your browser. Return to WAV0 when you are done.</string>
@@ -1203,7 +1145,6 @@
     <string name="rename_playlist_description">Change playlist name</string>
     <string name="selected">Selected</string>
     <string name="theme_palette_content">Content</string>
-    <string name="slider_standard">Standard</string>
     <string name="listenbrainz_connect_title">Connect ListenBrainz</string>
     <string name="settings_sound">Sound</string>
     <string name="android_auto_youtube_playlist">YouTube playlist</string>
@@ -1214,7 +1155,6 @@
     <string name="blocked_artists">Blocked artists</string>
     <string name="ok">OK</string>
     <string name="ai_provider_group_services">Translation services</string>
-    <string name="android_auto_driving_playlists">Driving playlists</string>
     <string name="page_load_failed_with_error">Failed to load page: %1$s</string>
     <string name="discord_error_denied">Authorization denied by Discord.</string>
     <string name="song_already_in_playlist">%1$s is already in this playlist.</string>
@@ -1222,7 +1162,6 @@
     <string name="appearance_mini_player">Mini-player</string>
     <string name="artwork">Artwork</string>
     <string name="device_connect_pair_same_account_message">%1$s uses the same account. Approve this device?</string>
-    <string name="tv_sign_in_warning">Google sign-in pages may be difficult to use with a remote. Connect a keyboard or mouse if D-pad navigation does not reach a field.</string>
     <string name="listen_together_end_session">End session</string>
     <string name="artist_monthly_audience">Monthly audience</string>
     <string name="playback_error_unknown">Unknown playback error.</string>
@@ -1237,10 +1176,8 @@
     <string name="ai_deepl_formality">Formality</string>
     <string name="shortcuts_navigation_interface">Navigation &amp; interface</string>
     <string name="choose_cover_image">Choose image</string>
-    <string name="settings_floating_search_description">Open search in a spotlight popup</string>
     <string name="could_not_add_to_playlist">Couldn't add to %1$s: %2$s</string>
     <string name="home_unavailable">Home unavailable</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Right-clicking the tray icon will open or close the WAV0 window</string>
     <string name="blocked_artists_empty">No blocked artists</string>
     <string name="mute">Mute</string>
     <string name="device_connect_beta">Beta</string>
@@ -1252,12 +1189,10 @@
     <string name="retry">Retry</string>
     <string name="song_cache_location_internal_desc">Hidden in app storage</string>
     <string name="about_play_favorite_song">Do you want to play their favourite song?</string>
-    <string name="download_not_found">Download not found</string>
     <string name="artists">Artists</string>
     <string name="queue">Queue</string>
     <string name="playback_error_unable_to_play_link">Unable to play the requested link.</string>
     <string name="playback_speed">Playback speed</string>
-    <string name="android_auto_pinned_playlist_mode">Playlist playback</string>
     <string name="download_filter_not_in_playlist">Not in playlist</string>
     <string name="menu_set_volume_maximum">Set volume to maximum</string>
     <string name="apple_music_login_failed">Apple Music sign-in failed</string>
@@ -1312,7 +1247,6 @@
     <string name="settings_content_description">Language, feed, discovery</string>
     <string name="confirm_delete_stored_audio">The selected stored audio files will be deleted.</string>
     <string name="language_japanese">Japanese</string>
-    <string name="new_label">New</string>
     <string name="artist_lastfm_biography">Last.fm biography</string>
     <string name="menu_hide_lyrics">Hide lyrics</string>
     <string name="history_just_now">just now</string>
@@ -1384,7 +1318,6 @@
     <string name="discord_disconnected">Disconnected</string>
     <string name="back_again_to_exit">Press Back again to exit</string>
     <string name="library">Library</string>
-    <string name="settings_swap_player_controls">Swap player buttons and song info</string>
     <string name="login_failed_with_error">Login failed: %1$s</string>
     <string name="update_not_published_stable">The selected update is not a published stable release</string>
     <string name="listen_together_sync_volume_desc">Guest volume adjusts to match the host's volume</string>
@@ -1507,7 +1440,6 @@
     <string name="suggested_tracks">Suggested</string>
     <string name="pure_black">Pure black</string>
     <string name="statistics_top_tracks">Top tracks</string>
-    <string name="appearance_mini_player_swipe_sensitivity">Swipe sensitivity</string>
     <string name="integration_on_account">On · %1$s</string>
     <string name="saved_to_library">Saved to library</string>
     <string name="no_bio_title">No bio available</string>
@@ -1585,7 +1517,6 @@
     <string name="hide_video_songs">Hide video versions of songs</string>
     <string name="hide_non_musical_videos">Hide non-musical videos</string>
     <string name="account_update_available">v%1$s available</string>
-    <string name="wavy">Wavy</string>
     <string name="spotify_import_error_import_failed">Spotify playlist import failed.</string>
     <string name="delete_playlist_question">Delete playlist?</string>
     <string name="add_to_library">Add to library</string>
@@ -1598,7 +1529,6 @@
     <string name="integration_off">Off</string>
     <string name="background">Background</string>
     <string name="clear_song_cache">Clear song cache</string>
-    <string name="queue_move_hint">Move: press OK to pick up or place a track, Up/Down to move it, and Back to finish.</string>
     <string name="cast_unsupported_stream">This song does not have a cast-compatible stream.</string>
     <string name="download_notification_paused">Downloads paused</string>
     <string name="device_has_no_microphone">This device has no microphone.</string>
@@ -1638,7 +1568,6 @@
     <string name="make_available_offline">Make available for offline playback</string>
     <string name="settings_about_title">About WAV0</string>
     <string name="lyrics_curated_by">(submitted by %1$s)</string>
-    <string name="queue_move">Move</string>
     <string name="device_connect_available">Available</string>
     <string name="widget_recognizer_mic_desc">Identify a song</string>
     <string name="use_search_text">Use search text</string>
@@ -1653,7 +1582,6 @@
     <string name="app_font_picker_desc">Select a TTF or OTF file. WAV0 copies it to private app storage.</string>
     <string name="listen_together_username_required">Username is required</string>
     <string name="restore_replaces_data">This replaces your current settings, credentials, accounts, and library data. WAV0 will restart automatically.</string>
-    <string name="settings_disable_wayland_fix_description">Turn off automatic scaling detection for Wayland sessions. Requires a restart.</string>
     <string name="history_deleting_title">Deleting history item</string>
     <string name="auto_playlist_downloaded_title">Downloaded</string>
     <string name="updates_share_app">Share app</string>
@@ -1731,11 +1659,9 @@
     <string name="bitrate">Bitrate</string>
     <string name="listen_together_host">Host</string>
     <string name="import_deezer_picker_description">Select the playlists you want to import</string>
-    <string name="android_auto_quick_add_playlist">Quick-add playlist</string>
     <string name="shortcut_toggle_shuffle">Toggle shuffle</string>
     <string name="menu_enter_full_screen">Enter full screen</string>
     <string name="ai_translation_model">Translation model</string>
-    <string name="start_radio">Start radio</string>
     <string name="history_deleting_message">Removing the history entry…</string>
     <string name="lyrics_editor_shift_all_later">Shift all lines +0.5s</string>
     <string name="listen_together_room_code">Room code</string>
@@ -1822,7 +1748,6 @@
     <string name="stopping_after_current_song">Stopping after current song</string>
     <string name="restore_stage_reading_settings">Reading legacy settings</string>
     <string name="cast_playback_failed">The casting device could not complete that playback action.</string>
-    <string name="updates_nightly_builds_desc">Get a new build after every change. Nightly builds may be unstable.</string>
     <string name="updates_error">Couldn't check for updates</string>
     <string name="ai_translation_trigger">Trigger</string>
     <string name="ai_setup_description">Create an OpenRouter account, sign in and choose a free model.</string>
@@ -1840,7 +1765,6 @@
     <string name="auto_playlist">Auto playlist</string>
     <string name="this_week">This week</string>
     <string name="edit_artist">Edit artist</string>
-    <string name="settings_layout_canvas">Canvas</string>
     <string name="remove_recent_search_question">Remove recent search?</string>
     <string name="lyrics_romanization_show_original">Show original</string>
     <string name="guest">Guest</string>
@@ -1857,7 +1781,6 @@
     <string name="remove_download">Remove download</string>
     <string name="import_status_matching_tracks_short">Matching %1$d of %2$d…</string>
     <string name="remove_recent_search_item_action">Remove from recent searches</string>
-    <string name="progress_bar">Progress bar</string>
     <string name="songs">Songs</string>
     <string name="hidden_home_items_desc">View and unhide artists and podcasts hidden from Home. Items you pinned to Speed dial stay visible.</string>
     <string name="ai_test_connection_description">Send a sample lyrics request using your current settings</string>
@@ -1910,7 +1833,6 @@
     <string name="filter_community_playlists">Community playlists</string>
     <string name="spotify_import_error_no_playlists">No Spotify playlists were found.</string>
     <string name="share_as_text">Share as text</string>
-    <string name="settings_system_window_frame_description">Use the system window frame instead of custom decorations. Requires a restart.</string>
     <string name="discord_browser_open_failed">The browser could not be opened. Try opening it again.</string>
     <string name="equalizer_invalid_profile">This file isn't a parametric EQ profile</string>
     <string name="show_interval_indicator">Interval indicator</string>
@@ -1946,7 +1868,6 @@
     <string name="enable_song_cache">Song cache</string>
     <string name="import_amazon_picker_description">Select the playlists you want to import</string>
     <string name="video_stats_container_format">Container format</string>
-    <string name="appearance_enable_swipe_to_change_track">Swipe artwork to change tracks</string>
     <string name="import_duplicate_playlist_skip">Skip</string>
     <string name="library_empty">Your library is empty</string>
     <string name="cd_account_menu">Account menu</string>
@@ -1963,7 +1884,6 @@
     <string name="blurred_artwork">Blurred artwork</string>
     <string name="no_matches">No matches</string>
     <string name="ai_models">Models</string>
-    <string name="library_uploaded_songs">Your uploaded songs</string>
     <string name="save_episode">Save episode</string>
     <string name="album_link">Album link</string>
     <string name="listen_together_no_blocked_users">No blocked users</string>
@@ -2069,7 +1989,6 @@
     <string name="show_on_home">Show on Home</string>
     <string name="lyrics_provider_kugou_description">Line-synced LRC with duration matching, especially useful for Chinese and other Asian music</string>
     <string name="listen_together_android_user">Android user</string>
-    <string name="sign_in_on_tv">Sign in on TV</string>
     <string name="video_stats_render_latency">Render latency</string>
     <string name="discord_error_missing_code">Missing authorization code in Discord response.</string>
     <string name="account_webview_remove_failed">The WebView login profile could not be removed.</string>
@@ -2080,12 +1999,9 @@
     <string name="save_podcast">Save podcast</string>
     <string name="ai_model_search">Search models</string>
     <string name="spotify_import_existing_playlists">Existing playlists</string>
-    <string name="android_auto_pinned_playlist_mode_desc">Choose how pinned driving playlists start</string>
     <string name="seek_seconds_addup">Progressive seek</string>
     <string name="ai_setup_step">Step %1$d of %2$d</string>
-    <string name="appearance_show_uploaded_playlist">Uploaded playlist</string>
     <string name="windows_login_helper">Windows login helper</string>
-    <string name="appearance_show_cached_playlist">Cached playlist</string>
     <string name="lyrics_share_auto_fit">Reset to auto-fit</string>
     <string name="lyrics_capability_line_unsynced">Line and unsynced</string>
     <string name="delete_playlist_confirm">Delete playlist?</string>
@@ -2117,12 +2033,10 @@
     <string name="devtools_render_backend_direct3d">Direct3D</string>
     <string name="remove_custom_image">Remove custom image</string>
     <string name="listen_together_add_queue_title">Add %1$s?</string>
-    <string name="settings_crop_album_art_description">Crop album artwork to fit the player interface</string>
     <string name="no_bio_hint">This artist doesn't have a bio yet, but you can help by editing their Last.fm profile.</string>
     <string name="lyrics_romanize_as_main">Use romanized lyrics as the main text</string>
     <string name="pause_listen_history">Pause listening history</string>
     <string name="export_format_m3u_description">Playlist file with YouTube Music links</string>
-    <string name="player_type_expressive">Expressive</string>
     <string name="ai_model_load_failed">Could not load models</string>
     <string name="menu_share">Share</string>
     <string name="close_search">Close search</string>
@@ -2145,7 +2059,6 @@
     <string name="lyrics_editor_delete_line">Delete selected lines</string>
     <string name="share">Share</string>
     <string name="appearance_show_downloaded_playlist">Downloaded playlist</string>
-    <string name="song_gestures">Song gestures</string>
     <string name="menu_keyboard_shortcuts">Keyboard shortcuts</string>
     <string name="add">Add</string>
     <string name="lyrics_share_artwork_failed">Artwork could not be loaded. You can still share with a solid background.</string>
@@ -2155,7 +2068,6 @@
     <string name="wizard_multiple_variants">Multiple variants available</string>
     <string name="sign_in_discord">Sign in to Discord</string>
     <string name="ai_test_connection_failed">Connection failed. Check your credentials and models.</string>
-    <string name="search_music">Search music</string>
     <string name="statistics_period_summary_no_time">%1$s: %2$s.</string>
     <string name="settings_privacy_description">History, screenshot restrictions</string>
     <string name="block_artist">Block artist</string>
@@ -2212,7 +2124,6 @@
     <string name="audio_quality_high">High</string>
     <string name="start_login_process">Start login process</string>
     <string name="lyrics_text_position_right">Right</string>
-    <string name="cached_playlist">Cached</string>
     <string name="play_track_by_artist">Play %1$s by %2$s</string>
     <string name="recognition_no_match_try_clearer_section">No match found. Try a louder or clearer section.</string>
     <string name="menu_hide_playing_next">Hide Up next</string>
@@ -2221,12 +2132,10 @@
     <string name="statistics_continuous_mode">Continuous</string>
     <string name="credits_lyrics_ui_services">Lyrics UI and services</string>
     <string name="statistics_top_artists">Top artists</string>
-    <string name="squiggly">Squiggly</string>
     <string name="ai_translation_mode_transcribed">Transcription</string>
     <string name="clear_all_downloads">Clear all downloads</string>
     <string name="import_action_choose_file">Choose file</string>
     <string name="menu_application_logs">Application logs</string>
-    <string name="settings_crop_album_art">Crop album art</string>
     <string name="top_playlist_title">My top 100</string>
     <string name="sensitive_backup">Sensitive backup</string>
     <string name="import_error_empty_input">Input cannot be empty</string>
@@ -2234,7 +2143,6 @@
     <string name="repeat_mode_one">Repeat current song</string>
     <string name="app_icon_original">Original</string>
     <string name="device_connect_enable">Enable</string>
-    <string name="updates_nightly_builds">Nightly builds</string>
     <string name="listen_together_disconnected">Disconnected</string>
     <string name="album_charts">Top albums</string>
     <string name="lyrics_text_color">Lyrics text colour</string>
@@ -2257,7 +2165,6 @@
     <string name="privacy_diagnostics">Diagnostics</string>
     <string name="credits_creator">Creator of Metrolist</string>
     <string name="theme_mode">Theme mode</string>
-    <string name="collection_sort_newest">Newest</string>
     <string name="ai_deepl_formality_more">More formal</string>
     <string name="error_unknown">Unknown error</string>
     <string name="playlist_removed_from_youtube">This playlist is no longer available on YouTube Music and was removed from your library. Downloaded songs are still available.</string>
@@ -2290,7 +2197,6 @@
     <string name="lyrics_provider_lyrics_plus_description">Multi-backend source with word or line timing, singer roles, background vocals, and transliterations</string>
     <string name="credits">Credits</string>
     <string name="switch_youtube_channel">Switch YouTube channel</string>
-    <string name="android_auto_pinned_playlists_count">Pinned: %1$d of %2$d</string>
     <string name="done">Done</string>
     <string name="create_backup_dialog_title">Create WAV0 backup</string>
     <string name="menu_back">Back</string>
@@ -2306,9 +2212,7 @@
     <string name="search_episodes">Search episodes</string>
     <string name="duration_three_units">%1$s, %2$s, %3$s</string>
     <string name="switch_to_video">Switch to video</string>
-    <string name="matugen_colors_description">Use the wallpaper palette Matugen writes to ~/.config/metrolist/matugen.properties</string>
     <string name="duration_two_units">%1$s, %2$s</string>
-    <string name="matugen_colors">Matugen colours</string>
     <plurals name="n_selected">
         <item quantity="one">%1$d selected</item>
         <item quantity="other">%1$d selected</item>
@@ -2364,7 +2268,6 @@
     </plurals>
     <string name="classic_recommendations">Classic recommendations</string>
     <string name="classic_recommendations_desc">Build Quick picks from your listening history and play your personalized YouTube Up next queue in order, as in Metrolist 13</string>
-    <string name="classic_recommendations_desc_desktop">Play your personalized YouTube Up next queue in order, as in Metrolist 13</string>
     <string name="clearing_search_history">Clearing search history…</string>
     <string name="clearing_search_history_progress">Clearing search history… %1$d submitted to YouTube Music for removal</string>
     <string name="credits_desktop_lead">Lead desktop developer</string>
@@ -2375,8 +2278,6 @@
     <string name="discord_browsing">Browsing</string>
     <string name="metro_easter_egg_enabled">🚇 Welcome to the Metro! Mind the gap.</string>
     <string name="metro_easter_egg_disabled">Metro mode disabled</string>
-    <string name="metro_easter_egg_title">Metro mode</string>
-    <string name="metro_easter_egg_description">Ride the MP14 train along the playback progress bar. Train artwork by @ipsumhh (x.com/ipsumhh).</string>
     <string name="devtools_playback_log_title">Application event log</string>
     <string name="devtools_playback_log_count">Events captured: %1$d</string>
     <string name="devtools_playback_log_cleared">Application log cleared</string>
@@ -2411,18 +2312,6 @@
         <item quantity="one">%1$d artist blocked</item>
         <item quantity="other">%1$d artists blocked</item>
     </plurals>
-    <string name="android_auto_show_tracks">Show tracks</string>
-    <string name="android_auto_song_playback_mode">Playback from search results</string>
-    <string name="android_auto_song_playback_mode_desc">Choose what plays when you select a song in the search results</string>
-    <string name="android_auto_play_queue">Search results queue</string>
-    <string name="android_auto_play_single_song">Selected song only</string>
-    <string name="android_auto_play_radio">Selected song radio mix</string>
-    <string name="android_auto_templates">Driver-focused car screens</string>
-    <string name="android_auto_templates_desc">Show home sections and a full playback screen in Android Auto. Turn off to use the standard media browser. Reconnect your phone to apply.</string>
-    <string name="android_auto_voice_search_name_conflict">Voice search name conflicts</string>
-    <string name="android_auto_voice_search_name_conflict_desc">When a name matches both a song and an artist, choose whether to play that song or the artist's songs.</string>
-    <string name="android_auto_voice_search_prefer_song">Prefer song</string>
-    <string name="android_auto_voice_search_prefer_artist">Prefer artist</string>
     <string name="resume_on_open_title">If music was playing when the app closed</string>
     <string name="resume_on_open_nothing">Do nothing</string>
     <string name="resume_on_open_continue">Resume when the app opens</string>
@@ -2462,14 +2351,6 @@
     <string name="clear_fetched_lyrics">Clear fetched lyrics</string>
     <string name="clear_fetched_lyrics_description">Fetch lyrics again from your current providers. Your own lyrics, lyrics you picked for a song and lyric offsets stay.</string>
     <string name="clear_fetched_lyrics_confirm">Delete all lyrics fetched from providers? They are fetched again the next time each song plays.</string>
-    <string name="updates_install_method">Install updates with</string>
-    <string name="updates_install_method_desc">Root and Shizuku install updates without a prompt.</string>
-    <string name="updates_install_method_system">Android package installer</string>
-    <string name="updates_install_method_root">Root</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">Root access was denied or is not available</string>
-    <string name="updates_shizuku_unavailable">Shizuku is not running</string>
-    <string name="updates_shizuku_denied">Shizuku permission was denied</string>
     <string name="updates_auto_install">Install updates automatically</string>
     <string name="updates_auto_install_desc">Download and install updates while nothing is playing. Requires root, Shizuku, or Android 12 or later with permission to install apps.</string>
     <string name="listenbrainz_server_url">Server URL</string>
@@ -2498,7 +2379,6 @@
     <string name="minimum_song_duration_desc">Hide songs shorter than %1$d seconds</string>
     <string name="block_ai_slop_artists">Hide AI-generated music</string>
     <string name="block_ai_slop_artists_desc">Check visible songs with YouTube Music and hide those labelled as AI-generated. Also hide artists on Override92/AiSList. The CC BY-NC 4.0 list updates daily and works offline.</string>
-    <string name="slider_standard_buffered">Standard with buffer</string>
     <plurals name="equalizer_profile_count">
         <item quantity="one">%1$d profile</item>
         <item quantity="other">%1$d profiles</item>
@@ -2676,8 +2556,6 @@
         <item quantity="other">Remove %1$d songs from this device?</item>
     </plurals>
     <string name="go_forward">Go forward</string>
-    <string name="pin_miniplayer_on_hyprland">Keep the mini-player visible across workspaces</string>
-    <string name="pin_miniplayer_on_hyprland_description">Pin the floating window on Hyprland the next time you open the mini-player</string>
     <string name="shortcut_play_pause">Play / pause</string>
     <string name="shortcut_seek_backward_forward">Seek backward / forward 5 seconds</string>
     <string name="shortcut_volume_up_down">Volume up / down 10%</string>
@@ -2708,8 +2586,6 @@
         <item quantity="one">%1$d min</item>
         <item quantity="other">%1$d min</item>
     </plurals>
-    <string name="desktop_show_taskbar_progress">Show playback progress on taskbar</string>
-    <string name="desktop_show_taskbar_progress_desc">Display the current track progress on the taskbar icon</string>
     <string name="tray_hide_miniplayer">Hide mini-player</string>
     <string name="login_webview2_unavailable">Microsoft Edge WebView2 is missing or blocked on this computer, so the login window cannot open. Use Token login to sign in instead.</string>
     <string name="import_status_fetching_tracks">Loading tracks: %1$d / %2$s…</string>
@@ -2771,7 +2647,6 @@
     <string name="discord_time_left">%1$s left</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">You pressed play.</string>
     <string name="wrapped_time_heading">Time well spent</string>
     <string name="wrapped_year">Your %1$s Wrapped</string>

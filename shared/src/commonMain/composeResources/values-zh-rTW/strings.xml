@@ -41,7 +41,6 @@
     <string name="reset">重設</string>
     <string name="details">詳細</string>
     <string name="edit">編輯</string>
-    <string name="start_radio">開啟電台</string>
     <string name="play">播放</string>
     <string name="pause">暫停</string>
     <string name="play_next">接著播放</string>
@@ -132,7 +131,6 @@
     <string name="lyrics_provided_by">%1$s提供歌詞</string>
     <string name="lyrics_written_by">作詞作曲：%1$s</string>
     <string name="lyrics_auto_scroll_btn">自動滑動</string>
-    <string name="squiggly">波浪</string>
     <string name="action_logout">登出</string>
     <string name="action_login">登入</string>
     <string name="action_not_now">暫時跳過</string>
@@ -159,7 +157,6 @@
     <string name="music_video_resolution" tools:ignore="MissingTranslation">影片解析度</string>
     <string name="music_video_resolution_desc" tools:ignore="MissingTranslation">調整這個影片的解析度</string>
     <string name="music_video_resolution_current" tools:ignore="MissingTranslation">正在播放</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">音樂影片快取</string>
     <string xmlns:tools="http://schemas.android.com/tools" name="clear_music_video_cache" tools:ignore="MissingTranslation">清除音樂影片快取</string>
     <string xmlns:tools="http://schemas.android.com/tools" name="clear_music_video_cache_desc" tools:ignore="MissingTranslation">移除快取的歌曲與影片配對記錄</string>
     <string name="image_cache">圖片快取</string>
@@ -182,7 +179,6 @@
     <string name="size_used">已使用 %1$s</string>
     <string name="storage_in_total">共有%1$s</string>
     <string name="downloads">下載</string>
-    <string name="youtube_playlists">YouTube播放清單</string>
     <string name="podcasts">播客</string>
     <string name="download_location">下載位置</string>
     <string name="animated_cover_resolution">動態封面品質</string>
@@ -322,7 +318,6 @@
     <string name="language_thai">泰語</string>
     <string name="language_ukrainian">烏克蘭語</string>
     <string name="less_than_one_minute">不到一分鐘</string>
-    <string name="library_cached_songs">快取歌曲</string>
     <string name="remove_from_recent_question">從最近項目中移除？</string>
     <string name="liked">已按讚</string>
     <string name="information">資訊</string>
@@ -427,14 +422,6 @@
     <string name="playlist_add_progress">已處理 %1$d 首歌曲，共 %2$d 首</string>
     <string name="playlist_add_stopped">%1$d 首歌曲已加入或已存在；%2$d 首歌曲是否已加入仍未確認。已加入的歌曲皆已保留。</string>
     <string name="playlist_add_uncertain">上次要求可能已成功。重試前請檢查播放清單。</string>
-    <string name="upload_sign_in_required">上傳歌曲前請先登入 YouTube Music。</string>
-    <string name="upload_unsupported_type">YouTube Music 不支援這種檔案格式。請先轉換為 MP3、M4A、WMA、FLAC 或 OGG 再上傳。也支援 Ogg Opus 檔案 (.opus)。</string>
-    <string name="upload_empty_file">所選檔案為空或無法取得其大小。</string>
-    <string name="upload_too_large">上傳至 YouTube Music 的檔案必須小於 300 MB。</string>
-    <string name="upload_http_error">上傳失敗（%1$d）。</string>
-    <string name="upload_already_exists">這首歌曲已在您的 YouTube Music 上傳內容中。</string>
-    <string name="delete_upload">刪除上傳內容</string>
-    <string name="delete_upload_question">要從 YouTube Music 刪除這項上傳內容嗎？</string>
     <string name="like_all">全部按讚</string>
     <string name="dislike_all">全部按倒讚</string>
     <string name="import_error_playlist_tracks_unavailable">無法從 %1$s 載入播放清單中的歌曲。請匯出播放清單並貼上歌曲清單。</string>
@@ -467,7 +454,6 @@
     <string name="library_load_failed">無法載入您的音樂庫。請檢查連線後重試。</string>
     <string name="recognition_microphone_permission_description">請允許使用麥克風以辨識音樂。如果不再顯示權限提示，請在應用程式設定中啟用。</string>
     <string name="app_font_reset_confirm">要移除匯入的字體並使用系統字體嗎？</string>
-    <string name="android_auto_playlists_load_failed">無法載入所有 YouTube 播放清單。</string>
     <string name="import_choose_single_playlist">選擇播放清單或喜歡的歌曲，匯入至獨立的目的地。</string>
     <string name="import_error_track_limit">請減少選取的播放清單。單次匯入最多可包含 %1$d 首歌曲。</string>
     <string name="updates_notification_settings">Android 通知設定</string>
@@ -583,7 +569,6 @@
     <string name="episode_played">已播放</string>
     <string name="lastfm_service_error">暫時無法登入 Last.fm。請稍後再試。</string>
     <string name="settings_appearance_overview">主題、字型與播放器外觀</string>
-    <string name="settings_android_auto_overview">車用播放清單與快速加入的目標清單</string>
     <string name="settings_about_overview">貢獻者、社群連結與授權條款</string>
     <string name="settings_supported_links_overview">選擇哪些 YouTube 連結透過 WAV0 開啟</string>
     <string name="settings_equalizer_overview">音效預設、頻段與設定檔</string>
@@ -609,12 +594,9 @@
     <string name="settings_artist_banner_summary">選擇 YouTube、Apple Music、Last.fm 或自訂橫幅圖片</string>
     <string name="settings_auto_playlist_summary">在音樂庫顯示這個自動播放清單</string>
     <string name="settings_palette_style_summary">變更應用程式組合產生之主題色彩的方式</string>
-    <string name="settings_library_density_summary">音樂庫網格的欄數</string>
     <string name="settings_interface_density_summary">整個應用程式中文字、圖示與控制項的大小</string>
     <string name="settings_initial_tab_summary">選擇應用程式啟動時開啟的分頁</string>
     <string name="settings_bottom_navigation_summary">在寬螢幕上仍將導覽列放在底部</string>
-    <string name="settings_app_layout_summary">選擇內容與播放器在視窗中的配置</string>
-    <string name="settings_swipe_sensitivity_summary">調整滑動切換歌曲的靈敏度</string>
     <string name="settings_player_control_summary">在展開的播放器中顯示這個控制項</string>
     <string name="settings_mini_player_control_summary">在迷你播放器中顯示這個控制項</string>
     <string name="settings_mini_player_progress_summary">在迷你播放器封面周圍顯示播放進度</string>
@@ -631,7 +613,6 @@
     <string name="settings_discord_activity_type_summary">選擇 Discord 描述音樂活動的方式</string>
     <string name="settings_discord_activity_name_summary">Discord 活動類型旁顯示的名稱</string>
     <string name="settings_discord_link_button_summary">在 Discord 個人檔案中顯示連結按鈕</string>
-    <string name="settings_quick_add_summary">Android Auto 中加入播放清單按鈕的目標清單</string>
     <string name="settings_room_server_summary">選擇連接房間成員的伺服器</string>
     <string name="settings_room_blocks_summary">被你禁止加入房間的人</string>
     <string name="settings_room_help_summary">房間代碼、主持人控制與歌曲建議</string>
@@ -646,7 +627,6 @@
     <string name="settings_thumbnail_shape_summary">選擇展開播放器中的封面形狀</string>
     <string name="settings_audio_quality_summary">較高的音質會耗用更多流量與儲存空間</string>
     <string name="settings_resume_prompt_summary">僅在關閉應用程式時仍在播放音樂的情況下生效</string>
-    <string name="settings_player_layout_summary">變更封面與播放控制項的配置</string>
     <string name="settings_filter_q_summary">Q 控制所選濾波器的頻寬或共振</string>
     <string name="settings_reset_to_default">恢復預設值</string>
     <string name="mix">合輯</string>
@@ -725,12 +705,10 @@
     <string name="app_font_choose">選取字體檔案</string>
     <string name="app_font_picker_desc">選取 TTF 或 OTF 字型檔案。WAV0 即將複製該檔案至應用程式私有儲存空間。</string>
     <string name="appearance_mini_player">迷你播放器</string>
-    <string name="appearance_mini_player_type">迷你播放器類型</string>
     <string name="appearance_player_style">播放器樣式</string>
     <string name="appearance_player_style_description">播放器，封面，背景，滑桿及按鈕顏色</string>
     <string name="layout">版面配置</string>
     <string name="background">背景</string>
-    <string name="progress_bar">進度列</string>
     <string name="immersive_player">沈浸式播放器</string>
     <string name="immersive_player_description">播放器擴大時隱藏系統資訊列</string>
     <string name="lyrics_curated_by">（由 %1$s 提交）</string>
@@ -759,11 +737,8 @@
     <string name="theme_palette_content">內容</string>
     <string name="theme_palette_style">調色板樣式</string>
     <string name="theme_palette_tonal_spot">色調點</string>
-    <string name="song_gestures">歌曲手勢</string>
-    <string name="appearance_enable_swipe_to_change_track">滑動封面以切換歌曲</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">用迷你播放器播放影片</string>
     <string name="appearance_play_videos_in_mini_player_desc" tools:ignore="MissingTranslation">迷你播放器收合時顯示音樂影片</string>
-    <string name="appearance_mini_player_swipe_sensitivity">滑動敏感度</string>
     <string name="remove_from_speed_dial">從快速存取中移除</string>
     <string name="lyrics_auto_scroll_desc">隨播放進度自動捲動同步歌詞</string>
     <string name="listen_together_how_it_works_body">和朋友同步聽音樂。主持人控制播放，其他成員會自動跟隨。</string>
@@ -778,33 +753,26 @@
     <string name="lyrics_share_failed">無法建立或匯出圖片。請重試。</string>
     <string name="spotify_import_destination_description">建立同步的 YouTube Music 播放清單，或者將這些歌曲加入您可以編輯的播放清單中。</string>
     <string name="foreign_import_title">從其他應用程式匯入</string>
-    <string name="settings_layout_stage">舞台</string>
     <string name="auto_playlist_top_title">我的前 100 首</string>
     <string name="cached_songs_empty">沒有快取的歌曲</string>
     <string name="tempo_pitch_save_preset">儲存預設</string>
     <string name="log_in">登入</string>
-    <string name="removed_download">已移除下載</string>
     <string name="equalizer_create_custom">建立自訂等化器</string>
     <string name="fonts">字型</string>
     <string name="playlist_rename_action">重新命名</string>
-    <string name="player_type_modern">現代</string>
     <string name="clear_artist_alias">清除藝人別名</string>
     <string name="updates_pending_title">待更新</string>
-    <string name="android_auto_no_playlists">沒有可用的播放清單。</string>
     <string name="device_connect_paired">已配對</string>
     <string name="menu_account">帳戶</string>
     <string name="ai_setup_model_description">在 OpenRouter 的限額內，此模型可免費翻譯歌詞。一首歌可能需要提出多次要求。您可以在進階設定中選擇付費模型和其他供應商。</string>
-    <string name="android_auto_quick_add_playlist_not_set">請在 Android Auto 設定中選擇用於快速新增歌曲的播放清單。</string>
     <string name="tray_next_track">下一首</string>
     <string name="openrouter_signed_in_description">已登入。在您保持登入狀態時，應用程式會忽略您的 API 金鑰。</string>
     <string name="configured">已設定</string>
     <string name="lyrics_romanization_show_romanization">顯示羅馬拼音</string>
     <string name="clear_recent_searches_question">要清除最近的搜尋記錄嗎？</string>
     <string name="ai_test_detection_result">偵測：需要翻譯 = %1$s</string>
-    <string name="collection_sort_oldest">最舊</string>
     <string name="updates_checking">正在檢查更新…</string>
     <string name="library_favorite_songs">喜歡的歌曲</string>
-    <string name="android_auto_pinned_playlists_desc">最多可選擇六個播放清單，依選取順序優先顯示在車機首頁，輕觸即可播放。</string>
     <string name="settings_home_section_items">%1$d 項</string>
     <string name="album_no_songs">此專輯中沒有歌曲</string>
     <string name="restore_error_unknown">沒有其他詳細資訊。</string>
@@ -865,11 +833,9 @@
     <string name="restore_stage_restarting_app">正在重新啟動應用程式</string>
     <string name="play_latest">播放最新內容</string>
     <string name="lyrics_editor_later">+0.5 秒</string>
-    <string name="lock_queue">鎖定佇列</string>
     <string name="auto_playlist_liked_subtitle">最喜歡的歌曲</string>
     <string name="lyrics_show_on_player_desc">在播放器中顯示目前的歌詞行</string>
     <string name="import_error_details_title">匯入詳情和錯誤</string>
-    <string name="settings_system_window_frame">系統視窗邊框</string>
     <string name="top_results">最相關的結果</string>
     <string name="updates_release_unavailable">此版本不包含相容的 APK。</string>
     <string name="content_undo_hint">您可以在 %1$s 中復原此操作。</string>
@@ -899,7 +865,6 @@
     <string name="ai_translation_failed_minute">已達到免費翻譯上限。請稍等一分鐘後重試。</string>
     <string name="import_status_fetching_metadata">正在取得播放清單中繼資料…</string>
     <string name="lyrics_editor_revert">還原提供者的歌詞</string>
-    <string name="settings_floating_search">浮動搜尋</string>
     <string name="listen_together_server">伺服器</string>
     <string name="sort_options">排序選項</string>
     <string name="import_paste_tidal_prompt">貼上 Tidal 連結</string>
@@ -930,7 +895,6 @@
     <string name="navigation">導覽</string>
     <string name="lastfm_now_playing_description">在 Last.fm 上顯示目前正在播放的曲目</string>
     <string name="account_picker_title">選擇 YouTube 頻道</string>
-    <string name="uploaded_song_to_youtube_music">已將歌曲上傳到 YouTube Music</string>
     <string name="statistics_save_image">儲存統計圖片</string>
     <string name="device_connect_rescan">重新掃描</string>
     <string name="listen_together_users">使用者</string>
@@ -943,11 +907,9 @@
     <string name="podcast">播客</string>
     <string name="lyrics_provider_better_lyrics_description">支援逐字同步的 TTML 格式，並於可用時提供演唱者標示、背景和聲及音譯</string>
     <string name="restoring_backup">正在還原您的備份…\nWAV0 將自動重新啟動。</string>
-    <string name="settings_library_grid_columns">媒體庫格狀檢視欄數</string>
     <string name="spotify_import_alert_title">Spotify 匯入</string>
     <string name="remove">移除</string>
     <string name="settings_home_sections_description">選擇在首頁顯示的區塊</string>
-    <string name="uploaded_playlist_name">已上傳</string>
     <plurals name="queued_downloads">
         <item quantity="other">已將 %1$d 項下載加入佇列</item>
     </plurals>
@@ -968,7 +930,6 @@
     <string name="downloading_percent">正在下載… %1$d%2$s</string>
     <string name="import_error_no_library_matches">媒體庫中找不到任何相符的曲目</string>
     <string name="themed">主題</string>
-    <string name="queued_song">%1$s 已加入佇列</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>
     <string name="cached_audio">快取音訊</string>
     <string name="ai_system_prompt_label">系統提示詞</string>
@@ -984,7 +945,6 @@
     <string name="menu_file">檔案</string>
     <string name="listenbrainz_enable_description">將播放的曲目提交至 ListenBrainz</string>
     <string name="shortcut_reload_app">重新載入應用程式</string>
-    <string name="android_auto_play_in_order">按順序播放</string>
     <string name="metroeq_save_as">另存新檔</string>
     <string name="youtube_login_webview_unwritable">無法寫入 YouTube 的 WebView 資料目錄，因此無法啟動登入程序。</string>
     <string name="playback_event_log_raw_empty">尚無播放事件記錄。播放一首曲目即可收集診斷資訊。</string>
@@ -1011,7 +971,6 @@
     <string name="density_extra_large">特大（150%）</string>
     <string name="lyrics">歌詞</string>
     <string name="content_filters_filtering">過濾</string>
-    <string name="spotify_import_error_sign_in_failed">Spotify登入失敗。</string>
     <string name="ai_translation_mode_literal">翻譯</string>
     <string name="appearance_enable_haptic_feedback">觸覺回饋</string>
     <string name="ai_model_none_found">沒有符合您搜尋條件的模型</string>
@@ -1022,7 +981,6 @@
     <string name="updates_notification_text">點選下載並安裝更新</string>
     <string name="see_all">查看全部</string>
     <string name="linear">線性</string>
-    <string name="queue_select_hint">多選：按確定鍵選擇曲目。按右鍵或長按確定鍵開啟操作選單。</string>
     <string name="backup_restore_export_desc">將設定、媒體庫資料庫、播放清單、按讚和歷史記錄匯出為 ZIP 檔案</string>
     <string name="saved">已儲存</string>
     <string name="playlist_url">播放清單 URL 或 ID</string>
@@ -1050,7 +1008,6 @@
         <item quantity="other">已移除 %1$d 項下載</item>
     </plurals>
     <string name="lyrics_editor_sync">在目前播放位置插入時間戳記</string>
-    <string name="slider_style">滑桿樣式</string>
     <string name="clear_music_video_cache_dialog" tools:ignore="MissingTranslation">要清除所有已快取的歌曲與音樂影片比對記錄嗎？</string>
     <string name="openrouter_sign_in_title">瀏覽器登入</string>
     <string name="player_type_classic">經典</string>
@@ -1060,7 +1017,6 @@
     <string name="import_status_matching_tracks">正在比對第 %1$d 首曲目，共 %2$d 首：%3$s…</string>
     <string name="history_remote_delete_unavailable">在您登入時從 YouTube 同步此項目之前，遠端刪除不可用。</string>
     <string name="ai_setup_title">設定 AI 歌詞翻譯</string>
-    <string name="android_auto_local_playlist">已儲存的播放清單</string>
     <string name="spotify_import_create_new_playlist">建立一個新的 YouTube Music 播放清單</string>
     <string name="import_error_youtube_dedicated_flow">YouTube 播放清單必須透過專用的 YouTube 匯入流程進行匯入</string>
     <string name="menu_shuffle_on">已開啟</string>
@@ -1069,13 +1025,11 @@
     <string name="detail_in_library">在媒體庫內</string>
     <string name="settings_artist_source_custom">自訂</string>
     <string name="unable_to_load_podcast">無法載入播客</string>
-    <string name="could_not_queue_download">無法將下載加入佇列</string>
     <string name="tray_show_miniplayer">顯示迷你播放器</string>
     <string name="menu_show_playing_next">顯示接下來播放的曲目</string>
     <string name="auto_approve_suggestions">自動核准歌曲建議</string>
     <string name="import_duplicate_playlist_import_anyway">仍要匯入</string>
     <string name="lyrics_provider_lrclib_description">提供逐行同步或純文字歌詞的社群資料庫</string>
-    <string name="desktop_tray_toggle_on_click">按一下系統匣圖示以隱藏或顯示</string>
     <string name="recognition_failed">辨識失敗</string>
     <string name="no">否</string>
     <string name="create_playlist_dialog_title">建立播放清單</string>
@@ -1084,9 +1038,7 @@
     <string name="canvas">Canvas</string>
     <string name="itag">Itag</string>
     <string name="device_connect_account_mismatch">不同帳戶</string>
-    <string name="remove_from_device">從裝置中移除</string>
     <string name="listen_together_how_it_works">如何使用</string>
-    <string name="settings_disable_wayland_fix">停用 Wayland 縮放修正</string>
     <string name="lyrics_share_content_scale">內容縮放比例：%1$d%</string>
     <string name="backup_failed">備份失敗：%1$s</string>
     <string name="remove_dislike">收回倒讚</string>
@@ -1094,13 +1046,11 @@
     <string name="all">全部</string>
     <string name="login_window_closed_unfinished">登入視窗關閉但未完成。</string>
     <string name="ai_provider_group_gateways">閘道</string>
-    <string name="desktop_minimize_to_tray">最小化到系統匣</string>
     <string name="menu_help">說明</string>
     <string name="switch_to_audio">切換到音訊</string>
     <string name="liquid">液態</string>
     <string name="shortcut_cycle_repeat">切換循環播放模式</string>
     <string name="deezer_login_failed">Deezer 登入失敗</string>
-    <string name="slim">纖細</string>
     <string name="keyboard_shortcuts">鍵盤快速鍵</string>
     <string name="token_login_saved">已驗證並儲存權杖。</string>
     <string name="updates_download_failed">無法下載更新。</string>
@@ -1108,7 +1058,6 @@
     <string name="beta_tag">[BETA]</string>
     <string name="density_huge">巨大（175%）</string>
     <string name="restore_stage_validating_database">正在檢查備份資料庫</string>
-    <string name="android_auto_pinned_playlists">已釘選的行車播放清單</string>
     <string name="auto_playlist_downloaded_subtitle">離線歌曲</string>
     <string name="lyrics_romanization_as_main_description">在下方顯示原文。僅在原文中逐詞反白顯示。</string>
     <string name="profiles">個人資料</string>
@@ -1122,10 +1071,8 @@
     <string name="device_connect_direct_address">IP 位址和通訊埠</string>
     <string name="listen_together_how_it_works_bullets">• 建立房間成為主持人\n• 與朋友分享房間代碼\n• 來賓可使用房間代碼加入\n• 只有主持人能控制播放</string>
     <string name="density_very_compact">很緊湊（65%）</string>
-    <string name="desktop_minimize_to_tray_desc">關閉視窗會將 WAV0 最小化到系統匣</string>
     <string name="learn_more">瞭解詳情</string>
     <string name="lastfm_login_session_invalid">工作階段回應無效</string>
-    <string name="slider_track_thickness">滑桿厚度</string>
     <string name="account_user_icon">使用者</string>
     <string name="shortcut_toggle_device_connect">切換裝置連線面板</string>
     <string name="import_provider_amazon_desc">連結您的帳戶或貼上 Amazon Music 連結</string>
@@ -1137,7 +1084,6 @@
     <string name="menu_pause">暫停</string>
     <string name="updates_auto_check">自動檢查更新</string>
     <string name="lastfm_invalid_credentials">使用者名稱或密碼無效。請檢查您的 Last.fm 憑證。</string>
-    <string name="desktop_tray_toggle_on_click_desc">用滑鼠左鍵按一下系統匣圖示即可開啟或關閉 WAV0 視窗</string>
     <string name="update_downloading_manager">下載更新管理員</string>
     <string name="liked_songs_subtitle">您最喜歡的歌曲</string>
     <string name="tray_pause">暫停</string>
@@ -1181,7 +1127,6 @@
     <string name="updates_version">WAV0 版本</string>
     <string name="close_fullscreen_player">關閉全螢幕播放器</string>
     <string name="shortcut_previous_track">上一首</string>
-    <string name="seek_duration_description">使用方向鍵跳過秒數</string>
     <string name="lyrics_offset_earlier">提前 %1$d 毫秒</string>
     <string name="apply">套用</string>
     <string name="solid_black">純黑</string>
@@ -1217,10 +1162,8 @@
     <string name="default_app_storage">預設應用程式儲存</string>
     <string name="recent_searches">最近搜尋紀錄</string>
     <string name="miniplayer">迷你播放器</string>
-    <string name="settings_swap_player_controls_description">將播放器控制按鈕置於中間，歌曲資訊置於左側</string>
     <string name="playlist_reorder">重新排序</string>
     <string name="lyrics_romanization_languages_description">僅包含漢字的中文文字需要使用AI羅馬拼音模式才能獲得準確的拼音</string>
-    <string name="android_auto_choose_pinned_playlists">選擇行車播放清單</string>
     <string name="client">用戶端</string>
     <string name="removed_dislike">已收回倒讚</string>
     <string name="or">或</string>
@@ -1240,7 +1183,6 @@
     <string name="auto_playlist_cached_title">已快取</string>
     <string name="lyrics_editor_redo">取消復原</string>
     <string name="update_available">更新可用</string>
-    <string name="player_type_vintage">復古</string>
     <string name="album_type">專輯</string>
     <string name="import_provider_file_desc">匯入播放清單檔案（CSV、TSV、M3U、M3U8、JSON）</string>
     <string name="lyrics_provider_paxsenix_description">Paxsenix 會搜尋 Apple Music 並取得逐字同步歌詞、背景和聲及音譯</string>
@@ -1282,7 +1224,6 @@
     <string name="menu_previous">上一首</string>
     <string name="ai_setup_key_limits">查看金鑰限額</string>
     <string name="token_login_save_failed">無法驗證並儲存權杖。請檢查網路連線和權杖，然後重試。</string>
-    <string name="settings_app_layout">應用程式版面配置</string>
     <string name="import_error_no_tracks_to_import">沒有可匯入的曲目</string>
     <string name="app_data">應用程式資料</string>
     <string name="listen_together_location_custom">自訂</string>
@@ -1310,7 +1251,6 @@
     <string name="audio_boost">前置放大</string>
     <string name="ai_setup_daily_hint">請明天再試，或在 OpenRouter 儲值以提高每日免費額度。切換模型無法繞過此限制。</string>
     <string name="statistics_calendar_mode">日曆</string>
-    <string name="queue_multi_select">多選</string>
     <string name="automatic_mode">自動模式</string>
     <string name="restore_stage_stopping_app">正在準備應用程式以進行還原</string>
     <string name="canvas_cache">Canvas 快取</string>
@@ -1373,8 +1313,6 @@
     <string name="listen_together_create_room_title">建立一個房間</string>
     <string name="remove_from_saved_episodes">從已儲存的單集中移除</string>
     <string name="lyrics_plus_lighter">加亮混合</string>
-    <string name="settings_layouts">版面配置</string>
-    <string name="unlock_queue">解鎖佇列</string>
     <string name="add_to_top_of_queue">加入佇列開頭</string>
     <string name="discord_continue_in_browser">請在瀏覽器中繼續登入 Discord。完成後返回 WAV0。</string>
     <string name="device_connect_pair_code_message">請確認此配對碼與 %1$s 上的相同，再於兩部裝置上核准配對。</string>
@@ -1427,7 +1365,6 @@
     </plurals>
     <string name="rename_playlist_description">變更播放清單名稱</string>
     <string name="selected">已選擇</string>
-    <string name="slider_standard">標準</string>
     <string name="listenbrainz_connect_title">連線 ListenBrainz</string>
     <string name="android_auto_youtube_playlist">YouTube 播放清單</string>
     <string name="restore_backup_confirm">還原備份？</string>
@@ -1436,13 +1373,11 @@
     <string name="blocked_artists">已封鎖藝人</string>
     <string name="ok">確定</string>
     <string name="ai_provider_group_services">翻譯服務</string>
-    <string name="android_auto_driving_playlists">行車播放清單</string>
     <string name="page_load_failed_with_error">無法載入頁面：%1$s</string>
     <string name="song_already_in_playlist">%1$s 已在此播放清單中。</string>
     <string name="tray_quit_metrolist">退出 WAV0</string>
     <string name="artwork">封面</string>
     <string name="device_connect_pair_same_account_message">%1$s 使用同一帳戶。核准此裝置嗎？</string>
-    <string name="tv_sign_in_warning">使用遙控器操作 Google 登入頁面可能不太方便。如果方向鍵無法移到某個欄位，請接上鍵盤或滑鼠。</string>
     <string name="listen_together_end_session">結束「一起聽」</string>
     <string name="artist_monthly_audience">每月聽眾人數</string>
     <string name="playback_error_unknown">未知播放錯誤。</string>
@@ -1462,9 +1397,7 @@
         <item quantity="other">%1$d 個播放清單</item>
     </plurals>
     <string name="choose_cover_image">選擇圖片</string>
-    <string name="settings_floating_search_description">在類似 Spotlight 的彈出式視窗中開啟搜尋</string>
     <string name="could_not_add_to_playlist">無法加入 %1$s：%2$s</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">用滑鼠右鍵按一下系統匣圖示即可開啟或關閉 WAV0 視窗</string>
     <string name="blocked_artists_empty">沒有封鎖的藝人</string>
     <string name="device_connect_beta">Beta</string>
     <string name="ai_test_connection">測試連線</string>
@@ -1472,10 +1405,8 @@
     <string name="clearing_signin_session">正在清除未完成的登入工作階段…</string>
     <string name="menu_about_metrolist">關於 WAV0</string>
     <string name="about_play_favorite_song">要播放對方最喜歡的歌嗎？</string>
-    <string name="download_not_found">未找到下載內容</string>
     <string name="playback_error_unable_to_play_link">無法播放要求的連結。</string>
     <string name="playback_speed">播放速度</string>
-    <string name="android_auto_pinned_playlist_mode">播放清單播放</string>
     <string name="download_filter_not_in_playlist">不在播放清單中</string>
     <string name="menu_set_volume_maximum">將音量設定為最大</string>
     <string name="apple_music_login_failed">Apple Music 登入失敗</string>
@@ -1515,7 +1446,6 @@
     <string name="remove_recent_search_description">要從最近搜尋中移除 %1$s 嗎？</string>
     <string name="already_in_playlist_name">已在 %1$s 中</string>
     <string name="confirm_delete_stored_audio">將刪除所選的已儲存音訊檔案。</string>
-    <string name="new_label">新增</string>
     <string name="artist_lastfm_biography">Last.fm 藝人簡介</string>
     <string name="menu_hide_lyrics">隱藏歌詞</string>
     <string name="history_just_now">剛剛</string>
@@ -1571,7 +1501,6 @@
     <string name="discord_disconnected">已中斷連線</string>
     <string name="back_again_to_exit">再按一次返回鍵退出</string>
     <string name="library">媒體庫</string>
-    <string name="settings_swap_player_controls">交換播放器按鈕和歌曲資訊的位置</string>
     <string name="update_not_published_stable">所選更新不是已發佈的穩定版本</string>
     <string name="delete_failed">刪除失敗</string>
     <plurals name="import_playlists">
@@ -1730,7 +1659,6 @@
     <string name="add_to_library">加入媒體庫</string>
     <string name="downloading_count">正在下載（%1$d）</string>
     <string name="favorites">收藏</string>
-    <string name="queue_move_hint">移動：按確定鍵拿起或放下曲目，按上、下鍵移動，按返回鍵完成。</string>
     <string name="cast_unsupported_stream">這首歌沒有可供投放的串流。</string>
     <string name="device_has_no_microphone">此裝置沒有麥克風。</string>
     <string name="history_refresh">重新整理歷史記錄</string>
@@ -1762,7 +1690,6 @@
     <string name="voice_search_prompt">你想聽什麼？</string>
     <string name="scrobble_tap_to_disconnect">點選即可中斷連線</string>
     <string name="make_available_offline">設為可離線播放</string>
-    <string name="queue_move">移動</string>
     <string name="device_connect_available">可用</string>
     <string name="use_search_text">使用搜尋文字</string>
     <string name="export_format_csv_description">適用於試算表的歌曲清單</string>
@@ -1772,7 +1699,6 @@
     <string name="lyrics_romanization_syllable_description">在逐詞同步的歌詞中，在每個詞下方顯示羅馬拼音（Apple Music 風格）</string>
     <string name="listen_together_username_required">請輸入使用者名稱</string>
     <string name="restore_replaces_data">這個動作即將代替全部的設定，憑證，帳戶及媒體庫資料。WAV0 會自動重新開啟。</string>
-    <string name="settings_disable_wayland_fix_description">關閉 Wayland 工作階段的自動縮放偵測。需重新啟動應用程式。</string>
     <string name="history_deleting_title">正在刪除歷史記錄項目</string>
     <string name="auto_playlist_downloaded_title">已下載</string>
     <string name="updates_share_app">分享應用程式</string>
@@ -1822,7 +1748,6 @@
     <string name="hidden_item_type_auto">自動播放清單</string>
     <string name="listen_together_host">主持人</string>
     <string name="import_deezer_picker_description">選擇您要匯入的播放清單</string>
-    <string name="android_auto_quick_add_playlist">快速新增歌曲的播放清單</string>
     <string name="shortcut_toggle_shuffle">切換隨機播放</string>
     <string name="menu_enter_full_screen">進入全螢幕</string>
     <string name="ai_translation_model">翻譯模型</string>
@@ -1888,7 +1813,6 @@
     <string name="stopping_after_current_song">目前歌曲結束後停止</string>
     <string name="restore_stage_reading_settings">正在讀取舊設定</string>
     <string name="cast_playback_failed">投放裝置無法完成該播放操作。</string>
-    <string name="updates_nightly_builds_desc">每次變更後都會取得新版本。Nightly 版本可能不穩定。</string>
     <string name="updates_error">無法檢查更新</string>
     <string name="ai_translation_trigger">觸發方式</string>
     <string name="ai_setup_description">建立 OpenRouter 帳戶，登入並選擇免費模型。</string>
@@ -1901,7 +1825,6 @@
     <string name="music_video_unavailable">無法播放音樂影片。</string>
     <string name="retry_cleanup">重試清理</string>
     <string name="edit_artist">編輯藝人</string>
-    <string name="settings_layout_canvas">畫布</string>
     <string name="remove_recent_search_question">移除最近搜尋？</string>
     <string name="lyrics_romanization_show_original">顯示原文</string>
     <string name="guest">來賓</string>
@@ -1953,7 +1876,6 @@
     <string name="spotify_track_limit_warning">Spotify 匯入僅限於每個播放清單中的前 5000 首曲目。</string>
     <string name="import_connect_apple_music_account">使用 Apple Music 帳戶登入</string>
     <string name="spotify_import_error_no_playlists">未找到任何 Spotify 播放清單。</string>
-    <string name="settings_system_window_frame_description">使用系統視窗邊框代替自訂裝飾。需要重新啟動。</string>
     <string name="discord_browser_open_failed">無法開啟瀏覽器。請嘗試再次開啟。</string>
     <string name="equalizer_invalid_profile">此檔案並非參數等化器設定檔</string>
     <string name="error_audio_output_unavailable">音訊輸出不可用。請檢查系統音訊設定，然後重試播放。</string>
@@ -1997,7 +1919,6 @@
     <string name="blurred_artwork">模糊封面</string>
     <string name="no_matches">沒有相符的項目</string>
     <string name="ai_models">模型</string>
-    <string name="library_uploaded_songs">您上傳的歌曲</string>
     <string name="save_episode">儲存單集</string>
     <string name="album_link">專輯連結</string>
     <string name="lastfm_scrobble_percentage">百分比：%1$d%2$s</string>
@@ -2070,7 +1991,6 @@
     <string name="device_connect_pair_hint">如要配對新裝置，請在設定中開啟「整合」。</string>
     <string name="lyrics_provider_kugou_description">支援曲長比對的逐行同步 LRC 格式，特別適合華語及亞洲音樂</string>
     <string name="listen_together_android_user">Android 使用者</string>
-    <string name="sign_in_on_tv">在電視上登入</string>
     <string name="video_stats_render_latency">算繪延遲</string>
     <plurals name="stored_remove_selected_title">
         <item quantity="other">從此裝置中移除 %1$d 首歌曲？</item>
@@ -2082,11 +2002,8 @@
     <string name="save_podcast">儲存播客</string>
     <string name="ai_model_search">搜尋模型</string>
     <string name="spotify_import_existing_playlists">現有播放清單</string>
-    <string name="android_auto_pinned_playlist_mode_desc">選擇如何開始播放已釘選的行車播放清單</string>
     <string name="ai_setup_step">第 %1$d 步，共 %2$d 步</string>
-    <string name="appearance_show_uploaded_playlist">已上傳播放清單</string>
     <string name="windows_login_helper">Windows 登入助手</string>
-    <string name="appearance_show_cached_playlist">已快取播放清單</string>
     <string name="lyrics_share_auto_fit">重設為自動適應</string>
     <string name="delete_playlist_confirm">刪除播放清單？</string>
     <string name="video_stats_date">日期</string>
@@ -2110,10 +2027,8 @@
     <string name="top_playlist_empty">尚無歌曲</string>
     <string name="listen_together_settings_description">設定伺服器和使用者名稱</string>
     <string name="listen_together_add_queue_title">要新增 %1$s 嗎？</string>
-    <string name="settings_crop_album_art_description">裁切專輯封面以適應播放器介面</string>
     <string name="no_bio_hint">這位藝人還沒有簡介。您可以編輯其 Last.fm 個人資料來補充簡介。</string>
     <string name="export_format_m3u_description">包含 YouTube Music 連結的播放清單檔案</string>
-    <string name="player_type_expressive">活潑</string>
     <string name="ai_model_load_failed">無法載入模型</string>
     <string name="menu_share">分享</string>
     <string name="close_search">關閉搜尋</string>
@@ -2141,7 +2056,6 @@
     <string name="detail_add_token">新增權杖</string>
     <string name="sign_in_discord">登入 Discord</string>
     <string name="ai_test_connection_failed">連線失敗。請檢查您的憑證和模型。</string>
-    <string name="search_music">搜尋歌曲</string>
     <string name="statistics_period_summary_no_time">%1$s：%2$s。</string>
     <string name="block_artist">封鎖此藝人</string>
     <string name="cached_songs_title">已快取的歌曲</string>
@@ -2196,7 +2110,6 @@
     <string name="ai_translation_mode_transcribed">轉錄</string>
     <string name="import_action_choose_file">選擇檔案</string>
     <string name="menu_application_logs">應用程式記錄</string>
-    <string name="settings_crop_album_art">裁切專輯封面</string>
     <string name="top_playlist_title">我的前 100 首</string>
     <string name="sensitive_backup">含敏感資訊的備份</string>
     <string name="import_error_empty_input">輸入不能為空</string>
@@ -2205,7 +2118,6 @@
         <item quantity="other">刪除 %1$d 筆歷史記錄？</item>
     </plurals>
     <string name="device_connect_enable">啟用</string>
-    <string name="updates_nightly_builds">Nightly 版本</string>
     <string name="album_charts">熱門專輯</string>
     <string name="lyrics_text_color">歌詞文字顏色</string>
     <string name="lyrics_hide_status_bar_fullscreen_desc">歌詞全螢幕顯示時隱藏媒體控制項</string>
@@ -2221,7 +2133,6 @@
     <string name="chip_content_description">%1$s，標籤按鈕</string>
     <string name="video_id">影片 ID</string>
     <string name="privacy_diagnostics">診斷</string>
-    <string name="collection_sort_newest">最新</string>
     <string name="playlist_removed_from_youtube">此播放清單已在 YouTube Music 上失效，已從您的媒體庫中移除。已下載的歌曲仍可播放。</string>
     <string name="sync_playlist">同步播放清單</string>
     <string name="scrobble_connection_failed">連線失敗</string>
@@ -2242,7 +2153,6 @@
     <string name="discord_logout">登出</string>
     <string name="lyrics_provider_lyrics_plus_description">整合多後端的歌詞來源，支援逐字或逐行同步、演唱者標示、背景和聲及音譯</string>
     <string name="credits">致謝</string>
-    <string name="android_auto_pinned_playlists_count">已釘選 %1$d 個，上限為 %2$d 個</string>
     <string name="done">完成</string>
     <string name="create_backup_dialog_title">建立 WAV0 備份</string>
     <string name="menu_back">後退</string>
@@ -2259,9 +2169,7 @@
     </plurals>
     <string name="duration_three_units">%1$s,%2$s,%3$s</string>
     <string name="switch_to_video">切換到影片</string>
-    <string name="matugen_colors_description">使用已寫入 ~/.config/metrolist/matugen.properties 的 Matugen 背景調色板</string>
     <string name="duration_two_units">%1$s,%2$s</string>
-    <string name="matugen_colors">Matugen 色彩</string>
     <string name="text_color">文字顏色</string>
     <string name="customize_colors">自訂顏色</string>
     <string name="import_from_file">從檔案匯入</string>
@@ -2278,11 +2186,9 @@
     <string name="secondary_text_color">次要文字顏色</string>
     <string name="eq_wizard">AutoEQ 精靈</string>
     <string name="wizard_multiple_variants">有多個變體版本可供選擇</string>
-    <string name="cached_playlist">已快取</string>
     <string name="recognize_music">辨識音樂</string>
     <string name="display_density">顯示密度</string>
     <string name="re_listen">重聽</string>
-    <string name="export_playlist">匯出播放清單</string>
     <string name="remember_shuffle_and_repeat">記住隨機播放和循環設定</string>
     <string name="lyrics_auto_scroll">自動捲動歌詞</string>
     <string name="listen_together_logs">連線記錄</string>
@@ -2315,7 +2221,6 @@
     <string name="copy">複製</string>
     <string name="discord_advanced_mode">進階模式</string>
     <string name="none">無</string>
-    <string name="upload_failed">上傳失敗</string>
     <string name="tap_to_play">點選開啟 WAV0</string>
     <string name="create_room">建立房間</string>
     <string name="restore_confirm_title">還原備份？</string>
@@ -2343,7 +2248,6 @@
     <string name="prevent_duplicate_tracks_in_queue_desc">如果新增的曲目已在待播清單中，則刪除其舊項目</string>
     <string name="listen_together_sync_volume">同步主持人音量</string>
     <string name="try_again">重試</string>
-    <string name="wavy">波浪</string>
     <string name="prevent_duplicate_tracks_in_queue">防止待播清單中出現重複曲目</string>
     <string name="lyrics_animation_style">逐詞動畫樣式</string>
     <string name="kick_user">踢出</string>
@@ -2422,7 +2326,6 @@
     <string name="enable_landscape_scaling_desc">在橫向模式下縮放介面以適應更大的螢幕</string>
     <string name="classic_recommendations">經典歌曲推薦</string>
     <string name="classic_recommendations_desc">根據您的聆聽記錄建立「歌曲快選」，然後像 Metrolist 13 一樣依序播放 YouTube 為您推薦的下一首歌曲</string>
-    <string name="classic_recommendations_desc_desktop">像 Metrolist 13 一樣依序播放 YouTube 為您推薦的下一首歌曲</string>
     <string name="clearing_search_history">正在清除搜尋記錄…</string>
     <string name="support_prompt_title">喜歡這個 App 嗎？</string>
     <string name="support_prompt_message">贊助開發人員，支持 WAV0 的開發。輕觸任一位開發人員即可開啟其贊助頁面。</string>
@@ -2486,8 +2389,6 @@
     <string name="discord_activity_sharing_hint">如果別人看不到您正在聽的音樂，請檢查此帳戶的 Discord 設定中的「分享我的活動」選項。</string>
     <string name="metro_easter_egg_enabled">🚇 歡迎搭乘捷運！請小心月台間隙。</string>
     <string name="metro_easter_egg_disabled">已關閉捷運模式</string>
-    <string name="metro_easter_egg_title">捷運模式</string>
-    <string name="metro_easter_egg_description">讓 MP14 列車沿著播放進度列行駛。列車插畫由 @ipsumhh 繪製 (x.com/ipsumhh)。</string>
     <string name="theme_palette_dynamic">動態</string>
     <string name="app_icon_aurum_dark">亮金深色</string>
     <string name="app_icon_haze_dark">薄霧深色</string>
@@ -2496,18 +2397,6 @@
     <string name="app_icon_train_black">列車純黑</string>
     <string name="lyrics_provider_limusic_description">與對應 YouTube 影片精確同步的社群歌詞</string>
     <string name="lyrics_active_line_above_artwork_desc">將目前歌詞行從專輯封面下方移到上方</string>
-    <string name="android_auto_show_tracks">顯示曲目</string>
-    <string name="android_auto_song_playback_mode">搜尋歌曲播放</string>
-    <string name="android_auto_song_playback_mode_desc">選擇點選搜尋結果中的歌曲時播放的內容</string>
-    <string name="android_auto_play_queue">搜尋結果佇列</string>
-    <string name="android_auto_play_single_song">僅限所選歌曲</string>
-    <string name="android_auto_play_radio">所選歌曲電台合輯</string>
-    <string name="android_auto_templates">車載專用介面</string>
-    <string name="android_auto_templates_desc">在 Android Auto 中顯示首頁分區和完整播放介面。關閉以使用標準媒體瀏覽器。重新連線手機以生效。</string>
-    <string name="android_auto_voice_search_name_conflict">語音點歌重名偏好</string>
-    <string name="android_auto_voice_search_name_conflict_desc">當名稱同時符合歌曲和藝人時，選擇要播放該歌曲還是該藝人的歌曲。</string>
-    <string name="android_auto_voice_search_prefer_song">偏好歌曲</string>
-    <string name="android_auto_voice_search_prefer_artist">偏好藝人</string>
     <string name="resume_on_open_title">如果關閉應用程式時正在播放音樂</string>
     <string name="resume_on_open_nothing">不執行任何操作</string>
     <string name="resume_on_open_continue">應用程式開啟後繼續播放</string>
@@ -2531,14 +2420,6 @@
     <string name="clear_fetched_lyrics">清除已取得的歌詞</string>
     <string name="clear_fetched_lyrics_description">再次從您目前的供應商處取得歌詞。您自己的歌詞、您為歌曲挑選的歌詞和歌詞偏移量都會保留。</string>
     <string name="clear_fetched_lyrics_confirm">刪除從供應商取得的所有歌詞？下次每首歌曲播放時都會再次取得它們。</string>
-    <string name="updates_install_method">安裝更新方式</string>
-    <string name="updates_install_method_desc">Root 和 Shizuku 在沒有提示的情況下安裝更新。</string>
-    <string name="updates_install_method_system">Android 套件安裝程式</string>
-    <string name="updates_install_method_root">Root</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">Root 存取權限被拒絕或不可用</string>
-    <string name="updates_shizuku_unavailable">Shizuku 未執行</string>
-    <string name="updates_shizuku_denied">Shizuku 權限被拒絕</string>
     <string name="updates_auto_install">自動安裝更新</string>
     <string name="updates_auto_install_desc">在未播放任何內容時下載並安裝更新。需要 Root、Shizuku 或 Android 12 及更高版本並具備安裝應用程式的權限。</string>
     <string name="listenbrainz_server_url">伺服器 URL</string>
@@ -2567,7 +2448,6 @@
     <string name="minimum_song_duration_desc">隱藏時間不足 %1$d 秒的歌曲</string>
     <string name="block_ai_slop_artists">隱藏 AI 產生的音樂</string>
     <string name="block_ai_slop_artists_desc">透過 YouTube Music 檢查目前顯示的歌曲，隱藏標記為 AI 產生的歌曲。同時隱藏 Override92/AiSList 上的藝人。該清單採用 CC BY-NC 4.0 授權，每天更新，可離線使用。</string>
-    <string name="slider_standard_buffered">標準帶緩衝</string>
     <string name="monochrome_player_controls">單色播放器控制按鈕</string>
     <string name="monochrome_player_controls_description">在深色模式下使用白色按鈕，在淺色模式下使用黑色按鈕，而不是主題顏色</string>
     <string name="player_actions_at_bottom">播放器操作置底</string>
@@ -2649,8 +2529,6 @@
     <string name="webview_runtime_unavailable">內嵌瀏覽器無法啟動。請安裝或修復 Microsoft Edge WebView2 Runtime，然後重新啟動 WAV0。</string>
     <string name="settings_seconds_value">%1$d 秒</string>
     <string name="offset_ms">%1$d 毫秒</string>
-    <string name="pin_miniplayer_on_hyprland">在所有工作區顯示迷你播放器</string>
-    <string name="pin_miniplayer_on_hyprland_description">下次開啟迷你播放器時，在 Hyprland 上釘選浮動視窗</string>
     <string name="shortcut_play_pause">播放 / 暫停</string>
     <string name="shortcut_seek_backward_forward">倒轉 / 快轉 5 秒</string>
     <string name="shortcut_volume_up_down">音量增大 / 減小 10%</string>
@@ -2671,8 +2549,6 @@
     <plurals name="episode_duration_minutes">
         <item quantity="other">%1$d 分鐘</item>
     </plurals>
-    <string name="desktop_show_taskbar_progress">在工作列上顯示播放進度</string>
-    <string name="desktop_show_taskbar_progress_desc">在工作列圖示上顯示目前曲目進度</string>
     <string name="tray_hide_miniplayer">隱藏迷你播放器</string>
     <string name="login_webview2_unavailable">此電腦缺少 Microsoft Edge WebView2，或該元件已被阻止，因此無法開啟登入視窗。請改用權杖登入。</string>
     <string name="import_status_fetching_tracks">正在載入曲目：%1$d / %2$s…</string>
@@ -2722,7 +2598,6 @@
     <string name="discord_time_left">剩餘 %1$s</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped 年度回顧</string>
-    <string name="wrapped_short">Wrapped 年度回顧</string>
     <string name="wrapped_cover_heading">您按下了播放鍵。</string>
     <string name="wrapped_time_heading">值得的時光</string>
     <string name="wrapped_year">您的 %1$s Wrapped 年度回顧</string>

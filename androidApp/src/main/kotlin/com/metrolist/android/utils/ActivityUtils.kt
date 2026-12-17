@@ -10,25 +10,6 @@ import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import com.metrolist.android.R
 
-fun Context.isAndroidTv(): Boolean {
-    val uiModeManager = getSystemService(Context.UI_MODE_SERVICE) as? UiModeManager
-    return uiModeManager?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
-        packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
-}
-
-internal fun isAndroidAutomotive(
-    hasAutomotiveFeature: Boolean,
-    currentModeType: Int?,
-): Boolean = hasAutomotiveFeature || currentModeType == Configuration.UI_MODE_TYPE_CAR
-
-fun Context.isAndroidAutomotive(): Boolean {
-    val uiModeManager = getSystemService(Context.UI_MODE_SERVICE) as? UiModeManager
-    return isAndroidAutomotive(
-        hasAutomotiveFeature = packageManager.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE),
-        currentModeType = uiModeManager?.currentModeType,
-    )
-}
-
 fun Context.startActivitySafely(intent: Intent): Boolean = launchActivitySafely { startActivity(intent) }
 
 fun <I> ActivityResultLauncher<I>.launchSafely(

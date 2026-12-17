@@ -75,7 +75,6 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.utils.DragScrollableColumn
@@ -107,9 +106,7 @@ internal fun SettingsSearchField(
 
     val searchLabel = stringResource(Res.string.settings_search_placeholder)
     val focusManager = LocalFocusManager.current
-    val isTv = LocalIsTv.current
     val keyboardController = LocalSoftwareKeyboardController.current
-    var tvKeyboardRequested by remember { mutableStateOf(false) }
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused by interactionSource.collectIsFocusedAsState()
     Surface(
@@ -141,20 +138,12 @@ internal fun SettingsSearchField(
                     textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
                     cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                     interactionSource = interactionSource,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search, showKeyboardOnFocus = !isTv || tvKeyboardRequested),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search, showKeyboardOnFocus = true),
                     onKeyboardAction = { focusManager.clearFocus() },
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .onFocusChanged { if (!it.isFocused) tvKeyboardRequested = false }
                             .onPreviewKeyEvent { event ->
-                                if (isTv && (event.key == Key.DirectionCenter || event.key == Key.Enter)) {
-                                    if (event.type == KeyEventType.KeyUp) {
-                                        tvKeyboardRequested = true
-                                        keyboardController?.show()
-                                    }
-                                    return@onPreviewKeyEvent true
-                                }
                                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                                 when (event.key) {
                                     Key.DirectionUp -> focusManager.moveFocus(FocusDirection.Up)

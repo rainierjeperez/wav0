@@ -119,14 +119,11 @@ import com.metrolist.shared.generated.resources.crash_upload
 import com.metrolist.shared.generated.resources.crash_upload_disclosure
 import com.metrolist.shared.generated.resources.crash_upload_failed
 import com.metrolist.shared.generated.resources.crash_uploading
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.crash.CrashLogsScreen
 import com.metrolist.shared.ui.crash.CrashScreenshotHint
 import com.metrolist.shared.ui.crash.CrashScreenshotHintText
 import com.metrolist.shared.ui.icons.MetrolistIcons
-import com.metrolist.shared.ui.tv.tvHorizontalScrollFocus
-import com.metrolist.shared.ui.tv.tvVerticalScrollFocus
 import com.metrolist.shared.ui.utils.setText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -194,10 +191,7 @@ class CrashActivity : ComponentActivity() {
                 }
             }
             MaterialTheme(colorScheme = colorScheme) {
-                CompositionLocalProvider(
-                    LocalIsTv provides
-                        (resources.configuration.uiMode and Configuration.UI_MODE_TYPE_MASK == Configuration.UI_MODE_TYPE_TELEVISION),
-                ) {
+                run {
                     var showLogs by remember {
                         mutableStateOf(intent.action == CrashHandler.ACTION_LOGS && !incomingUpdateActionState.value)
                     }
@@ -318,7 +312,7 @@ class CrashActivity : ComponentActivity() {
     private fun shareCrashLog(crashLog: String) {
         try {
             val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
-            val fileName = "metrolist_crash_$timestamp.txt"
+            val fileName = "WAV0_crash_$timestamp.txt"
             val crashDir = File(cacheDir, "crashes").apply { mkdirs() }
             val crashFile = File(crashDir, fileName)
             crashFile.writeText(crashLog)
@@ -416,8 +410,7 @@ private fun CrashScreen(
                     .fillMaxSize()
                     .padding(paddingValues)
                     .padding(horizontal = 16.dp)
-                    .verticalScroll(verticalScrollState)
-                    .tvVerticalScrollFocus(verticalScrollState),
+                    .verticalScroll(verticalScrollState),
         ) {
             Text(
                 text = stringResource(Res.string.crash_description),
@@ -496,7 +489,7 @@ private fun CrashScreen(
                             lineHeight = 16.sp,
                         ),
                     color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.horizontalScroll(horizontalScrollState).tvHorizontalScrollFocus(horizontalScrollState),
+                    modifier = Modifier.horizontalScroll(horizontalScrollState),
                 )
             }
 

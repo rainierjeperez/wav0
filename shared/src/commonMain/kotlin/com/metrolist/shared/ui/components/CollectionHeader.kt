@@ -32,21 +32,9 @@ import com.metrolist.shared.generated.resources.more_options
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.theme.uiEnhanced
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import org.jetbrains.compose.resources.stringResource
 
 val CollectionHeaderHorizontalPadding = 16.dp
-
-internal fun mediumCollectionArtworkSize(
-    contentWidth: Dp,
-    contentHeight: Dp,
-): Dp =
-    minOf(
-        256.dp,
-        (contentWidth - CollectionHeaderHorizontalPadding * 2 - 24.dp) * 0.4f,
-        // Lazy headers have unbounded height; use the viewport to leave room for songs.
-        contentHeight.coerceAtLeast(0.dp) * 0.4f,
-    )
 
 fun collectionCoverShape(): RoundedCornerShape = RoundedCornerShape(uiEnhanced(8.dp, 28.dp))
 
@@ -54,8 +42,6 @@ fun collectionInfoCardShape(): RoundedCornerShape = RoundedCornerShape(uiEnhance
 
 @Composable
 internal fun CollectionHeader(
-    isWide: Boolean,
-    isMedium: Boolean,
     modifier: Modifier = Modifier,
     mediumArtworkSize: Dp = 176.dp,
     artwork: @Composable (Modifier, Dp) -> Unit,
@@ -64,32 +50,15 @@ internal fun CollectionHeader(
 ) {
     val headerModifier =
         when {
-            isWide -> Modifier.fillMaxWidth()
-            isMedium -> Modifier.fillMaxWidth().padding(horizontal = CollectionHeaderHorizontalPadding, vertical = 16.dp)
             else -> Modifier.fillMaxWidth().padding(horizontal = CollectionHeaderHorizontalPadding).padding(vertical = 8.dp)
         }
     Column(modifier.then(headerModifier)) {
-        if (isMedium && !isWide) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(24.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                artwork(Modifier.size(mediumArtworkSize), uiEnhanced(8.dp, 16.dp))
-                CollectionInfoCard(Modifier.weight(1f), content)
-            }
-        } else if (isWide) {
-            artwork(Modifier.fillMaxWidth().aspectRatio(1f), uiEnhanced(8.dp, 20.dp))
-            Spacer(Modifier.height(16.dp))
-            CollectionInfoCard(content = content)
-        } else {
-            // WAV0: a centered cover that leaves the first songs in view, with the title right on the background.
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                artwork(Modifier.fillMaxWidth(0.72f).widthIn(max = 320.dp).aspectRatio(1f), 10.dp)
-            }
-            Spacer(Modifier.height(20.dp))
-            CollectionInfoCard(content = content)
+        // WAV0: a centered cover that leaves the first songs in view, with the title right on the background.
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            artwork(Modifier.fillMaxWidth(0.72f).widthIn(max = 320.dp).aspectRatio(1f), 10.dp)
         }
+        Spacer(Modifier.height(20.dp))
+        CollectionInfoCard(content = content)
         actions?.let {
             Spacer(Modifier.height(8.dp))
             it()
@@ -114,7 +83,7 @@ fun DetailBackButton(
 ) {
     IconButton(
         onClick = onBackClick,
-        modifier = modifier.padding(start = 8.dp, top = 8.dp).tvFocusHighlight(CircleShape),
+        modifier = modifier.padding(start = 8.dp, top = 8.dp),
         shapes = IconButtonDefaults.shapes(),
     ) {
         Icon(
@@ -160,7 +129,6 @@ fun CollectionHeaderNavigation(
                                 onClick = onMoreOptions,
                                 modifier =
                                     Modifier
-                                        .tvFocusHighlight(CircleShape)
                                         .navigationPopupSource(),
                                 shapes = IconButtonDefaults.shapes(),
                             ) {

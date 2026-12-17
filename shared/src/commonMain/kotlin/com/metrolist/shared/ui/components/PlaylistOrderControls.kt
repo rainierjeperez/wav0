@@ -51,7 +51,6 @@ import com.metrolist.shared.model.allowsReordering
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
 import com.metrolist.shared.ui.menu.trackPressPosition
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 
 data class PlaylistOrderControlsText(
     val sortLabels: Map<PlaylistSongSort, String>,
@@ -88,7 +87,6 @@ fun PlaylistOrderControls(
             },
             modifier =
                 Modifier
-                    .tvFocusHighlight(CircleShape)
                     .menuAnchorSemantics(menuExpanded)
                     .semantics { selected = reorderMode },
             shapes = IconButtonDefaults.shapes(),

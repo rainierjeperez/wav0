@@ -66,7 +66,6 @@ import com.metrolist.shared.ui.menu.artistMediaMenuModel
 import com.metrolist.shared.ui.menu.loadMediaItemSongs
 import com.metrolist.shared.ui.menu.playlistMediaMenuModel
 import com.metrolist.shared.ui.menu.podcastMediaMenuModel
-import com.metrolist.shared.ui.menu.rememberDeleteUploadAction
 import com.metrolist.shared.ui.menu.rememberSongWithAlbum
 import com.metrolist.shared.ui.menu.rememberSpeedDialToggle
 import com.metrolist.shared.ui.menu.songMediaMenuModel
@@ -143,7 +142,6 @@ internal fun MobileItemMenu(
         is SongItem, is EpisodeItem -> {
             val song = rememberSongWithAlbum(item as? SongItem ?: (item as EpisodeItem).toSongItem())
             val pin = rememberSpeedDialToggle(song, database)
-            val deleteUploadAction = rememberDeleteUploadAction(song, database, onDismiss)
             val sheetState = rememberBottomSheetState(SheetValue.Hidden)
             ModalBottomSheet(
                 sheetState = sheetState,
@@ -160,7 +158,6 @@ internal fun MobileItemMenu(
                     MediaMenuSheetContent(
                         songMediaMenuModel(
                             song = song,
-                            deleteUploadAction = deleteUploadAction,
                             onDismiss = { onDismiss() },
                             isLiked = SongLikeState.isLikedAsState(song.id),
                             isDisliked = SongLikeState.isDislikedAsState(song.id),

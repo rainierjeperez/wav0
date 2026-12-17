@@ -53,7 +53,6 @@ import com.metrolist.android.utils.CrashHandler
 import com.metrolist.android.utils.IconUtils
 import com.metrolist.android.utils.SentryManager
 import com.metrolist.android.utils.createAppImageLoader
-import com.metrolist.android.utils.isAndroidTv
 import com.metrolist.android.widget.ExpressiveWidgetReceiver
 import com.metrolist.android.widget.MetrolistWidgetManager
 import com.metrolist.android.widget.MusicWidgetReceiver
@@ -401,7 +400,6 @@ class App :
         val applied = preferences.getBoolean("tv_continue_playback_default_v1", false)
         if (
             shouldApplyTvContinuePlaybackDefault(
-                isTv = isAndroidTv(),
                 hasLegacyInstallation = hadLegacyInstallationAtStartup,
                 onboardingComplete = onboardingManager.isComplete,
                 migrationApplied = applied,

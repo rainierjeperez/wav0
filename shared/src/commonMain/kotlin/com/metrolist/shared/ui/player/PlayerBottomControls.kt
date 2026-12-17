@@ -47,17 +47,12 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.constants.QueuePeekHeight
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.collapse
-import com.metrolist.shared.generated.resources.hours
-import com.metrolist.shared.generated.resources.hours_and_minutes
-import com.metrolist.shared.generated.resources.less_than_one_minute
-import com.metrolist.shared.generated.resources.minutes
 import com.metrolist.shared.generated.resources.more_options
 import com.metrolist.shared.generated.resources.mute
 import com.metrolist.shared.generated.resources.unmute
 import com.metrolist.shared.generated.resources.volume
 import com.metrolist.shared.model.RepeatMode
 import com.metrolist.shared.playback.LocalPlayerSession
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.PlayerConnectedButtonGroup
 import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.components.playerControlBlend
@@ -142,19 +137,7 @@ internal fun PlayerBottomControls(
         }
         if (showQueueHandle) {
             Spacer(modifier = Modifier.height(8.dp))
-            if (LocalIsTv.current) {
-                Box(
-                    modifier =
-                        Modifier
-                            .width(36.dp)
-                            .height(4.dp)
-                            .clip(RoundedCornerShape(2.dp))
-                            .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)),
-                )
-                Spacer(modifier = Modifier.height(12.dp))
-            } else {
-                Spacer(modifier = Modifier.height(if (compactHandleSpace) 8.dp else 16.dp))
-            }
+            Spacer(modifier = Modifier.height(if (compactHandleSpace) 8.dp else 16.dp))
         }
         Row(
             modifier =

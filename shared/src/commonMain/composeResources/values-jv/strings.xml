@@ -45,7 +45,6 @@
     <string name="mix">Campuran</string>
     <string name="details">Rincian</string>
     <string name="edit">Sunting</string>
-    <string name="start_radio">Wiwiti radio</string>
     <string name="play">Puter</string>
     <string name="pause">Jedha</string>
     <string name="play_next">Puter sakbanjuré</string>
@@ -171,7 +170,6 @@
     <string name="lyrics_curated_by">(dikirim déning %1$s)</string>
     <string name="lyrics_written_by">Ditulis déning %1$s</string>
     <string name="lyrics_auto_scroll_btn">Gulung otomatis</string>
-    <string name="squiggly">Mlengkung-mlengkung</string>
     <string name="action_logout">Metu</string>
     <string name="action_login">Mlebu</string>
     <string name="action_not_now">Mengko waé</string>
@@ -189,7 +187,6 @@
     <string name="auto_load_more_desc">Tambahaké lagu sing mirip kanthi otomatis nalika antrèan radio lan campuran mèh entèk</string>
     <string name="classic_recommendations">Rekomendasi klasik</string>
     <string name="classic_recommendations_desc">Susun Pilihan cepet saka riwayatmu ngrungokaké lagu lan puter antrèan pribadimu saka YouTube kanthi urut, kaya ing Metrolist 13</string>
-    <string name="classic_recommendations_desc_desktop">Puter antrèan pribadimu saka YouTube kanthi urut, kaya ing Metrolist 13</string>
     <string name="skip_silence">Langkahi pérangan sing sepi</string>
     <string name="audio_normalization">Normalisasi audio</string>
     <string name="auto_skip_next_on_error">Langsung menyang lagu sakbanjuré yèn ana masalah</string>
@@ -202,7 +199,6 @@
     <string name="music_video_resolution" tools:ignore="MissingTranslation">Résolusi video</string>
     <string name="music_video_resolution_desc" tools:ignore="MissingTranslation">Ganti résolusi video musik iki</string>
     <string name="music_video_resolution_current" tools:ignore="MissingTranslation">Lagi diputer</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">Cache video musik</string>
     <string name="clear_music_video_cache" tools:ignore="MissingTranslation">Resiki cache video musik</string>
     <string name="clear_music_video_cache_desc" tools:ignore="MissingTranslation">Busak data ing cache sing nggandhèngaké lagu karo videoné</string>
     <string name="image_cache">Cache gambar</string>
@@ -225,7 +221,6 @@
     <string name="size_used">%1$s dienggo</string>
     <string name="storage_in_total">Gunggungé %1$s</string>
     <string name="downloads">Undhuhan</string>
-    <string name="youtube_playlists">Dhaptar lagu YouTube</string>
     <string name="podcasts">Podcast</string>
     <string name="download_location">Panggonan undhuhan</string>
     <string name="animated_cover_resolution">Kualitas sampul animasi</string>
@@ -380,8 +375,6 @@
     <string name="settings_about_title">Babagan WAV0</string>
     <string name="metro_easter_egg_enabled">🚇 Sugeng rawuh ing Metro! Ati-ati karo sela antarané sepur lan peron.</string>
     <string name="metro_easter_egg_disabled">Mode Metro dipatèni</string>
-    <string name="metro_easter_egg_title">Mode Metro</string>
-    <string name="metro_easter_egg_description">Numpak sepur MP14 ing sadawané garis puteran. Gambar sepur gawéané @ipsumhh (x.com/ipsumhh).</string>
     <string name="devtools_render_backend">Mesin render</string>
     <string name="devtools_render_backend_description">Owah-owahan ditrapaké sawisé aplikasi diwiwiti manèh. Setèlan API render ing lingkungan lan JVM luwih diutamakaké. Skiko bisa nganggo mesin liya yèn mesin pilihanmu ora bisa diwiwiti.</string>
     <string name="devtools_render_backend_auto">Otomatis</string>
@@ -409,8 +402,6 @@
     <string name="ui_enhancements_description">Gambar luwih bunder, wujud gambar artis luwih èksprésif lan tombol puter diganti tandha lagu lagi diputer</string>
     <string name="song_artwork_colors">Warna saka gambar lagu</string>
     <string name="song_artwork_colors_description">Ganti warna aplikasi manut gambar lagu sing lagi diputer yèn ana</string>
-    <string name="matugen_colors">Warna Matugen</string>
-    <string name="matugen_colors_description">Gunakaké palèt warna latar layar sing ditulis Matugen ing ~/.config/metrolist/matugen.properties</string>
     <string name="theme_palette_content">Kontèn</string>
     <string name="theme_palette_dynamic">Dinamis</string>
     <string name="theme_palette_style">Gaya palèt</string>
@@ -453,20 +444,15 @@
     <string name="app_font_download_error">Ora bisa ngundhuh %1$s. Priksa sambunganmu lan coba manèh.</string>
     <string name="app_font_import_custom">Impor berkas TTF utawa OTF</string>
     <string name="appearance_mini_player">Pamuter mini</string>
-    <string name="appearance_mini_player_type">Jinis pamuter mini</string>
     <string name="appearance_player">Pamuter</string>
     <string name="appearance_player_style">Gaya pamuter</string>
     <string name="appearance_player_style_description">Pamuter, sampul, latar, panggeser, warna tombol</string>
     <string name="layout">Tata letak</string>
     <string name="background">Latar</string>
-    <string name="progress_bar">Garis kemajuan</string>
     <string name="immersive_player">Pamuter layar kebak</string>
     <string name="immersive_player_description">Dhelikaké bilah sistem nalika pamuter digedhèkaké</string>
-    <string name="song_gestures">Obahing driji kanggo lagu</string>
-    <string name="appearance_enable_swipe_to_change_track">Usap gambar kanggo ganti trek</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Puter video ing pamuter mini</string>
     <string name="appearance_play_videos_in_mini_player_desc" tools:ignore="MissingTranslation">Tampilaké video musik nalika pamuter mini dicilikaké</string>
-    <string name="appearance_mini_player_swipe_sensitivity">Kepekaan usapan</string>
     <string name="appearance_misc">Liya-liyané</string>
     <string name="appearance_default_open_tab">Tab sing dibukak kanthi baku</string>
     <string name="appearance_navigation_tabs">Tab navigasi</string>
@@ -485,8 +471,6 @@
     <string name="appearance_show_liked_playlist">Dhaptar lagu sing disenengi</string>
     <string name="appearance_show_downloaded_playlist">Dhaptar lagu sing diundhuh</string>
     <string name="appearance_show_top_playlist">Dhaptar lagu paling populer</string>
-    <string name="appearance_show_uploaded_playlist">Dhaptar lagu sing diunggah</string>
-    <string name="appearance_show_cached_playlist">Dhaptar lagu ing cache</string>
     <string name="player_settings_title">Pamuter lan audio</string>
     <string name="lyrics_settings_title">Lirik</string>
     <string name="open_lyrics_settings">Setèlan lirik</string>
@@ -545,31 +529,8 @@
     <plurals name="blocked_artists_count">
         <item quantity="other">%1$d artis diblokir</item>
     </plurals>
-    <string name="android_auto_pinned_playlists">Dhaptar lagu kanggo nyopir sing disemataké</string>
-    <string name="android_auto_pinned_playlists_desc">Pilih nganti enem dhaptar lagu supaya katon dhisik ing kaca ngarep mobil lan bisa diputer kanthi sapisan tutul. Urutané manut pilihanmu.</string>
-    <string name="android_auto_pinned_playlists_count">Disemataké: %1$d saka %2$d</string>
-    <string name="android_auto_choose_pinned_playlists">Pilih dhaptar lagu kanggo nyopir</string>
-    <string name="android_auto_pinned_playlist_mode">Puteran dhaptar lagu</string>
-    <string name="android_auto_pinned_playlist_mode_desc">Pilih cara miwiti dhaptar lagu kanggo nyopir sing disemataké</string>
-    <string name="android_auto_play_in_order">Puter kanthi urut</string>
-    <string name="android_auto_show_tracks">Tampilaké trek</string>
-    <string name="android_auto_no_playlists">Ora ana dhaptar lagu sing kasedhiya.</string>
-    <string name="android_auto_local_playlist">Dhaptar lagu sing disimpen</string>
     <string name="android_auto_youtube_playlist">Dhaptar lagu YouTube</string>
-    <string name="android_auto_driving_playlists">Dhaptar lagu kanggo nyopir</string>
-    <string name="android_auto_song_playback_mode">Puteran lagu saka panggolèkan</string>
-    <string name="android_auto_song_playback_mode_desc">Pilih apa sing diputer nalika ngeklik lagu ing asil panggolèkan</string>
-    <string name="android_auto_play_queue">Antrèan asil panggolèkan</string>
-    <string name="android_auto_play_single_song">Mung lagu sing dipilih</string>
-    <string name="android_auto_play_radio">Campuran radio lagu sing dipilih</string>
-    <string name="android_auto_templates">Layar mobil kanggo sopir</string>
-    <string name="android_auto_templates_desc">Tampilaké pérangan kaca ngarep lan layar puteran wutuh ing Android Auto. Patèni kanggo nganggo panjelajah media standar. Sambungaké manèh ponsèlmu kanggo ngetrapaké.</string>
-    <string name="android_auto_voice_search_name_conflict">Jeneng padha ing panggolèkan swara</string>
-    <string name="android_auto_voice_search_name_conflict_desc">Yèn jeneng cocog karo judhul lagu lan jeneng artis, pilih arep muter lagu kuwi utawa lagu-laguné artis kuwi.</string>
-    <string name="android_auto_voice_search_prefer_song">Utamakaké lagu</string>
-    <string name="android_auto_voice_search_prefer_artist">Utamakaké artis</string>
     <string name="my_top_100">100 lagu paling kerep takputer</string>
-    <string name="uploaded_playlist_name">Wis diunggah</string>
     <string name="prompt_continue_playback">Takon dhisik sadurungé nerusaké puteran</string>
     <string name="resume_on_open_title">Yèn musik isih diputer nalika aplikasi ditutup</string>
     <string name="resume_on_open_nothing">Aja nindakaké apa-apa</string>
@@ -656,14 +617,6 @@
     <string name="clear_fetched_lyrics">Busak lirik sing wis dijupuk</string>
     <string name="clear_fetched_lyrics_description">Jupuk lirik manèh saka panyedhiya sing kokanggo saiki. Lirik gawéanmu, lirik sing kokpilih kanggo lagu lan pangaturan wektu lirik tetep disimpen.</string>
     <string name="clear_fetched_lyrics_confirm">Busak kabèh lirik sing dijupuk saka panyedhiya? Lirik bakal dijupuk manèh nalika laguné diputer manèh.</string>
-    <string name="updates_install_method">Pasang panganyaran nganggo</string>
-    <string name="updates_install_method_desc">Root lan Shizuku masang panganyaran tanpa takon dhisik.</string>
-    <string name="updates_install_method_system">Pamasang pakèt Android</string>
-    <string name="updates_install_method_root">Root</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">Aksès root ditolak utawa ora kasedhiya</string>
-    <string name="updates_shizuku_unavailable">Shizuku ora mlaku</string>
-    <string name="updates_shizuku_denied">Idin Shizuku ditolak</string>
     <string name="updates_auto_install">Pasang panganyaran kanthi otomatis</string>
     <string name="updates_auto_install_desc">Undhuh lan pasang panganyaran nalika ora ana sing diputer. Perlu root, Shizuku, utawa Android 12 utawa luwih anyar mawa idin masang aplikasi.</string>
     <string name="listenbrainz_server_url">URL sèrvèr</string>
@@ -744,19 +697,10 @@
     <string name="listen_together_host">Sing duwé kamar</string>
     <string name="listen_together_host_action">Bukak kamar</string>
     <string name="player_type">Jinis pamuter</string>
-    <string name="player_type_modern">Modhèren</string>
-    <string name="player_type_vintage">Gaya lawas</string>
-    <string name="player_type_expressive">Èksprésif</string>
     <string name="player_type_classic">Klasik</string>
     <string name="player_thumbnail_style">Gambar cilik</string>
     <string name="player_background_style">Latar</string>
     <string name="themed">Manut téma</string>
-    <string name="slider_style">Gaya panggeser</string>
-    <string name="slider_standard">Standar</string>
-    <string name="slider_standard_buffered">Standar mawa buffer</string>
-    <string name="wavy">Mombak</string>
-    <string name="slim">Tipis</string>
-    <string name="slider_track_thickness">Kandelé panggeser</string>
     <string name="playback_speed">Kacepetan puteran</string>
     <string name="equalizer">Ékualiser</string>
     <string name="adjust_audio_equalizer">Setèl ékualiser audio</string>
@@ -794,8 +738,6 @@
     <string name="updates_status_current">Wis dianyari menyang WAV0 %1$s</string>
     <string name="updates_auto_check">Priksa panganyaran kanthi otomatis</string>
     <string name="updates_notifications">Kabar panganyaran</string>
-    <string name="updates_nightly_builds">Vèrsi Nightly</string>
-    <string name="updates_nightly_builds_desc">Entuk vèrsi anyar saben ana owah-owahan. Vèrsi Nightly bisa waé durung stabil.</string>
     <string name="updates_share_app">Bagèkaké aplikasi</string>
     <string name="updates_share_apk">Bagèkaké APK aplikasi</string>
     <string name="updates_share_apk_error">Ora bisa nyiyapaké APK aplikasi kanggo dibagèkaké.</string>
@@ -958,15 +900,12 @@
     <string name="clear_section">Busak %1$s</string>
     <string name="clear_selection">Busak pilihan</string>
     <string name="client">Klièn</string>
-    <string name="collection_sort_newest">Paling anyar</string>
-    <string name="collection_sort_oldest">Paling lawas</string>
     <string name="play_oldest_first">Puter wiwit sing paling lawas</string>
     <string name="compact_rounded">Ringkes lan bunder</string>
     <string name="configured">Wis disetèl</string>
     <string name="could_not_add_to_playlist">Ora bisa nambahaké menyang %1$s: %2$s</string>
     <string name="could_not_finish_adding_song">Ora bisa ngrampungaké anggoné nambahaké %1$s: %2$s</string>
     <string name="could_not_finish_removing_songs">Ora bisa ngrampungaké anggoné mbusak lagu: %1$s</string>
-    <string name="could_not_queue_download">Ora bisa ngantrekaké undhuhan</string>
     <string name="deepl_api_key">Kunci API DeepL</string>
     <string name="delete_all_recent_from_searches_question">Busak kabèh lagu saka panggolèkan pungkasan?</string>
     <string name="delete_all_recent_searches_question">Busak kabèh panggolèkan pungkasan?</string>
@@ -983,7 +922,6 @@
     <string name="disliked_song">Lagu sing ora disenengi</string>
     <string name="dislike_song">Tandhani ora seneng lagu</string>
     <string name="done">Rampung</string>
-    <string name="download_not_found">Undhuhan ora ketemu</string>
     <string name="drag_to_reorder">Sèrèt kanggo ngowahi urutan</string>
     <string name="duplicate_song">Lagu rangkep</string>
     <string name="duration">Durasi</string>
@@ -1037,11 +975,9 @@
     <string name="language_thai">Thai</string>
     <string name="language_ukrainian">Ukraina</string>
     <string name="less_than_one_minute">Kurang saka semenit</string>
-    <string name="library_cached_songs">Lagu ing cache</string>
     <string name="library_favorite_songs">Lagu favorit</string>
     <string name="library_offline_songs">Lagu offline</string>
     <string name="library_top_songs">Lagu sing paling kerep kokputer</string>
-    <string name="library_uploaded_songs">Lagu sing kokunggah</string>
     <string name="listen_together_add_custom_server">Tambahaké sèrvèr pilihanmu</string>
     <string name="listen_together_add_queue_title">Tambahaké %1$s?</string>
     <string name="listen_together_server">Sèrvèr</string>
@@ -1065,7 +1001,6 @@
     <string name="loading">Lagi ngamot…</string>
     <string name="local">Lokal</string>
     <string name="local_file">Berkas lokal</string>
-    <string name="lock_queue">Kunci antrèan</string>
     <string name="login_failed_with_error">Gagal mlebu: %1$s</string>
     <string name="lyrics_romanization_as_main_description">Tampilaké larik asli ing ngisoré. Sorotan saben tembung mung ana ing tèks asli.</string>
     <string name="lyrics_romanization_detect_cyrillic_per_line">Kenali aksara Kiril saben larik</string>
@@ -1116,7 +1051,6 @@
     <string name="podcast">Podcast</string>
     <string name="profile">Profil</string>
     <string name="profiles">Profil</string>
-    <string name="queued_song">%1$s wis mlebu antrèan</string>
     <string name="recent_from_searches">Saka panggolèkan pungkasan</string>
     <string name="recent_searches">Panggolèkan pungkasan</string>
     <string name="recognition_failed">Gagal ngenali</string>
@@ -1133,10 +1067,8 @@
     <string name="remove">Busak</string>
     <string name="remove_all">Busak kabèh</string>
     <string name="removed_dislike">Tandha ora seneng wis dibusak</string>
-    <string name="removed_download">Undhuhan wis dibusak</string>
     <string name="removed_from_library">Wis dibusak saka koleksi</string>
     <string name="remove_dislike">Busak tandha ora seneng</string>
-    <string name="remove_from_device">Busak saka piranti</string>
     <string name="remove_from_favorites">Busak saka favorit</string>
     <string name="remove_from_recent_question">Busak saka dhaptar pungkasan?</string>
     <string name="remove_from_saved_episodes">Busak saka épisode sing disimpen</string>
@@ -1169,7 +1101,6 @@
     <string name="share_song">Bagèkaké lagu</string>
     <string name="share_song_to_story">Bagèkaké menyang crita</string>
     <string name="shuffle_playlist">Acak dhaptar lagu</string>
-    <string name="sign_in_on_tv">Mlebu ing TV</string>
     <string name="sign_in_to_youtube_music">Mlebu menyang YouTube Music</string>
     <string name="choose_youtube_channel">Pilih saluran YouTube</string>
     <string name="choose_youtube_channel_description">Akun Google iki duwé luwih saka siji saluran. Pilih sing arep kokanggo.</string>
@@ -1223,15 +1154,12 @@
     <string name="tracks">Trek</string>
     <string name="theme_mode_dark">Peteng</string>
     <string name="theme_mode_light">Padhang</string>
-    <string name="tv_sign_in_warning">Kaca mlebu Google bisa waé angèl dienggo nganggo remot. Sambungaké papan tombol utawa mouse yèn ana kolom sing ora bisa digayuh nganggo D-pad.</string>
     <string name="unable_to_load_podcast">Ora bisa ngamot podcast</string>
     <string name="unable_to_update_podcast">Ora bisa nganyari podcast</string>
     <string name="unavailable">Ora kasedhiya</string>
     <string name="unknown_artist">Artis ora dingertèni</string>
     <string name="unlike">Busak tandha seneng</string>
-    <string name="unlock_queue">Bukak kunci antrèan</string>
     <string name="upload">Unggah</string>
-    <string name="uploaded_song_to_youtube_music">Lagu wis diunggah menyang YouTube Music</string>
     <string name="use_search_text">Gunakaké tèks panggolèkan</string>
     <string name="use_suggestion">Gunakaké saran</string>
     <string name="song">Lagu</string>
@@ -1243,7 +1171,6 @@
     <string name="library_empty">Koleksimu isih kosong</string>
     <string name="library_albums_liked_empty">Durung ana album sing disenengi. Pilih Koleksi kanggo ndeleng album saka lagu ing koleksimu.</string>
     <string name="new_playlist">Dhaptar lagu anyar</string>
-    <string name="new_label">Anyar</string>
     <string name="sort_options">Pilihan urutan</string>
     <string name="grid_view">Kothak-kothak</string>
     <string name="list_view">Dhaptar</string>
@@ -1323,7 +1250,6 @@
     <string name="fonts">Fon</string>
     <string name="liked">Disenengi</string>
     <string name="my_top">Sing paling kerep takputer</string>
-    <string name="cached_playlist">Ing cache</string>
     <string name="cancel">Batal</string>
     <string name="show_more">Tampilaké luwih akèh</string>
     <string name="show_less">Tampilaké luwih sithik</string>
@@ -1332,7 +1258,6 @@
         <item quantity="other">Kaping %1$d</item>
     </plurals>
     <string name="seek_duration">Durasi lompatan</string>
-    <string name="seek_duration_description">Cacah detik sing dilangkahi nganggo tombol panah</string>
     <string name="seek_duration_description_android">Cacah detik sing dilangkahi nalika nutul gambar kaping pindho utawa nganggo tombol lompat</string>
     <string name="seek_duration_description_skip_controls">Cacah detik sing dilangkahi nganggo tombol lompat</string>
     <string name="seek_feedback_seconds">%1$d s</string>
@@ -1362,7 +1287,6 @@
     <string name="persistent_shuffle_desc">Tetep uripaké mode acak nalika miwiti lagu utawa dhaptar lagu anyar</string>
     <string name="remember_shuffle_and_repeat">Élingi mode acak lan balèn</string>
     <string name="remember_shuffle_and_repeat_desc">Élingi mode acak lan balèn nalika aplikasi diwiwiti manèh</string>
-    <string name="export_playlist">Èkspor dhaptar lagu</string>
     <string name="sync_playlist">Sinkronaké dhaptar lagu</string>
     <string name="export_failed">Gagal ngekspor dhaptar lagu</string>
     <string name="auto_download_on_like">Undhuh otomatis nalika ditandhani seneng</string>
@@ -1540,7 +1464,6 @@
     <string name="restore_confirm_title">Pulihaké serepan?</string>
     <string name="restore_confirm_message">Data aplikasimu bakal dipulihaké saka serepan.</string>
     <string name="uploading">Lagi ngunggah…</string>
-    <string name="upload_failed">Gagal ngunggah</string>
     <string name="onboarding_welcome_description">Atur privasi lan idin sistem sadurungé pisanan ngrungokaké musik.</string>
     <string name="onboarding_welcome_privacy_description">Atur pilihan privasimu sadurungé pisanan ngrungokaké musik.</string>
     <string name="onboarding_migration_title">Koleksimu saka v13 ana ing kéné</string>
@@ -1625,7 +1548,6 @@
     <string name="spotify_import_loading_library">Lagi ngamot koleksi Spotify-mu</string>
     <string name="spotify_import_loading_playlists">Lagi ngamot dhaptar lagu Spotify</string>
     <string name="spotify_import_error_no_playlists">Ora ana dhaptar lagu Spotify sing ketemu.</string>
-    <string name="spotify_import_error_sign_in_failed">Gagal mlebu menyang Spotify.</string>
     <string name="spotify_import_error_load_playlists">Ora bisa ngamot dhaptar lagu Spotify sing dipilih.</string>
     <string name="spotify_import_error_no_matched_songs">Ora ana lagu ing dhaptar iki sing bisa dicocogaké.</string>
     <string name="spotify_import_error_import_failed">Gagal ngimpor dhaptar lagu Spotify.</string>
@@ -1641,21 +1563,7 @@
     <string name="settings_localization">Basa lan wilayah</string>
     <string name="settings_content_language">Basa baku kontèn</string>
     <string name="settings_content_country">Negara baku kontèn</string>
-    <string name="settings_layouts">Tata letak</string>
-    <string name="settings_app_layout">Tata letak aplikasi</string>
-    <string name="settings_layout_canvas">Kanvas</string>
-    <string name="settings_layout_stage">Panggung</string>
-    <string name="settings_floating_search">Panggolèkan ngambang</string>
-    <string name="settings_floating_search_description">Bukak panggolèkan ing jendhéla sembul Spotlight</string>
-    <string name="settings_system_window_frame">Bingkai jendhéla sistem</string>
-    <string name="settings_system_window_frame_description">Gunakaké bingkai jendhéla sistem kanggo ngganti paèsan khusus. Aplikasi kudu diwiwiti manèh.</string>
-    <string name="settings_disable_wayland_fix">Patèni koreksi skala Wayland</string>
-    <string name="settings_disable_wayland_fix_description">Patèni detèksi skala otomatis kanggo sési Wayland. Aplikasi kudu diwiwiti manèh.</string>
-    <string name="settings_crop_album_art">Potong gambar album</string>
-    <string name="settings_crop_album_art_description">Potong gambar album supaya pas karo antarmuka pamuter</string>
     <string name="settings_solid">Polos</string>
-    <string name="settings_swap_player_controls">Ijol panggonané tombol pamuter lan katrangan lagu</string>
-    <string name="settings_swap_player_controls_description">Pasang kontrol pamuter ing tengah lan katrangan lagu ing kiwa</string>
     <string name="settings_artist_icon_source">Sumber ikon artis</string>
     <string name="settings_artist_banner_source">Sumber spanduk artis</string>
     <string name="settings_artist_source_custom">Pilihanmu</string>
@@ -1798,7 +1706,6 @@
     <string name="fullscreen">Layar kebak</string>
     <string name="go_back">Bali</string>
     <string name="go_forward">Maju</string>
-    <string name="search_music">Golèk musik</string>
     <string name="clear_search">Resiki panggolèkan</string>
     <string name="remove_from_search_history">Busak %1$s saka riwayat panggolèkan</string>
     <string name="downloading">Lagi ngundhuh</string>
@@ -1819,8 +1726,6 @@
     <string name="prefer_word_synced_lyrics_description">Golèk wektu saben tembung ing sumber sing aktif sadurungé nganggo lirik sing disinkronaké saben larik utawa lirik biasa</string>
     <string name="thumbnail">Gambar cilik</string>
     <string name="miniplayer">Pamuter mini</string>
-    <string name="pin_miniplayer_on_hyprland">Pamuter mini tetep katon ing kabèh ruang kerja</string>
-    <string name="pin_miniplayer_on_hyprland_description">Semataké jendhéla ngambang ing Hyprland nalika mbukak pamuter mini manèh</string>
     <string name="no_track_playing">Ora lagi muter</string>
     <string name="enter_focus_mode">Mlebu mode fokus</string>
     <string name="close_miniplayer">Tutup pamuter mini</string>
@@ -1977,13 +1882,6 @@
     <string name="tray_previous_track">Trek sadurungé</string>
     <string name="tray_hide_window">Dhelikaké jendhéla</string>
     <string name="tray_show_window">Tampilaké jendhéla</string>
-    <string name="desktop_minimize_to_tray">Cilikaké menyang baki sistem</string>
-    <string name="desktop_minimize_to_tray_desc">Nalika jendhéla ditutup, WAV0 bakal dicilikaké menyang baki sistem</string>
-    <string name="desktop_tray_toggle_on_click">Dhelikaké utawa tampilaké nalika baki sistem diklik</string>
-    <string name="desktop_tray_toggle_on_click_desc">Klik kiwa ing ikon baki sistem kanggo mbukak utawa nutup jendhéla WAV0</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Klik tengen ing ikon baki sistem kanggo mbukak utawa nutup jendhéla WAV0</string>
-    <string name="desktop_show_taskbar_progress">Tampilaké kemajuan puteran ing bilah tugas</string>
-    <string name="desktop_show_taskbar_progress_desc">Tampilaké kemajuan trek saiki ing ikon bilah tugas</string>
     <string name="tray_show_miniplayer">Tampilaké pamuter mini</string>
     <string name="tray_hide_miniplayer">Dhelikaké pamuter mini</string>
     <string name="tray_settings">Setèlan</string>
@@ -2284,14 +2182,6 @@
     <string name="playlist_add_progress">Wis mrosès %1$d saka %2$d trek</string>
     <string name="playlist_add_stopped">%1$d trek wis rampung utawa wis ana. %2$d trek durung dikonfirmasi. Trek sing wis ditambahaké tetep disimpen.</string>
     <string name="playlist_add_uncertain">Panjaluk pungkasan bisa waé wis kasil. Priksa dhaptar lagu sadurungé nyoba manèh.</string>
-    <string name="upload_sign_in_required">Mlebua menyang YouTube Music sadurungé ngunggah lagu.</string>
-    <string name="upload_unsupported_type">YouTube Music ora ndhukung format berkas iki. Owahi dadi MP3, M4A, WMA, FLAC, utawa OGG sadurungé diunggah. Berkas Ogg Opus (.opus) uga didhukung.</string>
-    <string name="upload_empty_file">Berkas sing dipilih kosong utawa ukurané ora dingertèni.</string>
-    <string name="upload_too_large">Ukuran unggahan YouTube Music kudu kurang saka 300 MB.</string>
-    <string name="upload_http_error">Gagal ngunggah (%1$d).</string>
-    <string name="upload_already_exists">Lagu iki wis ana ing unggahan YouTube Music-mu.</string>
-    <string name="delete_upload">Busak unggahan</string>
-    <string name="delete_upload_question">Busak unggahan iki saka YouTube Music?</string>
     <string name="like_all">Senengi kabèh</string>
     <string name="dislike_all">Tandhani ora seneng kabèh</string>
     <plurals name="import_review_playlists">
@@ -2420,7 +2310,6 @@
     <string name="library_load_failed">Ora bisa ngamot koleksimu. Priksa sambunganmu lan coba manèh.</string>
     <string name="recognition_microphone_permission_description">Idinaké aksès mikropon kanggo ngenali musik. Yèn panjaluk idin wis ora katon, uripaké ing setèlan aplikasi.</string>
     <string name="app_font_reset_confirm">Busak fon sing diimpor lan gunakaké fon sistem?</string>
-    <string name="android_auto_playlists_load_failed">Ora bisa ngamot kabèh dhaptar lagu YouTube.</string>
     <string name="import_choose_single_playlist">Pilih dhaptar lagu utawa lagu sing disenengi kanggo diimpor menyang tujuan dhéwé.</string>
     <string name="import_error_track_limit">Pilih dhaptar lagu luwih sithik. Saben impor bisa ngemot nganti %1$d trek.</string>
     <string name="updates_notification_settings">Setèlan kabar Android</string>
@@ -2517,10 +2406,6 @@
     <string name="statistics_share">Bagèkaké statistik ngrungokaké</string>
     <string name="statistics_save_image">Simpen gambar statistik</string>
     <string name="statistics_share_failed">Ora bisa gawé utawa mbagèkaké gambar statistik. Coba manèh.</string>
-    <string name="queue_move">Pindhah</string>
-    <string name="queue_multi_select">Pilih luwih saka siji</string>
-    <string name="queue_move_hint">Pindhah: pencèt OK kanggo njupuk utawa nyeleh trek, Ndhuwur/Ngisor kanggo mindhah, lan Bali kanggo mungkasi.</string>
-    <string name="queue_select_hint">Pilih luwih saka siji: pencèt OK kanggo milih trek. Pencèt Tengen utawa penet terus OK kanggo mbukak pilihan tumindak.</string>
     <string name="device_connect_direct_title">Sambung nganggo alamat IP</string>
     <string name="device_connect_direct_address">Alamat IP lan port</string>
     <string name="device_connect_direct_hint">Piranti iki nampa sambungan ing port %1$d. Lebokaké IP LAN utawa VPN piranti sijiné lan port kanggo nampa sambungan nganggo format IPv4:port utawa [IPv6]:port. Cocogaké kode panggathukan ing piranti loro.</string>
@@ -2563,8 +2448,6 @@
     <string name="artist_photo_uploaded">Diunggah tanggal %1$s</string>
     <string name="artist_photo_view_author">Deleng profil Last.fm sing ngunggah</string>
     <string name="artist_photo_details_unavailable">Rincian gambar ora kasedhiya</string>
-    <string name="android_auto_quick_add_playlist">Dhaptar lagu kanggo nambah cepet</string>
-    <string name="android_auto_quick_add_playlist_not_set">Pilih dhaptar lagu kanggo nambah cepet ing setèlan Android Auto.</string>
     <string name="artist_lastfm_listeners">Pamireng Last.fm</string>
     <string name="artist_lastfm_scrobbles">Scrobble Last.fm</string>
     <string name="artist_lastfm_biography">Biografi Last.fm</string>
@@ -2606,7 +2489,6 @@
     <string name="lyrics_editor_save_error">Ora bisa nyimpen lirikmu. Coba manèh sadurungé metu saka panyunting.</string>
     <string name="lyrics_editor_limit_error">Lirik iki ngluwihi ukuran sing didhukung. Drafmu tetep disimpen. Cekakna dhisik sadurungé ngekspor utawa nyinkronaké.</string>
     <string name="settings_appearance_overview">Téma, fon lan tampilan pamuter</string>
-    <string name="settings_android_auto_overview">Dhaptar lagu kanggo nyopir lan tujuan kanggo nambah cepet</string>
     <string name="settings_about_overview">Panyumbang, pranala komunitas lan lisènsi</string>
     <string name="settings_supported_links_overview">Pilih pranala YouTube sing dibukak nganggo WAV0</string>
     <string name="settings_equalizer_overview">Prasetèl swara, pita frékuènsi lan profil</string>
@@ -2632,13 +2514,9 @@
     <string name="settings_artist_banner_summary">Pilih gambar spanduk saka YouTube, Apple Music, Last.fm utawa gambar pilihanmu dhéwé</string>
     <string name="settings_auto_playlist_summary">Tampilaké dhaptar lagu otomatis iki ing koleksimu</string>
     <string name="settings_palette_style_summary">Ganti cara aplikasi nyampur warna téma sing digawé otomatis</string>
-    <string name="settings_library_density_summary">Cacah kolom ing tampilan kothak koleksi</string>
-    <string name="settings_library_grid_columns">Kolom tampilan kothak koleksi</string>
     <string name="settings_interface_density_summary">Ukuran tèks, ikon lan kontrol ing saindhenging aplikasi</string>
     <string name="settings_initial_tab_summary">Pilih tab sing dibukak nalika aplikasi diwiwiti</string>
     <string name="settings_bottom_navigation_summary">Navigasi tetep ing ngisor nalika layar amba</string>
-    <string name="settings_app_layout_summary">Pilih cara mbagi jendhéla kanggo kontèn lan pamuter</string>
-    <string name="settings_swipe_sensitivity_summary">Atur gampang orané ganti trek kanthi usapan</string>
     <string name="settings_player_control_summary">Tampilaké kontrol iki ing pamuter sing digedhèkaké</string>
     <string name="settings_mini_player_control_summary">Tampilaké kontrol iki ing pamuter mini</string>
     <string name="settings_mini_player_progress_summary">Tampilaké kemajuan puteran ngubengi gambar pamuter mini</string>
@@ -2655,7 +2533,6 @@
     <string name="settings_discord_activity_type_summary">Pilih carané Discord mènèhi labèl aktivitas musikmu</string>
     <string name="settings_discord_activity_name_summary">Jeneng sing katon ing sandhingé jinis aktivitas ing Discord</string>
     <string name="settings_discord_link_button_summary">Tampilaké tombol pranala ing profil Discord-mu</string>
-    <string name="settings_quick_add_summary">Dhaptar lagu kanggo tombol Tambahaké menyang dhaptar lagu ing Android Auto</string>
     <string name="settings_room_server_summary">Pilih sèrvèr sing nyambungaké anggota kamar</string>
     <string name="settings_room_blocks_summary">Wong sing kokblokir supaya ora bisa mlebu kamarmu</string>
     <string name="settings_room_help_summary">Kode kamar, kontrol sing duwé kamar lan usul lagu</string>
@@ -2670,7 +2547,6 @@
     <string name="settings_thumbnail_shape_summary">Pilih wujud gambar ing pamuter sing digedhèkaké</string>
     <string name="settings_audio_quality_summary">Kualitas luwih dhuwur nganggo data lan papan panyimpenan luwih akèh</string>
     <string name="settings_resume_prompt_summary">Mung ditrapaké yèn isih ana sing diputer nalika aplikasi ditutup</string>
-    <string name="settings_player_layout_summary">Ganti tata letak gambar lan kontrol puteran</string>
     <string name="settings_filter_q_summary">Q ngatur ambané utawa résonansi panyaring sing dipilih</string>
     <string name="youtube_sync_failed">Ora bisa nyinkronaké karo YouTube Music. Priksa sambunganmu utawa mlebua manèh.</string>
     <string name="playlist_picker_library_order">Urutan koleksi</string>
@@ -2722,7 +2598,6 @@
     <string name="discord_time_left">Isih %1$s</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">Kowé mencèt tombol puter.</string>
     <string name="wrapped_time_heading">Wektu sing ora muspra</string>
     <string name="wrapped_year">Wrapped %1$s kanggo kowé</string>

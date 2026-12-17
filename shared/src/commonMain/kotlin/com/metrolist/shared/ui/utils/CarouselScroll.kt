@@ -20,7 +20,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.metrolist.shared.utils.isDesktop
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -79,7 +78,7 @@ fun rememberGalleryFlingBehavior(delegate: FlingBehavior = ScrollableDefaults.fl
  * default behavior, so desktop keeps it there; desktop drags still use this behavior through [carouselScroll].
  */
 @Composable
-fun FlingBehavior.forLazyRow(): FlingBehavior = if (isDesktop) ScrollableDefaults.flingBehavior() else this
+fun FlingBehavior.forLazyRow(): FlingBehavior = this
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -111,20 +110,16 @@ fun Modifier.carouselScroll(
 
     // Desktop containers animate wheel input and settle snapping through Compose Foundation.
     val wheelModifier =
-        if (isDesktop) {
-            this
-        } else {
-            mouseWheelScroll(horizontal = true) { delta ->
-                if ((delta > 0f && state.canScrollForward) || (delta < 0f && state.canScrollBackward)) {
-                    settling.cancel()
-                    wheelScope.launch { state.scroll(MutatePriority.UserInput) { scrollBy(delta) } }
-                    if (flingBehavior != null) {
-                        settling.schedule()
-                    }
-                    delta
-                } else {
-                    0f
+        mouseWheelScroll(horizontal = true) { delta ->
+            if ((delta > 0f && state.canScrollForward) || (delta < 0f && state.canScrollBackward)) {
+                settling.cancel()
+                wheelScope.launch { state.scroll(MutatePriority.UserInput) { scrollBy(delta) } }
+                if (flingBehavior != null) {
+                    settling.schedule()
                 }
+                delta
+            } else {
+                0f
             }
         }
     return wheelModifier

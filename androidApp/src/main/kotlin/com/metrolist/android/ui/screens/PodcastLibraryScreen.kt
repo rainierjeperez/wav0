@@ -65,8 +65,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.playback.LocalPlayerConnection
-import com.metrolist.android.playback.SongDownloadManager
-import com.metrolist.android.ui.download.rememberDownloadPermissionGate
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.entities.PodcastEntity
 import com.metrolist.shared.db.entities.Song
@@ -115,7 +113,6 @@ import com.metrolist.shared.ui.menu.BuiltinPlaylistMenuButton
 import com.metrolist.shared.ui.menu.groupedMenuItemShapes
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.theme.gridCellShape
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.utils.formatDuration
 import com.metrolist.shared.utils.normalizeForSearch
 import kotlinx.coroutines.launch
@@ -575,15 +572,7 @@ private fun DownloadSortHeader(
                         SplitButtonDefaults.TonalLeadingButton(
                             onClick = { expanded = true },
                             modifier =
-                                Modifier
-                                    .tvFocusHighlight(
-                                        RoundedCornerShape(
-                                            topStart = 24.dp,
-                                            bottomStart = 24.dp,
-                                            topEnd = 4.dp,
-                                            bottomEnd = 4.dp,
-                                        ),
-                                    ).menuAnchorSemantics(expanded),
+                                Modifier.menuAnchorSemantics(expanded),
                         ) {
                             Text(
                                 text =
@@ -604,15 +593,7 @@ private fun DownloadSortHeader(
                             elevation = ButtonDefaults.filledTonalButtonElevation(),
                             onClick = onToggleDirection,
                             modifier =
-                                Modifier
-                                    .tvFocusHighlight(
-                                        RoundedCornerShape(
-                                            topStart = 4.dp,
-                                            bottomStart = 4.dp,
-                                            topEnd = 24.dp,
-                                            bottomEnd = 24.dp,
-                                        ),
-                                    ).clip(
+                                Modifier.clip(
                                         RoundedCornerShape(
                                             topStart = 4.dp,
                                             bottomStart = 4.dp,
@@ -662,7 +643,7 @@ private fun DownloadSortHeader(
             if (showSearch) {
                 FilledTonalIconButton(
                     onClick = onSearchToggle,
-                    modifier = Modifier.size(40.dp).tvFocusHighlight(CircleShape),
+                    modifier = Modifier.size(40.dp),
                     colors =
                         IconButtonDefaults.filledTonalIconButtonColors(
                             containerColor =

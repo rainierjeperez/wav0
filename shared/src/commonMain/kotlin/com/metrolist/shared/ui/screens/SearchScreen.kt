@@ -79,13 +79,11 @@ import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.SearchFilter
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.DropdownMenu
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.AdaptiveWidthBreakpoint
 import com.metrolist.shared.ui.navigation.ContentMaxWidth
 import com.metrolist.shared.ui.navigation.widthBreakpoint
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.viewmodels.SearchViewModel
 import org.jetbrains.compose.resources.stringResource
 
@@ -240,14 +238,12 @@ fun SearchBar(
     onHistoryItemClick: (String) -> Unit = {},
     onRemoveHistoryItem: (String) -> Unit = {},
 ) {
-    val isTv = LocalIsTv.current
     val textFieldState = rememberTextFieldState(initialText = query)
     val searchBarState = rememberSearchBarState(initialValue = SearchBarValue.Expanded)
     val currentQuery by rememberUpdatedState(query)
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     var isFocused by remember { mutableStateOf(false) }
-    var tvKeyboardRequested by remember { mutableStateOf(false) }
     val submitSearch: (String) -> Unit = {
         onSearch(it)
         keyboardController?.hide()
@@ -274,7 +270,7 @@ fun SearchBar(
     ) {
         val isWide = maxWidth > 480.dp
 
-        if (!isWide && !isTv) {
+        if (!isWide) {
             val searchBarColors =
                 SearchBarDefaults.colors(
                     containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -336,7 +332,7 @@ fun SearchBar(
                 shadowElevation = 0.dp,
             )
         } else {
-            val barHeight = if (isTv) 48.dp else 40.dp
+            val barHeight = 40.dp
             val iconSize = 18.dp
             val fontSize = 14.sp
 
@@ -356,7 +352,7 @@ fun SearchBar(
                     if (isQuerySubmitted) {
                         IconButton(
                             onClick = onBack,
-                            modifier = Modifier.size(barHeight).tvFocusHighlight(CircleShape, scale = 1f),
+                            modifier = Modifier.size(barHeight),
                             shapes = IconButtonDefaults.shapes(),
                         ) {
                             Icon(
@@ -382,48 +378,10 @@ fun SearchBar(
                                 .weight(1f)
                                 .height(barHeight)
                                 .focusRequester(focusRequester)
-                                .tvFocusHighlight(scale = 1f)
                                 .onFocusChanged {
                                     isFocused = it.isFocused
-                                    if (!it.isFocused) tvKeyboardRequested = false
-                                }.onInterceptKeyBeforeSoftKeyboard { event ->
-                                    if (isTv && tvKeyboardRequested && event.key == Key.Back) {
-                                        if (event.type == KeyEventType.KeyUp) {
-                                            keyboardController?.hide()
-                                            focusManager.clearFocus()
-                                            tvKeyboardRequested = false
-                                        }
-                                        true
-                                    } else {
-                                        false
-                                    }
-                                }.onPreviewKeyEvent { event ->
-                                    if (isTv && (event.key == Key.DirectionCenter || event.key == Key.Enter)) {
-                                        if (event.type == KeyEventType.KeyUp) {
-                                            tvKeyboardRequested = true
-                                            keyboardController?.show()
-                                        }
-                                        true
-                                    } else if (isTv) {
-                                        val direction =
-                                            when (event.key) {
-                                                Key.DirectionLeft -> FocusDirection.Left
-                                                Key.DirectionRight -> FocusDirection.Right
-                                                Key.DirectionUp -> FocusDirection.Up
-                                                Key.DirectionDown -> FocusDirection.Down
-                                                else -> null
-                                            }
-                                        if (direction != null) {
-                                            if (event.type == KeyEventType.KeyDown) focusManager.moveFocus(direction)
-                                            true
-                                        } else {
-                                            false
-                                        }
-                                    } else {
-                                        false
-                                    }
                                 },
-                        keyboardOptions = KeyboardOptions(showKeyboardOnFocus = !isTv || tvKeyboardRequested),
+                        keyboardOptions = KeyboardOptions(showKeyboardOnFocus = true),
                         textStyle =
                             MaterialTheme.typography.bodyMedium.copy(
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -451,7 +409,7 @@ fun SearchBar(
                     if (query.isNotEmpty()) {
                         IconButton(
                             onClick = onClear,
-                            modifier = Modifier.size(barHeight).tvFocusHighlight(CircleShape, scale = 1f),
+                            modifier = Modifier.size(barHeight),
                             shapes = IconButtonDefaults.shapes(),
                         ) {
                             Icon(
@@ -464,7 +422,7 @@ fun SearchBar(
                     } else if (onMicrophoneClick != null) {
                         IconButton(
                             onClick = onMicrophoneClick,
-                            modifier = Modifier.size(barHeight).tvFocusHighlight(CircleShape, scale = 1f),
+                            modifier = Modifier.size(barHeight),
                             shapes = IconButtonDefaults.shapes(),
                         ) {
                             Icon(
@@ -480,7 +438,7 @@ fun SearchBar(
         }
 
         DropdownMenu(
-            expanded = !isTv && isFocused && history.isNotEmpty() && query.isEmpty(),
+            expanded = isFocused && history.isNotEmpty() && query.isEmpty(),
             onDismissRequest = { isFocused = false },
             offset = DpOffset(0.dp, 4.dp),
             modifier =

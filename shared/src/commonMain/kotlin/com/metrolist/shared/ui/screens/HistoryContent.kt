@@ -86,8 +86,6 @@ import com.metrolist.shared.generated.resources.history_remove_item_message
 import com.metrolist.shared.generated.resources.history_sort_date_listened
 import com.metrolist.shared.generated.resources.history_sort_listening_time
 import com.metrolist.shared.generated.resources.last_week
-import com.metrolist.shared.generated.resources.menu
-import com.metrolist.shared.generated.resources.n_selected
 import com.metrolist.shared.generated.resources.required
 import com.metrolist.shared.generated.resources.retry
 import com.metrolist.shared.generated.resources.save
@@ -125,7 +123,6 @@ import com.metrolist.shared.ui.navigation.NavigationBackHandler
 import com.metrolist.shared.ui.navigation.widthBreakpoint
 import com.metrolist.shared.ui.selection.SelectionTopBar
 import com.metrolist.shared.ui.theme.MdSpacing
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.ui.utils.desktopArrowScroll
 import com.metrolist.shared.utils.isPullToRefreshSupported
@@ -266,7 +263,7 @@ fun HistoryContent(
                 navigationIcon = {
                     IconButton(
                         onClick = onNavigateBack,
-                        modifier = Modifier.tvFocusHighlight(CircleShape),
+                        modifier = Modifier,
                         shapes = IconButtonDefaults.shapes(),
                     ) {
                         Icon(

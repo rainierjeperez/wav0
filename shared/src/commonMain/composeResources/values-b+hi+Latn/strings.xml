@@ -43,7 +43,6 @@
     <string name="mix">Mix</string>
     <string name="details">Jaankari</string>
     <string name="edit">Edit karein</string>
-    <string name="start_radio">Radio shuru karein</string>
     <string name="play">Chalayein</string>
     <string name="pause">Rokein</string>
     <string name="play_next">Iske baad chalayein</string>
@@ -141,7 +140,6 @@
     <string name="lyrics_provided_by">Lyrics ka srot: %1$s</string>
     <string name="lyrics_written_by">%1$s ne likhe</string>
     <string name="lyrics_auto_scroll_btn">Apne aap scroll karein</string>
-    <string name="squiggly">Lehradar</string>
     <string name="action_logout">Log out karein</string>
     <string name="action_login">Log in karein</string>
     <string name="action_not_now">Abhi nahi</string>
@@ -169,7 +167,6 @@
     <string name="music_video_resolution" tools:ignore="MissingTranslation">Video ka resolution</string>
     <string name="music_video_resolution_desc" tools:ignore="MissingTranslation">Is music video ka resolution badlein</string>
     <string name="music_video_resolution_current" tools:ignore="MissingTranslation">Abhi chal raha hai</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">Music video ka cache</string>
     <string name="clear_music_video_cache" tools:ignore="MissingTranslation">Music video ka cache saaf karein</string>
     <string name="clear_music_video_cache_desc" tools:ignore="MissingTranslation">Cache mein save kiye gaye gaanon aur unke videos ke milaan hatayein</string>
     <string name="image_cache">Tasveeron ka cache</string>
@@ -192,7 +189,6 @@
     <string name="size_used">%1$s istemal hua</string>
     <string name="storage_in_total">Kul %1$s</string>
     <string name="downloads">Downloads</string>
-    <string name="youtube_playlists">YouTube ki playlists</string>
     <string name="podcasts">Podcasts</string>
     <string name="download_location">Download ki jagah</string>
     <string name="animated_cover_resolution">Animated cover ki quality</string>
@@ -330,20 +326,15 @@
     <string name="app_font_download_error">%1$s download nahi ho paya. Apna connection check karke phir koshish karein.</string>
     <string name="app_font_import_custom">TTF ya OTF file import karein</string>
     <string name="appearance_mini_player">Mini player</string>
-    <string name="appearance_mini_player_type">Mini player ka type</string>
     <string name="appearance_player">Player</string>
     <string name="appearance_player_style">Player ki shaili</string>
     <string name="appearance_player_style_description">Player, cover, background, slider, button ke rang</string>
     <string name="layout">Vyavastha</string>
     <string name="background">Background</string>
-    <string name="progress_bar">Progress bar</string>
     <string name="immersive_player">Immersive player</string>
     <string name="immersive_player_description">Player bada hone par system bars chhupayein</string>
-    <string name="song_gestures">Gaanon ke gestures</string>
-    <string name="appearance_enable_swipe_to_change_track">Gaana badalne ke liye artwork par swipe karein</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Mini player mein videos chalayein</string>
     <string name="appearance_play_videos_in_mini_player_desc" tools:ignore="MissingTranslation">Mini player chhota hone par music videos dikhayein</string>
-    <string name="appearance_mini_player_swipe_sensitivity">Swipe ki sensitivity</string>
     <string name="appearance_misc">Vividh</string>
     <string name="appearance_default_open_tab">Shuru mein khulne wala tab</string>
     <string name="appearance_navigation_tabs">Navigation ke tab</string>
@@ -360,8 +351,6 @@
     <string name="appearance_show_liked_playlist">Pasand kiye gaye gaanon ki playlist</string>
     <string name="appearance_show_downloaded_playlist">Download kiye gaye gaanon ki playlist</string>
     <string name="appearance_show_top_playlist">Top gaanon ki playlist</string>
-    <string name="appearance_show_uploaded_playlist">Upload kiye gaye gaanon ki playlist</string>
-    <string name="appearance_show_cached_playlist">Cache kiye gaye gaanon ki playlist</string>
     <string name="player_settings_title">Player aur audio</string>
     <string name="lyrics_settings_title">Lyrics</string>
     <string name="sources">Srot</string>
@@ -401,19 +390,8 @@
         <item quantity="one">%1$d kalakar block hua</item>
         <item quantity="other">%1$d kalakar block hue</item>
     </plurals>
-    <string name="android_auto_pinned_playlists">Driving ke liye pin ki gayi playlists</string>
-    <string name="android_auto_pinned_playlists_desc">Car ki Home screen par sabse pehle dikhane ke liye zyada se zyada chhah playlists chunein. Ye usi kram mein dikhengi jis mein aap inhe chunenge. Inhe ek tap se chala sakte hain.</string>
-    <string name="android_auto_pinned_playlists_count">%2$d me se %1$d pin ki gayi</string>
-    <string name="android_auto_choose_pinned_playlists">Driving ke liye playlists chunein</string>
-    <string name="android_auto_pinned_playlist_mode">Playlist ka playback</string>
-    <string name="android_auto_pinned_playlist_mode_desc">Chunein ki driving ke liye pin ki gayi playlists kaise shuru hon</string>
-    <string name="android_auto_play_in_order">Kram mein chalayein</string>
-    <string name="android_auto_no_playlists">Koi playlist uplabdh nahi hai.</string>
-    <string name="android_auto_local_playlist">Save ki hui playlist</string>
     <string name="android_auto_youtube_playlist">YouTube ki playlist</string>
-    <string name="android_auto_driving_playlists">Driving ke liye playlists</string>
     <string name="my_top_100">Mere top 100 gaane</string>
-    <string name="uploaded_playlist_name">Upload kiye gaye</string>
     <string name="prompt_continue_playback">Gaana phir se chalane se pehle poochhein</string>
     <string name="continue_playback_title">Gaana aage chalayein?</string>
     <string name="continue_playback_message">“%1$s” aage chalayein?</string>
@@ -522,15 +500,9 @@
     <string name="listen_together_waiting_for_approval">Mezbaan ke aapka anurodh manjoor karne ka intezar hai…</string>
     <string name="listen_together_host">Mezbaan</string>
     <string name="player_type">Player ka type</string>
-    <string name="player_type_modern">Aadhunik</string>
-    <string name="player_type_vintage">Purane andaaz ka</string>
     <string name="player_thumbnail_style">Thumbnail</string>
     <string name="player_background_style">Background</string>
     <string name="themed">Theme wala</string>
-    <string name="slider_style">Slider ki shaili</string>
-    <string name="wavy">Lahardaar</string>
-    <string name="slim">Patla</string>
-    <string name="slider_track_thickness">Slider ki motai</string>
     <string name="playback_speed">Gaane chalne ki gati</string>
     <string name="equalizer">Equalizer</string>
     <string name="adjust_audio_equalizer">Audio equalizer set karein</string>
@@ -683,14 +655,6 @@
     <string name="playlist_add_progress">%2$d mein se %1$d gaanon par kaam ho gaya</string>
     <string name="playlist_add_stopped">%1$d gaane jod diye gaye ya pehle se maujood hain; %2$d gaanon ke judne ki pushti abhi baaki hai. Jode gaye gaane rakhe gaye hain.</string>
     <string name="playlist_add_uncertain">Pichhli request poori ho chuki ho sakti hai. Dobara koshish karne se pehle playlist check kar lein.</string>
-    <string name="upload_sign_in_required">Gaane bhejne se pehle YouTube Music mein login karein.</string>
-    <string name="upload_unsupported_type">YouTube Music is file format ko support nahi karta. Upload karne se pehle ise MP3, M4A, WMA, FLAC ya OGG mein badlein. Ogg Opus files (.opus) bhi supported hain.</string>
-    <string name="upload_empty_file">Chuni gayi file khaali hai ya uska aakar uplabdh nahi hai.</string>
-    <string name="upload_too_large">YouTube Music par bheji jaane waali file ka aakar 300 MB se chhota hona chahiye.</string>
-    <string name="upload_http_error">File bhejna asafal raha (%1$d).</string>
-    <string name="upload_already_exists">Yeh gaana pehle se aapke YouTube Music uploads mein hai.</string>
-    <string name="delete_upload">Upload delete karein</string>
-    <string name="delete_upload_question">Kya is upload ko YouTube Music se delete karein?</string>
     <string name="import_error_playlist_tracks_unavailable">%1$s se playlist ke gaane load nahi ho sake. Playlist export karein aur gaanon ki list paste karein.</string>
     <string name="import_error_album_tracks_unavailable">%1$s se album ke gaane load nahi ho sake. Album export karein aur gaanon ki list paste karein.</string>
     <string name="verified_artists">Satyapit kalakar</string>
@@ -721,7 +685,6 @@
     <string name="library_load_failed">Aapki library load nahi ho saki. Apna connection jaanchein aur dobara koshish karein.</string>
     <string name="recognition_microphone_permission_description">Sangeet pehchaanne ke liye microphone ki anumati dein. Agar anumati maangne ka sandesh ab nahi aata, to app settings mein anumati chalu karein.</string>
     <string name="app_font_reset_confirm">Import kiya gaya font hatakar system font istemaal karein?</string>
-    <string name="android_auto_playlists_load_failed">YouTube ki sabhi playlists load nahi ho payin.</string>
     <string name="import_choose_single_playlist">Alag jagah import karne ke liye ek playlist ya pasand kiye gaye gaane chunein.</string>
     <string name="import_error_track_limit">Kam playlists chunein. Ek baar mein zyada se zyada %1$d gaane import ho sakte hain.</string>
     <string name="updates_notification_settings">Android ki notification settings</string>
@@ -838,7 +801,6 @@
     <string name="episode_played">Sun liya</string>
     <string name="lastfm_service_error">Last.fm mein sign in uplabdh nahi hai. Kripya baad mein phir se koshish karein.</string>
     <string name="settings_appearance_overview">Theme, fonts aur player ka roop</string>
-    <string name="settings_android_auto_overview">Driving ki playlists aur fatafat jodne ke liye chuni gayi playlist</string>
     <string name="settings_about_overview">Yogdan dene wale, samuday ke links aur license</string>
     <string name="settings_supported_links_overview">Chunein ki kaun se YouTube links WAV0 mein khulenge</string>
     <string name="settings_equalizer_overview">Aawaz ke presets, frequency bands aur profiles</string>
@@ -864,12 +826,9 @@
     <string name="settings_artist_banner_summary">YouTube, Apple Music, Last.fm ya apni pasand ki banner tasveerein chunein</string>
     <string name="settings_auto_playlist_summary">Apne aap bani yeh playlist apni library mein dikhayein</string>
     <string name="settings_palette_style_summary">App mein theme ke liye banaye gaye rangon ko milane ka tareeka badlein</string>
-    <string name="settings_library_density_summary">Library ki grid me columns ki ginti</string>
     <string name="settings_interface_density_summary">Poore app me text, icons aur controls ka aakar</string>
     <string name="settings_initial_tab_summary">App shuru hone par khulne wala tab chunein</string>
     <string name="settings_bottom_navigation_summary">Chaudi screens par bhi navigation neeche rakhein</string>
-    <string name="settings_app_layout_summary">Chunein ki window mein content aur player ko kitni jagah mile</string>
-    <string name="settings_swipe_sensitivity_summary">Tay karein ki swipe karne par gaana kitni aasani se badle</string>
     <string name="settings_player_control_summary">Yeh control bade player mein dikhayein</string>
     <string name="settings_mini_player_control_summary">Yeh control mini player mein dikhayein</string>
     <string name="settings_mini_player_progress_summary">Mini player ke artwork ke chaaron taraf playback ki progress dikhayein</string>
@@ -886,7 +845,6 @@
     <string name="settings_discord_activity_type_summary">Chunein ki Discord aapki music activity ko kya naam de</string>
     <string name="settings_discord_activity_name_summary">Discord par activity ke prakar ke saath dikhne wala naam</string>
     <string name="settings_discord_link_button_summary">Apni Discord profile par link wala button dikhayein</string>
-    <string name="settings_quick_add_summary">Android Auto mein “Playlist mein jodein” button ke liye playlist</string>
     <string name="settings_room_server_summary">Room ke sadasyon ko jodne wala server chunein</string>
     <string name="settings_room_blocks_summary">Jin logon ko aapne apne rooms mein shaamil hone se roka hai</string>
     <string name="settings_room_help_summary">Room ke codes, mezbaan ke controls aur gaanon ke sujhaav</string>
@@ -901,7 +859,6 @@
     <string name="settings_thumbnail_shape_summary">Bade player mein artwork ka aakaar chunein</string>
     <string name="settings_audio_quality_summary">Behtar quality mein zyada data aur storage lagta hai</string>
     <string name="settings_resume_prompt_summary">Sirf tab lagu hota hai jab app band karte waqt playback chal raha tha</string>
-    <string name="settings_player_layout_summary">Artwork aur playback controls ki jagah badlein</string>
     <string name="settings_filter_q_summary">Q chune hue filter ki chaudai ya resonance ko niyantrit karta hai</string>
     <string name="remove_from_speed_dial">Speed dial se hatayein</string>
     <string name="languages">Bhashayein</string>
@@ -920,12 +877,10 @@
     <string name="lyrics_share_failed">Tasveer ban ya export nahi ho payi. Phir koshish karein.</string>
     <string name="spotify_import_destination_description">YouTube Music se sync hone wali playlist banayein ya ye gaane kisi aisi playlist mein jodein jise aap edit kar sakte hain.</string>
     <string name="foreign_import_title">Doosre app se import karein</string>
-    <string name="settings_layout_stage">Stage</string>
     <string name="auto_playlist_top_title">Mere top 100 gaane</string>
     <string name="cached_songs_empty">Cache mein koi gaana nahi hai</string>
     <string name="tempo_pitch_save_preset">Preset save karein</string>
     <string name="log_in">Log in karein</string>
-    <string name="removed_download">Download hata diya</string>
     <string name="widget_recognizer_notification_text">Gaana pehchaanne ke liye audio record ho raha hai…</string>
     <string name="equalizer_create_custom">Apna EQ banayein</string>
     <string name="fonts">Fonts</string>
@@ -934,7 +889,6 @@
     <string name="device_connect_paired">Pair ho gaya</string>
     <string name="menu_account">Account</string>
     <string name="ai_setup_model_description">Yeh model OpenRouter ki seema ke andar aapke lyrics ka muft anuvaad karta hai. Ek gaane ke liye ek se zyada requests lag sakti hain. Advanced settings mein aap paid models aur doosre providers chun sakte hain.</string>
-    <string name="android_auto_quick_add_playlist_not_set">Android Auto ki settings mein fatafat jodne ki playlist chunein.</string>
     <string name="tray_next_track">Agla gaana</string>
     <string name="openrouter_signed_in_description">Sign in ho gaya. Jab tak aap sign in hain, app aapki API key istemal nahi karega.</string>
     <string name="configured">Set ho gaya</string>
@@ -942,7 +896,6 @@
     <string name="clear_recent_searches_question">Haal ki searches saaf karein?</string>
     <string name="text_color">Text ka rang</string>
     <string name="ai_test_detection_result">Jaanch: anuvaad chahiye = %1$s</string>
-    <string name="collection_sort_oldest">Sabse purane</string>
     <string name="library_favorite_songs">Pasandida gaane</string>
     <string name="settings_home_section_items">%1$d items</string>
     <string name="album_no_songs">Is album mein koi gaana nahi hai</string>
@@ -966,7 +919,6 @@
     <string name="fullscreen">Poori screen</string>
     <string name="re_listen">Phir sunein</string>
     <string name="song_type">Gaana</string>
-    <string name="export_playlist">Playlist export karein</string>
     <string name="small_album_art">Chhota album art</string>
     <string name="seek_duration_description_skip_controls">Skip controls se kitne second aage-peeche jaayein</string>
     <string name="delete_playlist">Playlist delete karein</string>
@@ -1005,10 +957,8 @@
     <string name="lyrics_editor_later">+0.5 second</string>
     <string name="devtools_render_backend_software">Software</string>
     <string name="radio">Radio</string>
-    <string name="lock_queue">Kataar lock karein</string>
     <string name="auto_playlist_liked_subtitle">Pasandida gaane</string>
     <string name="import_error_details_title">Import ki jaankari aur errors</string>
-    <string name="settings_system_window_frame">System ka window frame</string>
     <string name="imported_playlist">Import ki hui playlist</string>
     <string name="top_results">Sabse achhe nateeje</string>
     <string name="lyrics_line_spacing">Lyrics ki lines ke beech ki jagah</string>
@@ -1040,7 +990,6 @@
     <string name="player_canvas_desc">Uplabdh hone par bade player ke peeche Spotify aur YouTube Canvas ke videos chalayein. Isse zyada storage aur mobile data lagta hai.</string>
     <string name="import_status_fetching_metadata">Playlist ka metadata aa raha hai…</string>
     <string name="lyrics_editor_revert">Provider ke lyrics wapas laayein</string>
-    <string name="settings_floating_search">Floating search</string>
     <string name="listen_together_server">Server</string>
     <string name="sort_options">Kram ke vikalp</string>
     <string name="password">Password</string>
@@ -1072,7 +1021,6 @@
     <string name="no_match_found">Koi mel nahi mila</string>
     <string name="navigation">Navigation</string>
     <string name="account_picker_title">YouTube channel chunein</string>
-    <string name="uploaded_song_to_youtube_music">Gaana YouTube Music par upload ho gaya</string>
     <string name="statistics_save_image">Aankdon ki tasveer save karein</string>
     <string name="listen_together_users">Users</string>
     <string name="menu_repeat_all">Saare</string>
@@ -1084,7 +1032,6 @@
     <string name="podcast">Podcast</string>
     <string name="play_next_desc">Apni kataar mein sabse upar jodein</string>
     <string name="restoring_backup">Aapka backup restore ho raha hai…\nWAV0 apne aap phir se shuru hoga.</string>
-    <string name="settings_library_grid_columns">Library grid mein columns</string>
     <string name="spotify_import_alert_title">Spotify se import</string>
     <string name="ai_provider">Provider</string>
     <string name="remove">Hatayein</string>
@@ -1106,7 +1053,6 @@
     <string name="song_count_with_hidden">%1$s, %2$s</string>
     <string name="downloading_percent">Download ho raha hai… %1$d%2$s</string>
     <string name="import_error_no_library_matches">Music library mein kisi gaane ka mel nahi mila</string>
-    <string name="queued_song">%1$s ko kataar mein jod diya</string>
     <string name="devtools_render_backend_description">Badlaav restart ke baad lagu honge. Environment aur JVM mein tay render API overrides ko pehle maana jayega. Agar chuna hua backend shuru nahi ho paya to Skiko doosra backend istemal kar sakta hai.</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>
     <string name="cached_audio">Cache mein save audio</string>
@@ -1153,8 +1099,6 @@
     <string name="density_extra_large">Bahut bada (150%)</string>
     <string name="no_profiles">Equalizer ki koi profile nahi hai</string>
     <string name="lyrics">Lyrics</string>
-    <string name="library_cached_songs">Cache mein save gaane</string>
-    <string name="spotify_import_error_sign_in_failed">Spotify mein sign in nahi ho paya.</string>
     <string name="ai_translation_mode_literal">Anuvaad</string>
     <string name="processing">Process ho raha hai…</string>
     <string name="lyrics_capability_unsynced">Bina sync ke</string>
@@ -1166,7 +1110,6 @@
     <string name="create_backup">Backup banayein</string>
     <string name="see_all">Sab dekhein</string>
     <string name="linear">Seedha</string>
-    <string name="queue_select_hint">Ek se zyada chunein: gaane chunne ke liye OK dabayein. Vikalp kholne ke liye Right dabayein ya OK dabaye rakhein.</string>
     <string name="saved">Save ho gaya</string>
     <string name="force_bottom_navbar">Navigation bar hamesha neeche rakhein</string>
     <string name="blocked_songs">Block kiye gaye gaane</string>
@@ -1209,7 +1152,6 @@
     <string name="detail_in_library">Library mein</string>
     <string name="settings_artist_source_custom">Apni pasand ka</string>
     <string name="unable_to_load_podcast">Podcast load nahi ho paya</string>
-    <string name="could_not_queue_download">Download ko kataar mein nahi jod paye</string>
     <string name="playlist_unavailable">Playlist uplabdh nahi hai</string>
     <string name="tray_show_miniplayer">Mini player dikhayein</string>
     <string name="menu_show_playing_next">Aage chalne wale gaane dikhayein</string>
@@ -1217,7 +1159,6 @@
     <string name="auto_approve_suggestions">Gaanon ke sujhaav apne aap manzoor karein</string>
     <string name="import_duplicate_playlist_import_anyway">Phir bhi import karein</string>
     <string name="ai_target_language">Anuvaad ki bhasha</string>
-    <string name="desktop_tray_toggle_on_click">Tray par click karne se chhupayein ya dikhayein</string>
     <string name="recognition_failed">Gaana pehchaan nahi paye</string>
     <string name="create_playlist_dialog_title">Playlist banayein</string>
     <string name="remember_shuffle_and_repeat_desc">App dobara khulne par shuffle aur repeat mode yaad rakhein</string>
@@ -1228,9 +1169,7 @@
     <string name="widget_recognizer_description">Home screen se aas-paas baj rahe gaane pehchaanein</string>
     <string name="itag">Itag</string>
     <string name="system_equalizer">System ka equalizer</string>
-    <string name="remove_from_device">Device se hatayein</string>
     <string name="listen_together_how_it_works">Yeh kaise kaam karta hai</string>
-    <string name="settings_disable_wayland_fix">Wayland scale fix band karein</string>
     <string name="lyrics_share_content_scale">Content ka scale: %1$d%</string>
     <string name="backup_failed">Backup nahi ban paya: %1$s</string>
     <string name="remove_dislike">Naapasand ka nishaan hatayein</string>
@@ -1241,7 +1180,6 @@
     <string name="all">Saare</string>
     <string name="login_window_closed_unfinished">Login poora hone se pehle window band ho gayi.</string>
     <string name="ai_provider_group_gateways">Gateways</string>
-    <string name="desktop_minimize_to_tray">Tray mein minimize karein</string>
     <string name="menu_help">Madad</string>
     <string name="switch_to_audio">Audio par jaayein</string>
     <string name="liquid">Liquid</string>
@@ -1263,7 +1201,6 @@
     <string name="device_connect_direct_address">IP address aur port</string>
     <string name="listen_together_how_it_works_bullets">• Mezbaan banne ke liye room banayein\n• Room ka code doston ke saath share karein\n• Mehmaan room ke code se shaamil ho sakte hain\n• Sirf mezbaan playback control kar sakta hai</string>
     <string name="density_very_compact">Bahut chhota (65%)</string>
-    <string name="desktop_minimize_to_tray_desc">Window band karne par WAV0 tray mein minimize ho jayega</string>
     <string name="learn_more">Aur jaanein</string>
     <string name="lastfm_login_session_invalid">Session ka jawaab valid nahi hai</string>
     <string name="account_user_icon">User</string>
@@ -1278,7 +1215,6 @@
     <string name="language_punjabi">Punjabi</string>
     <string name="menu_pause">Rokein</string>
     <string name="lastfm_invalid_credentials">Username ya password galat hai. Last.fm ki login jaankari check karein.</string>
-    <string name="desktop_tray_toggle_on_click_desc">Tray icon par left-click karne se WAV0 ki window khulegi ya band hogi</string>
     <string name="update_downloading_manager">Update manager download ho raha hai</string>
     <string name="liked_songs_subtitle">Aapke pasandida gaane</string>
     <string name="choose_from_library">Library se chunein</string>
@@ -1321,7 +1257,6 @@
     <string name="close_fullscreen_player">Poori screen wala player band karein</string>
     <string name="shortcut_previous_track">Pichhla gaana</string>
     <string name="invalid_room_code">Room ka code galat hai</string>
-    <string name="seek_duration_description">Arrow keys se kitne second aage-peeche jaayein</string>
     <string name="lyrics_offset_earlier">%1$d ms pehle</string>
     <string name="apply">Lagu karein</string>
     <string name="solid_black">Poora kaala</string>
@@ -1358,7 +1293,6 @@
     <string name="default_app_storage">App ki default storage</string>
     <string name="recent_searches">Haal ki searches</string>
     <string name="miniplayer">Mini player</string>
-    <string name="settings_swap_player_controls_description">Player ke controls beech mein aur gaane ki jaankari baayein rakhein</string>
     <string name="playlist_reorder">Kram badlein</string>
     <string name="lyrics_romanization_languages_description">Sirf Cheeni hanzi wali lines ke sahi pinyin ke liye AI romanization mode zaroori hai</string>
     <string name="client">Client</string>
@@ -1375,7 +1309,6 @@
     <string name="delete_selected_count">Delete karein (%1$d)</string>
     <string name="stored_sort_last_used">Aakhri baar istemal kiya</string>
     <string name="menu_show_lyrics">Lyrics dikhayein</string>
-    <string name="upload_failed">Upload nahi ho paya</string>
     <string name="active_lyrics_alignment">Abhi gaayi ja rahi line ki jagah</string>
     <string name="add_to_queue_desc">Apni kataar mein sabse neeche jodein</string>
     <string name="auto_playlist_cached_title">Cache mein</string>
@@ -1417,7 +1350,6 @@
     <string name="menu_previous">Pichhla</string>
     <string name="ai_setup_key_limits">Key ki seemayein jaanchein</string>
     <string name="token_login_save_failed">Token verify karke save nahi kar paye. Apna connection aur token check karke phir koshish karein.</string>
-    <string name="settings_app_layout">App ka layout</string>
     <string name="import_error_no_tracks_to_import">Import karne ke liye koi gaana nahi hai</string>
     <string name="app_data">App ka data</string>
     <string name="listen_together_location_custom">Apni pasand ka</string>
@@ -1445,7 +1377,6 @@
     <string name="audio_boost">Preamp</string>
     <string name="ai_setup_daily_hint">Kal phir koshish karein ya roz ki muft seema badhane ke liye OpenRouter mein credits jodein. Model badalne par bhi yeh seema lagu rahegi.</string>
     <string name="statistics_calendar_mode">Calendar</string>
-    <string name="queue_multi_select">Ek se zyada chunein</string>
     <string name="create_room">Room banayein</string>
     <string name="automatic_mode">Automatic mode</string>
     <string name="canvas_cache">Canvas ka cache</string>
@@ -1502,8 +1433,6 @@
     <string name="audio_track_playback_params_description">Playback ki gati ke liye Android ka AudioTrack istemal karein. Sur badalne par app apne aap software processing par aa jaata hai. Is setting ke liye app dobara shuru karna hoga.</string>
     <string name="remove_from_saved_episodes">Save kiye hue episodes se hatayein</string>
     <string name="lyrics_plus_lighter">Plus lighter</string>
-    <string name="settings_layouts">Layouts</string>
-    <string name="unlock_queue">Kataar unlock karein</string>
     <string name="add_to_top_of_queue">Apni kataar mein sabse upar jodein</string>
     <string name="discord_continue_in_browser">Browser mein Discord ka sign-in poora karein. Phir WAV0 mein wapas aayein.</string>
     <string name="device_connect_pair_code_message">%1$s par bhi yahi code hai, yeh dekhkar dono devices par manzoori dein.</string>
@@ -1553,7 +1482,6 @@
     <string name="rename_playlist_description">Playlist ka naam badlein</string>
     <string name="selected">Chuna hua</string>
     <string name="theme_palette_content">Content</string>
-    <string name="slider_standard">Standard</string>
     <string name="settings_sound">Awaaz</string>
     <string name="restore_backup_confirm">Backup restore karein?</string>
     <string name="could_not_open_file_picker">File chunne ka vikalp nahi khul paya: %1$s</string>
@@ -1564,7 +1492,6 @@
     <string name="song_already_in_playlist">%1$s is playlist mein pehle se hai.</string>
     <string name="tray_quit_metrolist">WAV0 band karein</string>
     <string name="device_connect_pair_same_account_message">%1$s par bhi yahi account hai. Is device ko manzoori dein?</string>
-    <string name="tv_sign_in_warning">Remote se Google ke sign-in pages istemal karna mushkil ho sakta hai. Agar D-pad se kisi field tak nahi pahunch pa rahe hain, to keyboard ya mouse jodein.</string>
     <string name="artist_monthly_audience">Har mahine sunne wale</string>
     <string name="playback_error_unknown">Playback mein anjaan error aaya.</string>
     <string name="lyrics_romanization_larger_text_description">Jab dono dikhein, to chunein ki asli bol bade dikhein ya Latin lipi mein likhe bol.</string>
@@ -1578,16 +1505,13 @@
     <string name="ai_deepl_formality">Aupchaarikta</string>
     <string name="shortcuts_navigation_interface">Navigation aur interface</string>
     <string name="choose_cover_image">Tasveer chunein</string>
-    <string name="settings_floating_search_description">Search ko Spotlight popup mein kholein</string>
     <string name="could_not_add_to_playlist">%1$s mein jod nahi paye: %2$s</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Tray icon par right-click karne se WAV0 ki window khulegi ya band hogi</string>
     <string name="mute">Awaaz band karein</string>
     <string name="ai_test_connection">Connection check karein</string>
     <string name="listen_together_log_server_error">Server mein dikkat aayi</string>
     <string name="clearing_signin_session">Adhoora sign-in session saaf ho raha hai…</string>
     <string name="menu_about_metrolist">WAV0 ke baare mein</string>
     <string name="about_play_favorite_song">Kya aap unka pasandida gaana chalana chahte hain?</string>
-    <string name="download_not_found">Download nahi mila</string>
     <string name="playback_error_unable_to_play_link">Diya gaya link nahi chal paya.</string>
     <string name="download_filter_not_in_playlist">Playlist mein nahi hai</string>
     <string name="menu_set_volume_maximum">Awaaz sabse zyada karein</string>
@@ -1630,7 +1554,6 @@
     <string name="already_in_playlist_name">%1$s mein pehle se hai</string>
     <string name="confirm_delete_stored_audio">Chuni hui audio files storage se delete ho jayengi.</string>
     <string name="language_japanese">Japani</string>
-    <string name="new_label">Naya</string>
     <string name="artist_lastfm_biography">Last.fm par parichay</string>
     <string name="menu_hide_lyrics">Lyrics chhupayein</string>
     <string name="history_just_now">abhi-abhi</string>
@@ -1687,7 +1610,6 @@
     <string name="discord_disconnected">Connection toot gaya</string>
     <string name="back_again_to_exit">Baahar nikalne ke liye Back phir dabayein</string>
     <string name="library">Library</string>
-    <string name="settings_swap_player_controls">Player ke buttons aur gaane ki jaankari ki jagah aapas mein badlein</string>
     <string name="login_failed_with_error">Log in nahi ho paya: %1$s</string>
     <string name="update_not_published_stable">Chuna gaya update publish hua stable release nahi hai</string>
     <string name="listen_together_sync_volume_desc">Mehmaanon ka volume mezbaan ke volume ke saath badlega</string>
@@ -1850,7 +1772,6 @@
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="persistent_shuffle_desc">Naye gaane ya playlists shuru karte waqt shuffle chalu rakhein</string>
     <string name="integration_off">Band</string>
-    <string name="queue_move_hint">Jagah badlein: gaana uthane ya rakhne ke liye OK, upar-neeche le jaane ke liye Up/Down aur kaam poora karne ke liye Back dabayein.</string>
     <string name="cast_unsupported_stream">Is gaane ki koi aisi stream nahi hai jise cast kar sakein.</string>
     <string name="device_has_no_microphone">Is device mein microphone nahi hai.</string>
     <string name="history_refresh">History refresh karein</string>
@@ -1877,7 +1798,6 @@
     <string name="device_connect_this_device_label">Yeh device</string>
     <string name="make_available_offline">Offline sunne ke liye save karein</string>
     <string name="lyrics_curated_by">(%1$s ne bheje)</string>
-    <string name="queue_move">Jagah badlein</string>
     <string name="device_connect_available">Uplabdh</string>
     <string name="widget_recognizer_mic_desc">Gaana pehchaanein</string>
     <string name="use_search_text">Search mein likha text istemal karein</string>
@@ -1889,7 +1809,6 @@
     <string name="ai_setup_view_limits">Maujooda seemayein dekhein</string>
     <string name="lyrics_romanization_syllable_description">Har shabd se sync hue lyrics mein uske neeche Latin lipi mein uchchaaran dikhayein (Apple Music ki tarah)</string>
     <string name="restore_replaces_data">Isse aapki maujooda settings, login ki jaankari, accounts aur library ka data badal jayega. WAV0 apne aap phir se shuru hoga.</string>
-    <string name="settings_disable_wayland_fix_description">Wayland sessions mein scaling ka apne aap pata lagana band karein. Restart zaroori hai.</string>
     <string name="history_deleting_title">History ki entry delete ho rahi hai</string>
     <string name="auto_playlist_downloaded_title">Download kiye gaye</string>
     <string name="updates_share_app">App share karein</string>
@@ -1940,7 +1859,6 @@
     <string name="slider">Slider</string>
     <string name="hidden_item_type_auto">Apne aap bani playlist</string>
     <string name="import_deezer_picker_description">Jo playlists import karni hain, unhe chunein</string>
-    <string name="android_auto_quick_add_playlist">Fatafat jodne ki playlist</string>
     <string name="shortcut_toggle_shuffle">Shuffle chalu ya band karein</string>
     <string name="menu_enter_full_screen">Poori screen par dikhayein</string>
     <string name="ai_translation_model">Anuvaad ka model</string>
@@ -2000,7 +1918,6 @@
     <string name="error">Error</string>
     <string name="stopping_after_current_song">Is gaane ke baad rukega</string>
     <string name="cast_playback_failed">Casting device playback ka yeh kaam poora nahi kar paya.</string>
-    <string name="updates_nightly_builds_desc">Har badlaav ke baad naya build paayein. Nightly builds mein dikkat aa sakti hai.</string>
     <string name="ai_translation_trigger">Kab shuru karein</string>
     <string name="ai_setup_description">OpenRouter account banayein, sign in karein aur muft model chunein.</string>
     <string name="logout">Log out karein</string>
@@ -2014,7 +1931,6 @@
     <string name="retry_cleanup">Phir se saaf karne ki koshish karein</string>
     <string name="auto_playlist">Apne aap bani playlist</string>
     <string name="edit_artist">Kalakar ki jaankari edit karein</string>
-    <string name="settings_layout_canvas">Canvas</string>
     <string name="remove_recent_search_question">Haal ki search hatayein?</string>
     <string name="lyrics_romanization_show_original">Asli bol dikhayein</string>
     <string name="guest">Mehmaan</string>
@@ -2072,7 +1988,6 @@
     <string name="import_connect_apple_music_account">Apple Music account se sign in karein</string>
     <string name="spotify_import_error_no_playlists">Spotify ki koi playlist nahi mili.</string>
     <string name="share_as_text">Text ke taur par share karein</string>
-    <string name="settings_system_window_frame_description">Custom sajaavat ki jagah system ka window frame istemal karein. Restart zaroori hai.</string>
     <string name="discord_browser_open_failed">Browser nahi khul paya. Phir se kholne ki koshish karein.</string>
     <string name="equalizer_invalid_profile">Yeh file parametric EQ profile nahi hai</string>
     <string name="show_interval_indicator">Viraam ka sanket</string>
@@ -2114,7 +2029,6 @@
     <string name="blurred_artwork">Dhundhla artwork</string>
     <string name="no_matches">Koi mel nahi mila</string>
     <string name="ai_models">Models</string>
-    <string name="library_uploaded_songs">Aapke upload kiye hue gaane</string>
     <string name="save_episode">Episode save karein</string>
     <string name="album_link">Album ka link</string>
     <string name="listen_together_no_blocked_users">Koi user block nahi hai</string>
@@ -2188,7 +2102,6 @@
     <string name="device_connect_pair_hint">Naya device pair karne ke liye Settings mein “Judi hui services” kholein.</string>
     <string name="show_on_home">Home par dikhayein</string>
     <string name="listen_together_android_user">Android user</string>
-    <string name="sign_in_on_tv">TV par sign in karein</string>
     <string name="video_stats_render_latency">Render hone mein deri</string>
     <string name="account_webview_remove_failed">WebView ki login profile nahi hat payi.</string>
     <string name="spotify_import_imported_none">Spotify ki chuni hui playlists mein se koi bhi import nahi ho payi.</string>
@@ -2226,11 +2139,9 @@
     <string name="devtools_render_backend_direct3d">Direct3D</string>
     <string name="remove_custom_image">Apni lagayi hui tasveer hatayein</string>
     <string name="listen_together_add_queue_title">%1$s jodein?</string>
-    <string name="settings_crop_album_art_description">Player mein fit karne ke liye album ka artwork crop karein</string>
     <string name="no_bio_hint">Is kalakar ka parichay abhi nahi hai. Aap unki Last.fm profile edit karke madad kar sakte hain.</string>
     <string name="lyrics_romanize_as_main">Latin lipi mein bol mukhya rakhein</string>
     <string name="export_format_m3u_description">YouTube Music links wali playlist file</string>
-    <string name="player_type_expressive">Expressive</string>
     <string name="ai_model_load_failed">Models load nahi ho paye</string>
     <string name="menu_share">Share karein</string>
     <string name="close_search">Search band karein</string>
@@ -2257,7 +2168,6 @@
     <string name="wizard_multiple_variants">Kai variants uplabdh hain</string>
     <string name="sign_in_discord">Discord mein sign in karein</string>
     <string name="ai_test_connection_failed">Connection nahi ho paya. Apni login jaankari aur models check karein.</string>
-    <string name="search_music">Music khojein</string>
     <string name="statistics_period_summary_no_time">%1$s: %2$s.</string>
     <string name="block_artist">Kalakar ko block karein</string>
     <string name="cached_songs_title">Cache mein save gaane</string>
@@ -2307,7 +2217,6 @@
     <string name="discord_open_browser_again">Phir kholein</string>
     <string name="tray_previous_track">Pichhla gaana</string>
     <string name="start_login_process">Login shuru karein</string>
-    <string name="cached_playlist">Cache mein</string>
     <string name="play_track_by_artist">%2$s ka gaana %1$s chalayein</string>
     <string name="recognition_no_match_try_clearer_section">Koi mel nahi mila. Gaane ka koi tez ya saaf sunayi dene wala hissa aazmayein.</string>
     <string name="menu_hide_playing_next">Aage chalne wale gaane chhupayein</string>
@@ -2317,12 +2226,10 @@
     <string name="ai_translation_mode_transcribed">Lipyantaran</string>
     <string name="import_action_choose_file">File chunein</string>
     <string name="menu_application_logs">App ke logs</string>
-    <string name="settings_crop_album_art">Album art crop karein</string>
     <string name="top_playlist_title">Mere top 100 gaane</string>
     <string name="sensitive_backup">Samwedansheel backup</string>
     <string name="import_error_empty_input">Input khaali nahi ho sakta</string>
     <string name="stored_remove_selected_message">Chuni hui audio files storage se delete ho jayengi.</string>
-    <string name="updates_nightly_builds">Nightly builds</string>
     <string name="listen_together_disconnected">Connection toot gaya</string>
     <string name="album_charts">Top albums</string>
     <string name="lyrics_text_color">Lyrics ka rang</string>
@@ -2338,7 +2245,6 @@
     <string name="chip_content_description">%1$s, chip</string>
     <string name="video_id">Video ID</string>
     <string name="privacy_diagnostics">Samasya ki jaanch</string>
-    <string name="collection_sort_newest">Sabse naye</string>
     <string name="ai_deepl_formality_more">Zyada aupchaarik</string>
     <string name="playlist_removed_from_youtube">Yeh playlist ab YouTube Music par uplabdh nahi hai, isliye ise aapki library se hata diya gaya hai. Download kiye hue gaane ab bhi uplabdh hain.</string>
     <string name="sync_playlist">Playlist sync karein</string>
@@ -2373,9 +2279,7 @@
     <string name="search_episodes">Episodes khojein</string>
     <string name="duration_three_units">%1$s, %2$s, %3$s</string>
     <string name="switch_to_video">Video par jaayein</string>
-    <string name="matugen_colors_description">Wallpaper ke woh rang istemal karein jo Matugen ~/.config/metrolist/matugen.properties mein save karta hai</string>
     <string name="duration_two_units">%1$s, %2$s</string>
-    <string name="matugen_colors">Matugen ke rang</string>
     <string name="recently_played">Haal hi mein sune</string>
     <plurals name="downloads_failed_banner">
         <item quantity="one">%1$d download nahi ho paya</item>
@@ -2398,7 +2302,6 @@
     <string name="external_activity_unavailable">Is kaam ke liye koi app uplabdh nahi hai ya access nahi mila.</string>
     <string name="classic_recommendations">Pehle jaise sujhaav</string>
     <string name="classic_recommendations_desc">Metrolist 13 ki tarah, “Aapke liye chune gaane” apni sunne ki history ke hisaab se paayein aur YouTube par aapke liye chune gaye agle gaane usi kram mein chalayein</string>
-    <string name="classic_recommendations_desc_desktop">Metrolist 13 ki tarah, YouTube par aapke liye chune gaye agle gaane usi kram mein chalayein</string>
     <string name="clearing_search_history">Search ki history saaf ho rahi hai…</string>
     <string name="clearing_search_history_progress">Search ki history saaf ho rahi hai… %1$d searches hatane ki request YouTube Music ko bhej di gayi hai</string>
     <string name="support_prompt_title">App pasand aa raha hai?</string>
@@ -2408,8 +2311,6 @@
     <string name="discord_browsing">Browse kar rahe hain</string>
     <string name="metro_easter_egg_enabled">🚇 Metro mein aapka swagat hai! Train aur platform ke beech ka dhyan rakhein.</string>
     <string name="metro_easter_egg_disabled">Metro mode band ho gaya</string>
-    <string name="metro_easter_egg_title">Metro mode</string>
-    <string name="metro_easter_egg_description">Playback ki progress bar par MP14 train ki sawaari karein. Train ki tasveer @ipsumhh (x.com/ipsumhh) ne banayi hai.</string>
     <string name="devtools_playback_log_title">App ke events ka log</string>
     <string name="devtools_playback_log_count">%1$d events record hue</string>
     <string name="devtools_playback_log_cleared">App ka log saaf ho gaya</string>
@@ -2437,18 +2338,6 @@
     <string name="lyrics_provider_limusic_description">Isi YouTube video se sync kiye gaye community ke lyrics</string>
     <string name="lyrics_active_line_above_artwork">Artwork ke upar lyrics</string>
     <string name="lyrics_active_line_above_artwork_desc">Abhi gaayi ja rahi line album art ke neeche ki jagah upar dikhayein</string>
-    <string name="android_auto_show_tracks">Gaane dikhayein</string>
-    <string name="android_auto_song_playback_mode">Search se gaana chalana</string>
-    <string name="android_auto_song_playback_mode_desc">Chunein ki search ke nateejon mein kisi gaane par click karne par kya chale</string>
-    <string name="android_auto_play_queue">Search ke nateejon ki kataar</string>
-    <string name="android_auto_play_single_song">Sirf chuna hua gaana</string>
-    <string name="android_auto_play_radio">Chune hue gaane ka radio mix</string>
-    <string name="android_auto_templates">Driver ke liye car ki screens</string>
-    <string name="android_auto_templates_desc">Android Auto mein Home ke sections aur playback ki poori screen dikhayein. Standard media browser ke liye ise band karein. Badlaav lagu karne ke liye phone dobara connect karein.</string>
-    <string name="android_auto_voice_search_name_conflict">Awaaz se khojne par ek jaise naam</string>
-    <string name="android_auto_voice_search_name_conflict_desc">Agar naam gaane aur kalakar dono se milta ho, to chunein ki woh gaana chale ya us kalakar ke gaane.</string>
-    <string name="android_auto_voice_search_prefer_song">Gaane ko tarjeeh dein</string>
-    <string name="android_auto_voice_search_prefer_artist">Kalakar ko tarjeeh dein</string>
     <string name="resume_on_open_title">Agar app band karte waqt gaana chal raha tha</string>
     <string name="resume_on_open_nothing">Kuch na karein</string>
     <string name="resume_on_open_continue">App khulte hi phir se chalayein</string>
@@ -2472,14 +2361,6 @@
     <string name="clear_fetched_lyrics">Mile hue lyrics saaf karein</string>
     <string name="clear_fetched_lyrics_description">Maujooda providers se lyrics dobara laayein. Aapke apne lyrics, gaanon ke liye aapke chune hue lyrics aur timing offsets bane rahenge.</string>
     <string name="clear_fetched_lyrics_confirm">Providers se mile saare lyrics delete karein? Har gaana agli baar chalne par uske lyrics dobara laaye jayenge.</string>
-    <string name="updates_install_method">Updates install karne ka tareeka</string>
-    <string name="updates_install_method_desc">Root aur Shizuku bina poochhe updates install karte hain.</string>
-    <string name="updates_install_method_system">Android ka package installer</string>
-    <string name="updates_install_method_root">Root</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">Root access nahi mila ya uplabdh nahi hai</string>
-    <string name="updates_shizuku_unavailable">Shizuku nahi chal raha hai</string>
-    <string name="updates_shizuku_denied">Shizuku ki anumati nahi mili</string>
     <string name="updates_auto_install">Updates apne aap install karein</string>
     <string name="updates_auto_install_desc">Jab kuch na chal raha ho tab updates download karke install karein. Iske liye root, Shizuku ya Android 12 ya usse naye version par apps install karne ki anumati chahiye.</string>
     <string name="listenbrainz_server_url">Server ka URL</string>
@@ -2505,7 +2386,6 @@
     <string name="teal_invalid_credentials">Apna handle aur app password check karein</string>
     <string name="hide_playlist_recommendations">Playlist ke sujhaav chhupayein</string>
     <string name="hide_playlist_recommendations_desc">Playlists ke neeche sujhaye gaye gaane chhupayein</string>
-    <string name="slider_standard_buffered">Buffer ke saath standard</string>
     <plurals name="equalizer_profile_count">
         <item quantity="one">%1$d profile</item>
         <item quantity="other">%1$d profiles</item>
@@ -2679,8 +2559,6 @@
         <item quantity="other">Is device se %1$d gaane hatayein?</item>
     </plurals>
     <string name="go_forward">Aage jaayein</string>
-    <string name="pin_miniplayer_on_hyprland">Mini player sabhi workspaces mein dikhayein</string>
-    <string name="pin_miniplayer_on_hyprland_description">Agli baar mini player kholne par Hyprland mein floating window pin karein</string>
     <string name="shortcut_play_pause">Chalayein / rokein</string>
     <string name="shortcut_seek_backward_forward">5 second peeche / aage jaayein</string>
     <string name="shortcut_volume_up_down">Awaaz 10% badhayein / ghatayein</string>
@@ -2711,8 +2589,6 @@
         <item quantity="one">%1$d minute</item>
         <item quantity="other">%1$d minute</item>
     </plurals>
-    <string name="desktop_show_taskbar_progress">Taskbar par playback ki progress dikhayein</string>
-    <string name="desktop_show_taskbar_progress_desc">Taskbar ke icon par dikhayein ki gaana kahaan tak chala hai</string>
     <string name="tray_hide_miniplayer">Mini player chhupayein</string>
     <string name="login_webview2_unavailable">Is computer par Microsoft Edge WebView2 nahi hai ya block hai, isliye login window nahi khul sakti. Sign in karne ke liye Token se log in karein chunein.</string>
     <string name="import_status_fetching_tracks">Gaane load ho rahe hain: %1$d / %2$s…</string>
@@ -2770,7 +2646,6 @@
     <string name="discord_time_left">%1$s baaki</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">Aapne Play dabaya.</string>
     <string name="wrapped_time_heading">Achha beeta waqt</string>
     <string name="wrapped_year">Aapka %1$s Wrapped</string>

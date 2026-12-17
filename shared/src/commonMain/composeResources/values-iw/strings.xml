@@ -36,7 +36,6 @@
     <string name="reset">איפוס</string>
     <string name="details">פרטים</string>
     <string name="edit">עריכה</string>
-    <string name="start_radio">התחל רדיו</string>
     <string name="play">נגן</string>
     <string name="play_next">נגן אחרי השיר הנוכחי</string>
     <string name="add_to_queue">הוסף לתור</string>
@@ -109,7 +108,6 @@
     <string name="repeat_mode_all">חזרה על התור</string>
     <string name="settings">הגדרות</string>
     <string name="pure_black">שחור מוחלט</string>
-    <string name="squiggly">מתפתל</string>
     <string name="action_logout">התנתקות</string>
     <string name="action_login">התחברות</string>
     <string name="audio_quality">איכות שמע</string>
@@ -283,14 +281,6 @@
     <string name="playlist_add_progress">עובדו %1$d מתוך %2$d שירים</string>
     <string name="playlist_add_stopped">%1$d שירים נוספו או כבר קיימים; ההוספה של %2$d שירים עדיין לא אושרה. השירים שנוספו נשמרו.</string>
     <string name="playlist_add_uncertain">ייתכן שהבקשה האחרונה הצליחה. יש לבדוק את הפלייליסט לפני ניסיון נוסף.</string>
-    <string name="upload_sign_in_required">יש להתחבר ל-YouTube Music לפני העלאת שירים.</string>
-    <string name="upload_unsupported_type">YouTube Music אינו תומך בפורמט הקובץ הזה. יש להמיר אותו ל־MP3, ‏M4A, ‏WMA, ‏FLAC או OGG לפני ההעלאה. יש תמיכה גם בקובצי Ogg Opus עם הסיומת ‎.opus.</string>
-    <string name="upload_empty_file">הקובץ שנבחר ריק או שגודלו אינו זמין.</string>
-    <string name="upload_too_large">גודל הקבצים שמועלים ל-YouTube Music חייב להיות קטן מ-300 MB.</string>
-    <string name="upload_http_error">ההעלאה נכשלה (%1$d).</string>
-    <string name="upload_already_exists">השיר הזה כבר נמצא בהעלאות שלך ב-YouTube Music.</string>
-    <string name="delete_upload">מחיקת ההעלאה</string>
-    <string name="delete_upload_question">למחוק את ההעלאה הזו מ-YouTube Music?</string>
     <string name="like_all">סמן לייק לכולם</string>
     <string name="dislike_all">סמן “לא אהבתי” לכולם</string>
     <string name="import_error_playlist_tracks_unavailable">לא ניתן לטעון את השירים ברשימת ההשמעה מ-%1$s. יש לייצא את רשימת ההשמעה ולהדביק את רשימת השירים.</string>
@@ -323,7 +313,6 @@
     <string name="library_load_failed">לא ניתן לטעון את הספרייה שלך. בדוק את החיבור ונסה שוב.</string>
     <string name="recognition_microphone_permission_description">אפשר גישה למיקרופון כדי לזהות מוזיקה. אם בקשת ההרשאה כבר לא מופיעה, הפעל את ההרשאה בהגדרות האפליקציה.</string>
     <string name="app_font_reset_confirm">להסיר את הגופן המיובא ולהשתמש בגופן המערכת?</string>
-    <string name="android_auto_playlists_load_failed">לא ניתן לטעון את כל הפלייליסטים מ-YouTube.</string>
     <string name="import_choose_single_playlist">בחר פלייליסט או שירים שאהבת כדי לייבא אותם ליעד נפרד.</string>
     <string name="import_error_track_limit">בחר פחות פלייליסטים. ייבוא אחד יכול להכיל עד %1$d שירים.</string>
     <string name="updates_notification_settings">הגדרות ההתראות של Android</string>
@@ -443,7 +432,6 @@
     <string name="song_cache_location_custom">תיקייה מותאמת אישית</string>
     <string name="song_cache_location_custom_desc">תיקייה מותאמת אישית שנבחרה דרך Storage Access Framework</string>
     <string name="settings_appearance_overview">ערכת נושא, גופנים ומראה הנגן</string>
-    <string name="settings_android_auto_overview">רשימות השמעה ברכב ויעד להוספה מהירה</string>
     <string name="settings_about_overview">תורמים, קישורי קהילה ורישיונות</string>
     <string name="settings_supported_links_overview">בחירת קישורי YouTube שייפתחו ב-WAV0</string>
     <string name="settings_equalizer_overview">הגדרות צליל מוכנות, תחומי תדרים ופרופילים</string>
@@ -469,12 +457,9 @@
     <string name="settings_artist_banner_summary">בחירת תמונות באנר מ-YouTube, Apple Music, Last.fm או תמונות מותאמות אישית</string>
     <string name="settings_auto_playlist_summary">הצגת רשימת ההשמעה האוטומטית הזאת בספרייה</string>
     <string name="settings_palette_style_summary">שינוי האופן שבו היישום משלב את צבעי ערכת הנושא שנוצרו</string>
-    <string name="settings_library_density_summary">מספר העמודות ברשת הספרייה</string>
     <string name="settings_interface_density_summary">גודל הטקסט, הסמלים והפקדים בכל היישום</string>
     <string name="settings_initial_tab_summary">בחירת הלשונית שתיפתח בהפעלת היישום</string>
     <string name="settings_bottom_navigation_summary">השארת הניווט בתחתית גם במסכים רחבים</string>
-    <string name="settings_app_layout_summary">בחירת חלוקת החלון בין התוכן לנגן</string>
-    <string name="settings_swipe_sensitivity_summary">התאמת הרגישות להחלפת שיר בהחלקה</string>
     <string name="settings_player_control_summary">הצגת הפקד הזה בנגן המורחב</string>
     <string name="settings_mini_player_control_summary">הצגת הפקד הזה בנגן הממוזער</string>
     <string name="settings_mini_player_progress_summary">הצגת התקדמות הנגינה מסביב לעטיפה בנגן הממוזער</string>
@@ -491,7 +476,6 @@
     <string name="settings_discord_activity_type_summary">בחירת האופן שבו Discord מתאר את הפעילות המוזיקלית שלך</string>
     <string name="settings_discord_activity_name_summary">השם שמוצג לצד סוג הפעילות ב-Discord</string>
     <string name="settings_discord_link_button_summary">הצגת כפתור קישור בפרופיל Discord שלך</string>
-    <string name="settings_quick_add_summary">רשימת ההשמעה של כפתור ההוספה לרשימה ב-Android Auto</string>
     <string name="settings_room_server_summary">בחירת השרת שמחבר בין חברי החדר</string>
     <string name="settings_room_blocks_summary">אנשים שחסמת מהצטרפות לחדרים שלך</string>
     <string name="settings_room_help_summary">קודי חדרים, פקדי המארח והצעות לשירים</string>
@@ -506,7 +490,6 @@
     <string name="settings_thumbnail_shape_summary">בחירת צורת העטיפות בנגן המורחב</string>
     <string name="settings_audio_quality_summary">איכות גבוהה יותר צורכת יותר נתונים ושטח אחסון</string>
     <string name="settings_resume_prompt_summary">חל רק אם ההשמעה הייתה פעילה בזמן סגירת האפליקציה</string>
-    <string name="settings_player_layout_summary">שינוי סידור העטיפות ופקדי הנגינה</string>
     <string name="settings_filter_q_summary">Q קובע את הרוחב או התהודה של המסנן שנבחר</string>
     <string name="remove_from_speed_dial">הסר מהחיוג המהיר</string>
     <string name="lyrics_auto_scroll_desc">גלילה אוטומטית של המילים המסונכרנות בהתאם להשמעה</string>
@@ -524,35 +507,28 @@
     <string name="lyrics_share_failed">לא ניתן ליצור את התמונה או לייצא אותה. נסה שוב.</string>
     <string name="spotify_import_destination_description">צור פלייליסט מסונכרן ב־YouTube Music או הוסף את השירים האלה לפלייליסט שבאפשרותך לערוך.</string>
     <string name="foreign_import_title">ייבוא מאפליקציה אחרת</string>
-    <string name="settings_layout_stage">במה</string>
     <string name="auto_playlist_top_title">100 השירים המובילים שלי</string>
     <string name="cached_songs_empty">אין שירים במטמון</string>
     <string name="settings_search_placeholder">חיפוש בהגדרות</string>
     <string name="tempo_pitch_save_preset">שמור הגדרה קבועה מראש</string>
     <string name="log_in">התחברות</string>
-    <string name="removed_download">ההורדה הוסרה</string>
     <string name="equalizer_create_custom">יצירת אקולייזר מותאם אישית</string>
     <string name="fonts">גופנים</string>
     <string name="playlist_rename_action">שינוי שם</string>
     <string name="immersive_player_description">הסתרת סרגלי המערכת כשהנגן מורחב</string>
-    <string name="player_type_modern">מודרני</string>
     <string name="clear_artist_alias">נקה את כינוי האמן</string>
     <string name="updates_pending_title">עדכון בהמתנה</string>
-    <string name="android_auto_no_playlists">אין פלייליסטים זמינים.</string>
     <string name="device_connect_paired">משויך</string>
     <string name="menu_account">חשבון</string>
     <string name="ai_setup_model_description">המודל הזה מתרגם את מילות השיר בחינם במסגרת המגבלות של OpenRouter. שיר אחד עשוי לדרוש יותר מבקשה אחת. בהגדרות המתקדמות אפשר לבחור מודלים בתשלום וספקים אחרים.</string>
-    <string name="android_auto_quick_add_playlist_not_set">בחר פלייליסט להוספה מהירה בהגדרות Android Auto.</string>
     <string name="tray_next_track">הרצועה הבאה</string>
     <string name="openrouter_signed_in_description">התחברת. כל עוד החיבור פעיל, האפליקציה מתעלמת ממפתח ה־API שלך.</string>
     <string name="configured">מוגדר</string>
     <string name="lyrics_romanization_show_romanization">הצג תעתיק לטיני</string>
     <string name="clear_recent_searches_question">לנקות את החיפושים האחרונים?</string>
     <string name="ai_test_detection_result">זיהוי: נדרש תרגום = %1$s</string>
-    <string name="collection_sort_oldest">הישנים ביותר</string>
     <string name="updates_checking">בודק אם יש עדכונים…</string>
     <string name="library_favorite_songs">שירים מועדפים</string>
-    <string name="android_auto_pinned_playlists_desc">בחר עד שישה פלייליסטים שיופיעו ראשונים במסך הבית ברכב להשמעה בהקשה אחת. סדר הבחירה יישמר.</string>
     <string name="hidden_playlists_empty">אין פריטים מוסתרים בספרייה</string>
     <string name="settings_home_section_items">%1$d פריטים</string>
     <string name="album_no_songs">אין שירים באלבום הזה</string>
@@ -622,12 +598,10 @@
     <string name="play_latest">נגן את האחרון</string>
     <string name="lyrics_editor_later">‎+0.5 שנ׳</string>
     <string name="devtools_render_backend_software">תוכנה</string>
-    <string name="lock_queue">נעל את התור</string>
     <string name="auto_playlist_liked_subtitle">שירים מועדפים</string>
     <string name="app_font_checking">בודק את הגופן המותקן…</string>
     <string name="lyrics_show_on_player_desc">הצגת השורה הנוכחית של מילות השיר בנגן</string>
     <string name="import_error_details_title">פרטי הייבוא ושגיאות</string>
-    <string name="settings_system_window_frame">מסגרת חלון של המערכת</string>
     <string name="top_results">תוצאות מובילות</string>
     <string name="updates_release_unavailable">הגרסה הזו אינה כוללת קובץ APK תואם.</string>
     <string name="content_undo_hint">אפשר לבטל את הפעולה ב־%1$s.</string>
@@ -664,7 +638,6 @@
     <string name="import_status_fetching_metadata">מאחזר את נתוני המטא של הפלייליסט…</string>
     <string name="discord_rich_presence">Rich Presence</string>
     <string name="lyrics_editor_revert">חזור למילות השיר מהספק</string>
-    <string name="settings_floating_search">חיפוש צף</string>
     <string name="listen_together_server">שרת</string>
     <string name="sort_options">אפשרויות מיון</string>
     <string name="lyrics_provided_by">מילות השיר באדיבות %1$s</string>
@@ -705,7 +678,6 @@
     <string name="navigation">ניווט</string>
     <string name="lastfm_now_playing_description">הצגת הרצועה שמתנגנת כעת ב־Last.fm</string>
     <string name="account_picker_title">בחר ערוץ YouTube</string>
-    <string name="uploaded_song_to_youtube_music">השיר הועלה ל־YouTube Music</string>
     <string name="statistics_save_image">שמירת תמונת הנתונים הסטטיסטיים</string>
     <string name="device_connect_rescan">סרוק שוב</string>
     <string name="listen_together_users">משתמשים</string>
@@ -719,11 +691,9 @@
     <string name="play_next_desc">הוסף לראש התור שלך</string>
     <string name="lyrics_provider_better_lyrics_description">TTML מסונכרן לפי מילה עם חלוקת תפקידים בין זמרים, קולות רקע ותעתיקים כשזמינים</string>
     <string name="restoring_backup">משחזר את הגיבוי שלך…\nWAV0 תופעל מחדש באופן אוטומטי.</string>
-    <string name="settings_library_grid_columns">עמודות ברשת הספרייה</string>
     <string name="spotify_import_alert_title">ייבוא מ־Spotify</string>
     <string name="remove">הסר</string>
     <string name="settings_home_sections_description">בחר אילו מדורים יופיעו בדף הבית</string>
-    <string name="uploaded_playlist_name">העלאות</string>
     <string name="import_provider_spotify_desc">חבר את החשבון שלך או הדבק קישור מ־Spotify</string>
     <string name="settings_view_application_logs">הצגת יומני האפליקציה</string>
     <string name="ai_setup_privacy_settings">פתח את הגדרות הפרטיות</string>
@@ -746,7 +716,6 @@
     <string name="downloading_percent">מוריד… %1$d%2$s</string>
     <string name="import_error_no_library_matches">לא נמצאו התאמות לאף רצועה בספריית המוזיקה</string>
     <string name="themed">לפי ערכת הנושא</string>
-    <string name="queued_song">%1$s נוסף לתור</string>
     <string name="devtools_render_backend_description">השינויים ייכנסו לתוקף לאחר הפעלה מחדש. הגדרות ה־API לרינדור בסביבה וב־JVM מקבלות עדיפות. אם אתחול המנוע שנבחר ייכשל, Skiko עשויה להשתמש במנוע חלופי.</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>
     <string name="cached_audio">שמע שמור במטמון</string>
@@ -767,7 +736,6 @@
     <string name="search_no_results">לא נמצאו תוצאות</string>
     <string name="listenbrainz_enable_description">דיווח על רצועות שהושמעו ל־ListenBrainz</string>
     <string name="shortcut_reload_app">טעינה מחדש של האפליקציה</string>
-    <string name="android_auto_play_in_order">נגן לפי הסדר</string>
     <string name="metroeq_save_as">שמירה בשם</string>
     <string name="youtube_login_webview_unwritable">לא ניתן להתחיל את ההתחברות ל־YouTube כי אין אפשרות לכתוב לתיקיית נתוני ה־WebView שלו.</string>
     <string name="playback_event_log_raw_empty">עדיין לא נרשמו אירועי השמעה. נגן רצועה כדי לאסוף נתוני אבחון.</string>
@@ -797,9 +765,7 @@
     <string name="menu_redo">ביצוע חוזר</string>
     <string name="density_extra_large">גדול במיוחד (150%)</string>
     <string name="podcasts">פודקאסטים</string>
-    <string name="library_cached_songs">שירים במטמון</string>
     <string name="content_filters_filtering">סינון</string>
-    <string name="spotify_import_error_sign_in_failed">ההתחברות ל־Spotify נכשלה.</string>
     <string name="ai_translation_mode_literal">תרגום</string>
     <string name="lyrics_capability_unsynced">ללא סנכרון</string>
     <string name="downloaded_episodes">פרקים שהורדו</string>
@@ -813,7 +779,6 @@
     <string name="see_all">הצג הכול</string>
     <string name="discord_button2_text_default">ביקור ב־WAV0</string>
     <string name="linear">ליניארי</string>
-    <string name="queue_select_hint">בחירה מרובה: לחץ על אישור לבחירת רצועות. לחץ ימינה או לחיצה ארוכה על אישור כדי לפתוח את תפריט הפעולות.</string>
     <string name="backup_restore_export_desc">ייצוא ההגדרות, מסד הנתונים של הספרייה, הפלייליסטים, הלייקים וההיסטוריה לקובץ ZIP</string>
     <string name="saved">נשמר</string>
     <string name="playlist_url">כתובת URL או מזהה של פלייליסט</string>
@@ -838,7 +803,6 @@
     <string name="scrobble_now_playing">עדכוני “מתנגן כעת”</string>
     <string name="lyrics_editor_sync">הוסף חותמת זמן במיקום ההשמעה הנוכחי</string>
     <string name="appearance_style">סגנון</string>
-    <string name="slider_style">סגנון המחוון</string>
     <string name="clear_music_video_cache_dialog" tools:ignore="MissingTranslation">לנקות את כל רזולוציות הקליפים מהמטמון?</string>
     <string name="openrouter_sign_in_title">התחברות בדפדפן</string>
     <string name="player_type_classic">קלאסי</string>
@@ -848,7 +812,6 @@
     <string name="import_status_matching_tracks">מחפש התאמה לרצועה %1$d מתוך %2$d: %3$s…</string>
     <string name="history_remote_delete_unavailable">מחיקה מרחוק תתאפשר רק אחרי שהפריט יסונכרן מ־YouTube בזמן שהחשבון שלך מחובר.</string>
     <string name="ai_setup_title">הגדרת תרגום מילות שירים באמצעות בינה מלאכותית</string>
-    <string name="android_auto_local_playlist">פלייליסט שמור</string>
     <string name="spotify_import_create_new_playlist">צור פלייליסט חדש ב־YouTube Music</string>
     <string name="block_screenshots_desc">חסימת צילומי מסך והקלטת מסך. האפליקציה גם מסתירה את התוכן שלה ממסך האפליקציות האחרונות ומתצוגות אחרות שאינן מאובטחות.</string>
     <string name="import_error_youtube_dedicated_flow">יש לייבא פלייליסטים של YouTube דרך אפשרות הייבוא הייעודית ל־YouTube</string>
@@ -860,7 +823,6 @@
     <string name="detail_in_library">בספרייה</string>
     <string name="settings_artist_source_custom">מותאם אישית</string>
     <string name="unable_to_load_podcast">לא ניתן לטעון את הפודקאסט</string>
-    <string name="could_not_queue_download">לא ניתן להוסיף את ההורדה לתור</string>
     <string name="playlist_unavailable">הפלייליסט אינו זמין</string>
     <string name="tray_show_miniplayer">הצג נגן ממוזער</string>
     <string name="menu_show_playing_next">הצג את הבאים בתור</string>
@@ -869,7 +831,6 @@
     <string name="import_duplicate_playlist_import_anyway">ייבא בכל זאת</string>
     <string name="lyrics_provider_lrclib_description">מאגר קהילתי למילות שירים עם סנכרון לפי שורה או ללא סנכרון</string>
     <string name="ai_target_language">שפת היעד</string>
-    <string name="desktop_tray_toggle_on_click">הסתרה או הצגה בלחיצה על הסמל במגש המערכת</string>
     <string name="recognition_failed">הזיהוי נכשל</string>
     <string name="no">לא</string>
     <string name="create_playlist_dialog_title">צור פלייליסט</string>
@@ -883,11 +844,8 @@
     <string name="download_location">מיקום ההורדות</string>
     <string name="itag">Itag</string>
     <string name="device_connect_account_mismatch">חשבון אחר</string>
-    <string name="appearance_mini_player_type">סוג הנגן הממוזער</string>
     <string name="system_equalizer">אקולייזר המערכת</string>
-    <string name="remove_from_device">הסר מהמכשיר</string>
     <string name="listen_together_how_it_works">איך זה עובד</string>
-    <string name="settings_disable_wayland_fix">השבתת תיקון קנה המידה ב־Wayland</string>
     <string name="lyrics_share_content_scale">קנה המידה של התוכן: %1$d%</string>
     <string name="backup_failed">הגיבוי נכשל: %1$s</string>
     <string name="downloads_finished">ההורדות הסתיימו</string>
@@ -898,7 +856,6 @@
     <string name="song_cache_location">מיקום מטמון השירים</string>
     <string name="login_window_closed_unfinished">חלון ההתחברות נסגר לפני השלמת התהליך.</string>
     <string name="ai_provider_group_gateways">שערי גישה</string>
-    <string name="desktop_minimize_to_tray">מזעור למגש המערכת</string>
     <string name="menu_help">עזרה</string>
     <string name="switch_to_audio">מעבר לשמע</string>
     <string name="liquid">נוזלי</string>
@@ -914,7 +871,6 @@
     <string name="density_huge">ענק (175%)</string>
     <string name="restore_stage_validating_database">בדיקת מסד הנתונים שבגיבוי</string>
     <string name="import_from_file">ייבוא מקובץ</string>
-    <string name="android_auto_pinned_playlists">פלייליסטים מוצמדים לנהיגה</string>
     <string name="auto_playlist_downloaded_subtitle">שירים להאזנה ללא חיבור</string>
     <string name="lyrics_romanization_as_main_description">הצגת השורה המקורית למטה. הדגשת מילים בודדות תישאר בטקסט המקורי בלבד.</string>
     <string name="profiles">פרופילים</string>
@@ -928,10 +884,8 @@
     <string name="device_connect_direct_address">כתובת IP ויציאה</string>
     <string name="listen_together_how_it_works_bullets">• צור חדר כדי להיות המארח\n• שתף את קוד החדר עם חברים\n• אורחים יכולים להצטרף באמצעות קוד החדר\n• רק המארח יכול לשלוט בהשמעה</string>
     <string name="density_very_compact">קומפקטי מאוד (65%)</string>
-    <string name="desktop_minimize_to_tray_desc">סגירת החלון תמזער את WAV0 למגש המערכת</string>
     <string name="learn_more">מידע נוסף</string>
     <string name="lastfm_login_session_invalid">תשובת הפעלה לא תקינה</string>
-    <string name="slider_track_thickness">עובי המחוון</string>
     <string name="account_user_icon">משתמש</string>
     <string name="shortcut_toggle_device_connect">הצגה או הסתרה של חלונית חיבור המכשירים</string>
     <string name="import_provider_amazon_desc">חבר את החשבון שלך או הדבק קישור מ־Amazon Music</string>
@@ -946,7 +900,6 @@
     <string name="menu_pause">השהה</string>
     <string name="updates_auto_check">בדיקת עדכונים אוטומטית</string>
     <string name="lastfm_invalid_credentials">שם המשתמש או הסיסמה שגויים. בדוק את פרטי ההתחברות שלך ל־Last.fm.</string>
-    <string name="desktop_tray_toggle_on_click_desc">לחיצה שמאלית על הסמל במגש המערכת תפתח או תסגור את חלון WAV0</string>
     <string name="update_downloading_manager">מוריד את מנהל העדכונים</string>
     <string name="liked_songs_subtitle">השירים המועדפים שלך</string>
     <string name="calculating">מחשב…</string>
@@ -994,7 +947,6 @@
     <string name="updates_version">גרסת WAV0</string>
     <string name="close_fullscreen_player">סגור את הנגן במסך מלא</string>
     <string name="shortcut_previous_track">הרצועה הקודמת</string>
-    <string name="seek_duration_description">מספר השניות לדילוג באמצעות מקשי החצים</string>
     <string name="lyrics_offset_earlier">%1$d מ״ש מוקדם יותר</string>
     <string name="apply">החל</string>
     <string name="solid_black">שחור אחיד</string>
@@ -1036,10 +988,8 @@
     <string name="default_app_storage">אחסון ברירת המחדל של האפליקציה</string>
     <string name="recent_searches">חיפושים אחרונים</string>
     <string name="miniplayer">נגן ממוזער</string>
-    <string name="settings_swap_player_controls_description">הצבת פקדי הנגן במרכז ופרטי השיר משמאל</string>
     <string name="playlist_reorder">שינוי סדר</string>
     <string name="lyrics_romanization_languages_description">בשורות בסינית שמכילות רק סימני כתב סיניים נדרש מצב תעתיק לטיני באמצעות בינה מלאכותית כדי לקבל פיניין מדויק</string>
-    <string name="android_auto_choose_pinned_playlists">בחר פלייליסטים לנהיגה</string>
     <string name="client">לקוח</string>
     <string name="removed_dislike">הסימון “לא אהבתי” הוסר</string>
     <string name="or">או</string>
@@ -1053,17 +1003,14 @@
     <string name="token_login">התחברות באמצעות אסימון</string>
     <string name="app_logs">יומני האפליקציה</string>
     <string name="playlist_update_failed">עדכון הפלייליסט נכשל</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">מטמון קליפים</string>
     <string name="delete_selected_count">מחיקה (%1$d)</string>
     <string name="stored_sort_last_used">שימוש אחרון</string>
     <string name="menu_show_lyrics">הצג את מילות השיר</string>
-    <string name="upload_failed">ההעלאה נכשלה</string>
     <string name="active_lyrics_alignment">יישור השורה הפעילה במילות השיר</string>
     <string name="add_to_queue_desc">הוסף לסוף התור שלך</string>
     <string name="auto_playlist_cached_title">במטמון</string>
     <string name="lyrics_editor_redo">ביצוע חוזר</string>
     <string name="update_available">יש עדכון זמין</string>
-    <string name="player_type_vintage">וינטג׳</string>
     <string name="album_type">אלבום</string>
     <string name="import_provider_file_desc">ייבוא קובצי פלייליסט (CSV, TSV, M3U, M3U8, JSON)</string>
     <string name="lyrics_provider_paxsenix_description">Paxsenix מחפש ב־Apple Music ומאחזר מילים מסונכרנות לפי מילה, קולות רקע ותעתיקים</string>
@@ -1110,7 +1057,6 @@
     <string name="menu_previous">הקודם</string>
     <string name="ai_setup_key_limits">בדוק את מגבלות המפתח</string>
     <string name="token_login_save_failed">לא ניתן לאמת את האסימון ולשמור אותו. בדוק את החיבור ואת האסימון ונסה שוב.</string>
-    <string name="settings_app_layout">פריסת האפליקציה</string>
     <string name="import_error_no_tracks_to_import">אין רצועות לייבוא</string>
     <string name="app_data">נתוני האפליקציה</string>
     <string name="listen_together_location_custom">מותאם אישית</string>
@@ -1140,7 +1086,6 @@
     <string name="audio_boost">קדם־מגבר</string>
     <string name="ai_setup_daily_hint">נסה מחר או הוסף נקודות זכות ב־OpenRouter כדי להגדיל את המכסה היומית בחינם. החלפת מודל לא תעקוף את המגבלה הזו.</string>
     <string name="statistics_calendar_mode">לוח שנה</string>
-    <string name="queue_multi_select">בחירה מרובה</string>
     <string name="automatic_mode">מצב אוטומטי</string>
     <string name="restore_stage_stopping_app">הכנת האפליקציה לשחזור</string>
     <string name="canvas_cache">מטמון קנבס</string>
@@ -1163,7 +1108,6 @@
     <string name="shortcut_toggle_shortcuts">הצגה או הסתרה של חלונית קיצורי המקשים</string>
     <string name="select_songs">בחר שירים</string>
     <string name="wizard_no_models">לא נמצאו דגמים</string>
-    <string name="youtube_playlists">פלייליסטים של YouTube</string>
     <string name="no_recognized_songs_yet">עדיין לא זוהו שירים</string>
     <string name="advanced">מתקדם</string>
     <string name="repeat">חזרה</string>
@@ -1213,8 +1157,6 @@
     <string name="audio_track_playback_params_description">שימוש ב־AudioTrack של Android לשינוי מהירות ההשמעה. בשינוי גובה הצליל האפליקציה עוברת אוטומטית לעיבוד בתוכנה. הגדרה זו דורשת הפעלה מחדש של האפליקציה.</string>
     <string name="remove_from_saved_episodes">הסר מהפרקים השמורים</string>
     <string name="lyrics_plus_lighter">הבהרה בחיבור צבעים</string>
-    <string name="settings_layouts">פריסות</string>
-    <string name="unlock_queue">בטל את נעילת התור</string>
     <string name="add_to_top_of_queue">הוסף לראש התור שלך</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">ניגון סרטונים בנגן הממוזער</string>
     <string name="discord_continue_in_browser">המשך את ההתחברות ל־Discord בדפדפן. בסיום, חזור ל־WAV0.</string>
@@ -1267,7 +1209,6 @@
     <string name="rename_playlist_description">שנה את שם הפלייליסט</string>
     <string name="selected">נבחר</string>
     <string name="theme_palette_content">תוכן</string>
-    <string name="slider_standard">רגיל</string>
     <string name="listenbrainz_connect_title">חיבור ל־ListenBrainz</string>
     <string name="settings_sound">צליל</string>
     <string name="android_auto_youtube_playlist">פלייליסט של YouTube</string>
@@ -1278,7 +1219,6 @@
     <string name="blocked_artists">אמנים חסומים</string>
     <string name="ok">אישור</string>
     <string name="ai_provider_group_services">שירותי תרגום</string>
-    <string name="android_auto_driving_playlists">פלייליסטים לנהיגה</string>
     <string name="page_load_failed_with_error">טעינת הדף נכשלה: %1$s</string>
     <string name="discord_error_denied">Discord דחה את בקשת ההרשאה.</string>
     <string name="song_already_in_playlist">%1$s כבר נמצא בפלייליסט הזה.</string>
@@ -1286,7 +1226,6 @@
     <string name="appearance_mini_player">נגן ממוזער</string>
     <string name="artwork">עטיפה</string>
     <string name="device_connect_pair_same_account_message">המכשיר %1$s משתמש באותו חשבון. לאשר את המכשיר הזה?</string>
-    <string name="tv_sign_in_warning">השימוש בדפי ההתחברות של Google באמצעות שלט עלול להיות קשה. אם אין דרך להגיע לשדה באמצעות לחצני הכיוון, חבר מקלדת או עכבר.</string>
     <string name="listen_together_end_session">סיום המפגש</string>
     <string name="artist_monthly_audience">קהל חודשי</string>
     <string name="playback_error_unknown">שגיאת השמעה לא ידועה.</string>
@@ -1301,10 +1240,8 @@
     <string name="ai_deepl_formality">רמת רשמיות</string>
     <string name="shortcuts_navigation_interface">ניווט וממשק</string>
     <string name="choose_cover_image">בחר תמונה</string>
-    <string name="settings_floating_search_description">פתיחת החיפוש בחלון קופץ בסגנון Spotlight</string>
     <string name="could_not_add_to_playlist">לא ניתן להוסיף ל־%1$s: %2$s</string>
     <string name="home_unavailable">דף הבית לא זמין</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">לחיצה ימנית על הסמל במגש המערכת תפתח או תסגור את חלון WAV0</string>
     <string name="blocked_artists_empty">אין אמנים חסומים</string>
     <string name="device_connect_beta">בטא</string>
     <string name="ai_test_connection">בדיקת החיבור</string>
@@ -1313,10 +1250,8 @@
     <string name="menu_about_metrolist">מידע על WAV0</string>
     <string name="song_cache_location_internal_desc">מוסתר באחסון האפליקציה</string>
     <string name="about_play_favorite_song">לנגן את השיר המועדף עליהם?</string>
-    <string name="download_not_found">ההורדה לא נמצאה</string>
     <string name="playback_error_unable_to_play_link">לא ניתן לנגן את הקישור המבוקש.</string>
     <string name="playback_speed">מהירות ההשמעה</string>
-    <string name="android_auto_pinned_playlist_mode">השמעת פלייליסטים</string>
     <string name="download_filter_not_in_playlist">לא בפלייליסט</string>
     <string name="menu_set_volume_maximum">הגבר לעוצמה המרבית</string>
     <string name="apple_music_login_failed">ההתחברות ל־Apple Music נכשלה</string>
@@ -1366,7 +1301,6 @@
     <string name="settings_content_description">שפה, פיד, גילוי</string>
     <string name="confirm_delete_stored_audio">קובצי השמע המאוחסנים שנבחרו יימחקו.</string>
     <string name="language_japanese">יפנית</string>
-    <string name="new_label">חדש</string>
     <string name="artist_lastfm_biography">ביוגרפיה מ־Last.fm</string>
     <string name="menu_hide_lyrics">הסתר את מילות השיר</string>
     <string name="history_just_now">ממש עכשיו</string>
@@ -1428,7 +1362,6 @@
     <string name="discord_disconnected">מנותק</string>
     <string name="back_again_to_exit">לחץ שוב על חזרה ליציאה</string>
     <string name="library">ספרייה</string>
-    <string name="settings_swap_player_controls">החלפת מיקום לחצני הנגן ופרטי השיר</string>
     <string name="login_failed_with_error">ההתחברות נכשלה: %1$s</string>
     <string name="update_not_published_stable">העדכון שנבחר אינו גרסה יציבה שפורסמה</string>
     <string name="listen_together_sync_volume_desc">עוצמת השמע אצל האורחים מותאמת לזו של המארח</string>
@@ -1534,7 +1467,6 @@
     <string name="prevent_duplicate_tracks_in_queue_desc">בעת הוספת רצועה שכבר נמצאת בתור, הרשומה הישנה שלה תוסר</string>
     <string name="suggested_tracks">הצעות</string>
     <string name="statistics_top_tracks">הרצועות המובילות</string>
-    <string name="appearance_mini_player_swipe_sensitivity">רגישות ההחלקה</string>
     <string name="integration_on_account">פעיל · %1$s</string>
     <string name="saved_to_library">נשמר בספרייה</string>
     <string name="no_bio_title">אין ביוגרפיה זמינה</string>
@@ -1610,7 +1542,6 @@
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="integration_off">כבוי</string>
     <string name="background">רקע</string>
-    <string name="queue_move_hint">העברה: לחץ על אישור כדי להרים רצועה או להניח אותה, על החצים למעלה ולמטה כדי להזיז אותה ועל חזרה לסיום.</string>
     <string name="cast_unsupported_stream">אין לשיר הזה זרם שמע שתואם לשידור.</string>
     <string name="download_notification_paused">ההורדות הושהו</string>
     <string name="device_has_no_microphone">אין מיקרופון במכשיר הזה.</string>
@@ -1638,7 +1569,6 @@
     <string name="make_available_offline">הפוך לזמין להשמעה ללא חיבור</string>
     <string name="settings_about_title">מידע על WAV0</string>
     <string name="lyrics_curated_by">(נשלח על ידי %1$s)</string>
-    <string name="queue_move">העברה</string>
     <string name="device_connect_available">זמין</string>
     <string name="use_search_text">השתמש בטקסט החיפוש</string>
     <string name="export_format_csv_description">רשימת שירים לגיליונות אלקטרוניים</string>
@@ -1650,7 +1580,6 @@
     <string name="app_font_picker_desc">בחר קובץ TTF או OTF. ‏WAV0 תעתיק אותו לאחסון הפרטי של האפליקציה.</string>
     <string name="listen_together_username_required">נדרש שם משתמש</string>
     <string name="restore_replaces_data">ההגדרות, פרטי ההתחברות, החשבונות ונתוני הספרייה הנוכחיים שלך יוחלפו. WAV0 תופעל מחדש באופן אוטומטי.</string>
-    <string name="settings_disable_wayland_fix_description">כיבוי הזיהוי האוטומטי של קנה המידה בהפעלות Wayland. נדרשת הפעלה מחדש.</string>
     <string name="history_deleting_title">מוחק פריט מההיסטוריה</string>
     <string name="auto_playlist_downloaded_title">הורדו</string>
     <string name="updates_share_app">שיתוף האפליקציה</string>
@@ -1719,7 +1648,6 @@
     <string name="view_song_info">הצג מידע על השיר</string>
     <string name="listen_together_host">מארח</string>
     <string name="import_deezer_picker_description">בחר את הפלייליסטים שברצונך לייבא</string>
-    <string name="android_auto_quick_add_playlist">פלייליסט להוספה מהירה</string>
     <string name="shortcut_toggle_shuffle">הפעלה או כיבוי של ערבוב</string>
     <string name="menu_enter_full_screen">מעבר למסך מלא</string>
     <string name="ai_translation_model">מודל תרגום</string>
@@ -1795,7 +1723,6 @@
     <string name="stopping_after_current_song">ההשמעה תיעצר אחרי השיר הנוכחי</string>
     <string name="restore_stage_reading_settings">קריאת ההגדרות הישנות</string>
     <string name="cast_playback_failed">מכשיר השידור לא הצליח להשלים את פעולת ההשמעה הזו.</string>
-    <string name="updates_nightly_builds_desc">קבלת גרסה חדשה אחרי כל שינוי. גרסאות לילה עלולות להיות לא יציבות.</string>
     <string name="updates_error">לא ניתן לבדוק אם יש עדכונים</string>
     <string name="ai_translation_trigger">אופן ההפעלה</string>
     <string name="ai_setup_description">צור חשבון OpenRouter, התחבר ובחר מודל חינמי.</string>
@@ -1810,7 +1737,6 @@
     <string name="retry_cleanup">נסה לנקות שוב</string>
     <string name="auto_playlist">פלייליסט אוטומטי</string>
     <string name="edit_artist">עריכת אמן</string>
-    <string name="settings_layout_canvas">קנבס</string>
     <string name="remove_recent_search_question">להסיר את החיפוש האחרון?</string>
     <string name="lyrics_romanization_show_original">הצג מקור</string>
     <string name="guest">אורח</string>
@@ -1826,7 +1752,6 @@
     <string name="choose_youtube_channel">בחר ערוץ YouTube</string>
     <string name="import_status_matching_tracks_short">מחפש התאמות עבור %1$d מתוך %2$d…</string>
     <string name="remove_recent_search_item_action">הסר מהחיפושים האחרונים</string>
-    <string name="progress_bar">סרגל התקדמות</string>
     <string name="hidden_home_items_desc">הצגת אמנים ופודקאסטים שהוסתרו מדף הבית וביטול ההסתרה שלהם. פריטים שהצמדת ידנית לחיוג מהיר יישארו גלויים.</string>
     <string name="ai_test_connection_description">שליחת בקשה לדוגמה למילות שיר באמצעות ההגדרות הנוכחיות שלך</string>
     <string name="blocked_users">משתמשים חסומים</string>
@@ -1874,7 +1799,6 @@
     <string name="spotify_track_limit_warning">הייבוא מ־Spotify מוגבל ל־5,000 הרצועות הראשונות בכל פלייליסט.</string>
     <string name="import_connect_apple_music_account">התחברות באמצעות חשבון Apple Music</string>
     <string name="spotify_import_error_no_playlists">לא נמצאו פלייליסטים ב־Spotify.</string>
-    <string name="settings_system_window_frame_description">שימוש במסגרת החלון של המערכת במקום בעיצוב מותאם אישית. נדרשת הפעלה מחדש.</string>
     <string name="discord_browser_open_failed">לא ניתן לפתוח את הדפדפן. נסה לפתוח אותו שוב.</string>
     <string name="equalizer_invalid_profile">הקובץ הזה אינו פרופיל אקולייזר פרמטרי</string>
     <string name="error_audio_output_unavailable">פלט השמע אינו זמין. בדוק את הגדרות השמע של המערכת ונסה לנגן שוב.</string>
@@ -1903,7 +1827,6 @@
     <string name="playlist_link">קישור לפלייליסט</string>
     <string name="import_amazon_picker_description">בחר את הפלייליסטים שברצונך לייבא</string>
     <string name="video_stats_container_format">פורמט המכל</string>
-    <string name="appearance_enable_swipe_to_change_track">החלק על העטיפה כדי לעבור בין רצועות</string>
     <string name="import_duplicate_playlist_skip">דלג</string>
     <string name="library_empty">הספרייה שלך ריקה</string>
     <string name="cd_account_menu">תפריט החשבון</string>
@@ -1919,7 +1842,6 @@
     <string name="blurred_artwork">עטיפה מטושטשת</string>
     <string name="no_matches">אין התאמות</string>
     <string name="ai_models">מודלים</string>
-    <string name="library_uploaded_songs">השירים שהעלית</string>
     <string name="save_episode">שמור פרק</string>
     <string name="album_link">קישור לאלבום</string>
     <string name="lastfm_scrobble_percentage">אחוז: %1$d%2$s</string>
@@ -2009,7 +1931,6 @@
     <string name="show_on_home">הצג בדף הבית</string>
     <string name="lyrics_provider_kugou_description">קובצי LRC מסונכרנים לפי שורה עם התאמה לפי משך השיר, שימושיים במיוחד למוזיקה מסין ומשאר אסיה</string>
     <string name="listen_together_android_user">משתמש Android</string>
-    <string name="sign_in_on_tv">התחברות בטלוויזיה</string>
     <string name="video_stats_render_latency">השהיית רינדור</string>
     <string name="discord_error_missing_code">קוד ההרשאה חסר בתשובה מ־Discord.</string>
     <string name="account_webview_remove_failed">לא ניתן להסיר את פרופיל ההתחברות של WebView.</string>
@@ -2019,11 +1940,8 @@
     <string name="save_podcast">שמור פודקאסט</string>
     <string name="ai_model_search">חיפוש מודלים</string>
     <string name="spotify_import_existing_playlists">פלייליסטים קיימים</string>
-    <string name="android_auto_pinned_playlist_mode_desc">בחר איך תתחיל ההשמעה של פלייליסטים מוצמדים לנהיגה</string>
     <string name="ai_setup_step">שלב %1$d מתוך %2$d</string>
-    <string name="appearance_show_uploaded_playlist">פלייליסט ההעלאות</string>
     <string name="windows_login_helper">כלי עזר להתחברות ב־Windows</string>
-    <string name="appearance_show_cached_playlist">פלייליסט השירים שבמטמון</string>
     <string name="lyrics_share_auto_fit">איפוס להתאמה אוטומטית</string>
     <string name="lyrics_capability_line_unsynced">לפי שורה וללא סנכרון</string>
     <string name="delete_playlist_confirm">למחוק את הפלייליסט?</string>
@@ -2051,10 +1969,8 @@
     <string name="listen_together_settings_description">הגדר את השרת ואת שם המשתמש שלך</string>
     <string name="devtools_render_backend_direct3d">Direct3D</string>
     <string name="listen_together_add_queue_title">להוסיף את %1$s?</string>
-    <string name="settings_crop_album_art_description">חיתוך עטיפת האלבום להתאמה לממשק הנגן</string>
     <string name="no_bio_hint">עדיין אין ביוגרפיה לאמן הזה. אפשר לעזור בעריכת הפרופיל שלו ב־Last.fm.</string>
     <string name="export_format_m3u_description">קובץ פלייליסט עם קישורים ל־YouTube Music</string>
-    <string name="player_type_expressive">אקספרסיבי</string>
     <string name="ai_model_load_failed">לא ניתן לטעון מודלים</string>
     <string name="menu_share">שיתוף</string>
     <string name="close_search">סגור חיפוש</string>
@@ -2076,7 +1992,6 @@
     <string name="search_songs">חיפוש שירים</string>
     <string name="lyrics_editor_delete_line">מחק את השורות שנבחרו</string>
     <string name="appearance_show_downloaded_playlist">פלייליסט ההורדות</string>
-    <string name="song_gestures">מחוות לשירים</string>
     <string name="menu_keyboard_shortcuts">קיצורי מקשים</string>
     <string name="add">הוסף</string>
     <string name="lyrics_share_artwork_failed">לא ניתן לטעון את העטיפה. עדיין אפשר לשתף עם רקע אחיד.</string>
@@ -2085,7 +2000,6 @@
     <string name="wizard_multiple_variants">יש כמה גרסאות זמינות</string>
     <string name="sign_in_discord">התחברות ל־Discord</string>
     <string name="ai_test_connection_failed">החיבור נכשל. בדוק את פרטי ההתחברות ואת המודלים שלך.</string>
-    <string name="search_music">חיפוש מוזיקה</string>
     <string name="statistics_period_summary_no_time">%1$s: %2$s.</string>
     <string name="settings_privacy_description">היסטוריה, הגבלות על צילומי מסך</string>
     <string name="block_artist">חסום אמן</string>
@@ -2147,14 +2061,12 @@
     <string name="ai_translation_mode_transcribed">תעתיק</string>
     <string name="import_action_choose_file">בחר קובץ</string>
     <string name="menu_application_logs">יומני האפליקציה</string>
-    <string name="settings_crop_album_art">חיתוך עטיפת האלבום</string>
     <string name="top_playlist_title">100 השירים המובילים שלי</string>
     <string name="sensitive_backup">גיבוי עם מידע רגיש</string>
     <string name="import_error_empty_input">הקלט לא יכול להיות ריק</string>
     <string name="stored_remove_selected_message">קובצי השמע המאוחסנים שנבחרו יימחקו.</string>
     <string name="app_icon_original">מקורי</string>
     <string name="device_connect_enable">הפעלה</string>
-    <string name="updates_nightly_builds">גרסאות לילה</string>
     <string name="album_charts">האלבומים המובילים</string>
     <string name="lyrics_text_color">צבע הטקסט של מילות השיר</string>
     <string name="discord_error_connection_failed">לא ניתן להתחבר ל־Discord. WAV0 תנסה שוב אוטומטית.</string>
@@ -2174,7 +2086,6 @@
     <string name="privacy_diagnostics">אבחון</string>
     <string name="credits_creator">היוצר של Metrolist</string>
     <string name="theme_mode">מצב ערכת הנושא</string>
-    <string name="collection_sort_newest">החדשים ביותר</string>
     <string name="ai_deepl_formality_more">רשמי יותר</string>
     <string name="playlist_removed_from_youtube">הפלייליסט הזה כבר אינו זמין ב־YouTube Music והוסר מהספרייה שלך. שירים שהורדו עדיין זמינים.</string>
     <string name="sync_playlist">סנכרון פלייליסט</string>
@@ -2202,7 +2113,6 @@
     <string name="lyrics_provider_lyrics_plus_description">מקור שמשלב כמה שירותים ומספק תזמון לפי מילה או שורה, חלוקת תפקידים בין זמרים, קולות רקע ותעתיקים</string>
     <string name="credits">קרדיטים</string>
     <string name="switch_youtube_channel">החלפת ערוץ YouTube</string>
-    <string name="android_auto_pinned_playlists_count">הוצמדו %1$d מתוך %2$d</string>
     <string name="done">סיום</string>
     <string name="create_backup_dialog_title">יצירת גיבוי של WAV0</string>
     <string name="menu_back">חזרה</string>
@@ -2217,15 +2127,12 @@
     <string name="search_episodes">חיפוש פרקים</string>
     <string name="duration_three_units">%1$s, %2$s, %3$s</string>
     <string name="switch_to_video">מעבר לווידאו</string>
-    <string name="matugen_colors_description">שימוש בלוח הצבעים של הטפט ש־Matugen כותב לקובץ ~/.config/metrolist/matugen.properties</string>
     <string name="duration_two_units">%1$s, %2$s</string>
-    <string name="matugen_colors">צבעי Matugen</string>
     <string name="skip_silence_instant">דילוג מיידי על שקט</string>
     <string name="connect">התחבר</string>
     <string name="text_color">צבע הטקסט</string>
     <string name="my_top">המובילים שלי</string>
     <string name="re_listen">האזנה חוזרת</string>
-    <string name="export_playlist">ייצוא פלייליסט</string>
     <string name="remember_shuffle_and_repeat">זכירת מצבי הערבוב והחזרה</string>
     <string name="listen_together_logs">יומני חיבור</string>
     <string name="lyrics_line_spacing">מרווח בין שורות במילות השיר</string>
@@ -2327,11 +2234,9 @@
     <string name="force_bottom_navbar">הצגה כפויה של סרגל ניווט תחתון</string>
     <string name="enable_song_cache_desc">שמירה אוטומטית של שירים במטמון במהלך ההשמעה</string>
     <string name="lyrics_animation_style">סגנון הנפשה לפי מילה</string>
-    <string name="slim">דק</string>
     <string name="player_background_style">רקע</string>
     <string name="gradient">מעבר צבעים</string>
     <string name="select">בחר</string>
-    <string name="wavy">גלי</string>
     <string name="prevent_duplicate_tracks_in_queue">מניעת כפילויות של רצועות בתור</string>
     <string name="seek_seconds_addup">דילוג מתארך</string>
     <string name="background_color">צבע הרקע</string>
@@ -2339,7 +2244,6 @@
     <string name="charts">מצעדים</string>
     <string name="show_more">הצג עוד</string>
     <string name="show_less">הצג פחות</string>
-    <string name="cached_playlist">במטמון</string>
     <string name="close">סגירה</string>
     <string name="lyrics">מילות השיר</string>
     <string name="description">תיאור</string>
@@ -2381,7 +2285,6 @@
     </plurals>
     <string name="classic_recommendations">המלצות קלאסיות</string>
     <string name="classic_recommendations_desc">יצירת בחירות מהירות לפי היסטוריית ההאזנה שלך והשמעת השירים הבאים בתור האישי שלך ב־YouTube לפי הסדר, כמו ב־Metrolist 13</string>
-    <string name="classic_recommendations_desc_desktop">השמעת השירים הבאים בתור האישי שלך ב־YouTube לפי הסדר, כמו ב־Metrolist 13</string>
     <string name="clearing_search_history">מנקה את היסטוריית החיפוש…</string>
     <string name="clearing_search_history_progress">מנקה את היסטוריית החיפוש… %1$d חיפושים נשלחו להסרה ב־YouTube Music</string>
     <string name="credits_desktop_lead">מפתח ראשי לגרסת המחשב</string>
@@ -2392,8 +2295,6 @@
     <string name="discord_browsing">בעיון</string>
     <string name="metro_easter_egg_enabled">🚇 ברוכים הבאים למטרו! שימו לב לרווח בין הרכבת לרציף.</string>
     <string name="metro_easter_egg_disabled">מצב מטרו הושבת</string>
-    <string name="metro_easter_egg_title">מצב מטרו</string>
-    <string name="metro_easter_egg_description">סע ברכבת MP14 לאורך סרגל התקדמות ההשמעה. איור הרכבת מאת @ipsumhh (x.com/ipsumhh).</string>
     <string name="devtools_playback_log_title">יומן אירועי האפליקציה</string>
     <string name="devtools_playback_log_count">נרשמו %1$d אירועים</string>
     <string name="devtools_playback_log_cleared">יומן האפליקציה נוקה</string>
@@ -2429,18 +2330,6 @@
         <item quantity="two">%1$d אמנים חסומים</item>
         <item quantity="other">%1$d אמנים חסומים</item>
     </plurals>
-    <string name="android_auto_show_tracks">הצג רצועות</string>
-    <string name="android_auto_song_playback_mode">השמעת שירים מהחיפוש</string>
-    <string name="android_auto_song_playback_mode_desc">בחר מה יתנגן בלחיצה על שיר מתוצאות החיפוש</string>
-    <string name="android_auto_play_queue">תור תוצאות החיפוש</string>
-    <string name="android_auto_play_single_song">רק השיר שנבחר</string>
-    <string name="android_auto_play_radio">מיקס רדיו לפי השיר שנבחר</string>
-    <string name="android_auto_templates">מסכי רכב מותאמים לנהיגה</string>
-    <string name="android_auto_templates_desc">הצגת מדורים בדף הבית ומסך השמעה מלא ב־Android Auto. כבה את האפשרות כדי להשתמש בדפדפן המדיה הרגיל. חבר מחדש את הטלפון כדי להחיל את השינוי.</string>
-    <string name="android_auto_voice_search_name_conflict">שמות זהים בחיפוש קולי</string>
-    <string name="android_auto_voice_search_name_conflict_desc">בחר אם שם שמתאים גם לשיר וגם לאמן יפעיל את השיר או את השירים של האמן.</string>
-    <string name="android_auto_voice_search_prefer_song">העדפת שיר</string>
-    <string name="android_auto_voice_search_prefer_artist">העדפת אמן</string>
     <string name="resume_on_open_title">אם מוזיקה התנגנה בעת הסגירה</string>
     <string name="resume_on_open_nothing">ללא פעולה</string>
     <string name="resume_on_open_continue">המשך בפתיחת האפליקציה</string>
@@ -2484,14 +2373,6 @@
     <string name="clear_fetched_lyrics">ניקוי מילות שירים שאוחזרו</string>
     <string name="clear_fetched_lyrics_description">אחזור מחדש של מילות השירים מהספקים הנוכחיים שלך. מילים שכתבת, מילים שבחרת לשיר והיסטי התזמון יישמרו.</string>
     <string name="clear_fetched_lyrics_confirm">למחוק את כל מילות השירים שאוחזרו מספקים? המילים יאוחזרו שוב בפעם הבאה שכל שיר יתנגן.</string>
-    <string name="updates_install_method">התקנת עדכונים באמצעות</string>
-    <string name="updates_install_method_desc">התקנת עדכונים באמצעות Root ו־Shizuku מתבצעת ללא בקשת אישור.</string>
-    <string name="updates_install_method_system">מתקין החבילות של Android</string>
-    <string name="updates_install_method_root">Root</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">גישת Root נדחתה או אינה זמינה</string>
-    <string name="updates_shizuku_unavailable">Shizuku אינו פועל</string>
-    <string name="updates_shizuku_denied">ההרשאה ל־Shizuku נדחתה</string>
     <string name="updates_auto_install">התקנת עדכונים אוטומטית</string>
     <string name="updates_auto_install_desc">הורדה והתקנה של עדכונים כששום דבר לא מתנגן. נדרשים גישת Root, ‏Shizuku או Android 12 ומעלה עם הרשאה להתקנת אפליקציות.</string>
     <string name="listenbrainz_server_url">כתובת השרת</string>
@@ -2520,7 +2401,6 @@
     <string name="minimum_song_duration_desc">הסתרת שירים שקצרים מ־%1$d שניות</string>
     <string name="block_ai_slop_artists">הסתרת מוזיקה שנוצרה בבינה מלאכותית</string>
     <string name="block_ai_slop_artists_desc">בדיקת השירים המוצגים מול YouTube Music והסתרת שירים שסומנו ככאלה שנוצרו בבינה מלאכותית. גם אמנים ברשימת Override92/AiSList יוסתרו. הרשימה ברישיון CC BY-NC 4.0 מתעדכנת מדי יום ופועלת גם ללא חיבור.</string>
-    <string name="slider_standard_buffered">רגיל עם חיווי טעינה מראש</string>
     <plurals name="equalizer_profile_count">
         <item quantity="one">פרופיל %1$d</item>
         <item quantity="two">%1$d פרופילים</item>
@@ -2719,8 +2599,6 @@
         <item quantity="other">להסיר %1$d שירים מהמכשיר הזה?</item>
     </plurals>
     <string name="go_forward">עבור קדימה</string>
-    <string name="pin_miniplayer_on_hyprland">השארת הנגן הממוזער גלוי בכל סביבות העבודה</string>
-    <string name="pin_miniplayer_on_hyprland_description">הצמדת החלון הצף ב־Hyprland בפעם הבאה שהנגן הממוזער ייפתח</string>
     <string name="shortcut_play_pause">הפעלה / השהיה</string>
     <string name="shortcut_seek_backward_forward">דילוג אחורה / קדימה ב־5 שניות</string>
     <string name="shortcut_volume_up_down">הגברה / הנמכה של עוצמת השמע ב־10%</string>
@@ -2755,8 +2633,6 @@
         <item quantity="two">%1$d דק׳</item>
         <item quantity="other">%1$d דק׳</item>
     </plurals>
-    <string name="desktop_show_taskbar_progress">הצגת התקדמות ההשמעה בשורת המשימות</string>
-    <string name="desktop_show_taskbar_progress_desc">הצגת ההתקדמות ברצועה הנוכחית על הסמל בשורת המשימות</string>
     <string name="tray_hide_miniplayer">הסתר נגן ממוזער</string>
     <string name="login_webview2_unavailable">Microsoft Edge WebView2 חסר או חסום במחשב הזה, ולכן לא ניתן לפתוח את חלון ההתחברות. השתמש במקום זאת בהתחברות באמצעות אסימון.</string>
     <string name="import_status_fetching_tracks">טוען רצועות: %1$d / %2$s…</string>
@@ -2821,7 +2697,6 @@
     <string name="discord_time_left">נותרו %1$s</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">סיכום השנה של WAV0</string>
-    <string name="wrapped_short">סיכום השנה</string>
     <string name="wrapped_cover_heading">לחצת על הפעלה.</string>
     <string name="wrapped_time_heading">זמן שנוצל היטב</string>
     <string name="wrapped_year">סיכום שנת %1$s שלך</string>

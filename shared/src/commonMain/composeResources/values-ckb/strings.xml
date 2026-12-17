@@ -42,7 +42,6 @@
     <string name="mix">تێکەڵە</string>
     <string name="details">وردەکارییەکان</string>
     <string name="edit">دەستکاری</string>
-    <string name="start_radio">ڕادیۆ دەست پێ بکە</string>
     <string name="play">پەخش بکە</string>
     <string name="pause">ڕایبگرە</string>
     <string name="play_next">دواتر پەخشی بکە</string>
@@ -141,7 +140,6 @@
     <string name="lyrics_curated_by">(نێرەر: %1$s)</string>
     <string name="lyrics_written_by">نووسەر: %1$s</string>
     <string name="lyrics_auto_scroll_btn">جووڵانی خۆکار</string>
-    <string name="squiggly">شەپۆلی</string>
     <string name="action_logout">دەرچوون</string>
     <string name="action_login">چوونەژوورەوە</string>
     <string name="action_not_now">ئێستا نا</string>
@@ -159,7 +157,6 @@
     <string name="auto_load_more_desc">کاتێک ڕیزەکانی ڕادیۆ و تێکەڵە لە کۆتایی نزیک دەبنەوە، خۆکارانە گۆرانیی هاوشێوە زیاد بکە</string>
     <string name="classic_recommendations">پێشنیارە کلاسیکییەکان</string>
     <string name="classic_recommendations_desc">هەڵبژاردە خێراکان لە مێژووی گوێگرتنی خۆت دروست بکە و وەک Metrolist 13 پێشنیارەکانی دواتری YouTube بۆ تۆ بە ڕیز پەخش بکە</string>
-    <string name="classic_recommendations_desc_desktop">وەک Metrolist 13 پێشنیارەکانی دواتری YouTube بۆ تۆ بە ڕیز پەخش بکە</string>
     <string name="skip_silence">بەشی بێدەنگ تێپەڕێنە</string>
     <string name="audio_normalization">یەکسانکردنی ئاستی دەنگ</string>
     <string name="auto_skip_next_on_error">لە کاتی هەڵەدا بڕۆ بۆ گۆرانیی دواتر</string>
@@ -172,7 +169,6 @@
     <string name="music_video_resolution" tools:ignore="MissingTranslation">وردیی ڤیدیۆ</string>
     <string name="music_video_resolution_desc" tools:ignore="MissingTranslation">وردیی ئەم ڤیدیۆکلیپە بگۆڕە</string>
     <string name="music_video_resolution_current" tools:ignore="MissingTranslation">ئێستا پەخش دەکرێت</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">کاشی ڤیدیۆکلیپ</string>
     <string name="clear_music_video_cache" tools:ignore="MissingTranslation">کاشی ڤیدیۆکلیپ پاک بکەوە</string>
     <string name="clear_music_video_cache_desc" tools:ignore="MissingTranslation">ئەنجامە کاشکراوەکانی گونجاندنی گۆرانی لەگەڵ ڤیدیۆ لاببە</string>
     <string name="image_cache">کاشی وێنە</string>
@@ -195,7 +191,6 @@
     <string name="size_used">%1$s بەکارهاتووە</string>
     <string name="storage_in_total">کۆی گشتی %1$s</string>
     <string name="downloads">داگیراوەکان</string>
-    <string name="youtube_playlists">لیستەکانی پەخشی YouTube</string>
     <string name="podcasts">پۆدکاستەکان</string>
     <string name="download_location">شوێنی داگرتن</string>
     <string name="animated_cover_resolution">کوالێتیی بەرگی جووڵاو</string>
@@ -350,8 +345,6 @@
     <string name="settings_about_title">دەربارەی WAV0</string>
     <string name="metro_easter_egg_enabled">🚇 بەخێربێیت بۆ مێترۆ! ئاگات لە بۆشاییەکە بێت.</string>
     <string name="metro_easter_egg_disabled">دۆخی مێترۆ ناچالاک کرا</string>
-    <string name="metro_easter_egg_title">دۆخی مێترۆ</string>
-    <string name="metro_easter_egg_description">بە شەمەندەفەری MP14 بەسەر هێڵی پێشکەوتنی پەخشدا بڕۆ. وێنەی شەمەندەفەرەکە کاری @ipsumhh (x.com/ipsumhh)ە.</string>
     <string name="devtools_render_backend">بزوێنەری وێناکردن</string>
     <string name="devtools_render_backend_description">گۆڕانکارییەکان دوای دەستپێکردنەوە کاریگەر دەبن. ڕێکخستنە دیاریکراوەکانی ژینگە و APIی وێناکردنی JVM پێشینەیان هەیە. ئەگەر بزوێنەرە هەڵبژێردراوەکە دەست پێ نەکات، لەوانەیە Skiko بزوێنەرێکی تر بەکاربهێنێت.</string>
     <string name="devtools_render_backend_auto">خۆکار</string>
@@ -379,8 +372,6 @@
     <string name="ui_enhancements_description">وێنەی خڕتر، شێوەی دەربڕتری هونەرمەندان و نیشاندەری پەخش لە جیاتی دوگمەکانی پەخش</string>
     <string name="song_artwork_colors">ڕەنگەکانی وێنەی گۆرانی</string>
     <string name="song_artwork_colors_description">ئەگەر وێنەی گۆرانیی ئێستا بەردەست بوو، ڕەنگەکانی لە جیاتی ڕەنگەکانی بەرنامە بەکاربهێنە</string>
-    <string name="matugen_colors">ڕەنگەکانی Matugen</string>
-    <string name="matugen_colors_description">کۆمەڵە ڕەنگی پاشبنەما بەکاربهێنە کە Matugen لە ~/.config/metrolist/matugen.properties دەینووسێت</string>
     <string name="theme_palette_content">ناوەڕۆک</string>
     <string name="theme_palette_dynamic">گۆڕاو</string>
     <string name="theme_palette_style">شێوازی کۆمەڵە ڕەنگ</string>
@@ -423,20 +414,15 @@
     <string name="app_font_download_error">%1$s دانەگیرا. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدەوە.</string>
     <string name="app_font_import_custom">پەڕگەیەکی TTF یان OTF هاوردە بکە</string>
     <string name="appearance_mini_player">پەخشکەری بچووک</string>
-    <string name="appearance_mini_player_type">جۆری پەخشکەری بچووک</string>
     <string name="appearance_player">پەخشکەر</string>
     <string name="appearance_player_style">شێوازی پەخشکەر</string>
     <string name="appearance_player_style_description">پەخشکەر، بەرگ، پاشبنەما، خلیسکێنەر، ڕەنگی دوگمەکان</string>
     <string name="layout">ڕێکخستن</string>
     <string name="background">پاشبنەما</string>
-    <string name="progress_bar">هێڵی پێشکەوتن</string>
     <string name="immersive_player">پەخشکەری پڕشاشە</string>
     <string name="immersive_player_description">کاتێک پەخشکەر فراوان کراوەتەوە شریتەکانی سیستەم بشارەوە</string>
-    <string name="song_gestures">ئاماژەکانی گۆرانی</string>
-    <string name="appearance_enable_swipe_to_change_track">بۆ گۆڕینی تراک پەنجە بەسەر وێنەکەدا بهێنە</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">ڤیدیۆ لە پەخشکەری بچووک پەخش بکە</string>
     <string name="appearance_play_videos_in_mini_player_desc" tools:ignore="MissingTranslation">کاتێک پەخشکەری بچووک کۆکراوەتەوە ڤیدیۆکلیپ پیشان بدە</string>
-    <string name="appearance_mini_player_swipe_sensitivity">هەستیاریی ڕاکێشانی پەنجە</string>
     <string name="appearance_misc">جۆراوجۆر</string>
     <string name="appearance_default_open_tab">تابی بنەڕەتی بۆ کردنەوە</string>
     <string name="appearance_navigation_tabs">تابەکانی گەشتکردن</string>
@@ -455,8 +441,6 @@
     <string name="appearance_show_liked_playlist">لیستی پەخشی بەدڵبووەکان</string>
     <string name="appearance_show_downloaded_playlist">لیستی پەخشی داگیراوەکان</string>
     <string name="appearance_show_top_playlist">لیستی پەخشی باشترینەکان</string>
-    <string name="appearance_show_uploaded_playlist">لیستی پەخشی بارکراوەکان</string>
-    <string name="appearance_show_cached_playlist">لیستی پەخشی کاشکراوەکان</string>
     <string name="player_settings_title">پەخشکەر و دەنگ</string>
     <string name="lyrics_settings_title">دەقی گۆرانی</string>
     <string name="open_lyrics_settings">ڕێکخستنەکانی دەقی گۆرانی</string>
@@ -512,31 +496,8 @@
     <string name="blocked_artists_desc">ئەو هونەرمەندانەی لە ڕیز، پێشنیار و ئامارەکان گەمارۆ دراون</string>
     <string name="blocked_artists_empty">هیچ هونەرمەندێک گەمارۆ نەدراوە</string>
     <string name="blocked_artists_empty_desc">لە منیوی پەخشکەر هونەرمەندێک گەمارۆ بدە بۆ ئەوەی لە پەخش و پێشنیارەکاندا دەرنەکەوێت</string>
-    <string name="android_auto_pinned_playlists">لیستە جێگیرکراوەکانی پەخش بۆ شۆفێری</string>
-    <string name="android_auto_pinned_playlists_desc">تا شەش لیستی پەخش هەڵبژێرە بۆ ئەوەی لە سەرەتای شاشەی سەرەکیی ئۆتۆمبێل دەربکەون و بە یەک لێدان پەخش بکرێن. ڕیزی هەڵبژاردنیان دەپارێزرێت.</string>
-    <string name="android_auto_pinned_playlists_count">جێگیرکراو: %1$d لە %2$d</string>
-    <string name="android_auto_choose_pinned_playlists">لیستەکانی پەخش بۆ شۆفێری هەڵبژێرە</string>
-    <string name="android_auto_pinned_playlist_mode">پەخشکردنی لیستی پەخش</string>
-    <string name="android_auto_pinned_playlist_mode_desc">شێوازی دەستپێکردنی لیستە جێگیرکراوەکانی پەخش بۆ شۆفێری هەڵبژێرە</string>
-    <string name="android_auto_play_in_order">بە ڕیز پەخش بکە</string>
-    <string name="android_auto_show_tracks">تراکەکان پیشان بدە</string>
-    <string name="android_auto_no_playlists">هیچ لیستێکی پەخش بەردەست نییە.</string>
-    <string name="android_auto_local_playlist">لیستی پەخشی پاشەکەوتکراو</string>
     <string name="android_auto_youtube_playlist">لیستی پەخشی YouTube</string>
-    <string name="android_auto_driving_playlists">لیستەکانی پەخش بۆ شۆفێری</string>
-    <string name="android_auto_song_playback_mode">پەخشکردنی گۆرانی لە گەڕان</string>
-    <string name="android_auto_song_playback_mode_desc">هەڵبژێرە کاتێک لە ئەنجامەکانی گەڕان لەسەر گۆرانییەک دەدەیت چی پەخش بکرێت</string>
-    <string name="android_auto_play_queue">ڕیزی ئەنجامەکانی گەڕان</string>
-    <string name="android_auto_play_single_song">تەنها گۆرانیی هەڵبژێردراو</string>
-    <string name="android_auto_play_radio">تێکەڵەی ڕادیۆی گۆرانیی هەڵبژێردراو</string>
-    <string name="android_auto_templates">شاشەکانی ئۆتۆمبێل بۆ شۆفێر</string>
-    <string name="android_auto_templates_desc">بەشەکانی پەڕەی سەرەکی و شاشەی تەواوی پەخش لە Android Auto پیشان بدە. بۆ بەکارهێنانی گەڕۆکی ئاسایی میدیا ناچالاکی بکە. بۆ جێبەجێکردن تەلەفۆنەکەت دووبارە پەیوەست بکە.</string>
-    <string name="android_auto_voice_search_name_conflict">لێکچوونی ناوەکان لە گەڕانی دەنگیدا</string>
-    <string name="android_auto_voice_search_name_conflict_desc">ئەگەر ناوێک هی گۆرانی و هونەرمەندێکیش بوو، هەڵبژێرە گۆرانییەکە یان گۆرانییەکانی هونەرمەندەکە پەخش بکرێت.</string>
-    <string name="android_auto_voice_search_prefer_song">پێشینە بە گۆرانی بدە</string>
-    <string name="android_auto_voice_search_prefer_artist">پێشینە بە هونەرمەند بدە</string>
     <string name="my_top_100">١٠٠ باشترینەکەم</string>
-    <string name="uploaded_playlist_name">بارکراو</string>
     <string name="prompt_continue_playback">پێش بەردەوامبوونی پەخش بپرسە</string>
     <string name="resume_on_open_title">ئەگەر لە کاتی داخستندا میوزیک پەخش دەکرا</string>
     <string name="resume_on_open_nothing">هیچ مەکە</string>
@@ -611,14 +572,6 @@
     <string name="clear_fetched_lyrics">دەقە هێنراوەکانی گۆرانی پاک بکەوە</string>
     <string name="clear_fetched_lyrics_description">دەقی گۆرانی دووبارە لە دابینکەرەکانی ئێستات بهێنەوە. دەقی خۆت، ئەو دەقانەی بۆ گۆرانییەک هەڵتبژاردوون و جیاوازیی کاتی دەقەکان دەمێننەوە.</string>
     <string name="clear_fetched_lyrics_confirm">هەموو دەقە هێنراوەکانی گۆرانی لە دابینکەرەکان بسڕیتەوە؟ جاری داهاتوو کە هەر گۆرانییەک پەخش بکرێت دەقەکەی دەهێنرێتەوە.</string>
-    <string name="updates_install_method">ئامرازی دامەزراندنی نوێکردنەوەکان</string>
-    <string name="updates_install_method_desc">ڕووت و Shizuku بەبێ پرسیار نوێکردنەوەکان دادەمەزرێنن.</string>
-    <string name="updates_install_method_system">دامەزرێنەری پاکێجی Android</string>
-    <string name="updates_install_method_root">ڕووت</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">ڕێگەی دەستگەیشتن بە ڕووت نەدرا یان بەردەست نییە</string>
-    <string name="updates_shizuku_unavailable">Shizuku کار ناکات</string>
-    <string name="updates_shizuku_denied">مۆڵەتی Shizuku نەدرا</string>
     <string name="updates_auto_install">نوێکردنەوەکان خۆکارانە دابمەزرێنە</string>
     <string name="updates_auto_install_desc">کاتێک هیچ شتێک پەخش ناکرێت نوێکردنەوەکان دابگرە و دایانبمەزرێنە. پێویستی بە ڕووت، Shizuku یان Android 12 و نوێتر لەگەڵ مۆڵەتی دامەزراندنی بەرنامە هەیە.</string>
     <string name="listenbrainz_server_url">بەستەری ڕاژەکار</string>
@@ -699,19 +652,10 @@
     <string name="listen_together_host">خانەخوێ</string>
     <string name="listen_together_host_action">میوانداری بکە</string>
     <string name="player_type">جۆری پەخشکەر</string>
-    <string name="player_type_modern">نوێ</string>
-    <string name="player_type_vintage">کۆنەباو</string>
-    <string name="player_type_expressive">دەربڕ</string>
     <string name="player_type_classic">کلاسیک</string>
     <string name="player_thumbnail_style">وێنۆچکە</string>
     <string name="player_background_style">پاشبنەما</string>
     <string name="themed">بەپێی ڕووکار</string>
-    <string name="slider_style">شێوازی خلیسکێنەر</string>
-    <string name="slider_standard">ستاندارد</string>
-    <string name="slider_standard_buffered">ستاندارد لەگەڵ بافەر</string>
-    <string name="wavy">شەپۆلی</string>
-    <string name="slim">باریک</string>
-    <string name="slider_track_thickness">ئەستووریی خلیسکێنەر</string>
     <string name="playback_speed">خێرایی پەخش</string>
     <string name="equalizer">یەکسانکەری دەنگ</string>
     <string name="adjust_audio_equalizer">یەکسانکەری دەنگ ڕێک بخە</string>
@@ -746,8 +690,6 @@
     <string name="updates_status_current">نوێ کرایەوە بۆ WAV0 %1$s</string>
     <string name="updates_auto_check">خۆکارانە بەدوای نوێکردنەوە بگەڕێ</string>
     <string name="updates_notifications">ئاگاداریی نوێکردنەوەکان</string>
-    <string name="updates_nightly_builds">وەشانە شەوانەکان</string>
-    <string name="updates_nightly_builds_desc">دوای هەر گۆڕانکارییەک وەشانێکی نوێ وەربگرە. لەوانەیە وەشانە شەوانەکان ناجێگیر بن.</string>
     <string name="updates_share_app">بەرنامە هاوبەش بکە</string>
     <string name="updates_share_apk">پەڕگەی APKی بەرنامە هاوبەش بکە</string>
     <string name="updates_share_apk_error">پەڕگەی APKی بەرنامە بۆ هاوبەشکردن ئامادە نەکرا.</string>
@@ -910,15 +852,12 @@
     <string name="clear_section">%1$s پاک بکەوە</string>
     <string name="clear_selection">هەڵبژاردن پاک بکەوە</string>
     <string name="client">ڕاژەخواز</string>
-    <string name="collection_sort_newest">نوێترین</string>
-    <string name="collection_sort_oldest">کۆنترین</string>
     <string name="play_oldest_first">لە کۆنترینەوە پەخش بکە</string>
     <string name="compact_rounded">چڕ و خڕ</string>
     <string name="configured">ڕێک خراوە</string>
     <string name="could_not_add_to_playlist">زیادکردن بۆ %1$s سەرکەوتوو نەبوو: %2$s</string>
     <string name="could_not_finish_adding_song">زیادکردنی %1$s تەواو نەکرا: %2$s</string>
     <string name="could_not_finish_removing_songs">لابردنی گۆرانییەکان تەواو نەکرا: %1$s</string>
-    <string name="could_not_queue_download">داگرتن نەخرایە ڕیزەوە</string>
     <string name="deepl_api_key">کلیلی APIی DeepL</string>
     <string name="delete_all_recent_from_searches_question">هەموو گۆرانییەکان لە گەڕانەکانی ئەم دواییە بسڕیتەوە؟</string>
     <string name="delete_all_recent_searches_question">هەموو گەڕانەکانی ئەم دواییە بسڕیتەوە؟</string>
@@ -935,7 +874,6 @@
     <string name="disliked_song">گۆرانییەکەت بەدڵ نەبوو</string>
     <string name="dislike_song">گۆرانییەکەم بەدڵ نییە</string>
     <string name="done">تەواو</string>
-    <string name="download_not_found">داگیراوەکە نەدۆزرایەوە</string>
     <string name="drag_to_reorder">بۆ گۆڕینی ڕیزبەندی ڕایبکێشە</string>
     <string name="duplicate_song">گۆرانیی دووبارە</string>
     <string name="duration">ماوە</string>
@@ -989,11 +927,9 @@
     <string name="language_thai">تایلەندی</string>
     <string name="language_ukrainian">ئۆکراینی</string>
     <string name="less_than_one_minute">کەمتر لە خولەکێک</string>
-    <string name="library_cached_songs">گۆرانییە کاشکراوەکان</string>
     <string name="library_favorite_songs">گۆرانییە دڵخوازەکان</string>
     <string name="library_offline_songs">گۆرانییە ئۆفلاینەکان</string>
     <string name="library_top_songs">باشترین گۆرانییەکانت</string>
-    <string name="library_uploaded_songs">گۆرانی بارکراوەکانت</string>
     <string name="listen_together_add_custom_server">ڕاژەکارێکی تایبەت زیاد بکە</string>
     <string name="listen_together_add_queue_title">%1$s زیاد بکەیت؟</string>
     <string name="listen_together_server">ڕاژەکار</string>
@@ -1017,7 +953,6 @@
     <string name="loading">بار دەکرێت…</string>
     <string name="local">ناوخۆیی</string>
     <string name="local_file">پەڕگەی ناوخۆیی</string>
-    <string name="lock_queue">ڕیز قفڵ بکە</string>
     <string name="login_failed_with_error">چوونەژوورەوە شکستی هێنا: %1$s</string>
     <string name="lyrics_romanization_as_main_description">دێڕە ڕەسەنەکە لە خوارەوە پیشان بدە. تەنها لە دەقە ڕەسەنەکەدا وشەکان تاک بە تاک دیار دەکرێن.</string>
     <string name="lyrics_romanization_detect_cyrillic_per_line">زمانی سیریلی لە هەر دێڕێک بناسەوە</string>
@@ -1068,7 +1003,6 @@
     <string name="podcast">پۆدکاست</string>
     <string name="profile">پرۆفایل</string>
     <string name="profiles">پرۆفایلەکان</string>
-    <string name="queued_song">%1$s خرایە ڕیزەوە</string>
     <string name="recent_from_searches">لە گەڕانەکانی ئەم دواییە</string>
     <string name="recent_searches">گەڕانەکانی ئەم دواییە</string>
     <string name="recognition_failed">ناسینەوە شکستی هێنا</string>
@@ -1085,10 +1019,8 @@
     <string name="remove">لایببە</string>
     <string name="remove_all">هەموویان لاببە</string>
     <string name="removed_dislike">نیشانەی بەدڵنەبوون لابرا</string>
-    <string name="removed_download">داگیراوەکە لابرا</string>
     <string name="removed_from_library">لە کتێبخانە لابرا</string>
     <string name="remove_dislike">نیشانەی بەدڵنەبوون لاببە</string>
-    <string name="remove_from_device">لە ئامێر لایببە</string>
     <string name="remove_from_favorites">لە دڵخوازەکان لایببە</string>
     <string name="remove_from_recent_question">لە هی ئەم دواییە لایببەیت؟</string>
     <string name="remove_from_saved_episodes">لە ئەڵقە پاشەکەوتکراوەکان لایببە</string>
@@ -1121,7 +1053,6 @@
     <string name="share_song">گۆرانی هاوبەش بکە</string>
     <string name="share_song_to_story">لە ستۆری هاوبەشی پێ بکە</string>
     <string name="shuffle_playlist">لیستی پەخش بە هەڕەمەکی پەخش بکە</string>
-    <string name="sign_in_on_tv">لە تەلەفزیۆن بچۆ ژوورەوە</string>
     <string name="sign_in_to_youtube_music">بچۆ ژوورەوە بۆ YouTube Music</string>
     <string name="choose_youtube_channel">کەناڵێکی YouTube هەڵبژێرە</string>
     <string name="choose_youtube_channel_description">ئەم هەژمارەی Google چەند کەناڵێکی هەیە. ئەوەی دەتەوێت بەکاری بهێنیت هەڵبژێرە.</string>
@@ -1175,15 +1106,12 @@
     <string name="tracks">تراکەکان</string>
     <string name="theme_mode_dark">تاریک</string>
     <string name="theme_mode_light">ڕووناک</string>
-    <string name="tv_sign_in_warning">لەوانەیە بەکارهێنانی پەڕەکانی چوونەژوورەوەی Google بە ڕیمۆت قورس بێت. ئەگەر بە دوگمەکانی ئاراستە ناتوانیت بگەیتە خانەیەک، تەختەکلیل یان ماوس پەیوەست بکە.</string>
     <string name="unable_to_load_podcast">پۆدکاست بار نەکرا</string>
     <string name="unable_to_update_podcast">پۆدکاست نوێ نەکرایەوە</string>
     <string name="unavailable">بەردەست نییە</string>
     <string name="unknown_artist">هونەرمەندی نەزانراو</string>
     <string name="unlike">بەدڵبوون لاببە</string>
-    <string name="unlock_queue">قفڵی ڕیز بکەرەوە</string>
     <string name="upload">بار بکە</string>
-    <string name="uploaded_song_to_youtube_music">گۆرانی بار کرا بۆ YouTube Music</string>
     <string name="use_search_text">دەقی گەڕان بەکاربهێنە</string>
     <string name="use_suggestion">پێشنیار بەکاربهێنە</string>
     <string name="song">گۆرانی</string>
@@ -1195,7 +1123,6 @@
     <string name="library_empty">کتێبخانەکەت بەتاڵە</string>
     <string name="library_albums_liked_empty">هیچ ئەلبوومێکت بەدڵ نەبووە. بۆ بینینی ئەلبوومەکانی گۆرانییەکانی کتێبخانەکەت «کتێبخانە» هەڵبژێرە.</string>
     <string name="new_playlist">لیستی پەخشی نوێ</string>
-    <string name="new_label">نوێ</string>
     <string name="sort_options">هەڵبژاردەکانی ڕیزبەندی</string>
     <string name="grid_view">تۆڕ</string>
     <string name="list_view">لیست</string>
@@ -1215,13 +1142,11 @@
     <string name="fonts">فۆنتەکان</string>
     <string name="liked">بەدڵبووەکان</string>
     <string name="my_top">باشترینەکانم</string>
-    <string name="cached_playlist">کاشکراوەکان</string>
     <string name="cancel">هەڵبوەشێنەوە</string>
     <string name="show_more">زیاتر پیشان بدە</string>
     <string name="show_less">کەمتر پیشان بدە</string>
     <string name="close">دایبخە</string>
     <string name="seek_duration">ماوەی بازدان</string>
-    <string name="seek_duration_description">ژمارەی چرکەکانی بازدان بە کلیلەکانی ئاراستە</string>
     <string name="seek_duration_description_android">ژمارەی چرکەکانی بازدان بە دوو لێدان لەسەر وێنە یان بە کۆنترۆڵەکانی تێپەڕاندن</string>
     <string name="seek_duration_description_skip_controls">ژمارەی چرکەکانی بازدان بە کۆنترۆڵەکانی تێپەڕاندن</string>
     <string name="seek_feedback_seconds">%1$d چرکە</string>
@@ -1251,7 +1176,6 @@
     <string name="persistent_shuffle_desc">لە دەستپێکردنی گۆرانی یان لیستی پەخشی نوێدا پەخشی هەڕەمەکی چالاک بهێڵەوە</string>
     <string name="remember_shuffle_and_repeat">پەخشی هەڕەمەکی و دووبارەکردنەوە لەبیر بگرە</string>
     <string name="remember_shuffle_and_repeat_desc">لە دەستپێکردنەوەی بەرنامەدا دۆخی پەخشی هەڕەمەکی و دووبارەکردنەوە لەبیر بگرە</string>
-    <string name="export_playlist">لیستی پەخش هەناردە بکە</string>
     <string name="sync_playlist">لیستی پەخش هاوکات بکە</string>
     <string name="export_failed">هەناردەکردنی لیستی پەخش شکستی هێنا</string>
     <string name="auto_download_on_like">لە کاتی بەدڵبووندا خۆکارانە دایبگرە</string>
@@ -1423,7 +1347,6 @@
     <string name="restore_confirm_title">یەدەگ بگەڕێنیتەوە؟</string>
     <string name="restore_confirm_message">داتای بەرنامەکەت لە یەدەگەوە دەگەڕێنێتەوە.</string>
     <string name="uploading">بار دەکرێت…</string>
-    <string name="upload_failed">بارکردن شکستی هێنا</string>
     <string name="onboarding_welcome_description">پێش یەکەم گوێگرتن تایبەتمەندی و مۆڵەتەکانی سیستەم ڕێک بخە.</string>
     <string name="onboarding_welcome_privacy_description">پێش یەکەم گوێگرتن هەڵبژاردەکانی تایبەتمەندیت ڕێک بخە.</string>
     <string name="onboarding_migration_title">کتێبخانەی وەشانی ١٣ت لێرەیە</string>
@@ -1508,7 +1431,6 @@
     <string name="spotify_import_loading_library">کتێبخانەی Spotifyەکەت بار دەکرێت</string>
     <string name="spotify_import_loading_playlists">لیستەکانی پەخشی Spotify بار دەکرێن</string>
     <string name="spotify_import_error_no_playlists">هیچ لیستێکی پەخشی Spotify نەدۆزرایەوە.</string>
-    <string name="spotify_import_error_sign_in_failed">چوونەژوورەوەی Spotify شکستی هێنا.</string>
     <string name="spotify_import_error_load_playlists">لیستە هەڵبژێردراوەکانی پەخشی Spotify بار نەکران.</string>
     <string name="spotify_import_error_no_matched_songs">هاوتای هیچ گۆرانییەکی ئەم لیستە نەدۆزرایەوە.</string>
     <string name="spotify_import_error_import_failed">هاوردەکردنی لیستی پەخشی Spotify شکستی هێنا.</string>
@@ -1521,21 +1443,7 @@
     <string name="settings_localization">زمان و ناوچە</string>
     <string name="settings_content_language">زمانی بنەڕەتیی ناوەڕۆک</string>
     <string name="settings_content_country">وڵاتی بنەڕەتیی ناوەڕۆک</string>
-    <string name="settings_layouts">شێوازەکانی ڕیزکردن</string>
-    <string name="settings_app_layout">ڕیزکردنی بەشەکانی بەرنامە</string>
-    <string name="settings_layout_canvas">Canvas</string>
-    <string name="settings_layout_stage">سەکۆ</string>
-    <string name="settings_floating_search">گەڕانی سەرئاو</string>
-    <string name="settings_floating_search_description">گەڕان لە پەنجەرەیەکی دەرکەوتووی Spotlight بکەرەوە</string>
-    <string name="settings_system_window_frame">چوارچێوەی پەنجەرەی سیستەم</string>
-    <string name="settings_system_window_frame_description">چوارچێوەی پەنجەرەی سیستەم لە جیاتی ڕازاندنەوەی تایبەت بەکاربهێنە. پێویستی بە دەستپێکردنەوە هەیە.</string>
-    <string name="settings_disable_wayland_fix">چاککردنی پێوەری Wayland ناچالاک بکە</string>
-    <string name="settings_disable_wayland_fix_description">لە دانیشتنەکانی Wayland ناسینەوەی خۆکاری پێوەر ناچالاک بکە. پێویستی بە دەستپێکردنەوە هەیە.</string>
-    <string name="settings_crop_album_art">وێنەی ئەلبووم ببڕە</string>
-    <string name="settings_crop_album_art_description">وێنەی ئەلبووم ببڕە بۆ ئەوەی لەگەڵ ڕووکاری پەخشکەر بگونجێت</string>
     <string name="settings_solid">یەکدەست</string>
-    <string name="settings_swap_player_controls">شوێنی دوگمەکانی پەخشکەر و زانیاریی گۆرانی بگۆڕەوە</string>
-    <string name="settings_swap_player_controls_description">کۆنترۆڵەکانی پەخشکەر لە ناوەڕاست و زانیاریی گۆرانی لە چەپ دابنێ</string>
     <string name="settings_artist_icon_source">سەرچاوەی هێمای هونەرمەند</string>
     <string name="settings_artist_banner_source">سەرچاوەی بانەری هونەرمەند</string>
     <string name="settings_artist_source_custom">تایبەت</string>
@@ -1675,7 +1583,6 @@
     <string name="fullscreen">پڕشاشە</string>
     <string name="go_back">بگەڕێوە</string>
     <string name="go_forward">بڕۆ پێشەوە</string>
-    <string name="search_music">بەدوای میوزیک بگەڕێ</string>
     <string name="clear_search">گەڕان پاک بکەوە</string>
     <string name="remove_from_search_history">%1$s لە مێژووی گەڕان لاببە</string>
     <string name="downloading">دادەگیرێت</string>
@@ -1696,8 +1603,6 @@
     <string name="prefer_word_synced_lyrics_description">پێش بەکارهێنانی دەقی دێڕ بە دێڕ یان سادە لە سەرچاوە چالاکەکان بەدوای کاتبەندیی وشەکان بگەڕێ</string>
     <string name="thumbnail">وێنۆچکە</string>
     <string name="miniplayer">پەخشکەری بچووک</string>
-    <string name="pin_miniplayer_on_hyprland">پەخشکەری بچووک لە هەموو بۆشاییەکانی کاردا دیار بهێڵەوە</string>
-    <string name="pin_miniplayer_on_hyprland_description">جاری داهاتوو کە پەخشکەری بچووک دەکەیتەوە لە Hyprland پەنجەرە سەرئاوەکە جێگیر بکە</string>
     <string name="no_track_playing">پەخش ناکرێت</string>
     <string name="enter_focus_mode">بچۆ بۆ دۆخی سەرنجدان</string>
     <string name="close_miniplayer">پەخشکەری بچووک دابخە</string>
@@ -1842,13 +1747,6 @@
     <string name="tray_previous_track">تراکی پێشوو</string>
     <string name="tray_hide_window">پەنجەرە بشارەوە</string>
     <string name="tray_show_window">پەنجەرە پیشان بدە</string>
-    <string name="desktop_minimize_to_tray">بچووکی بکەوە بۆ سینیی سیستەم</string>
-    <string name="desktop_minimize_to_tray_desc">بە داخستنی پەنجەرە، WAV0 بچووک دەبێتەوە و دەچێتە سینیی سیستەم</string>
-    <string name="desktop_tray_toggle_on_click">بە کرتە لە سینیی سیستەم بیشارەوە یان پیشانی بدە</string>
-    <string name="desktop_tray_toggle_on_click_desc">کرتەی چەپ لەسەر هێمای سینیی سیستەم پەنجەرەی WAV0 دەکاتەوە یان دایدەخات</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">کرتەی ڕاست لەسەر هێمای سینیی سیستەم پەنجەرەی WAV0 دەکاتەوە یان دایدەخات</string>
-    <string name="desktop_show_taskbar_progress">پێشکەوتنی پەخش لە شریتی ئەرکەکان پیشان بدە</string>
-    <string name="desktop_show_taskbar_progress_desc">پێشکەوتنی تراکی ئێستا لەسەر هێمای شریتی ئەرکەکان پیشان بدە</string>
     <string name="tray_show_miniplayer">پەخشکەری بچووک پیشان بدە</string>
     <string name="tray_hide_miniplayer">پەخشکەری بچووک بشارەوە</string>
     <string name="tray_settings">ڕێکخستنەکان</string>
@@ -2149,14 +2047,6 @@
     <string name="playlist_add_progress">لە کۆی %2$d تراک، %1$d پرۆسێس کرا</string>
     <string name="playlist_add_stopped">%1$d تراک تەواو بوو یان پێشتر هەبوو. هێشتا %2$d تراک پشتڕاست نەکراوەتەوە. ئەوانەی زیاد کران پارێزران.</string>
     <string name="playlist_add_uncertain">لەوانەیە دوا داواکاری سەرکەوتوو بووبێت. پێش هەوڵدانەوە لیستی پەخش بپشکنە.</string>
-    <string name="upload_sign_in_required">پێش بارکردنی گۆرانی بچۆ ژوورەوە بۆ YouTube Music.</string>
-    <string name="upload_unsupported_type">YouTube Music پشتگیری لەم فۆرماتەی پەڕگە ناکات. پێش بارکردن بیگۆڕە بۆ MP3، M4A، WMA، FLAC یان OGG. پەڕگەکانی Ogg Opus (.opus)یش پشتگیری دەکرێن.</string>
-    <string name="upload_empty_file">پەڕگەی هەڵبژێردراو بەتاڵە یان قەبارەکەی بەردەست نییە.</string>
-    <string name="upload_too_large">قەبارەی پەڕگە بۆ بارکردن بۆ YouTube Music دەبێت لە ٣٠٠ مێگابایت کەمتر بێت.</string>
-    <string name="upload_http_error">بارکردن شکستی هێنا (%1$d).</string>
-    <string name="upload_already_exists">ئەم گۆرانییە پێشتر لە بارکراوەکانی YouTube Musicەکەت هەیە.</string>
-    <string name="delete_upload">بارکراوەکە بسڕەوە</string>
-    <string name="delete_upload_question">ئەم بارکراوە لە YouTube Music بسڕیتەوە؟</string>
     <string name="like_all">هەموویان بە بەدڵبوو نیشانە بکە</string>
     <string name="dislike_all">هەموویان بە بەدڵنەبوو نیشانە بکە</string>
     <string name="settings_storage_summary">%1$s بەکارهاتووە • %2$s بەتاڵە</string>
@@ -2276,7 +2166,6 @@
     <string name="library_load_failed">کتێبخانەکەت بار نەکرا. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدەوە.</string>
     <string name="recognition_microphone_permission_description">بۆ ناسینەوەی میوزیک ڕێگەی دەستگەیشتن بە مایکرۆفۆن بدە. ئەگەر داواکاریی مۆڵەت چیتر دەرناکەوێت، لە ڕێکخستنەکانی بەرنامە چالاکی بکە.</string>
     <string name="app_font_reset_confirm">فۆنتی هاوردەکراو لاببەیت و فۆنتی سیستەم بەکاربهێنیت؟</string>
-    <string name="android_auto_playlists_load_failed">هەموو لیستەکانی پەخشی YouTube بار نەکران.</string>
     <string name="import_choose_single_playlist">لیستێکی پەخش یان گۆرانییە بەدڵبووەکان هەڵبژێرە تا بۆ شوێنێکی جیاواز هاوردە بکرێت.</string>
     <string name="import_error_track_limit">لیستی پەخشی کەمتر هەڵبژێرە. لە هەر جارێکدا تا %1$d تراک هاوردە دەکرێت.</string>
     <string name="updates_notification_settings">ڕێکخستنەکانی ئاگاداریی Android</string>
@@ -2370,10 +2259,6 @@
     <string name="statistics_share">ئاماری گوێگرتن هاوبەش بکە</string>
     <string name="statistics_save_image">وێنەی ئامار پاشەکەوت بکە</string>
     <string name="statistics_share_failed">دروستکردن یان هاوبەشکردنی وێنەی ئامار سەرکەوتوو نەبوو. دووبارە هەوڵ بدەوە.</string>
-    <string name="queue_move">بیگوازەوە</string>
-    <string name="queue_multi_select">هەڵبژاردنی چەند دانە</string>
-    <string name="queue_move_hint">گواستنەوە: بۆ هەڵگرتن یان دانانی تراک OK، بۆ جووڵاندنی سەرەوە/خوارەوە و بۆ تەواوکردن گەڕانەوە دابگرە.</string>
-    <string name="queue_select_hint">هەڵبژاردنی چەند دانە: بۆ هەڵبژاردنی تراکەکان OK دابگرە. بۆ کردنەوەی کردارەکان دوگمەی ڕاست دابگرە یان دەست لەسەر OK ڕابگرە.</string>
     <string name="device_connect_direct_title">بە ناونیشانی IP پەیوەست بە</string>
     <string name="device_connect_direct_address">ناونیشانی IP و پۆرت</string>
     <string name="device_connect_direct_hint">ئەم ئامێرە لە پۆرتی %1$d گوێ دەگرێت. ناونیشانی IPی LAN یان VPNی ئامێرەکەی تر و پۆرتی گوێگرتنی بە شێوەی IPv4:port یان [IPv6]:port بنووسە. کۆدی جووتکردن لە هەردوو ئامێرەکە بەراورد بکە.</string>
@@ -2416,8 +2301,6 @@
     <string name="artist_photo_uploaded">لە %1$s بار کرا</string>
     <string name="artist_photo_view_author">پرۆفایلی Last.fmی بارکەر ببینە</string>
     <string name="artist_photo_details_unavailable">وردەکاریی وێنە بەردەست نییە</string>
-    <string name="android_auto_quick_add_playlist">لیستی پەخش بۆ زیادکردنی خێرا</string>
-    <string name="android_auto_quick_add_playlist_not_set">لە ڕێکخستنەکانی Android Auto لیستێکی پەخش بۆ زیادکردنی خێرا هەڵبژێرە.</string>
     <string name="artist_lastfm_listeners">گوێگرانی Last.fm</string>
     <string name="artist_lastfm_scrobbles">گوێگرتنە تۆمارکراوەکانی Last.fm</string>
     <string name="artist_lastfm_biography">ژیاننامەی Last.fm</string>
@@ -2459,7 +2342,6 @@
     <string name="lyrics_editor_save_error">دەقەکەت پاشەکەوت نەکرا. پێش دەرچوون لە دەستکاریکەر دووبارە هەوڵ بدەوە.</string>
     <string name="lyrics_editor_limit_error">ئەم دەقە لە قەبارەی پشتگیریکراو گەورەترە. ڕەشنووسەکەت پارێزراوە. پێش هەناردەکردن یان هاوکاتکردن کورتی بکەرەوە.</string>
     <string name="settings_appearance_overview">ڕووکار، فۆنتەکان و دەرکەوتنی پەخشکەر</string>
-    <string name="settings_android_auto_overview">لیستەکانی پەخش بۆ شۆفێری و شوێنی زیادکردنی خێرا</string>
     <string name="settings_about_overview">بەشداربووان، بەستەرەکانی کۆمەڵگا و مۆڵەتنامەکان</string>
     <string name="settings_supported_links_overview">دیاری بکە کام بەستەرەکانی YouTube لە WAV0 بکرێنەوە</string>
     <string name="settings_equalizer_overview">ڕێکخستنە پێشوەختەکانی دەنگ، مەوداکانی فرێکوێنسی و پرۆفایلەکان</string>
@@ -2485,13 +2367,9 @@
     <string name="settings_artist_banner_summary">وێنەی بانەر لە YouTube، Apple Music یان Last.fm هەڵبژێرە یان وێنەی تایبەت بەکاربهێنە</string>
     <string name="settings_auto_playlist_summary">ئەم لیستە خۆکارەی پەخش لە کتێبخانەکەت پیشان بدە</string>
     <string name="settings_palette_style_summary">شێوازی تێکەڵکردنی ڕەنگە دروستکراوەکانی ڕووکار لە بەرنامە بگۆڕە</string>
-    <string name="settings_library_density_summary">ژمارەی ستوونەکانی تۆڕی کتێبخانە</string>
-    <string name="settings_library_grid_columns">ستوونەکانی تۆڕی کتێبخانە</string>
     <string name="settings_interface_density_summary">قەبارەی دەق، هێما و کۆنترۆڵەکان لە سەرانسەری بەرنامەدا</string>
     <string name="settings_initial_tab_summary">دیاری بکە لە دەستپێکردنی بەرنامەدا کام تاب بکرێتەوە</string>
     <string name="settings_bottom_navigation_summary">لە شاشە پانەکاندا شریتی گەشتکردن لە خوارەوە بهێڵەوە</string>
-    <string name="settings_app_layout_summary">دیاری بکە پەنجەرەکە چۆن لە نێوان ناوەڕۆک و پەخشکەر دابەش بکرێت</string>
-    <string name="settings_swipe_sensitivity_summary">ئاسانیی گۆڕینی تراک بە ڕاکێشانی پەنجە ڕێک بخە</string>
     <string name="settings_player_control_summary">ئەم کۆنترۆڵە لە پەخشکەری فراوانکراو پیشان بدە</string>
     <string name="settings_mini_player_control_summary">ئەم کۆنترۆڵە لە پەخشکەری بچووک پیشان بدە</string>
     <string name="settings_mini_player_progress_summary">پێشکەوتنی پەخش بە دەوری وێنەی پەخشکەری بچووک پیشان بدە</string>
@@ -2508,7 +2386,6 @@
     <string name="settings_discord_activity_type_summary">دیاری بکە Discord چۆن ناو لە چالاکیی میوزیکەکەت بنێت</string>
     <string name="settings_discord_activity_name_summary">ئەو ناوەی لە Discord لە تەنیشت جۆری چالاکی دەردەکەوێت</string>
     <string name="settings_discord_link_button_summary">دوگمەی بەستەر لە پرۆفایلی Discordەکەت پیشان بدە</string>
-    <string name="settings_quick_add_summary">لیستی پەخش بۆ دوگمەی «زیادی بکە بۆ لیستی پەخش» لە Android Auto</string>
     <string name="settings_room_server_summary">ئەو ڕاژەکارە هەڵبژێرە کە ئەندامانی ژوور پێکەوە دەبەستێتەوە</string>
     <string name="settings_room_blocks_summary">ئەو کەسانەی ڕێگەیان لێ دەگریت بەشداری ژوورەکانت ببن</string>
     <string name="settings_room_help_summary">کۆدەکانی ژوور، کۆنترۆڵەکانی خانەخوێ و پێشنیارەکانی گۆرانی</string>
@@ -2523,7 +2400,6 @@
     <string name="settings_thumbnail_shape_summary">شێوەی وێنە لە پەخشکەری فراوانکراو هەڵبژێرە</string>
     <string name="settings_audio_quality_summary">کوالێتیی بەرزتر داتا و بیرگەی زیاتر بەکاردەهێنێت</string>
     <string name="settings_resume_prompt_summary">تەنها ئەگەر لە کاتی داخستنی بەرنامەدا پەخش چالاک بووبێت جێبەجێ دەبێت</string>
-    <string name="settings_player_layout_summary">ڕیزکردنی وێنە و کۆنترۆڵەکانی پەخش بگۆڕە</string>
     <string name="settings_filter_q_summary">Q پانی یان ڕەنگدانەوەی دەنگی پاڵێوەرە هەڵبژێردراوەکە کۆنترۆڵ دەکات</string>
     <string name="youtube_sync_failed">هاوکاتکردن لەگەڵ YouTube Music سەرکەوتوو نەبوو. پەیوەندییەکەت بپشکنە یان دووبارە بچۆ ژوورەوە.</string>
     <string name="playlist_picker_library_order">ڕیزبەندیی کتێبخانە</string>
@@ -2575,7 +2451,6 @@
     <string name="discord_time_left">%1$s ماوە</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">دوگمەی پەخشت داگرت.</string>
     <string name="wrapped_time_heading">کاتێک کە بە باشی بەسەرت برد</string>
     <string name="wrapped_year">پوختەی Wrappedی ساڵی %1$sت</string>

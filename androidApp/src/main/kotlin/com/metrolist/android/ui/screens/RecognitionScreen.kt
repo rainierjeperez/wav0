@@ -192,7 +192,6 @@ import com.metrolist.shared.recognition.RecognitionResult
 import com.metrolist.shared.recognition.RecognitionStatus
 import com.metrolist.shared.recognition.toSongItem
 import com.metrolist.shared.state.SongLikeState
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.HistoryEntryGroupPosition
 import com.metrolist.shared.ui.components.isLikedAsState
@@ -203,7 +202,6 @@ import com.metrolist.shared.ui.navigation.LocalNavigator
 import com.metrolist.shared.ui.navigation.LocalRootContentActive
 import com.metrolist.shared.ui.navigation.Screen
 import com.metrolist.shared.ui.theme.ComponentShapes
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -232,7 +230,6 @@ fun RecognitionScreen(
     val database: MusicDatabase = koinInject()
     val playerConnection = LocalPlayerConnection.current
     val scope = rememberCoroutineScope()
-    val isTv = LocalIsTv.current
     val hasMicrophone =
         remember(context) {
             context.packageManager.hasSystemFeature(PackageManager.FEATURE_MICROPHONE)
@@ -322,7 +319,7 @@ fun RecognitionScreen(
     }
 
     LaunchedEffect(pendingLaunchStart, canCapture, status) {
-        if (pendingLaunchStart && !isTv && canCapture) {
+        if (pendingLaunchStart && canCapture) {
             MusicRecognitionService.consumeLaunchStart()
             if (status !is RecognitionStatus.Listening && status !is RecognitionStatus.Processing) {
                 startRecognition()
@@ -382,7 +379,7 @@ fun RecognitionScreen(
     }
 
     LaunchedEffect(Unit) {
-        if (!isTv && canCapture && status is RecognitionStatus.Ready) startRecognition()
+        if (canCapture && status is RecognitionStatus.Ready) startRecognition()
     }
 
     BackHandler(enabled = status !is RecognitionStatus.Ready) {
@@ -936,7 +933,6 @@ private fun RecognitionHero(
                             .then(
                                 if (kind == HeroKind.Capture) {
                                     Modifier
-                                        .tvFocusHighlight(CircleShape)
                                         .semantics { contentDescription = captureLabel }
                                         .clickable(role = Role.Button, onClickLabel = captureLabel, onClick = onCapture)
                                 } else {
@@ -1043,7 +1039,7 @@ private fun RecognitionCaptureFooter(
                 Spacer(Modifier.height(24.dp))
                 FilledTonalButton(
                     onClick = onCancel,
-                    modifier = Modifier.tvFocusHighlight(RoundedCornerShape(100.dp)),
+                    modifier = Modifier,
                     shapes = ButtonDefaults.shapes(),
                 ) {
                     Icon(
@@ -1532,7 +1528,7 @@ private fun RecognitionMessageContent(
             Spacer(Modifier.height(24.dp))
             Button(
                 onClick = onRetry,
-                modifier = Modifier.tvFocusHighlight(RoundedCornerShape(100.dp)),
+                modifier = Modifier,
                 shapes = ButtonDefaults.shapes(),
             ) {
                 Icon(

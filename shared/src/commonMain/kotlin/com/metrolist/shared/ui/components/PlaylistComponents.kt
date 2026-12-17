@@ -62,19 +62,15 @@ fun PlaylistHeader(
     onEdit: (() -> Unit)? = null,
     cover: DrawableResource? = null,
     previewThumbnail: String? = null,
-    isWide: Boolean,
     modifier: Modifier = Modifier,
     songCountLabel: String,
     onAuthorClick: ((String) -> Unit)? = null,
     fallbackIcon: ImageVector? = null,
-    isMedium: Boolean = false,
     mediumArtworkSize: Dp = 176.dp,
     titleModifier: Modifier = Modifier,
     actions: @Composable (() -> Unit)? = null,
 ) {
     CollectionHeader(
-        isWide = isWide,
-        isMedium = isMedium,
         modifier = modifier,
         mediumArtworkSize = mediumArtworkSize,
         artwork = { artworkModifier, cornerRadius ->

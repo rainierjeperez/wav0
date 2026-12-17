@@ -125,7 +125,6 @@
     <!-- Translators: Imperative action label for edit in the multiple app screens. -->
     <string name="edit">Edit</string>
     <!-- Translators: Imperative action label for start radio in the multiple app screens. -->
-    <string name="start_radio">Start radio</string>
     <!-- Translators: Imperative action label for play in the multiple app screens. -->
     <string name="play">Play</string>
     <!-- Translators: Imperative action label for pause in the multiple app screens. -->
@@ -484,7 +483,6 @@
     <!-- Translators: Label for auto scroll btn in the lyrics. -->
     <string name="lyrics_auto_scroll_btn">Auto scroll</string>
     <!-- Translators: Option or section label for squiggly in the settings. -->
-    <string name="squiggly">Squiggly</string>
 
     <!-- Translators: Imperative action label for logout in the account menu. -->
     <string name="action_logout">Log out</string>
@@ -520,7 +518,6 @@
     <string name="auto_load_more_desc">Automatically add similar songs to radio and mix queues when they near the end</string>
     <string name="classic_recommendations">Classic recommendations</string>
     <string name="classic_recommendations_desc">Build Quick picks from your own listening history and play your personal YouTube up next in order, like Metrolist 13</string>
-    <string name="classic_recommendations_desc_desktop">Play your personal YouTube up next in order, like Metrolist 13</string>
     <!-- Translators: Imperative action label for skip silence in the settings. -->
     <string name="skip_silence">Skip silence</string>
     <!-- Translators: Option or section label for audio normalization in the settings. -->
@@ -550,7 +547,6 @@
     <!-- Translators: Label for resolution current in the music video playback. -->
     <string name="music_video_resolution_current" tools:ignore="MissingTranslation">Currently playing</string>
     <!-- Translators: Label for cache in the music video playback. -->
-    <string name="music_video_cache" tools:ignore="MissingTranslation">Music video cache</string>
     <!-- Translators: Imperative action label for clear music video cache in the settings. -->
     <string name="clear_music_video_cache" tools:ignore="MissingTranslation">Clear music video cache</string>
     <!-- Translators: Supporting text beneath the clear music video cache option in the settings. -->
@@ -597,7 +593,6 @@
     <!-- Translators: Option or section label for downloads in the settings and Library. -->
     <string name="downloads">Downloads</string>
     <!-- Translators: Label for YouTube playlists in the Library. -->
-    <string name="youtube_playlists">YouTube playlists</string>
     <!-- Translators: Label for podcasts in the multiple app screens. -->
     <string name="podcasts">Podcasts</string>
     <!-- Translators: Imperative action label for location in the downloads. -->
@@ -923,8 +918,6 @@
     <string name="devtools_enabled" translatable="false">Devtools enabled</string>
     <string name="metro_easter_egg_enabled">🚇 Welcome to the Metro! Mind the gap.</string>
     <string name="metro_easter_egg_disabled">Metro mode disabled</string>
-    <string name="metro_easter_egg_title">Metro mode</string>
-    <string name="metro_easter_egg_description">Ride the MP14 train along the playback progress bar. Train artwork by @ipsumhh (x.com/ipsumhh).</string>
     <string name="devtools_disable_title" translatable="false">Disable developer tools?</string>
     <string name="devtools_disable_message" translatable="false">This will turn off developer tools and reset the playback client override and benchmark selection.</string>
     <string name="devtools_switch_description" translatable="false">Turn off to hide Devtools and reset the playback client override</string>
@@ -1023,9 +1016,7 @@
     <!-- Translators: Supporting text beneath the song artwork colors option in the settings. -->
     <string name="song_artwork_colors_description">Override app colors with the current song artwork when available</string>
     <!-- Translators: Switch label in the desktop Appearance settings. Matugen is the name of a program and should not be translated. -->
-    <string name="matugen_colors">Matugen colors</string>
     <!-- Translators: Supporting text beneath the Matugen colors switch. Keep the file path unchanged. -->
-    <string name="matugen_colors_description">Use the wallpaper palette Matugen writes to ~/.config/metrolist/matugen.properties</string>
     <!-- Translators: Option or section label for palette style in the Appearance settings. -->
     <string name="theme_palette_content">Content</string>
     <string name="theme_palette_dynamic">Dynamic</string>
@@ -1123,7 +1114,6 @@
     <!-- Translators: Option or section label for mini player in the Appearance settings. -->
     <string name="appearance_mini_player">Mini player</string>
     <!-- Translators: Option or section label for mini player type in the Appearance settings. -->
-    <string name="appearance_mini_player_type">Mini player type</string>
     <!-- Translators: Option or section label for player in the Appearance settings. -->
     <string name="appearance_player">Player</string>
     <!-- Translators: Option or section label for player style in the Appearance settings. -->
@@ -1136,7 +1126,6 @@
     <!-- Translators: Option or section label for background in the settings. -->
     <string name="background">Background</string>
     <!-- Translators: Progress or status message for progress bar in the settings. -->
-    <string name="progress_bar">Progress bar</string>
     <!-- Translators: Option or section label for artwork sources in the settings. -->
     <!-- Translators: Option or section label for immersive player in the settings. -->
     <string name="immersive_player">Immersive player</string>
@@ -1144,15 +1133,12 @@
     <string name="immersive_player_description">Hide system bars while the player is expanded</string>
     <!-- Translators: Label for navigation; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Option or section label for song gestures in the settings. -->
-    <string name="song_gestures">Song gestures</string>
     <!-- Translators: Option or section label for enable swipe to change track in the Appearance settings. -->
-    <string name="appearance_enable_swipe_to_change_track">Swipe artwork to change tracks</string>
     <!-- Translators: Imperative action label for play videos in mini player in the Appearance settings. -->
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Play videos in mini-player</string>
     <!-- Translators: Supporting text beneath the play videos in mini player option in the Appearance settings. -->
     <string name="appearance_play_videos_in_mini_player_desc" tools:ignore="MissingTranslation">Show music videos while the mini-player is collapsed</string>
         <!-- Translators: Option or section label for mini player swipe sensitivity in the Appearance settings. -->
-        <string name="appearance_mini_player_swipe_sensitivity">Swipe sensitivity</string>
         <!-- Translators: Option or section label for misc in the Appearance settings. -->
         <string name="appearance_misc">Misc</string>
     <!-- Translators: Option or section label for default open tab in the Appearance settings. -->
@@ -1198,9 +1184,7 @@
     <!-- Translators: Imperative action label for show top playlist in the Appearance settings. -->
     <string name="appearance_show_top_playlist">"Top" playlist</string>
     <!-- Translators: Confirmation message about show uploaded playlist in the Appearance settings. -->
-    <string name="appearance_show_uploaded_playlist">"Uploaded" playlist</string>
     <!-- Translators: Imperative action label for show cached playlist in the Appearance settings. -->
-    <string name="appearance_show_cached_playlist">"Cached" playlist</string>
 
     <!-- Player Settings -->
     <!-- Translators: Heading for player settings in the settings. -->
@@ -1325,57 +1309,33 @@
 
     <!-- Settings: Android Auto -->
     <!-- Translators: Heading for android auto in the Android Auto settings. -->
-    <string name="android_auto_title" translatable="false">Android Auto</string>
     <!-- Translators: Option or section label for pinned playlists in the Android Auto settings. -->
-    <string name="android_auto_pinned_playlists">Pinned driving playlists</string>
     <!-- Translators: Supporting text beneath the pinned playlists option in the Android Auto settings. -->
-    <string name="android_auto_pinned_playlists_desc">Choose up to six playlists to show first on the car home screen for one-tap playback. Their selection order is preserved.</string>
     <!-- Translators: Option or section label for pinned playlists count in the Android Auto settings. %1$d is the pinned playlist count; %2$d is the total playlist count. -->
-    <string name="android_auto_pinned_playlists_count">Pinned: %1$d of %2$d</string>
     <!-- Translators: Imperative action label for choose pinned playlists in the Android Auto settings. -->
-    <string name="android_auto_choose_pinned_playlists">Choose driving playlists</string>
     <!-- Translators: Option or section label for pinned playlist mode in the Android Auto settings. -->
-    <string name="android_auto_pinned_playlist_mode">Playlist playback</string>
     <!-- Translators: Supporting text beneath the pinned playlist mode option in the Android Auto settings. -->
-    <string name="android_auto_pinned_playlist_mode_desc">Choose how pinned driving playlists start</string>
     <!-- Translators: Imperative action label for play in order in the Android Auto settings. -->
-    <string name="android_auto_play_in_order">Play in order</string>
     <!-- Translators: Option for pinned playlist mode in the Android Auto settings. Tapping a pinned playlist opens its track list instead of starting playback. -->
-    <string name="android_auto_show_tracks">Show tracks</string>
     <!-- Translators: Option or section label for no playlists in the Android Auto settings. -->
-    <string name="android_auto_no_playlists">No playlists are available.</string>
     <!-- Translators: Option or section label for local playlist in the Android Auto settings. -->
-    <string name="android_auto_local_playlist">Saved playlist</string>
     <!-- Translators: Option or section label for YouTube playlist in the Android Auto settings. -->
     <string name="android_auto_youtube_playlist">YouTube playlist</string>
     <!-- Translators: Option or section label for driving playlists in the Android Auto settings. -->
-    <string name="android_auto_driving_playlists">Driving playlists</string>
     <!-- Translators: Title of the setting that controls what happens when a song is selected in Android Auto search results. -->
-    <string name="android_auto_song_playback_mode">Search song playback</string>
     <!-- Translators: Description text beneath the song playback mode option in the Android Auto settings. -->
-    <string name="android_auto_song_playback_mode_desc">Select what plays when clicking a song from the search results</string>
     <!-- Translators: Option label for playing a queue of search results in the Android Auto settings. -->
-    <string name="android_auto_play_queue">Search results queue</string>
     <!-- Translators: Option label for playing only the selected song in the Android Auto settings. -->
-    <string name="android_auto_play_single_song">Selected song only</string>
     <!-- Translators: Option label for playing a radio mix starting from the selected song in the Android Auto settings. -->
-    <string name="android_auto_play_radio">Selected song radio mix</string>
     <!-- Translators: Switch title in the Android Auto settings for the car screens built from Android Auto templates. -->
-    <string name="android_auto_templates">Driver-focused car screens</string>
     <!-- Translators: Description of the Android Auto templates switch. -->
-    <string name="android_auto_templates_desc">Show home sections and a full playback screen in Android Auto. Turn off to use the standard media browser. Reconnect your phone to apply.</string>
     <!-- Translators: Title of the Android Auto setting for voice queries that match both a song title and an artist name. -->
-    <string name="android_auto_voice_search_name_conflict">Voice search name conflicts</string>
     <!-- Translators: Description text beneath the voice search name conflict option in the Android Auto settings. -->
-    <string name="android_auto_voice_search_name_conflict_desc">Choose whether a name that matches both a song and an artist starts the song or the artist's songs.</string>
     <!-- Translators: Option label for preferring the song title when a voice query matches both a song and an artist. -->
-    <string name="android_auto_voice_search_prefer_song">Prefer song</string>
     <!-- Translators: Option label for preferring the artist when a voice query matches both a song and an artist. -->
-    <string name="android_auto_voice_search_prefer_artist">Prefer artist</string>
     <!-- Translators: Label for my top 100 in the multiple app screens. -->
     <string name="my_top_100">My top 100</string>
     <!-- Translators: Confirmation message about uploaded playlist name in the multiple app screens. -->
-    <string name="uploaded_playlist_name">Uploaded</string>
     <!-- Translators: Option or section label for prompt continue playback in the settings. -->
     <string name="prompt_continue_playback">Ask before continuing playback</string>
     <!-- Translators: Setting title for what the app does on launch if music was playing when it was closed. -->
@@ -1569,21 +1529,13 @@
     <!-- Translators: Confirmation message before clearing fetched lyrics. -->
     <string name="clear_fetched_lyrics_confirm">Delete all lyrics fetched from providers? They are fetched again the next time each song plays.</string>
     <!-- Translators: Setting title on the Android updates screen for how downloaded updates are installed. -->
-    <string name="updates_install_method">Install updates with</string>
     <!-- Translators: Supporting text for the update install method setting. -->
-    <string name="updates_install_method_desc">Root and Shizuku install updates without a prompt.</string>
     <!-- Translators: Update install method that uses the standard Android package installer. -->
-    <string name="updates_install_method_system">Android package installer</string>
     <!-- Translators: Update install method that uses root (superuser) access. -->
-    <string name="updates_install_method_root">Root</string>
     <!-- Translators: Update install method that uses the Shizuku app; Shizuku is a product name. -->
-    <string name="updates_install_method_shizuku">Shizuku</string>
     <!-- Translators: Message shown when root access was not granted for installing updates. -->
-    <string name="updates_root_unavailable">Root access was denied or is not available</string>
     <!-- Translators: Message shown when the Shizuku app is not running or not installed. -->
-    <string name="updates_shizuku_unavailable">Shizuku is not running</string>
     <!-- Translators: Message shown when Shizuku permission was not granted to Metrolist. -->
-    <string name="updates_shizuku_denied">Shizuku permission was denied</string>
     <!-- Translators: Switch on the Android updates screen that installs updates in the background. -->
     <string name="updates_auto_install">Install updates automatically</string>
     <!-- Translators: Supporting text for the automatic update install switch. -->
@@ -1762,10 +1714,7 @@
     <!-- Translators: Option or section label for player type in the settings. -->
     <string name="player_type">Player type</string>
     <!-- Translators: Option or section label for player type modern in the settings. -->
-    <string name="player_type_modern">Modern</string>
     <!-- Translators: Option or section label for player type vintage in the settings. -->
-    <string name="player_type_vintage">Vintage</string>
-    <string name="player_type_expressive">Expressive</string>
     <!-- Translators: Option or section label for player type classic in the settings. -->
     <string name="player_type_classic">Classic</string>
     <!-- Translators: Supporting text for the player Canvas switch in the settings. -->
@@ -1776,17 +1725,11 @@
     <!-- Translators: Option or section label for themed in the settings. -->
     <string name="themed">Themed</string>
     <!-- Translators: Option or section label for slider style in the settings. -->
-    <string name="slider_style">Slider style</string>
     <!-- Translators: Slider style using the stock Material 3 component. -->
-    <string name="slider_standard">Standard</string>
     <!-- Translators: Slider style using the stock Material 3 component that also shades the part of the song already buffered. -->
-    <string name="slider_standard_buffered">Standard with buffer</string>
     <!-- Translators: Option or section label for wavy in the settings. -->
-    <string name="wavy">Wavy</string>
     <!-- Translators: Option or section label for slim in the settings. -->
-    <string name="slim">Slim</string>
     <!-- Translators: Option or section label for slider track thickness in the settings. -->
-    <string name="slider_track_thickness">Slider thickness</string>
     <!-- Translators: Label for speed in the playback. -->
     <string name="playback_speed">Playback speed</string>
     <!-- Translators: Label for speed in the playback. -->
@@ -1868,9 +1811,7 @@
     <!-- Translators: Imperative action label for notifications in the update settings. -->
     <string name="updates_notifications">Update notifications</string>
     <!-- Translators: Switch label in the update settings for receiving nightly (daily development) builds instead of stable releases. -->
-    <string name="updates_nightly_builds">Nightly builds</string>
     <!-- Translators: Description under the nightly builds switch in the update settings. -->
-    <string name="updates_nightly_builds_desc">Get a new build after every change. Nightly builds may be unstable.</string>
     <!-- Translators: Heading for the app sharing section in the update settings. -->
     <string name="updates_share_app">Share app</string>
     <!-- Translators: Action label to share the installed Android app APK from the update settings. -->
@@ -2221,9 +2162,7 @@
     <!-- Translators: Label for client in the song details. -->
     <string name="client">Client</string>
     <!-- Translators: Label for collection sort newest in the listening history and Home and browse screens. -->
-    <string name="collection_sort_newest">Newest</string>
     <!-- Translators: Label for collection sort oldest in the listening history and Home and browse screens. -->
-    <string name="collection_sort_oldest">Oldest</string>
     <!-- Translators: Podcast menu action that plays every episode starting with the oldest one. -->
     <string name="play_oldest_first">Play from oldest</string>
     <!-- Translators: Option or section label for compact rounded in the settings. -->
@@ -2237,7 +2176,6 @@
     <!-- Translators: Error message about could not finish removing songs in the Android app. %1$s is the error details. -->
     <string name="could_not_finish_removing_songs">Couldn\u0027t finish removing songs: %1$s</string>
     <!-- Translators: Error message about could not queue download in the player menu. -->
-    <string name="could_not_queue_download">Could not queue download</string>
     <!-- Translators: Label for country poland; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Label for paste URL in the crash reporting. %1$s is the uploaded paste URL. -->
     <string name="crash_paste_url" translatable="false">Paste URL: %1$s</string>
@@ -2288,7 +2226,6 @@
     <!-- Translators: Label for done in the multiple app screens. -->
     <string name="done">Done</string>
     <!-- Translators: Empty-state message for not found in the downloads. -->
-    <string name="download_not_found">Download not found</string>
     <!-- Translators: Label for notifications required in the downloads. -->
     <!-- Translators: Label for drag to reorder in the playback queue. -->
     <string name="drag_to_reorder">Drag to reorder</string>
@@ -2376,7 +2313,6 @@
     <!-- Translators: Label for similar to artist; retained for translation compatibility but not currently referenced by app code. %1$s is the artist name. -->
     <!-- Translators: Heading for trending; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Label for hours and minutes in the Android app. %1$s is the localized hour count; %2$s is the localized minute count. -->
-    <string name="hours_and_minutes" translatable="false">%1$s %2$s</string>
     <!-- Translators: Label for increase in the Android app. -->
     <!-- Translators: Label for itag in the song details. -->
     <string name="itag">Itag</string>
@@ -2422,7 +2358,6 @@
     <!-- Translators: Label for less than one minute in the Android app. -->
     <string name="less_than_one_minute">Less than one minute</string>
     <!-- Translators: Label for cached songs in the Library. -->
-    <string name="library_cached_songs">Cached songs</string>
     <!-- Translators: Label for favorite songs in the Library. -->
     <string name="library_favorite_songs">Favorite songs</string>
     <!-- Translators: Label for offline songs in the Library. -->
@@ -2430,7 +2365,6 @@
     <!-- Translators: Label for top songs in the Library. -->
     <string name="library_top_songs">Your top songs</string>
     <!-- Translators: Confirmation message about uploaded songs in the Library. -->
-    <string name="library_uploaded_songs">Your uploaded songs</string>
     <!-- Translators: Label for linear; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Label for linear wavy; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Imperative action label for add custom server in the Listen Together. -->
@@ -2493,7 +2427,6 @@
     <!-- Translators: Label for local file in the playlist screen and song details. -->
     <string name="local_file">Local file</string>
     <!-- Translators: Label for lock queue in the playback queue. -->
-    <string name="lock_queue">Lock queue</string>
     <!-- Translators: Error message about login failed with in the sign-in flow and app-wide dialogs. %1$s is the error details. -->
     <string name="login_failed_with_error">Login failed: %1$s</string>
     <!-- Translators: Label for offset short; retained for translation compatibility but not currently referenced by app code. -->
@@ -2604,7 +2537,6 @@
     <!-- Translators: Label for profiles in the Home and browse screens. -->
     <string name="profiles">Profiles</string>
     <!-- Translators: Label for queued song in the player menu. %1$s is the song title. -->
-    <string name="queued_song">Queued %1$s</string>
     <!-- Translators: Label for songs shown from recent searches in the Home and browse screens. -->
     <string name="recent_from_searches">From recent searches</string>
     <!-- Translators: Label for recent searches in the Home and browse screens. -->
@@ -2639,13 +2571,11 @@
     <!-- Translators: Confirmation message about removed dislike in the player menu and song menu. -->
     <string name="removed_dislike">Removed dislike</string>
     <!-- Translators: Confirmation message about removed download in the player menu. -->
-    <string name="removed_download">Removed download</string>
     <!-- Translators: Confirmation message about removed from library in the podcast screen. -->
     <string name="removed_from_library">Removed from library</string>
     <!-- Translators: Imperative action label for remove dislike in the player menu and media item menus. -->
     <string name="remove_dislike">Remove dislike</string>
     <!-- Translators: Imperative action label for remove from device in the playlist screen. -->
-    <string name="remove_from_device">Remove from device</string>
     <!-- Translators: Imperative action label for remove from favorites in the multiple app screens. -->
     <string name="remove_from_favorites">Remove from favorites</string>
     <!-- Translators: Confirmation prompt for remove from recent in the Home and browse screens. -->
@@ -2718,7 +2648,6 @@
     <!-- Translators: Imperative action label for shuffle playlist in the search. -->
     <string name="shuffle_playlist">Shuffle playlist</string>
     <!-- Translators: Imperative action label for sign in on tv in the sign-in flow. -->
-    <string name="sign_in_on_tv">Sign in on TV</string>
     <!-- Translators: Imperative action label for sign in to YouTube music in the sign-in flow. -->
     <string name="sign_in_to_youtube_music">Sign in to YouTube Music</string>
     <!-- Translators: Imperative action label for choose YouTube channel in the sign-in flow. -->
@@ -2841,7 +2770,6 @@
     <!-- Translators: Option or section label for mode light in the Appearance settings. -->
     <string name="theme_mode_light">Light</string>
     <!-- Translators: Message explaining tv sign in warning in the sign-in flow. -->
-    <string name="tv_sign_in_warning">Google sign-in pages may be difficult to use with a remote. Connect a keyboard or mouse if D-pad navigation does not reach a field.</string>
     <!-- Translators: Error message about unable to load podcast in the podcast screen. -->
     <string name="unable_to_load_podcast">Unable to load podcast</string>
     <!-- Translators: Error message about unable to update podcast in the podcast screen. -->
@@ -2854,11 +2782,9 @@
     <!-- Translators: Imperative action label for unlike in the multiple app screens. -->
     <string name="unlike">Unlike</string>
     <!-- Translators: Label for unlock queue in the playback queue. -->
-    <string name="unlock_queue">Unlock queue</string>
     <!-- Translators: Imperative action label for upload in the playlist screen. -->
     <string name="upload">Upload</string>
     <!-- Translators: Confirmation message about uploaded song to YouTube music in the playlist screen. -->
-    <string name="uploaded_song_to_youtube_music">Uploaded song to YouTube Music</string>
     <!-- Translators: Imperative action label for use search text in the Home and browse screens. -->
     <string name="use_search_text">Use search text</string>
     <!-- Translators: Imperative action label for use suggestion in the Home and browse screens. -->
@@ -2890,7 +2816,6 @@
     <!-- Translators: Label for new playlist in the Library. -->
     <string name="new_playlist">New playlist</string>
     <!-- Translators: Field or option label for new in the Home and browse screens. -->
-    <string name="new_label">New</string>
     <!-- Translators: Label for sort options in the Home and browse screens and listening history. -->
     <string name="sort_options">Sort options</string>
     <!-- Translators: Label for grid view in the Home and browse screens. -->
@@ -3037,7 +2962,6 @@
     <!-- Translators: Label for my top in the Android app. -->
     <string name="my_top">My top</string>
     <!-- Translators: Label for cached playlist in the multiple app screens. -->
-    <string name="cached_playlist">Cached</string>
     <!-- Translators: Imperative action label for cancel in the multiple app screens. -->
     <string name="cancel">Cancel</string>
 
@@ -3069,7 +2993,6 @@
     <!-- Translators: Option or section label for seek duration in the settings. -->
     <string name="seek_duration">Seek duration</string>
     <!-- Translators: Supporting text beneath the seek duration option in the settings. -->
-    <string name="seek_duration_description">Seconds to skip with arrow keys</string>
     <!-- Translators: Supporting text beneath the seek duration option in the settings on Android. -->
     <string name="seek_duration_description_android">Seconds to skip by double-tapping the artwork or using the skip controls</string>
     <!-- Translators: Supporting text beneath the seek duration option in the settings on iOS. -->
@@ -3131,7 +3054,6 @@
     <!-- Translators: Supporting text beneath the remember shuffle and repeat option in the settings. -->
     <string name="remember_shuffle_and_repeat_desc">Remember shuffle and repeat mode when restarting the app</string>
     <!-- Translators: Imperative action label for export playlist in the media item menus and playlist screen. -->
-    <string name="export_playlist">Export playlist</string>
     <string name="sync_playlist">Sync playlist</string>
     <!-- Translators: Error message about export in the collection export dialog. -->
     <string name="export_failed">Failed to export playlist</string>
@@ -3550,7 +3472,6 @@
     <!-- Translators: Progress or status message for uploading in the playlist screen. -->
     <string name="uploading">Uploading…</string>
     <!-- Translators: Error message about upload in the song upload. -->
-    <string name="upload_failed">Upload failed</string>
 
     <!-- Temporary onboarding design lab -->
     <!-- Translators: Label for tagline in the onboarding. -->
@@ -3770,7 +3691,6 @@
     <!-- Translators: Error message about no playlists in the Spotify playlist import. -->
     <string name="spotify_import_error_no_playlists">No Spotify playlists were found.</string>
     <!-- Translators: Error message about sign in in the Spotify playlist import. -->
-    <string name="spotify_import_error_sign_in_failed">Spotify sign-in failed.</string>
     <!-- Translators: Error message about load playlists in the Spotify playlist import. -->
     <string name="spotify_import_error_load_playlists">Could not load the selected Spotify playlists.</string>
     <!-- Translators: Error message about no matched songs in the Spotify playlist import. -->
@@ -3807,38 +3727,24 @@
     <!-- Translators: Option or section label for content country in the settings. -->
     <string name="settings_content_country">Default content country</string>
     <!-- Translators: Option or section label for layouts in the settings. -->
-    <string name="settings_layouts">Layouts</string>
     <!-- Translators: Option or section label for app layout in the settings. -->
-    <string name="settings_app_layout">App layout</string>
     <!-- Translators: Option or section label for layout canvas in the settings. -->
-    <string name="settings_layout_canvas">Canvas</string>
     <!-- Translators: Option or section label for layout studio in the settings. -->
     <!-- Translators: Option or section label for layout stage in the settings. -->
-    <string name="settings_layout_stage">Stage</string>
     <!-- Translators: Option or section label for layout flow in the settings. -->
     <!-- Translators: Option or section label for floating search in the settings. -->
-    <string name="settings_floating_search">Floating search</string>
     <!-- Translators: Supporting text beneath the floating search option in the settings. -->
-    <string name="settings_floating_search_description">Open search in a spotlight popup</string>
     <!-- Translators: Option or section label for system window frame in the settings. -->
-    <string name="settings_system_window_frame">System window frame</string>
     <!-- Translators: Supporting text beneath the system window frame option in the settings. -->
-    <string name="settings_system_window_frame_description">Use the system window frame instead of custom decorations. Requires a restart.</string>
     <!-- Translators: Option or section label for disable wayland fix in the settings. -->
-    <string name="settings_disable_wayland_fix">Disable Wayland scale fix</string>
     <!-- Translators: Supporting text beneath the disable wayland fix option in the settings. -->
-    <string name="settings_disable_wayland_fix_description">Turn off automatic scaling detection for Wayland sessions. Requires a restart.</string>
     <!-- Translators: Option or section label for crop album art in the settings. -->
-    <string name="settings_crop_album_art">Crop album art</string>
     <!-- Translators: Supporting text beneath the crop album art option in the settings. -->
-    <string name="settings_crop_album_art_description">Crop album artwork to fit the player interface</string>
     <!-- Translators: Option or section label for default in the settings. -->
     <!-- Translators: Option or section label for solid in the settings. -->
     <string name="settings_solid">Solid</string>
     <!-- Translators: Option or section label for swap player controls in the settings. -->
-    <string name="settings_swap_player_controls">Swap player buttons and song info</string>
     <!-- Translators: Supporting text beneath the swap player controls option in the settings. -->
-    <string name="settings_swap_player_controls_description">Place player controls in the middle and song information on the left</string>
     <!-- Translators: Option or section label for player interface in the settings. -->
     <!-- Translators: Option or section label for artist sources in the settings. -->
     <!-- Translators: Option or section label for artist icon source in the settings. -->
@@ -4250,7 +4156,6 @@
     <!-- Translators: Label for go forward in the desktop app. -->
     <string name="go_forward">Go forward</string>
     <!-- Translators: Imperative action label for music in the search. -->
-    <string name="search_music">Search music</string>
     <!-- Translators: Imperative action label for clear search in the media headers. -->
     <string name="clear_search">Clear search</string>
     <!-- Translators: Imperative action label for remove from search history in the search. %1$s is the search query. -->
@@ -4296,8 +4201,6 @@
     <string name="thumbnail">Thumbnail</string>
     <!-- Translators: Label for miniplayer in the mini player. -->
     <string name="miniplayer">Miniplayer</string>
-    <string name="pin_miniplayer_on_hyprland">Keep miniplayer visible across workspaces</string>
-    <string name="pin_miniplayer_on_hyprland_description">Pin the floating window on Hyprland the next time you open the miniplayer</string>
     <!-- Translators: Empty-state message for no track playing in the mini player and player menu. -->
     <string name="no_track_playing">Not playing</string>
     <!-- Translators: Imperative action label for enter focus mode in the mini player. -->
@@ -4489,7 +4392,7 @@
     <!-- Translators: Imperative action label for sign in before spotify import; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Error message about unknown; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Label for filename in the Backup & Restore. -->
-    <string name="backup_filename_prefix" translatable="false">metrolist-backup</string>
+    <string name="backup_filename_prefix" translatable="false">WAV0-backup</string>
     <!-- Translators: Imperative action label for create backup countdown in the Backup & Restore. %1$d is the seconds remaining before backup creation. -->
     <string name="create_backup_countdown">Create backup (%1$d)</string>
 
@@ -4732,13 +4635,6 @@
     <string name="tray_hide_window">Hide window</string>
     <!-- Translators: Imperative action label for show window in the desktop system tray. -->
     <string name="tray_show_window">Show window</string>
-    <string name="desktop_minimize_to_tray">Minimize to tray</string>
-    <string name="desktop_minimize_to_tray_desc">Closing the window will minimize WAV0 to the tray instead</string>
-    <string name="desktop_tray_toggle_on_click">Hide or show on tray click</string>
-    <string name="desktop_tray_toggle_on_click_desc">Left-clicking the tray icon will open or close the WAV0 window</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Right-clicking the tray icon will open or close the WAV0 window</string>
-    <string name="desktop_show_taskbar_progress">Show playback progress on taskbar</string>
-    <string name="desktop_show_taskbar_progress_desc">Display the current track progress on the taskbar icon</string>
     <!-- Translators: Imperative action label for show miniplayer in the desktop system tray. -->
     <string name="tray_show_miniplayer">Show miniplayer</string>
     <!-- Translators: Imperative action label for hide miniplayer in the desktop system tray. -->
@@ -5332,14 +5228,6 @@
     <string name="playlist_save_pending">Saved to %1$s. Will sync when online.</string>
     <string name="playlist_save_skipped">Skipped duplicates in %1$s</string>
     <string name="playlist_add_progress">Processed %1$d of %2$d tracks</string>
-    <string name="upload_sign_in_required">Sign in to YouTube Music before uploading songs.</string>
-    <string name="upload_unsupported_type">YouTube Music does not support this file format. Convert it to MP3, M4A, WMA, FLAC, or OGG before uploading. Ogg Opus files (.opus) are also supported.</string>
-    <string name="upload_empty_file">The selected file is empty or its size is unavailable.</string>
-    <string name="upload_too_large">YouTube Music uploads must be smaller than 300 MB.</string>
-    <string name="upload_http_error">Upload failed (%1$d).</string>
-    <string name="upload_already_exists">This song is already in your YouTube Music uploads.</string>
-    <string name="delete_upload">Delete upload</string>
-    <string name="delete_upload_question">Delete this upload from YouTube Music?</string>
     <string name="like_all">Like all</string>
     <string name="dislike_all">Dislike all</string>
     <!-- Translators: Review heading. Quantity is the number of selected playlists; %1$s is the provider name. -->
@@ -5474,7 +5362,6 @@
     <string name="library_load_failed">Could not load your library. Check your connection and try again.</string>
     <string name="recognition_microphone_permission_description">Allow microphone access to recognize music. If the permission prompt no longer appears, enable it in app settings.</string>
     <string name="app_font_reset_confirm">Remove the imported font and use the system font?</string>
-    <string name="android_auto_playlists_load_failed">Could not load all YouTube playlists.</string>
     <string name="import_choose_single_playlist">Choose a playlist or liked songs to import into its own destination.</string>
     <string name="import_error_track_limit">Choose fewer playlists. One import can contain up to %1$d tracks.</string>
     <string name="updates_notification_settings">Android notification settings</string>
@@ -5578,10 +5465,6 @@
     <string name="statistics_share">Share listening statistics</string>
     <string name="statistics_save_image">Save statistics image</string>
     <string name="statistics_share_failed">Could not create or share the statistics image. Please try again.</string>
-    <string name="queue_move">Move</string>
-    <string name="queue_multi_select">Multi-select</string>
-    <string name="queue_move_hint">Move: press OK to pick up or place a track, Up/Down to move it, and Back to finish.</string>
-    <string name="queue_select_hint">Multi-select: press OK to select tracks. Press Right or hold OK to open actions.</string>
     <string name="device_connect_direct_title">Connect by IP address</string>
     <string name="device_connect_direct_address">IP address and port</string>
     <string name="device_connect_direct_hint">This device listens on port %1$d. Enter the other device’s LAN or VPN IP and its listening port as IPv4:port or [IPv6]:port. Compare the pairing code on both devices.</string>
@@ -5625,8 +5508,6 @@
     <string name="artist_photo_uploaded">Uploaded %1$s</string>
     <string name="artist_photo_view_author">View uploader's Last.fm profile</string>
     <string name="artist_photo_details_unavailable">Image details unavailable</string>
-    <string name="android_auto_quick_add_playlist">Quick-add playlist</string>
-    <string name="android_auto_quick_add_playlist_not_set">Choose a quick-add playlist in Android Auto settings.</string>
     <string name="artist_lastfm_listeners">Last.fm listeners</string>
     <string name="artist_lastfm_scrobbles">Last.fm scrobbles</string>
     <string name="artist_lastfm_biography">Last.fm biography</string>
@@ -5721,7 +5602,6 @@
 
     <!-- Settings page contents and explanations for controls. -->
     <string name="settings_appearance_overview">Theme, fonts and player appearance</string>
-    <string name="settings_android_auto_overview">Driving playlists and quick-add destination</string>
     <string name="settings_about_overview">Contributors, community links and licenses</string>
     <string name="settings_supported_links_overview">Choose which YouTube links open in WAV0</string>
     <string name="settings_equalizer_overview">Sound presets, frequency bands and profiles</string>
@@ -5747,13 +5627,9 @@
     <string name="settings_artist_banner_summary">Choose YouTube, Apple Music, Last.fm or custom banner images</string>
     <string name="settings_auto_playlist_summary">Show this automatic playlist in your library</string>
     <string name="settings_palette_style_summary">Change how the app combines generated theme colors</string>
-    <string name="settings_library_density_summary">Number of columns in the library grid</string>
-    <string name="settings_library_grid_columns">Library grid columns</string>
     <string name="settings_interface_density_summary">Size of text, icons and controls across the app</string>
     <string name="settings_initial_tab_summary">Choose which tab opens when the app starts</string>
     <string name="settings_bottom_navigation_summary">Keep navigation at the bottom on wide screens</string>
-    <string name="settings_app_layout_summary">Choose how content and the player share the window</string>
-    <string name="settings_swipe_sensitivity_summary">Adjust how easily a swipe changes tracks</string>
     <string name="settings_player_control_summary">Show this control in the expanded player</string>
     <string name="settings_mini_player_control_summary">Show this control in the mini player</string>
     <string name="settings_mini_player_progress_summary">Show playback progress around the mini player's artwork</string>
@@ -5770,7 +5646,6 @@
     <string name="settings_discord_activity_type_summary">Choose how Discord labels your music activity</string>
     <string name="settings_discord_activity_name_summary">Name shown beside the activity type on Discord</string>
     <string name="settings_discord_link_button_summary">Show a link button on your Discord profile</string>
-    <string name="settings_quick_add_summary">Playlist for the Add to playlist button in Android Auto</string>
     <string name="settings_room_server_summary">Choose the server that connects room members</string>
     <string name="settings_room_blocks_summary">People you block from joining your rooms</string>
     <string name="settings_room_help_summary">Room codes, host controls and song suggestions</string>
@@ -5787,7 +5662,6 @@
     <!-- Translators: %1$s describes the page; %2$s is its current status or account. -->
     <string name="settings_page_status_summary" translatable="false">%1$s · %2$s</string>
     <string name="settings_resume_prompt_summary">Applies only if playback was active when the app was closed</string>
-    <string name="settings_player_layout_summary">Change the arrangement of artwork and playback controls</string>
     <string name="settings_filter_q_summary">Q controls the width or resonance of the selected filter</string>
     <string name="youtube_sync_failed">Could not sync with YouTube Music. Check your connection or sign in again.</string>
     <string name="playlist_picker_library_order">Library order</string>
@@ -5850,7 +5724,6 @@
     <string name="discord_example_artist_name" translatable="false">Rick Astley</string>
     <string name="discord_example_album_name" translatable="false">Whenever You Need Somebody</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">You pressed play.</string>
     <string name="wrapped_time_heading">Time well spent</string>
     <string name="wrapped_year">Your %1$s Wrapped</string>

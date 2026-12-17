@@ -68,11 +68,8 @@ import com.metrolist.shared.settings.LibraryContentSort
 import com.metrolist.shared.settings.LibraryFilterType
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.SongMetadataState
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.theme.ComponentShapes
-import com.metrolist.shared.ui.tv.RequestTvFocus
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.utils.containsNormalized
 import com.metrolist.shared.utils.normalizeForSearch
@@ -198,19 +195,8 @@ fun PlaylistChooserContent(
             val term = query.trim().normalizeForSearch()
             if (term.isEmpty()) orderedPlaylists else orderedPlaylists.filter { it.title.containsNormalized(term) }
         }
-    val isTv = LocalIsTv.current
     val chooserModifier =
-        if (isTv) {
-            val focusRequester = remember { FocusRequester() }
-            if (!busy) RequestTvFocus(focusRequester)
-            // Keep the D-pad on the chooser controls instead of the sheet's scrim and drag handle.
-            modifier
-                .focusRequester(focusRequester)
-                .focusProperties { onExit = { cancelFocusChange() } }
-                .focusGroup()
-        } else {
-            modifier
-        }
+        modifier
     Column(chooserModifier.fillMaxWidth()) {
         Row(
             modifier =
@@ -376,7 +362,6 @@ fun PlaylistChooserContent(
                                     onCheckedChange = { onChoosePlaylist(playlist.id) },
                                     modifier =
                                         Modifier
-                                            .focusProperties { if (isTv) canFocus = false }
                                             .semantics { contentDescription = playlist.title },
                                 )
                             },
@@ -394,7 +379,7 @@ fun PlaylistChooserContent(
                 Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp)
-                    .then(if (isTv) Modifier.tvFocusHighlight(CircleShape) else Modifier),
+                    ,
             shapes = ButtonDefaults.shapes(),
         ) {
             Text(stringResource(if (removing) Res.string.save else Res.string.add))

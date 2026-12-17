@@ -112,8 +112,6 @@ internal val legacyAliases =
         "show_liked_playlist" to "showLikedPlaylist",
         "show_downloaded_playlist" to "showDownloadedPlaylist",
         "show_top_playlist" to "showTopPlaylist",
-        "show_cached_playlist" to "showCachedPlaylist",
-        "show_uploaded_playlist" to "showUploadedPlaylist",
         "discordRPCEnable" to "enableDiscordIntegration",
         "discordButton1Label" to "discordButton1Text",
         "discordButton2Label" to "discordButton2Text",
@@ -171,7 +169,6 @@ private val enumTypes =
         "keepScreenOnMode" to KeepScreenOnMode.entries.map { it.name },
         ResumeOnOpenModeKey to ResumeOnOpenMode.entries.map { it.name },
         AnimatedCoverResolutionKey to AnimatedCoverResolution.entries.map { it.name },
-        "androidAutoPinnedPlaylistPlaybackMode" to AutomotivePinnedPlaylistPlaybackMode.entries.map { it.name },
     )
 
 private val booleanKeys =

@@ -62,7 +62,6 @@ import com.metrolist.shared.model.allowsReordering
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
 import com.metrolist.shared.ui.menu.trackPressPosition
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.ui.utils.carouselScroll
 import org.jetbrains.compose.resources.stringResource
 
@@ -195,15 +194,7 @@ fun CollectionFilterBar(
                             onClick = { sortExpanded = true },
                             enabled = !reorderMode,
                             modifier =
-                                Modifier
-                                    .tvFocusHighlight(
-                                        RoundedCornerShape(
-                                            topStart = 24.dp,
-                                            bottomStart = 24.dp,
-                                            topEnd = 4.dp,
-                                            bottomEnd = 4.dp,
-                                        ),
-                                    ).menuAnchorSemantics(sortExpanded)
+                                Modifier.menuAnchorSemantics(sortExpanded)
                                     .semantics { contentDescription = text.sortOptions },
                         ) {
                             Text(
@@ -231,15 +222,7 @@ fun CollectionFilterBar(
                             },
                             enabled = !reorderMode && effectiveSort?.allowsReordering() != true,
                             modifier =
-                                Modifier
-                                    .tvFocusHighlight(
-                                        RoundedCornerShape(
-                                            topStart = 4.dp,
-                                            bottomStart = 4.dp,
-                                            topEnd = 24.dp,
-                                            bottomEnd = 24.dp,
-                                        ),
-                                    ).clip(
+                                Modifier.clip(
                                         RoundedCornerShape(
                                             topStart = 4.dp,
                                             bottomStart = 4.dp,
@@ -287,7 +270,7 @@ fun CollectionFilterBar(
                 FilledTonalButton(
                     onClick = { onReorderModeChange(!reorderMode) },
                     enabled = reorderMode || effectiveSort?.allowsReordering() == true,
-                    modifier = Modifier.tvFocusHighlight(CircleShape).semantics { selected = reorderMode },
+                    modifier = Modifier.semantics { selected = reorderMode },
                     colors =
                         ButtonDefaults.filledTonalButtonColors(
                             containerColor =
@@ -309,7 +292,7 @@ fun CollectionFilterBar(
                 }
             }
             if (onClear != null) {
-                TextButton(onClick = onClear, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = onClear, modifier = Modifier, shapes = ButtonDefaults.shapes()) {
                     Text(
                         text = text.clear ?: "",
                         color = MaterialTheme.colorScheme.error,

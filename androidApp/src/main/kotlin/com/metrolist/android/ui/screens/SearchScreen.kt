@@ -117,7 +117,6 @@ import com.metrolist.shared.model.toSongItem
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongLikeState
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.Material3MenuGroup
 import com.metrolist.shared.ui.components.Material3MenuItemData
@@ -211,7 +210,6 @@ fun SearchScreen(
     }
 
     val miniPlayerInset = LocalMiniPlayerBottomInset.current
-    val isTv = LocalIsTv.current
     val density = LocalDensity.current
     val fullWindowWidth =
         with(density) {
@@ -371,8 +369,8 @@ fun SearchScreen(
         if (initialQuery != null) onInitialQueryConsumed()
     }
 
-    LaunchedEffect(isQuerySubmitted, initialQuery, isTv, isPlayerExpanded) {
-        if (isTv || isPlayerExpanded) {
+    LaunchedEffect(isQuerySubmitted, initialQuery, false, isPlayerExpanded) {
+        if (isPlayerExpanded) {
             keyboardController?.hide()
         }
         // WAV0: the keyboard opens only when the user taps the search bar.
@@ -557,7 +555,7 @@ fun SearchScreen(
             }
 
             AnimatedVisibility(
-                visible = !isQuerySubmitted && (isTv || showFloatingAction) && !isImeVisible,
+                visible = !isQuerySubmitted && (showFloatingAction) && !isImeVisible,
                 enter = fadeIn() + slideInVertically { it / 2 },
                 exit = fadeOut() + slideOutVertically { it / 2 },
                 modifier =

@@ -34,7 +34,6 @@
     <string name="reset">Đặt lại</string>
     <string name="details">Chi tiết</string>
     <string name="edit">Chỉnh sửa</string>
-    <string name="start_radio">Bắt đầu đài phát</string>
     <string name="play">Phát</string>
     <string name="play_next">Phát tiếp theo</string>
     <string name="add_to_queue">Thêm vào hàng đợi</string>
@@ -97,7 +96,6 @@
     <string name="repeat_mode_all">Lặp lại hàng đợi</string>
     <string name="settings">Cài đặt</string>
     <string name="pure_black">Đen tuyền</string>
-    <string name="squiggly">Lượn sóng</string>
     <string name="action_logout">Đăng xuất</string>
     <string name="action_login">Đăng nhập</string>
     <string name="audio_quality">Chất lượng âm thanh</string>
@@ -269,14 +267,6 @@
     <string name="playlist_add_progress">Đã xử lý %1$d trên %2$d bài hát</string>
     <string name="playlist_add_stopped">%1$d bài hát đã được thêm hoặc đã có sẵn. Chưa xác nhận được việc thêm %2$d bài hát còn lại. Các bài hát đã thêm được giữ lại.</string>
     <string name="playlist_add_uncertain">Yêu cầu cuối cùng có thể đã thành công. Hãy kiểm tra danh sách phát trước khi thử lại.</string>
-    <string name="upload_sign_in_required">Đăng nhập vào YouTube Music trước khi tải bài hát lên.</string>
-    <string name="upload_unsupported_type">YouTube Music không hỗ trợ định dạng tệp này. Hãy chuyển tệp sang MP3, M4A, WMA, FLAC hoặc OGG trước khi tải lên. YouTube Music cũng hỗ trợ tệp Ogg Opus (.opus).</string>
-    <string name="upload_empty_file">Tệp đã chọn trống hoặc không thể xác định kích thước.</string>
-    <string name="upload_too_large">Các tệp tải lên YouTube Music phải nhỏ hơn 300 MB.</string>
-    <string name="upload_http_error">Tải lên không thành công (%1$d).</string>
-    <string name="upload_already_exists">Bài hát này đã có trong nội dung tải lên YouTube Music của bạn.</string>
-    <string name="delete_upload">Xóa nội dung tải lên</string>
-    <string name="delete_upload_question">Xóa nội dung tải lên này khỏi YouTube Music?</string>
     <string name="like_all">Thích tất cả</string>
     <string name="dislike_all">Không thích toàn bộ</string>
     <string name="import_error_playlist_tracks_unavailable">Không thể tải các bài hát trong danh sách phát từ %1$s. Hãy xuất danh sách phát rồi dán danh sách bài hát.</string>
@@ -309,7 +299,6 @@
     <string name="library_load_failed">Không thể tải thư viện. Hãy kiểm tra kết nối rồi thử lại.</string>
     <string name="recognition_microphone_permission_description">Cho phép truy cập micrô để nhận diện nhạc. Nếu yêu cầu cấp quyền không còn xuất hiện, hãy bật quyền này trong phần cài đặt ứng dụng.</string>
     <string name="app_font_reset_confirm">Xóa phông chữ đã nhập và dùng phông chữ hệ thống?</string>
-    <string name="android_auto_playlists_load_failed">Không thể tải tất cả danh sách phát trên YouTube.</string>
     <string name="import_choose_single_playlist">Chọn một danh sách phát hoặc các bài hát đã thích để nhập vào đích đến riêng.</string>
     <string name="import_error_track_limit">Hãy chọn ít danh sách phát hơn. Mỗi lần nhập có thể chứa tối đa %1$d bài hát.</string>
     <string name="updates_notification_settings">Cài đặt thông báo của Android</string>
@@ -427,7 +416,6 @@
     <string name="song_cache_location_custom">Thư mục tùy chỉnh</string>
     <string name="song_cache_location_custom_desc">Thư mục tùy chỉnh được chọn qua Storage Access Framework</string>
     <string name="settings_appearance_overview">Giao diện, phông chữ và hình thức trình phát</string>
-    <string name="settings_android_auto_overview">Danh sách phát trên xe và đích thêm nhanh</string>
     <string name="settings_about_overview">Người đóng góp, liên kết cộng đồng và giấy phép</string>
     <string name="settings_supported_links_overview">Chọn các liên kết YouTube sẽ mở bằng WAV0</string>
     <string name="settings_equalizer_overview">Thiết lập âm thanh có sẵn, dải tần và cấu hình</string>
@@ -453,12 +441,9 @@
     <string name="settings_artist_banner_summary">Chọn ảnh biểu ngữ từ YouTube, Apple Music, Last.fm hoặc ảnh tùy chỉnh</string>
     <string name="settings_auto_playlist_summary">Hiện danh sách phát tự động này trong thư viện</string>
     <string name="settings_palette_style_summary">Đổi cách ứng dụng kết hợp các màu giao diện được tạo</string>
-    <string name="settings_library_density_summary">Số cột trong lưới thư viện</string>
     <string name="settings_interface_density_summary">Kích thước chữ, biểu tượng và nút điều khiển trong toàn ứng dụng</string>
     <string name="settings_initial_tab_summary">Chọn thẻ được mở khi khởi động ứng dụng</string>
     <string name="settings_bottom_navigation_summary">Giữ thanh điều hướng ở dưới trên màn hình rộng</string>
-    <string name="settings_app_layout_summary">Chọn cách nội dung và trình phát chia sẻ cửa sổ</string>
-    <string name="settings_swipe_sensitivity_summary">Điều chỉnh độ nhạy của thao tác vuốt để đổi bài</string>
     <string name="settings_player_control_summary">Hiện nút điều khiển này trong trình phát mở rộng</string>
     <string name="settings_mini_player_control_summary">Hiện nút điều khiển này trong trình phát thu nhỏ</string>
     <string name="settings_mini_player_progress_summary">Hiện tiến trình phát quanh ảnh bìa của trình phát thu nhỏ</string>
@@ -475,7 +460,6 @@
     <string name="settings_discord_activity_type_summary">Chọn cách Discord mô tả hoạt động nghe nhạc của bạn</string>
     <string name="settings_discord_activity_name_summary">Tên hiển thị cạnh loại hoạt động trên Discord</string>
     <string name="settings_discord_link_button_summary">Hiện nút liên kết trên hồ sơ Discord của bạn</string>
-    <string name="settings_quick_add_summary">Danh sách phát cho nút Thêm vào danh sách phát trong Android Auto</string>
     <string name="settings_room_server_summary">Chọn máy chủ kết nối các thành viên trong phòng</string>
     <string name="settings_room_blocks_summary">Những người bạn đã chặn không cho vào phòng của mình</string>
     <string name="settings_room_help_summary">Mã phòng, quyền điều khiển của chủ phòng và đề xuất bài hát</string>
@@ -490,7 +474,6 @@
     <string name="settings_thumbnail_shape_summary">Chọn hình dạng ảnh bìa trong trình phát mở rộng</string>
     <string name="settings_audio_quality_summary">Chất lượng cao hơn dùng nhiều dữ liệu và dung lượng lưu trữ hơn</string>
     <string name="settings_resume_prompt_summary">Chỉ áp dụng nếu nhạc đang phát khi đóng ứng dụng</string>
-    <string name="settings_player_layout_summary">Đổi cách sắp xếp ảnh bìa và các nút điều khiển phát nhạc</string>
     <string name="settings_filter_q_summary">Q điều khiển độ rộng hoặc độ cộng hưởng của bộ lọc đã chọn</string>
     <string name="choose_from_library">Chọn từ thư viện</string>
     <string name="offline_mode">Chế độ ngoại tuyến</string>
@@ -563,7 +546,6 @@
     <string name="music_video_resolution" tools:ignore="MissingTranslation">Độ phân giải video</string>
     <string name="music_video_resolution_desc" tools:ignore="MissingTranslation">Đổi độ phân giải cho video nhạc này</string>
     <string name="music_video_resolution_current" tools:ignore="MissingTranslation">Đang phát</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">Bộ nhớ đệm video nhạc</string>
     <string name="clear_music_video_cache" tools:ignore="MissingTranslation">Xóa bộ nhớ đệm video nhạc</string>
     <string name="clear_music_video_cache_desc" tools:ignore="MissingTranslation">Xóa các kết quả ghép bài hát với video đã lưu đệm</string>
     <string name="clear_all_downloads_dialog">Xóa tất cả tệp âm thanh đã tải xuống?</string>
@@ -575,7 +557,6 @@
     <string name="song_cache_directory">Thư mục bộ nhớ đệm bài hát</string>
     <string name="storage_in_total">Tổng cộng %1$s</string>
     <string name="downloads">Tải xuống</string>
-    <string name="youtube_playlists">Danh sách phát YouTube</string>
     <string name="podcasts">Podcast</string>
     <string name="download_location">Vị trí tải xuống</string>
     <string name="player_canvas_desc">Phát video Canvas của Spotify và YouTube phía sau trình phát mở rộng khi có sẵn. Tốn thêm dung lượng và dữ liệu di động.</string>
@@ -730,19 +711,14 @@
     <string name="app_font_download_error">Không thể tải %1$s. Hãy kiểm tra kết nối rồi thử lại.</string>
     <string name="app_font_import_custom">Nhập tệp TTF hoặc OTF</string>
     <string name="appearance_mini_player">Trình phát thu nhỏ</string>
-    <string name="appearance_mini_player_type">Loại trình phát thu nhỏ</string>
     <string name="appearance_player_style">Kiểu trình phát</string>
     <string name="appearance_player_style_description">Trình phát, ảnh bìa, nền, thanh trượt, màu nút</string>
     <string name="layout">Bố cục</string>
     <string name="background">Nền</string>
-    <string name="progress_bar">Thanh tiến trình</string>
     <string name="immersive_player">Trình phát toàn màn hình</string>
     <string name="immersive_player_description">Ẩn thanh hệ thống khi trình phát được mở rộng</string>
-    <string name="song_gestures">Cử chỉ trên bài hát</string>
-    <string name="appearance_enable_swipe_to_change_track">Vuốt ảnh bìa để đổi bài</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Phát video trong trình phát thu nhỏ</string>
     <string name="appearance_play_videos_in_mini_player_desc" tools:ignore="MissingTranslation">Hiện video nhạc khi trình phát thu nhỏ đang thu gọn</string>
-    <string name="appearance_mini_player_swipe_sensitivity">Độ nhạy khi vuốt</string>
     <string name="appearance_navigation_tabs">Các tab điều hướng</string>
     <string name="appearance_show_home_tab">Tab Trang chủ</string>
     <string name="appearance_show_search_tab">Tab Tìm kiếm</string>
@@ -757,8 +733,6 @@
     <string name="appearance_show_liked_playlist">Danh sách phát “Đã thích”</string>
     <string name="appearance_show_downloaded_playlist">Danh sách phát “Đã tải xuống”</string>
     <string name="appearance_show_top_playlist">Danh sách phát “Hàng đầu”</string>
-    <string name="appearance_show_uploaded_playlist">Danh sách phát “Đã tải lên”</string>
-    <string name="appearance_show_cached_playlist">Danh sách phát “Đã lưu đệm”</string>
     <string name="lyrics_settings_title">Lời bài hát</string>
     <string name="sources">Nguồn</string>
     <string name="lyrics_provider_better_lyrics_description">TTML đồng bộ theo từ kèm vai trò ca sĩ, giọng bè và phiên âm khi có sẵn</string>
@@ -806,19 +780,8 @@
     <plurals name="blocked_artists_count">
         <item quantity="other">Đã chặn %1$d nghệ sĩ</item>
     </plurals>
-    <string name="android_auto_pinned_playlists">Danh sách phát lái xe đã ghim</string>
-    <string name="android_auto_pinned_playlists_desc">Chọn tối đa sáu danh sách phát để hiện đầu tiên trên màn hình chính trên xe, phát bằng một chạm. Thứ tự bạn chọn được giữ nguyên.</string>
-    <string name="android_auto_pinned_playlists_count">Đã ghim: %1$d/%2$d</string>
-    <string name="android_auto_choose_pinned_playlists">Chọn danh sách phát lái xe</string>
-    <string name="android_auto_pinned_playlist_mode">Phát danh sách phát</string>
-    <string name="android_auto_pinned_playlist_mode_desc">Chọn cách bắt đầu các danh sách phát lái xe đã ghim</string>
-    <string name="android_auto_play_in_order">Phát theo thứ tự</string>
-    <string name="android_auto_no_playlists">Không có danh sách phát nào.</string>
-    <string name="android_auto_local_playlist">Danh sách phát đã lưu</string>
     <string name="android_auto_youtube_playlist">Danh sách phát YouTube</string>
-    <string name="android_auto_driving_playlists">Danh sách phát lái xe</string>
     <string name="my_top_100">Top 100 của tôi</string>
-    <string name="uploaded_playlist_name">Đã tải lên</string>
     <string name="prompt_continue_playback">Hỏi trước khi tiếp tục phát</string>
     <string name="continue_playback_title">Tiếp tục phát?</string>
     <string name="continue_playback_message">Tiếp tục phát “%1$s”?</string>
@@ -935,18 +898,10 @@
     <string name="listen_together_host">Chủ phòng</string>
     <string name="listen_together_host_action">Làm chủ phòng</string>
     <string name="player_type">Loại trình phát</string>
-    <string name="player_type_modern">Hiện đại</string>
-    <string name="player_type_vintage">Hoài cổ</string>
-    <string name="player_type_expressive">Biểu cảm</string>
     <string name="player_type_classic">Cổ điển</string>
     <string name="player_thumbnail_style">Ảnh thu nhỏ</string>
     <string name="player_background_style">Nền</string>
     <string name="themed">Theo chủ đề</string>
-    <string name="slider_style">Kiểu thanh trượt</string>
-    <string name="slider_standard">Tiêu chuẩn</string>
-    <string name="wavy">Lượn sóng</string>
-    <string name="slim">Mỏng</string>
-    <string name="slider_track_thickness">Độ dày thanh trượt</string>
     <string name="playback_speed">Tốc độ phát</string>
     <string name="adjust_audio_equalizer">Điều chỉnh bộ chỉnh âm</string>
     <plurals name="equalizer_profile_count">
@@ -1113,15 +1068,12 @@
     <string name="clear_section">Xóa %1$s</string>
     <string name="clear_selection">Bỏ chọn</string>
     <string name="client">Ứng dụng khách</string>
-    <string name="collection_sort_newest">Mới nhất</string>
-    <string name="collection_sort_oldest">Cũ nhất</string>
     <string name="play_oldest_first">Phát từ bài cũ nhất</string>
     <string name="compact_rounded">Bo tròn gọn</string>
     <string name="configured">Đã cấu hình</string>
     <string name="could_not_add_to_playlist">Không thể thêm vào %1$s: %2$s</string>
     <string name="could_not_finish_adding_song">Không thể hoàn tất việc thêm %1$s: %2$s</string>
     <string name="could_not_finish_removing_songs">Không thể hoàn tất việc xóa bài hát: %1$s</string>
-    <string name="could_not_queue_download">Không thể xếp hàng tải xuống</string>
     <string name="deepl_api_key">Khóa API DeepL</string>
     <string name="delete_all_recent_from_searches_question">Xóa tất cả bài hát khỏi tìm kiếm gần đây?</string>
     <string name="delete_all_recent_searches_question">Xóa tất cả tìm kiếm gần đây?</string>
@@ -1138,7 +1090,6 @@
     <string name="disliked_song">Bài hát đã không thích</string>
     <string name="dislike_song">Không thích bài hát</string>
     <string name="done">Xong</string>
-    <string name="download_not_found">Không tìm thấy tệp tải xuống</string>
     <string name="drag_to_reorder">Kéo để sắp xếp lại</string>
     <string name="duplicate_song">Bài hát trùng lặp</string>
     <string name="duration">Thời lượng</string>
@@ -1190,11 +1141,9 @@
     <string name="language_thai">Tiếng Thái</string>
     <string name="language_ukrainian">Tiếng Ukraina</string>
     <string name="less_than_one_minute">Dưới một phút</string>
-    <string name="library_cached_songs">Bài hát đã lưu đệm</string>
     <string name="library_favorite_songs">Bài hát yêu thích</string>
     <string name="library_offline_songs">Bài hát ngoại tuyến</string>
     <string name="library_top_songs">Bài hát nghe nhiều nhất của bạn</string>
-    <string name="library_uploaded_songs">Bài hát bạn đã tải lên</string>
     <string name="listen_together_add_custom_server">Thêm máy chủ tùy chỉnh</string>
     <string name="listen_together_add_queue_title">Thêm %1$s?</string>
     <string name="listen_together_server">Máy chủ</string>
@@ -1218,7 +1167,6 @@
     <string name="loading">Đang tải…</string>
     <string name="local">Cục bộ</string>
     <string name="local_file">Tệp cục bộ</string>
-    <string name="lock_queue">Khóa hàng đợi</string>
     <string name="login_failed_with_error">Đăng nhập thất bại: %1$s</string>
     <string name="lyrics_romanization_as_main_description">Hiện dòng gốc bên dưới. Làm nổi bật theo từng từ chỉ áp dụng cho văn bản gốc.</string>
     <string name="lyrics_romanization_detect_cyrillic_per_line">Phát hiện chữ Cyrillic theo từng dòng</string>
@@ -1267,7 +1215,6 @@
     <string name="podcast">Podcast</string>
     <string name="profile">Hồ sơ</string>
     <string name="profiles">Hồ sơ</string>
-    <string name="queued_song">Đã thêm %1$s vào hàng đợi</string>
     <string name="recent_from_searches">Từ các tìm kiếm gần đây</string>
     <string name="recent_searches">Tìm kiếm gần đây</string>
     <string name="recognition_failed">Nhận diện thất bại</string>
@@ -1283,10 +1230,8 @@
     <string name="remove">Xóa</string>
     <string name="remove_all">Xóa tất cả</string>
     <string name="removed_dislike">Đã bỏ không thích</string>
-    <string name="removed_download">Đã xóa tệp tải xuống</string>
     <string name="removed_from_library">Đã xóa khỏi thư viện</string>
     <string name="remove_dislike">Bỏ không thích</string>
-    <string name="remove_from_device">Xóa khỏi thiết bị</string>
     <string name="remove_from_recent_question">Xóa khỏi gần đây?</string>
     <string name="remove_from_saved_episodes">Xóa khỏi các tập đã lưu</string>
     <string name="remove_from_speed_dial">Xóa khỏi kệ Phát nhanh</string>
@@ -1316,7 +1261,6 @@
     <string name="share_podcast">Chia sẻ podcast</string>
     <string name="share_song">Chia sẻ bài hát</string>
     <string name="shuffle_playlist">Trộn danh sách phát</string>
-    <string name="sign_in_on_tv">Đăng nhập trên TV</string>
     <string name="sign_in_to_youtube_music">Đăng nhập YouTube Music</string>
     <string name="choose_youtube_channel">Chọn kênh YouTube</string>
     <string name="choose_youtube_channel_description">Tài khoản Google này có nhiều kênh. Hãy chọn kênh bạn muốn dùng.</string>
@@ -1368,15 +1312,12 @@
     <string name="tracks">Bài hát</string>
     <string name="theme_mode_dark">Tối</string>
     <string name="theme_mode_light">Sáng</string>
-    <string name="tv_sign_in_warning">Các trang đăng nhập Google có thể khó dùng với điều khiển từ xa. Hãy kết nối bàn phím hoặc chuột nếu điều hướng bằng D-pad không tới được ô nhập.</string>
     <string name="unable_to_load_podcast">Không thể tải podcast</string>
     <string name="unable_to_update_podcast">Không thể cập nhật podcast</string>
     <string name="unavailable">Không khả dụng</string>
     <string name="unknown_artist">Nghệ sĩ không rõ</string>
     <string name="unlike">Bỏ thích</string>
-    <string name="unlock_queue">Mở khóa hàng đợi</string>
     <string name="upload">Tải lên</string>
-    <string name="uploaded_song_to_youtube_music">Đã tải bài hát lên YouTube Music</string>
     <string name="use_search_text">Dùng văn bản tìm kiếm</string>
     <string name="use_suggestion">Dùng gợi ý</string>
     <string name="song">Bài hát</string>
@@ -1384,7 +1325,6 @@
     <string name="library_sort_updated">Đã cập nhật</string>
     <string name="library_empty">Thư viện của bạn đang trống</string>
     <string name="new_playlist">Danh sách phát mới</string>
-    <string name="new_label">Mới</string>
     <string name="sort_options">Tùy chọn sắp xếp</string>
     <string name="grid_view">Lưới</string>
     <string name="list_view">Danh sách</string>
@@ -1449,7 +1389,6 @@
     </plurals>
     <string name="fonts">Phông chữ</string>
     <string name="my_top">Hàng đầu của tôi</string>
-    <string name="cached_playlist">Đã lưu đệm</string>
     <string name="cancel">Hủy</string>
     <string name="show_more">Xem thêm</string>
     <string name="show_less">Thu gọn</string>
@@ -1458,7 +1397,6 @@
         <item quantity="other">%1$d lần</item>
     </plurals>
     <string name="seek_duration">Thời lượng tua</string>
-    <string name="seek_duration_description">Số giây bỏ qua khi dùng phím mũi tên</string>
     <string name="seek_duration_description_android">Số giây bỏ qua khi nhấn đúp ảnh bìa hoặc dùng nút bỏ qua</string>
     <string name="seek_duration_description_skip_controls">Số giây bỏ qua khi dùng nút bỏ qua</string>
     <string name="seek_feedback_seconds">%1$d giây</string>
@@ -1487,7 +1425,6 @@
     <string name="persistent_shuffle_desc">Giữ chế độ trộn bài bật khi bắt đầu bài hát hoặc danh sách phát mới</string>
     <string name="remember_shuffle_and_repeat">Ghi nhớ trộn bài và lặp lại</string>
     <string name="remember_shuffle_and_repeat_desc">Ghi nhớ chế độ trộn bài và lặp lại khi khởi động lại ứng dụng</string>
-    <string name="export_playlist">Xuất danh sách phát</string>
     <string name="export_failed">Không thể xuất danh sách phát</string>
     <string name="auto_download_on_like">Tự động tải xuống khi thích</string>
     <string name="clear_song_cache_dialog">Xóa tất cả bài hát đã lưu đệm?</string>
@@ -1622,7 +1559,6 @@
     <string name="restore_confirm_title">Khôi phục bản sao lưu?</string>
     <string name="restore_confirm_message">Thao tác này sẽ khôi phục dữ liệu ứng dụng từ bản sao lưu.</string>
     <string name="uploading">Đang tải lên…</string>
-    <string name="upload_failed">Tải lên thất bại</string>
     <string name="finish">Hoàn tất</string>
     <string name="migrated">Đã di chuyển</string>
     <string name="ready_to_migrate">Sẵn sàng để di chuyển</string>
@@ -1674,7 +1610,6 @@
     <string name="spotify_import_loading_library">Đang tải thư viện Spotify của bạn</string>
     <string name="spotify_import_loading_playlists">Đang tải danh sách phát Spotify</string>
     <string name="spotify_import_error_no_playlists">Không tìm thấy danh sách phát Spotify nào.</string>
-    <string name="spotify_import_error_sign_in_failed">Đăng nhập Spotify thất bại.</string>
     <string name="spotify_import_error_load_playlists">Không thể tải các danh sách phát Spotify đã chọn.</string>
     <string name="spotify_import_error_no_matched_songs">Không thể khớp bài hát nào từ danh sách phát này.</string>
     <string name="spotify_import_error_import_failed">Nhập danh sách phát Spotify thất bại.</string>
@@ -1690,21 +1625,7 @@
     <string name="settings_localization">Ngôn ngữ và khu vực</string>
     <string name="settings_content_language">Ngôn ngữ nội dung mặc định</string>
     <string name="settings_content_country">Quốc gia nội dung mặc định</string>
-    <string name="settings_layouts">Bố cục</string>
-    <string name="settings_app_layout">Bố cục ứng dụng</string>
-    <string name="settings_layout_canvas">Khung vẽ</string>
-    <string name="settings_layout_stage">Sân khấu</string>
-    <string name="settings_floating_search">Tìm kiếm nổi</string>
-    <string name="settings_floating_search_description">Mở tìm kiếm trong cửa sổ bật lên kiểu spotlight</string>
-    <string name="settings_system_window_frame">Khung cửa sổ hệ thống</string>
-    <string name="settings_system_window_frame_description">Dùng khung cửa sổ của hệ thống thay vì trang trí tùy chỉnh. Cần khởi động lại.</string>
-    <string name="settings_disable_wayland_fix">Tắt sửa lỗi tỷ lệ Wayland</string>
-    <string name="settings_disable_wayland_fix_description">Tắt tính năng tự động phát hiện tỷ lệ cho phiên Wayland. Cần khởi động lại.</string>
-    <string name="settings_crop_album_art">Cắt ảnh bìa album</string>
-    <string name="settings_crop_album_art_description">Cắt ảnh bìa album cho vừa giao diện trình phát</string>
     <string name="settings_solid">Màu đặc</string>
-    <string name="settings_swap_player_controls">Hoán đổi nút trình phát và thông tin bài hát</string>
-    <string name="settings_swap_player_controls_description">Đặt điều khiển trình phát ở giữa và thông tin bài hát bên trái</string>
     <string name="settings_artist_icon_source">Nguồn biểu tượng nghệ sĩ</string>
     <string name="settings_artist_banner_source">Nguồn biểu ngữ nghệ sĩ</string>
     <string name="settings_artist_source_custom">Tùy chỉnh</string>
@@ -1842,7 +1763,6 @@
     <string name="exit_fullscreen">Thoát toàn màn hình</string>
     <string name="fullscreen">Toàn màn hình</string>
     <string name="go_back">Quay lại</string>
-    <string name="search_music">Tìm nhạc</string>
     <string name="clear_search">Xóa tìm kiếm</string>
     <string name="remove_from_search_history">Xóa %1$s khỏi lịch sử tìm kiếm</string>
     <string name="downloading_count">Đang tải xuống (%1$d)</string>
@@ -2009,11 +1929,6 @@
     <string name="tray_previous_track">Bài trước</string>
     <string name="tray_hide_window">Ẩn cửa sổ</string>
     <string name="tray_show_window">Hiện cửa sổ</string>
-    <string name="desktop_minimize_to_tray">Thu nhỏ xuống khay</string>
-    <string name="desktop_minimize_to_tray_desc">Đóng cửa sổ sẽ thu nhỏ WAV0 xuống khay thay vì thoát</string>
-    <string name="desktop_tray_toggle_on_click">Ẩn hoặc hiện khi nhấp vào khay</string>
-    <string name="desktop_tray_toggle_on_click_desc">Nhấp chuột trái vào biểu tượng khay sẽ mở hoặc đóng cửa sổ WAV0</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Nhấp chuột phải vào biểu tượng khay sẽ mở hoặc đóng cửa sổ WAV0</string>
     <string name="tray_show_miniplayer">Hiện trình phát thu nhỏ</string>
     <string name="tray_settings">Cài đặt</string>
     <string name="tray_quit_metrolist">Thoát WAV0</string>
@@ -2351,10 +2266,6 @@
     <string name="statistics_share">Chia sẻ thống kê nghe nhạc</string>
     <string name="statistics_save_image">Lưu ảnh thống kê</string>
     <string name="statistics_share_failed">Không thể tạo hoặc chia sẻ ảnh thống kê. Vui lòng thử lại.</string>
-    <string name="queue_move">Di chuyển</string>
-    <string name="queue_multi_select">Chọn nhiều</string>
-    <string name="queue_move_hint">Di chuyển: nhấn OK để nhấc hoặc đặt một bài, Lên/Xuống để di chuyển và Quay lại để kết thúc.</string>
-    <string name="queue_select_hint">Chọn nhiều: nhấn OK để chọn bài. Nhấn Phải hoặc giữ OK để mở các thao tác.</string>
     <string name="device_connect_direct_title">Kết nối bằng địa chỉ IP</string>
     <string name="device_connect_direct_address">Địa chỉ IP và cổng</string>
     <string name="device_connect_direct_hint">Thiết bị này lắng nghe ở cổng %1$d. Hãy nhập IP LAN hoặc VPN của thiết bị kia cùng cổng lắng nghe của nó dưới dạng IPv4:cổng hoặc [IPv6]:cổng. So sánh mã ghép nối trên cả hai thiết bị.</string>
@@ -2396,8 +2307,6 @@
     <string name="artist_photo_uploaded">Đã tải lên %1$s</string>
     <string name="artist_photo_view_author">Xem hồ sơ Last.fm của người tải lên</string>
     <string name="artist_photo_details_unavailable">Không có chi tiết ảnh</string>
-    <string name="android_auto_quick_add_playlist">Danh sách phát thêm nhanh</string>
-    <string name="android_auto_quick_add_playlist_not_set">Hãy chọn danh sách phát thêm nhanh trong cài đặt Android Auto.</string>
     <string name="artist_lastfm_listeners">Người nghe trên Last.fm</string>
     <string name="artist_lastfm_scrobbles">Lượt nghe được ghi nhận trên Last.fm</string>
     <string name="artist_lastfm_biography">Tiểu sử trên Last.fm</string>
@@ -2438,7 +2347,6 @@
     <string name="lyrics_editor_invalid_timestamp">Mốc thời gian không hợp lệ ở dòng %1$d. Hãy dùng [mm:ss.cc]. Bản nháp của bạn được giữ lại cho đến khi bạn sửa.</string>
     <string name="lyrics_editor_save_error">Không thể lưu lời của bạn. Hãy thử lại trước khi rời khỏi trình chỉnh sửa.</string>
     <string name="lyrics_editor_limit_error">Lời bài hát này vượt quá kích thước được hỗ trợ. Bản nháp của bạn được giữ lại. Hãy rút gọn trước khi xuất hoặc đồng bộ.</string>
-    <string name="settings_library_grid_columns">Số cột lưới thư viện</string>
     <string name="youtube_sync_failed">Không thể đồng bộ với YouTube Music. Hãy kiểm tra kết nối hoặc đăng nhập lại.</string>
     <string name="playlist_picker_library_order">Thứ tự thư viện</string>
     <string name="ai_translation_failed">Dịch bằng AI thất bại</string>
@@ -2486,15 +2394,11 @@
         <item quantity="other">%1$d ngày</item>
     </plurals>
     <string name="duration_three_units">%1$s, %2$s, %3$s</string>
-    <string name="matugen_colors_description">Sử dụng bảng màu hình nền mà Matugen ghi vào ~/.config/metrolist/matugen.properties</string>
     <string name="duration_two_units">%1$s, %2$s</string>
-    <string name="matugen_colors">Màu Matugen</string>
     <string name="add_to_library">Thêm vào thư viện</string>
     <string name="support_prompt_title">Bạn thấy ứng dụng thế nào?</string>
     <string name="support_prompt_message">Hỗ trợ quá trình phát triển của WAV0 bằng cách ủng hộ các nhà phát triển đứng sau ứng dụng. Nhấn vào một người để mở trang ủng hộ của họ.</string>
     <string name="support_prompt_never_show">Không hiển thị lại thông báo này</string>
-    <string name="updates_nightly_builds">Bản dựng hằng đêm</string>
-    <string name="updates_nightly_builds_desc">Nhận bản dựng mới sau mỗi thay đổi. Các bản dựng hằng đêm có thể không ổn định.</string>
     <string name="playlist_lock">Khoá</string>
     <string name="sync_playlist">Đồng bộ danh sách phát</string>
     <string name="auto_download_saved_collections">Tự động tải xuống album và danh sách phát đã lưu</string>
@@ -2510,7 +2414,6 @@
     <string name="updates_force_install">Vẫn cài đặt</string>
     <string name="classic_recommendations">Đề xuất kiểu cũ</string>
     <string name="classic_recommendations_desc">Tạo mục Lựa chọn nhanh từ lịch sử nghe của bạn và phát danh sách Tiếp theo cá nhân trên YouTube theo đúng thứ tự, giống Metrolist 13</string>
-    <string name="classic_recommendations_desc_desktop">Phát danh sách Tiếp theo cá nhân trên YouTube theo đúng thứ tự, giống Metrolist 13</string>
     <string name="clearing_search_history">Đang xóa lịch sử tìm kiếm…</string>
     <string name="devtools_playback_log_title">Nhật ký sự kiện ứng dụng</string>
     <string name="devtools_playback_log_count">Đã ghi nhận %1$d sự kiện</string>
@@ -2551,14 +2454,6 @@
     <string name="clear_fetched_lyrics">Xóa lời bài hát đã tải</string>
     <string name="clear_fetched_lyrics_description">Tải lại lời bài hát từ các nguồn hiện tại. Lời bài hát của riêng bạn, lời bạn đã chọn cho bài hát và độ lệch thời gian sẽ được giữ nguyên.</string>
     <string name="clear_fetched_lyrics_confirm">Xóa tất cả lời bài hát đã tải từ các nguồn cung cấp? Chúng sẽ được tải lại vào lần phát tiếp theo của mỗi bài hát.</string>
-    <string name="updates_install_method">Cài đặt bản cập nhật bằng</string>
-    <string name="updates_install_method_desc">Root và Shizuku cài đặt bản cập nhật mà không cần hỏi xác nhận.</string>
-    <string name="updates_install_method_system">Trình cài đặt gói Android</string>
-    <string name="updates_install_method_root">Root</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">Quyền truy cập root bị từ chối hoặc không khả dụng</string>
-    <string name="updates_shizuku_unavailable">Shizuku đang không chạy</string>
-    <string name="updates_shizuku_denied">Quyền Shizuku bị từ chối</string>
     <string name="updates_auto_install">Tự động cài đặt bản cập nhật</string>
     <string name="updates_auto_install_desc">Tải và cài đặt bản cập nhật khi không phát nhạc. Cần root, Shizuku hoặc Android 12 trở lên có quyền cài đặt ứng dụng.</string>
     <string name="listenbrainz_server_url">URL máy chủ</string>
@@ -2616,12 +2511,6 @@
     <string name="metroeq_preset_acoustic">Acoustic</string>
     <string name="lyrics_active_line_above_artwork">Lời bài hát phía trên ảnh bìa</string>
     <string name="lyrics_active_line_above_artwork_desc">Hiển thị dòng lời bài hát đang phát phía trên ảnh bìa album thay vì bên dưới</string>
-    <string name="android_auto_song_playback_mode">Phát bài hát từ kết quả tìm kiếm</string>
-    <string name="android_auto_song_playback_mode_desc">Chọn nội dung sẽ phát khi nhấn vào một bài hát trong kết quả tìm kiếm</string>
-    <string name="android_auto_play_queue">Hàng đợi kết quả tìm kiếm</string>
-    <string name="android_auto_play_single_song">Chỉ bài hát đã chọn</string>
-    <string name="android_auto_play_radio">Đài phát kết hợp từ bài hát đã chọn</string>
-    <string name="slider_standard_buffered">Tiêu chuẩn có hiển thị bộ đệm</string>
     <string name="lyrics_always_show_background_lines">Luôn hiển thị giọng bè</string>
     <string name="lyrics_always_show_background_lines_description">Giữ hiển thị giọng bè ngay cả khi dòng lời chính không hoạt động</string>
     <string name="webview_runtime_unavailable">Trình duyệt nhúng không thể khởi động. Hãy cài đặt hoặc sửa chữa Microsoft Edge WebView2 Runtime, sau đó khởi động lại WAV0.</string>
@@ -2682,8 +2571,6 @@
     <string name="app_icon_gradient_light">Chuyển màu sáng</string>
     <string name="app_icon_train_black">Tàu màu đen</string>
     <string name="app_icon_train_white">Tàu màu trắng</string>
-    <string name="android_auto_templates">Màn hình ô tô dành cho người lái</string>
-    <string name="android_auto_templates_desc">Hiện các mục trang chủ và màn hình phát nhạc đầy đủ trong Android Auto. Tắt để dùng trình duyệt media tiêu chuẩn. Kết nối lại điện thoại để áp dụng.</string>
     <string name="resume_on_open_title">Nếu nhạc đang phát khi đóng ứng dụng</string>
     <string name="resume_on_open_nothing">Không làm gì</string>
     <string name="resume_on_open_continue">Tiếp tục khi mở ứng dụng</string>
@@ -2710,13 +2597,10 @@
     <string name="discord_logout_message">Bạn sẽ bị đăng xuất khỏi Discord và Rich Presence sẽ ngừng cập nhật.</string>
     <string name="account_logout_message">Bạn sẽ bị đăng xuất khỏi tài khoản YouTube Music trên thiết bị này. Nội dung đã tải xuống và nội dung cục bộ vẫn khả dụng.</string>
     <string name="go_forward">Tiến tới</string>
-    <string name="desktop_show_taskbar_progress">Hiện tiến trình phát trên thanh tác vụ</string>
-    <string name="desktop_show_taskbar_progress_desc">Hiển thị tiến trình bài hát hiện tại trên biểu tượng thanh tác vụ</string>
     <string name="multiline_song_titles">Tên bài hát nhiều dòng</string>
     <string name="multiline_song_titles_description">Cho phép tên bài hát dài trong danh sách xuống dòng tối đa 3 dòng thay vì bị cắt bớt</string>
     <string name="youtube_request_failed">Không thể tải nội dung từ YouTube Music. Hãy thử lại.</string>
     <string name="youtube_request_failed_http">YouTube Music không thể hoàn tất yêu cầu (HTTP %1$d). Hãy thử lại sau.</string>
-    <string name="wrapped_short">Tổng kết</string>
     <string name="wrapped_listening_age_eyebrow">Tuổi nghe nhạc của bạn</string>
     <string name="wrapped_listening_age_headline">Bạn nghe nhạc như người %1$d tuổi</string>
     <string name="wrapped_listening_age_detail">Năm phát hành trung bình của các bài bạn nghe là %1$d. Nhạc thập niên %2$d chiếm ưu thế.</string>
@@ -2738,15 +2622,8 @@
     <string name="discord_activity_sharing_hint">Nếu người khác không thấy nhạc bạn đang nghe, hãy kiểm tra mục Chia sẻ hoạt động của tôi trong phần cài đặt Discord của tài khoản này.</string>
     <string name="metro_easter_egg_enabled">🚇 Chào mừng bạn lên tàu Metro! Hãy chú ý khe hở giữa tàu và sân ga.</string>
     <string name="metro_easter_egg_disabled">Đã tắt chế độ Metro</string>
-    <string name="metro_easter_egg_title">Chế độ Metro</string>
-    <string name="metro_easter_egg_description">Đi tàu MP14 dọc theo thanh tiến trình phát nhạc. Hình ảnh đoàn tàu do @ipsumhh (x.com/ipsumhh) thiết kế.</string>
     <string name="open_lyrics_settings">Cài đặt lời bài hát</string>
     <string name="lyrics_provider_limusic_description">Lời bài hát do cộng đồng đóng góp và đồng bộ với đúng video trên YouTube</string>
-    <string name="android_auto_show_tracks">Hiện bài hát</string>
-    <string name="android_auto_voice_search_name_conflict">Trùng tên khi tìm kiếm bằng giọng nói</string>
-    <string name="android_auto_voice_search_name_conflict_desc">Khi tên bài hát trùng với tên nghệ sĩ, hãy chọn phát bài hát đó hay các bài hát của nghệ sĩ đó.</string>
-    <string name="android_auto_voice_search_prefer_song">Ưu tiên bài hát</string>
-    <string name="android_auto_voice_search_prefer_artist">Ưu tiên nghệ sĩ</string>
     <string name="scrobbling">Ghi nhận lượt nghe</string>
     <string name="scrobble_service">Dịch vụ</string>
     <string name="scrobble_connected_as">Đã kết nối với tên %1$s</string>
@@ -2782,8 +2659,6 @@
     <string name="cast_device_description_url_hint">Dùng URL HTTP mô tả thiết bị phát có chứa địa chỉ IPv4 riêng của thiết bị đó. Không hỗ trợ tên máy chủ.</string>
     <string name="cast_stream_port_unavailable">Không thể mở cổng phát trực tuyến cục bộ để truyền. Hãy kiểm tra xem mạng này có khả dụng không.</string>
     <string name="cast_stream_unreachable">Loa chưa yêu cầu luồng âm thanh. Hãy kiểm tra xem tường lửa có cho phép kết nối phát trực tuyến đến từ loa không và cả hai thiết bị có dùng chung mạng không.</string>
-    <string name="pin_miniplayer_on_hyprland">Luôn hiện trình phát thu nhỏ trên mọi không gian làm việc</string>
-    <string name="pin_miniplayer_on_hyprland_description">Ghim cửa sổ nổi trên Hyprland vào lần tới khi bạn mở trình phát thu nhỏ</string>
     <string name="login_webview2_unavailable">Không mở được cửa sổ đăng nhập vì máy tính này thiếu hoặc đã chặn Microsoft Edge WebView2. Hãy dùng mục Đăng nhập bằng mã thông báo.</string>
     <string name="display_settings">Màn hình</string>
     <string name="refresh_rate_title">Tần số quét ưu tiên</string>

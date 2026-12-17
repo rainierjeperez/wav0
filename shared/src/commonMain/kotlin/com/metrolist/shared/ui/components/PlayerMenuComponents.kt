@@ -35,7 +35,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.ui.navigation.navigationPopupSource
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 
 data class PlayerMenuAction(
     val icon: ImageVector,
@@ -77,7 +76,6 @@ fun PlayerMenuActionGroup(
                         .fillMaxWidth()
                         .animateContentSize()
                         .alpha(if (action.enabled) 1f else 0.6f)
-                        .tvFocusHighlight(shape)
                         .navigationPopupSource(shape),
                 shape = shape,
                 colors =
@@ -150,7 +148,6 @@ fun PlayerMenuPrimaryActions(
                         .weight(1f)
                         .height(86.dp)
                         .semantics { role = Role.Button }
-                        .tvFocusHighlight(shape)
                         .navigationPopupSource(shape)
                         .clip(shape)
                         .then(

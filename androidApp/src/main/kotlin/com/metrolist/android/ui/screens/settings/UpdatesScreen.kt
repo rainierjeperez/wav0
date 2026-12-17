@@ -57,14 +57,13 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.metrolist.android.BuildConfig
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.extensions.findActivity
 import com.metrolist.android.update.AppUpdateManager
 import com.metrolist.android.update.AppUpdateState
 import com.metrolist.android.update.GitHubRelease
-import com.metrolist.android.update.PrivilegedAccess
 import com.metrolist.android.update.UpdateFailure
-import com.metrolist.android.update.UpdateInstallMethod
 import com.metrolist.android.utils.startActivitySafely
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_download
@@ -117,30 +116,20 @@ import com.metrolist.shared.generated.resources.updates_error
 import com.metrolist.shared.generated.resources.updates_force_install
 import com.metrolist.shared.generated.resources.updates_install
 import com.metrolist.shared.generated.resources.updates_install_failed_title
-import com.metrolist.shared.generated.resources.updates_install_method
-import com.metrolist.shared.generated.resources.updates_install_method_desc
-import com.metrolist.shared.generated.resources.updates_install_method_root
-import com.metrolist.shared.generated.resources.updates_install_method_shizuku
-import com.metrolist.shared.generated.resources.updates_install_method_system
 import com.metrolist.shared.generated.resources.updates_installer_failed
 import com.metrolist.shared.generated.resources.updates_installing_description
 import com.metrolist.shared.generated.resources.updates_installing_prompt_description
 import com.metrolist.shared.generated.resources.updates_installing_title
 import com.metrolist.shared.generated.resources.updates_last_check
-import com.metrolist.shared.generated.resources.updates_nightly_builds
-import com.metrolist.shared.generated.resources.updates_nightly_builds_desc
 import com.metrolist.shared.generated.resources.updates_no_updates
 import com.metrolist.shared.generated.resources.updates_notification_settings
 import com.metrolist.shared.generated.resources.updates_notifications
 import com.metrolist.shared.generated.resources.updates_pending_title
 import com.metrolist.shared.generated.resources.updates_release_unavailable
 import com.metrolist.shared.generated.resources.updates_retry
-import com.metrolist.shared.generated.resources.updates_root_unavailable
 import com.metrolist.shared.generated.resources.updates_share_apk
 import com.metrolist.shared.generated.resources.updates_share_apk_error
 import com.metrolist.shared.generated.resources.updates_share_app
-import com.metrolist.shared.generated.resources.updates_shizuku_denied
-import com.metrolist.shared.generated.resources.updates_shizuku_unavailable
 import com.metrolist.shared.generated.resources.updates_size
 import com.metrolist.shared.generated.resources.updates_status_current
 import com.metrolist.shared.generated.resources.updates_title
@@ -151,9 +140,6 @@ import com.metrolist.shared.ui.settings.settingsPageSubtitle
 import com.metrolist.shared.ui.update.GitHubMarkdown
 import com.metrolist.shared.ui.update.UpdateInfo
 import com.metrolist.shared.ui.utils.rememberFileSizeFormatter
-import com.metrolist.shared.update.UPDATE_CHANNEL_NIGHTLY
-import com.metrolist.shared.update.UPDATE_CHANNEL_STABLE
-import com.metrolist.shared.update.followsNightlyUpdates
 import com.metrolist.shared.utils.FileSizeUnits
 import com.metrolist.shared.utils.formatFileSize
 import kotlinx.coroutines.CancellationException
@@ -183,7 +169,6 @@ fun UpdatesScreen(
     val shareApkError = stringResource(Res.string.updates_share_apk_error)
 
     var notificationsAllowed by remember { mutableStateOf(NotificationManagerCompat.from(context).areNotificationsEnabled()) }
-    var installMethod by remember { mutableStateOf(AppUpdateManager.installMethod()) }
     var autoInstall by remember { mutableStateOf(AppSettings.shared.autoInstallUpdates) }
     var canAutoInstall by remember { mutableStateOf(AppUpdateManager.canInstallWithoutPrompt(context)) }
     LifecycleResumeEffect(context) {
@@ -191,19 +176,12 @@ fun UpdatesScreen(
         canAutoInstall = AppUpdateManager.canInstallWithoutPrompt(context)
         onPauseOrDispose { }
     }
-    val rootDenied = stringResource(Res.string.updates_root_unavailable)
-    val shizukuMissing = stringResource(Res.string.updates_shizuku_unavailable)
-    val shizukuDenied = stringResource(Res.string.updates_shizuku_denied)
 
     val notificationPermissionLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             AppSettings.shared.updateNotifications = granted
             notificationsAllowed = NotificationManagerCompat.from(context).areNotificationsEnabled()
         }
-
-    var nightlyBuilds by remember {
-        mutableStateOf(followsNightlyUpdates(AppSettings.shared.updateChannel, AppUpdateManager.currentVersion))
-    }
 
     LaunchedEffect(Unit) {
         AppUpdateManager.loadReleaseHistory()
@@ -225,51 +203,6 @@ fun UpdatesScreen(
                         wrapTitle = true,
                         checked = AppSettings.shared.checkForUpdates,
                         onCheckedChange = { AppSettings.shared.checkForUpdates = it },
-                    ),
-                    switchSettingsItem(
-                        title = stringResource(Res.string.updates_nightly_builds),
-                        description = stringResource(Res.string.updates_nightly_builds_desc),
-                        wrapTitle = true,
-                        checked = nightlyBuilds,
-                        onCheckedChange = { enabled ->
-                            AppSettings.shared.updateChannel = if (enabled) UPDATE_CHANNEL_NIGHTLY else UPDATE_CHANNEL_STABLE
-                            nightlyBuilds = enabled
-                            scope.launch { AppUpdateManager.check(context) }
-                        },
-                    ),
-                    listChooserSettingsItem(
-                        title = stringResource(Res.string.updates_install_method),
-                        description = stringResource(Res.string.updates_install_method_desc),
-                        options = UpdateInstallMethod.entries,
-                        selectedOption = installMethod,
-                        optionToString = { method ->
-                            stringResource(
-                                when (method) {
-                                    UpdateInstallMethod.SYSTEM -> Res.string.updates_install_method_system
-                                    UpdateInstallMethod.ROOT -> Res.string.updates_install_method_root
-                                    UpdateInstallMethod.SHIZUKU -> Res.string.updates_install_method_shizuku
-                                },
-                            )
-                        },
-                        onOptionSelected = { method ->
-                            scope.launch {
-                                when (AppUpdateManager.selectInstallMethod(context, method)) {
-                                    PrivilegedAccess.GRANTED -> {
-                                        installMethod = method
-                                    }
-
-                                    PrivilegedAccess.UNAVAILABLE -> {
-                                        Toast.makeText(context, shizukuMissing, Toast.LENGTH_SHORT).show()
-                                    }
-
-                                    PrivilegedAccess.DENIED -> {
-                                        val message = if (method == UpdateInstallMethod.ROOT) rootDenied else shizukuDenied
-                                        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-                                    }
-                                }
-                                canAutoInstall = AppUpdateManager.canInstallWithoutPrompt(context)
-                            }
-                        },
                     ),
                     switchSettingsItem(
                         title = stringResource(Res.string.updates_auto_install),
@@ -341,9 +274,9 @@ private suspend fun shareInstalledApk(context: Context) {
             val now = System.currentTimeMillis()
             directory
                 .listFiles()
-                ?.filter { it.name.startsWith("metrolist-") && now - it.lastModified() > APK_SHARE_CACHE_MAX_AGE_MS }
+                ?.filter { (it.name.startsWith("metrolist-") || it.name.startsWith("WAV0-")) && now - it.lastModified() > APK_SHARE_CACHE_MAX_AGE_MS }
                 ?.forEach(File::delete)
-            val destination = File.createTempFile("metrolist-", ".apk", directory)
+            val destination = File(directory, "WAV0-${BuildConfig.VERSION_NAME}.apk")
             try {
                 sourceApk.copyTo(destination, overwrite = true)
                 FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", destination)

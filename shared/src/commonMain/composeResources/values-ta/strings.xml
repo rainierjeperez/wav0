@@ -35,7 +35,6 @@
     <string name="reset">மீட்டமை</string>
     <string name="details">விவரங்கள்</string>
     <string name="edit">தொகு</string>
-    <string name="start_radio">வானொலியைத் தொடங்கவும்</string>
     <string name="play">இயக்கு</string>
     <string name="play_next">அடுத்து இயக்கு</string>
     <string name="add_to_queue">வரிசையில் சேர்க்கவும்</string>
@@ -103,7 +102,6 @@
     <string name="repeat_mode_all">வரிசையை மீண்டும் இயக்கு</string>
     <string name="settings">அமைப்புகள்</string>
     <string name="pure_black">தூய கருப்பு</string>
-    <string name="squiggly">நெளிவு</string>
     <string name="action_logout">வெளியேறு</string>
     <string name="action_login">உள்நுழை</string>
     <string name="audio_quality">ஒலித் தரம்</string>
@@ -266,14 +264,6 @@
     <string name="playlist_add_progress">%2$d பாடல்களில் %1$d பாடல்கள் செயலாக்கப்பட்டன</string>
     <string name="playlist_add_stopped">%1$d பாடல்கள் சேர்க்கப்பட்டன அல்லது ஏற்கனவே உள்ளன; %2$d பாடல்கள் சேர்க்கப்பட்டதா என்பது இன்னும் உறுதிப்படுத்தப்படவில்லை. சேர்க்கப்பட்ட பாடல்கள் தக்கவைக்கப்பட்டுள்ளன.</string>
     <string name="playlist_add_uncertain">கடைசிக் கோரிக்கை வெற்றியடைந்திருக்கலாம். மீண்டும் முயற்சிக்கும் முன் பாடல் பட்டியலைச் சரிபார்க்கவும்.</string>
-    <string name="upload_sign_in_required">பாடல்களைப் பதிவேற்றுவதற்கு முன் YouTube Music இல் உள்நுழையவும்.</string>
-    <string name="upload_unsupported_type">இந்தக் கோப்பு வடிவத்தை YouTube Music ஆதரிக்கவில்லை. பதிவேற்றும் முன் MP3, M4A, WMA, FLAC அல்லது OGG ஆக மாற்றவும். Ogg Opus கோப்புகளுக்கும் (.opus) ஆதரவு உண்டு.</string>
-    <string name="upload_empty_file">தேர்ந்தெடுக்கப்பட்ட கோப்பு காலியாக உள்ளது அல்லது அதன் அளவு கிடைக்கவில்லை.</string>
-    <string name="upload_too_large">YouTube Music இல் பதிவேற்றப்படும் கோப்புகள் 300 MB ஐ விடச் சிறியதாக இருக்க வேண்டும்.</string>
-    <string name="upload_http_error">பதிவேற்றம் தோல்வியடைந்தது (%1$d).</string>
-    <string name="upload_already_exists">இந்தப் பாடல் ஏற்கனவே உங்கள் YouTube Music பதிவேற்றங்களில் உள்ளது.</string>
-    <string name="delete_upload">பதிவேற்றத்தை நீக்கு</string>
-    <string name="delete_upload_question">இந்தப் பதிவேற்றத்தை YouTube Music இலிருந்து நீக்கவா?</string>
     <string name="import_error_playlist_tracks_unavailable">%1$s இலிருந்து பட்டியலின் பாடல்களை ஏற்ற முடியவில்லை. பட்டியலை ஏற்றுமதி செய்து பாடல்களின் பட்டியலை ஒட்டவும்.</string>
     <string name="import_error_album_tracks_unavailable">%1$s இலிருந்து ஆல்பத்தின் பாடல்களை ஏற்ற முடியவில்லை. ஆல்பத்தை ஏற்றுமதி செய்து பாடல் பட்டியலை ஒட்டவும்.</string>
     <string name="verified_artists">சரிபார்க்கப்பட்ட கலைஞர்கள்</string>
@@ -304,7 +294,6 @@
     <string name="library_load_failed">உங்கள் நூலகத்தை ஏற்ற முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
     <string name="recognition_microphone_permission_description">இசையை அடையாளம் காண ஒலிவாங்கி அணுகலை அனுமதிக்கவும். அனுமதிக் கோரிக்கை இனி தோன்றாவிட்டால், செயலி அமைப்புகளில் அனுமதியை இயக்கவும்.</string>
     <string name="app_font_reset_confirm">இறக்குமதி செய்த எழுத்துருவை அகற்றிவிட்டு கணினி எழுத்துருவைப் பயன்படுத்தவா?</string>
-    <string name="android_auto_playlists_load_failed">எல்லா YouTube பாடல் பட்டியல்களையும் ஏற்ற முடியவில்லை.</string>
     <string name="import_choose_single_playlist">தனி இலக்கில் இறக்குமதி செய்ய ஒரு பாடல் பட்டியலை அல்லது விரும்பிய பாடல்களைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="import_error_track_limit">குறைவான பாடல் பட்டியல்களைத் தேர்ந்தெடுக்கவும். ஓர் இறக்குமதியில் அதிகபட்சம் %1$d பாடல்கள் இருக்கலாம்.</string>
     <string name="updates_notification_settings">Android அறிவிப்பு அமைப்புகள்</string>
@@ -441,26 +430,21 @@
     <string name="lyrics_share_failed">படத்தை உருவாக்கவோ ஏற்றுமதி செய்யவோ முடியவில்லை. மீண்டும் முயலவும்.</string>
     <string name="spotify_import_destination_description">ஒத்திசைக்கும் YouTube Music பாடல் பட்டியலை உருவாக்கவும் அல்லது நீங்கள் திருத்தக்கூடிய பட்டியலில் இந்தப் பாடல்களைச் சேர்க்கவும்.</string>
     <string name="foreign_import_title">வேறொரு செயலியிலிருந்து இறக்குமதி செய்</string>
-    <string name="settings_layout_stage">மேடை</string>
     <string name="auto_playlist_top_title">எனது முதல் 100</string>
     <string name="cached_songs_empty">தற்காலிகமாகச் சேமித்த பாடல்கள் இல்லை</string>
     <string name="settings_search_placeholder">அமைப்புகளில் தேடு</string>
     <string name="tempo_pitch_save_preset">முன்னமைவைச் சேமி</string>
     <string name="log_in">உள்நுழை</string>
-    <string name="removed_download">பதிவிறக்கம் அகற்றப்பட்டது</string>
     <string name="widget_recognizer_notification_text">பாடலை அடையாளம் காண ஒலி பதிவாகிறது…</string>
     <string name="equalizer_create_custom">தனிப்பயன் EQ உருவாக்கு</string>
     <string name="fonts">எழுத்துருக்கள்</string>
     <string name="playlist_rename_action">பெயர் மாற்று</string>
     <string name="immersive_player_description">இசைப்பானை விரிக்கும்போது கணினிப் பட்டிகளை மறை</string>
-    <string name="player_type_modern">நவீன</string>
     <string name="clear_artist_alias">கலைஞரின் மாற்றுப் பெயரை அழி</string>
     <string name="updates_pending_title">நிலுவையிலுள்ள புதுப்பிப்பு</string>
-    <string name="android_auto_no_playlists">பாடல் பட்டியல்கள் இல்லை.</string>
     <string name="device_connect_paired">இணைசேர்ந்தது</string>
     <string name="menu_account">கணக்கு</string>
     <string name="ai_setup_model_description">OpenRouter வரம்புகளுக்குள் இந்த மாதிரி உங்கள் பாடல் வரிகளை இலவசமாக மொழிபெயர்க்கும். ஒரு பாடலுக்கு ஒன்றுக்கு மேற்பட்ட கோரிக்கைகள் தேவைப்படலாம். மேம்பட்ட அமைப்புகளில் கட்டண மாதிரிகளையும் பிற வழங்குநர்களையும் தேர்ந்தெடுக்கலாம்.</string>
-    <string name="android_auto_quick_add_playlist_not_set">Android Auto அமைப்புகளில் விரைவாகச் சேர்ப்பதற்கான பாடல் பட்டியலைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="tray_next_track">அடுத்த பாடல்</string>
     <string name="openrouter_signed_in_description">உள்நுழைந்துள்ளீர்கள். உள்நுழைந்திருக்கும் வரை உங்கள் API விசையைச் செயலி புறக்கணிக்கும்.</string>
     <string name="configured">அமைக்கப்பட்டது</string>
@@ -468,10 +452,8 @@
     <string name="clear_recent_searches_question">சமீபத்திய தேடல்களை அழிக்கவா?</string>
     <string name="text_color">உரை நிறம்</string>
     <string name="ai_test_detection_result">கண்டறிந்தது: மொழிபெயர்ப்பு தேவை = %1$s</string>
-    <string name="collection_sort_oldest">பழையவை முதலில்</string>
     <string name="updates_checking">புதுப்பிப்புகள் சரிபார்க்கப்படுகின்றன…</string>
     <string name="library_favorite_songs">பிடித்த பாடல்கள்</string>
-    <string name="android_auto_pinned_playlists_desc">ஒரே தட்டில் இயக்கக் காரின் முகப்புத் திரையில் முதலில் காட்ட ஆறு பாடல் பட்டியல்கள் வரை தேர்ந்தெடுக்கவும். தேர்ந்தெடுத்த வரிசை மாறாது.</string>
     <string name="hidden_playlists_empty">நூலகத்தில் எதையும் மறைக்கவில்லை</string>
     <string name="settings_home_section_items">%1$d உருப்படிகள்</string>
     <string name="album_no_songs">இந்த ஆல்பத்தில் பாடல்கள் இல்லை</string>
@@ -502,7 +484,6 @@
     <string name="fullscreen">முழுத்திரை</string>
     <string name="re_listen">மீண்டும் கேள்</string>
     <string name="song_type">பாடல்</string>
-    <string name="export_playlist">பாடல் பட்டியலை ஏற்றுமதி செய்</string>
     <string name="small_album_art">சிறிய ஆல்ப அட்டை</string>
     <string name="seek_duration_description_skip_controls">தாவல் கட்டுப்பாடுகளால் நகரும் வினாடிகள்</string>
     <string name="delete_playlist">பாடல் பட்டியலை நீக்கு</string>
@@ -553,12 +534,10 @@
     <string name="play_latest">புதியதை இயக்கு</string>
     <string name="lyrics_editor_later">+0.5 வி</string>
     <string name="devtools_render_backend_software">மென்பொருள்</string>
-    <string name="lock_queue">வரிசையைப் பூட்டு</string>
     <string name="auto_playlist_liked_subtitle">பிடித்த பாடல்கள்</string>
     <string name="app_font_checking">நிறுவிய எழுத்துரு சரிபார்க்கப்படுகிறது…</string>
     <string name="lyrics_show_on_player_desc">தற்போதைய பாடல் வரியை இசைப்பானில் காட்டு</string>
     <string name="import_error_details_title">இறக்குமதி விவரங்களும் பிழைகளும்</string>
-    <string name="settings_system_window_frame">கணினிச் சாளரச் சட்டம்</string>
     <string name="top_results">முதன்மை முடிவுகள்</string>
     <string name="settings_device_connect_overview">அருகிலுள்ள சாதனங்கள், இணைசேர்ப்பு மற்றும் தொலைநிலை இயக்கம்</string>
     <string name="updates_release_unavailable">இந்த வெளியீட்டில் இணக்கமான APK இல்லை.</string>
@@ -594,12 +573,10 @@
     <string name="video_stats_dropped_frames">விடுபட்ட படச்சட்டங்கள்</string>
     <string name="ai_translation_failed_minute">இலவச மொழிபெயர்ப்பு வரம்பை எட்டிவிட்டீர்கள். ஒரு நிமிடம் காத்திருந்து மீண்டும் முயலவும்.</string>
     <string name="credits_collaborators_section">பங்களிப்பாளர்கள்</string>
-    <string name="settings_android_auto_overview">பயணப் பாடல் பட்டியல்களும் விரைவாகச் சேர்க்கும் இலக்கும்</string>
     <string name="player_canvas_desc">விரிவாக்கிய இசைப்பானின் பின்னணியில் Spotify மற்றும் YouTube Canvas வீடியோக்கள் கிடைத்தால் இயக்கவும். அதிக சேமிப்பிடமும் மொபைல் தரவும் தேவைப்படும்.</string>
     <string name="import_status_fetching_metadata">பாடல் பட்டியல் மேட்டாதரவு பெறப்படுகிறது…</string>
     <string name="discord_rich_presence">Rich Presence</string>
     <string name="lyrics_editor_revert">வழங்குநரின் வரிகளுக்கு மீட்டமை</string>
-    <string name="settings_floating_search">மிதக்கும் தேடல்</string>
     <string name="listen_together_server">சேவையகம்</string>
     <string name="sort_options">வரிசைப்படுத்தும் விருப்பங்கள்</string>
     <string name="lyrics_provided_by">பாடல் வரிகளை வழங்கியது %1$s</string>
@@ -646,7 +623,6 @@
     <string name="integrations">ஒருங்கிணைப்புகள்</string>
     <string name="lastfm_now_playing_description">இப்போது இயங்கும் பாடலை Last.fm இல் காட்டு</string>
     <string name="account_picker_title">YouTube சேனலைத் தேர்ந்தெடு</string>
-    <string name="uploaded_song_to_youtube_music">YouTube Music இல் பாடல் பதிவேற்றப்பட்டது</string>
     <string name="statistics_save_image">புள்ளிவிவரப் படத்தைச் சேமி</string>
     <string name="device_connect_rescan">மீண்டும் தேடு</string>
     <string name="listen_together_users">பயனர்கள்</string>
@@ -660,14 +636,12 @@
     <string name="play_next_desc">வரிசையின் தொடக்கத்தில் சேர்</string>
     <string name="lyrics_provider_better_lyrics_description">சொல் வாரியாக ஒத்திசைத்த TTML. கிடைத்தால் பாடகர் பங்குகள், பின்னணிக் குரல்கள் மற்றும் ஒலிபெயர்ப்புகளும் அடங்கும்</string>
     <string name="restoring_backup">உங்கள் காப்புப்பிரதி மீட்டெடுக்கப்படுகிறது…\nWAV0 தானாக மீண்டும் தொடங்கும்.</string>
-    <string name="settings_library_grid_columns">நூலகக் கட்டத்தின் நெடுவரிசைகள்</string>
     <string name="spotify_import_alert_title">Spotify இறக்குமதி</string>
     <string name="ai_provider">வழங்குநர்</string>
     <string name="remove">அகற்று</string>
     <string name="play_pause">இயக்கு/இடைநிறுத்து</string>
     <string name="settings_home_sections_description">முகப்புப் பக்கத்தில் காட்டும் பகுதிகளைத் தேர்ந்தெடு</string>
     <string name="album_art">ஆல்பம் அட்டை</string>
-    <string name="uploaded_playlist_name">பதிவேற்றியவை</string>
     <string name="import_provider_spotify_desc">கணக்கை இணைக்கவும் அல்லது Spotify இணைப்பை ஒட்டவும்</string>
     <string name="settings_view_application_logs">செயலிப் பதிவுகளைக் காண்க</string>
     <string name="ai_setup_privacy_settings">தனியுரிமை அமைப்புகளைத் திற</string>
@@ -690,7 +664,6 @@
     <string name="downloading_percent">பதிவிறங்குகிறது… %1$d%2$s</string>
     <string name="import_error_no_library_matches">இசை நூலகத்தில் எந்தப் பாடலுக்கும் பொருத்தம் கிடைக்கவில்லை</string>
     <string name="themed">கருப்பொருளுடன்</string>
-    <string name="queued_song">%1$s வரிசையில் சேர்க்கப்பட்டது</string>
     <string name="devtools_render_backend_description">மறுதொடக்கத்துக்குப் பின் மாற்றங்கள் செயல்படும். சூழலிலும் JVM இலும் குறிப்பிட்ட காட்சியாக்க API அமைப்புகளுக்கு முன்னுரிமை உண்டு. தேர்ந்தெடுத்த இயந்திரத்தைத் தொடங்க முடியாவிட்டால் Skiko வேறொன்றைப் பயன்படுத்தலாம்.</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>
     <string name="cached_audio">தற்காலிகமாகச் சேமித்த ஒலி</string>
@@ -709,10 +682,8 @@
     <string name="menu_file">கோப்பு</string>
     <string name="no_downloaded_episodes">பதிவிறக்கிய அத்தியாயங்கள் இல்லை</string>
     <string name="search_no_results">முடிவுகள் எதுவும் கிடைக்கவில்லை</string>
-    <string name="settings_library_density_summary">நூலகக் கட்டத்தின் நெடுவரிசை எண்ணிக்கை</string>
     <string name="listenbrainz_enable_description">கேட்ட பாடல்களை ListenBrainzக்கு அனுப்பு</string>
     <string name="shortcut_reload_app">செயலியை மீண்டும் ஏற்று</string>
-    <string name="android_auto_play_in_order">வரிசையாக இயக்கு</string>
     <string name="metroeq_save_as">வேறு பெயரில் சேமி</string>
     <string name="youtube_login_webview_unwritable">WebView தரவுக் கோப்புறையில் எழுத முடியாததால் YouTube உள்நுழைவைத் தொடங்க முடியாது.</string>
     <string name="playback_event_log_raw_empty">இன்னும் இயக்க நிகழ்வுகள் பதிவாகவில்லை. பிழை கண்டறிதல் விவரங்களைப் பதிவு செய்யப் பாடலை இயக்கவும்.</string>
@@ -751,9 +722,7 @@
     <string name="settings_share_apk_summary">நிறுவிய செயலித் தொகுப்பைக் கோப்பாகப் பகிர்</string>
     <string name="podcasts">பாட்காஸ்ட்கள்</string>
     <string name="lyrics">பாடல் வரிகள்</string>
-    <string name="library_cached_songs">தற்காலிகமாகச் சேமித்த பாடல்கள்</string>
     <string name="content_filters_filtering">வடிகட்டுதல்</string>
-    <string name="spotify_import_error_sign_in_failed">Spotify உள்நுழைவு தோல்வியடைந்தது.</string>
     <string name="ai_translation_mode_literal">மொழிபெயர்ப்பு</string>
     <string name="processing">செயலாக்கப்படுகிறது…</string>
     <string name="lyrics_capability_unsynced">ஒத்திசைக்காதவை</string>
@@ -768,7 +737,6 @@
     <string name="see_all">அனைத்தையும் காண்க</string>
     <string name="discord_button2_text_default">WAV0 தளத்திற்குச் செல்</string>
     <string name="linear">நேரியல்</string>
-    <string name="queue_select_hint">பலவற்றைத் தேர்ந்தெடுக்க: பாடல்களைத் தேர்ந்தெடுக்க OK அழுத்தவும். செயல்களைத் திறக்க வலது பொத்தானை அழுத்தவும் அல்லது OK ஐ அழுத்திப் பிடிக்கவும்.</string>
     <string name="backup_restore_export_desc">அமைப்புகள், நூலகத் தரவுத்தளம், பாடல் பட்டியல்கள், விருப்பங்கள் மற்றும் வரலாற்றை zip கோப்பாக ஏற்றுமதி செய்</string>
     <string name="saved">சேமிக்கப்பட்டது</string>
     <string name="playlist_url">பாடல் பட்டியல் URL அல்லது ஐடி</string>
@@ -798,7 +766,6 @@
     <string name="scrobble_now_playing">இப்போது இயங்கும் பாடலின் புதுப்பிப்புகள்</string>
     <string name="lyrics_editor_sync">தற்போதைய இயக்க நிலையில் நேரக்குறியைச் செருகு</string>
     <string name="appearance_style">பாணி</string>
-    <string name="slider_style">நகர்த்தியின் பாணி</string>
     <string name="clear_music_video_cache_dialog" tools:ignore="MissingTranslation">தற்காலிகமாகச் சேமித்த எல்லா இசை வீடியோப் பொருத்தங்களையும் அழிக்கவா?</string>
     <string name="openrouter_sign_in_title">உலாவி வழி உள்நுழைவு</string>
     <string name="player_type_classic">பாரம்பரிய</string>
@@ -808,7 +775,6 @@
     <string name="import_status_matching_tracks">%2$d பாடல்களில் %1$d ஆம் பாடலுக்குப் பொருத்தம் தேடப்படுகிறது: %3$s…</string>
     <string name="history_remote_delete_unavailable">உள்நுழைந்திருக்கும்போது இந்தப் பதிவு YouTube இலிருந்து ஒத்திசைக்கப்படும் வரை சேவையகத்தில் இதை நீக்க முடியாது.</string>
     <string name="ai_setup_title">AI பாடல் வரி மொழிபெயர்ப்பை அமை</string>
-    <string name="android_auto_local_playlist">சேமித்த பாடல் பட்டியல்</string>
     <string name="spotify_import_create_new_playlist">புதிய YouTube Music பாடல் பட்டியலை உருவாக்கு</string>
     <string name="discord_activity_listening">கேட்கிறார்</string>
     <string name="block_screenshots_desc">திரைப்பிடிப்புகளையும் திரைப்பதிவையும் தடு. சமீபத்திய செயலிகளின் திரையிலும் பாதுகாப்பற்ற பிற திரைகளிலும் செயலி தன் உள்ளடக்கத்தை மறைக்கும்.</string>
@@ -823,7 +789,6 @@
     <string name="detail_in_library">நூலகத்தில் உள்ளது</string>
     <string name="settings_artist_source_custom">தனிப்பயன்</string>
     <string name="unable_to_load_podcast">பாட்காஸ்டை ஏற்ற முடியவில்லை</string>
-    <string name="could_not_queue_download">பதிவிறக்கத்தை வரிசையில் சேர்க்க முடியவில்லை</string>
     <string name="playlist_unavailable">பாடல் பட்டியல் கிடைக்கவில்லை</string>
     <string name="tray_show_miniplayer">சிறு இசைப்பானைக் காட்டு</string>
     <string name="menu_show_playing_next">அடுத்து இயங்குவதைக் காட்டு</string>
@@ -832,7 +797,6 @@
     <string name="import_duplicate_playlist_import_anyway">எப்படியும் இறக்குமதி செய்</string>
     <string name="lyrics_provider_lrclib_description">வரி வாரியாக ஒத்திசைத்த அல்லது எளிய பாடல் வரிகளுக்கான சமூகத் தரவுத்தளம்</string>
     <string name="ai_target_language">இலக்கு மொழி</string>
-    <string name="desktop_tray_toggle_on_click">அறிவிப்புப் பகுதியில் கிளிக் செய்தால் மறை அல்லது காட்டு</string>
     <string name="recognition_failed">அடையாளம் காண முடியவில்லை</string>
     <string name="no">இல்லை</string>
     <string name="create_playlist_dialog_title">பாடல் பட்டியலை உருவாக்கு</string>
@@ -848,11 +812,8 @@
     <string name="download_location">பதிவிறக்க இடம்</string>
     <string name="itag">Itag</string>
     <string name="device_connect_account_mismatch">வேறொரு கணக்கு</string>
-    <string name="appearance_mini_player_type">சிறு இசைப்பான் வகை</string>
     <string name="system_equalizer">கணினிச் சமநிலைப்படுத்தி</string>
-    <string name="remove_from_device">சாதனத்திலிருந்து அகற்று</string>
     <string name="listen_together_how_it_works">செயல்படும் விதம்</string>
-    <string name="settings_disable_wayland_fix">Wayland அளவுத் திருத்தத்தை முடக்கு</string>
     <string name="lyrics_share_content_scale">உள்ளடக்க அளவு: %1$d%</string>
     <string name="backup_failed">காப்புப்பிரதி எடுக்க முடியவில்லை: %1$s</string>
     <string name="downloads_finished">பதிவிறக்கங்கள் முடிந்தன</string>
@@ -866,13 +827,11 @@
     <string name="login_window_closed_unfinished">உள்நுழைவு முடியுமுன் சாளரம் மூடப்பட்டது.</string>
     <string name="ai_provider_group_gateways">நுழைவாயில்கள்</string>
     <string name="settings_mini_player_control_summary">சிறு இசைப்பானில் இந்தக் கட்டுப்பாட்டைக் காட்டு</string>
-    <string name="desktop_minimize_to_tray">அறிவிப்புப் பகுதிக்குச் சுருக்கு</string>
     <string name="menu_help">உதவி</string>
     <string name="switch_to_audio">ஒலிக்கு மாறு</string>
     <string name="liquid">திரவம்</string>
     <string name="shortcut_cycle_repeat">மீண்டும் இயக்கும் முறையை மாற்று</string>
     <string name="deezer_login_failed">Deezer உள்நுழைவு தோல்வியடைந்தது</string>
-    <string name="slim">மெலிதானது</string>
     <string name="keyboard_shortcuts">விசைப்பலகைக் குறுக்குவழிகள்</string>
     <string name="token_login_saved">டோக்கன் சரிபார்த்துச் சேமிக்கப்பட்டது.</string>
     <string name="updates_download_failed">புதுப்பிப்பைப் பதிவிறக்க முடியவில்லை.</string>
@@ -884,7 +843,6 @@
     <string name="restore_stage_validating_database">காப்புப்பிரதித் தரவுத்தளத்தைச் சரிபார்த்தல்</string>
     <string name="import_from_file">கோப்பிலிருந்து இறக்குமதி செய்</string>
     <string name="settings_translation_formality_summary">DeepL மொழிபெயர்ப்புகளுக்கு முறையான அல்லது இயல்பான நடையைத் தேர்ந்தெடு</string>
-    <string name="android_auto_pinned_playlists">பொருத்திய பயணப் பாடல் பட்டியல்கள்</string>
     <string name="auto_playlist_downloaded_subtitle">இணையமின்றிக் கேட்கும் பாடல்கள்</string>
     <string name="lyrics_romanization_as_main_description">அசல் வரியைக் கீழே காட்டு. அசல் உரையில் மட்டும் சொற்கள் தனித்தனியாக முன்னிலைப்படுத்தப்படும்.</string>
     <string name="profiles">சுயவிவரங்கள்</string>
@@ -898,10 +856,8 @@
     <string name="device_connect_direct_address">IP முகவரியும் போர்ட்டும்</string>
     <string name="listen_together_how_it_works_bullets">• நடத்துநராக ஓர் அறையை உருவாக்குங்கள்\n• அறைக் குறியீட்டை நண்பர்களுடன் பகிருங்கள்\n• குறியீட்டைப் பயன்படுத்தி விருந்தினர்கள் அறையில் சேரலாம்\n• நடத்துநர் மட்டுமே இயக்கத்தைக் கட்டுப்படுத்த முடியும்</string>
     <string name="density_very_compact">மிகச் சிறிது (65%)</string>
-    <string name="desktop_minimize_to_tray_desc">சாளரத்தை மூடும்போது WAV0 அறிவிப்புப் பகுதிக்குச் சுருங்கும்</string>
     <string name="learn_more">மேலும் அறிக</string>
     <string name="lastfm_login_session_invalid">செல்லாத அமர்வுப் பதில்</string>
-    <string name="slider_track_thickness">நகர்த்தியின் தடிமன்</string>
     <string name="account_user_icon">பயனர்</string>
     <string name="shortcut_toggle_device_connect">சாதன இணைப்புப் பலகையைத் திற அல்லது மூடு</string>
     <string name="import_provider_amazon_desc">கணக்கை இணைக்கவும் அல்லது Amazon Music இணைப்பை ஒட்டவும்</string>
@@ -916,7 +872,6 @@
     <string name="menu_pause">இடைநிறுத்து</string>
     <string name="updates_auto_check">புதுப்பிப்புகளைத் தானாகச் சரிபார்</string>
     <string name="lastfm_invalid_credentials">பயனர் பெயர் அல்லது கடவுச்சொல் தவறு. Last.fm உள்நுழைவு விவரங்களைச் சரிபார்க்கவும்.</string>
-    <string name="desktop_tray_toggle_on_click_desc">அறிவிப்புப் பகுதிச் சின்னத்தை இடது கிளிக் செய்தால் WAV0 சாளரம் திறக்கும் அல்லது மூடும்</string>
     <string name="update_downloading_manager">புதுப்பிப்பு மேலாளர் பதிவிறங்குகிறது</string>
     <string name="liked_songs_subtitle">உங்களுக்குப் பிடித்த பாடல்கள்</string>
     <string name="choose_from_library">நூலகத்திலிருந்து தேர்ந்தெடு</string>
@@ -969,7 +924,6 @@
     <string name="close_fullscreen_player">முழுத்திரை இசைப்பானை மூடு</string>
     <string name="shortcut_previous_track">முந்தைய பாடல்</string>
     <string name="invalid_room_code">செல்லாத அறைக் குறியீடு</string>
-    <string name="seek_duration_description">அம்புக்குறி விசைகளால் நகரும் வினாடிகள்</string>
     <string name="lyrics_offset_earlier">%1$d மி.வி. முன்னதாக</string>
     <string name="apply">பயன்படுத்து</string>
     <string name="solid_black">முழுக் கருப்பு</string>
@@ -1016,10 +970,8 @@
     <string name="default_app_storage">இயல்புநிலைச் செயலிச் சேமிப்பிடம்</string>
     <string name="recent_searches">சமீபத்திய தேடல்கள்</string>
     <string name="miniplayer">சிறு இசைப்பான்</string>
-    <string name="settings_swap_player_controls_description">இசைப்பான் கட்டுப்பாடுகளை நடுவிலும் பாடல் தகவலை இடப்புறமும் வை</string>
     <string name="playlist_reorder">வரிசையை மாற்று</string>
     <string name="lyrics_romanization_languages_description">சீன ஹான்சி எழுத்துகள் மட்டுமே உள்ள வரிகளுக்குத் துல்லியமான பின்யின் பெற AI இலத்தீன் எழுத்துமாற்ற முறை தேவை</string>
-    <string name="android_auto_choose_pinned_playlists">பயணப் பாடல் பட்டியல்களைத் தேர்ந்தெடு</string>
     <string name="client">கிளையன்ட்</string>
     <string name="removed_dislike">பிடிக்கவில்லை என்ற குறி அகற்றப்பட்டது</string>
     <string name="or">அல்லது</string>
@@ -1033,17 +985,14 @@
     <string name="token_login">டோக்கன் மூலம் உள்நுழைவு</string>
     <string name="app_logs">செயலிப் பதிவுகள்</string>
     <string name="playlist_update_failed">பாடல் பட்டியலைப் புதுப்பிக்க முடியவில்லை</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">இசை வீடியோ தற்காலிகச் சேமிப்பு</string>
     <string name="delete_selected_count">நீக்கு (%1$d)</string>
     <string name="stored_sort_last_used">கடைசியாகப் பயன்படுத்தியது</string>
     <string name="menu_show_lyrics">பாடல் வரிகளைக் காட்டு</string>
-    <string name="upload_failed">பதிவேற்றம் தோல்வியடைந்தது</string>
     <string name="active_lyrics_alignment">தற்போதைய வரியின் சீரமைப்பு</string>
     <string name="add_to_queue_desc">வரிசையின் முடிவில் சேர்</string>
     <string name="auto_playlist_cached_title">தற்காலிகமாகச் சேமித்தவை</string>
     <string name="lyrics_editor_redo">மீண்டும் செய்</string>
     <string name="update_available">புதுப்பிப்பு கிடைக்கிறது</string>
-    <string name="player_type_vintage">பழங்கால</string>
     <string name="album_type">ஆல்பம்</string>
     <string name="import_provider_file_desc">பாடல் பட்டியல் கோப்புகளை இறக்குமதி செய் (CSV, TSV, M3U, M3U8, JSON)</string>
     <string name="lyrics_provider_paxsenix_description">Paxsenix, Apple Music இல் தேடிச் சொல் வாரியாக ஒத்திசைத்த வரிகள், பின்னணிக் குரல்கள் மற்றும் ஒலிபெயர்ப்புகளைப் பெறும்</string>
@@ -1094,7 +1043,6 @@
     <string name="menu_previous">முந்தையது</string>
     <string name="ai_setup_key_limits">விசை வரம்புகளைச் சரிபார்</string>
     <string name="token_login_save_failed">டோக்கனைச் சரிபார்த்துச் சேமிக்க முடியவில்லை. இணைப்பையும் டோக்கனையும் சரிபார்த்து மீண்டும் முயலவும்.</string>
-    <string name="settings_app_layout">செயலியின் தளவமைப்பு</string>
     <string name="import_error_no_tracks_to_import">இறக்குமதி செய்யப் பாடல்கள் இல்லை</string>
     <string name="app_data">செயலித் தரவு</string>
     <string name="listen_together_location_custom">தனிப்பயன்</string>
@@ -1127,7 +1075,6 @@
     <string name="audio_boost">முன்பெருக்கி</string>
     <string name="ai_setup_daily_hint">நாளை முயலவும் அல்லது தினசரி இலவச வரம்பை உயர்த்த OpenRouter இல் கிரெடிட்களைச் சேர்க்கவும். மாதிரியை மாற்றினாலும் இந்த வரம்பு மாறாது.</string>
     <string name="statistics_calendar_mode">நாள்காட்டி</string>
-    <string name="queue_multi_select">பலவற்றைத் தேர்ந்தெடு</string>
     <string name="create_room">அறையை உருவாக்கு</string>
     <string name="automatic_mode">தானியங்கு முறை</string>
     <string name="restore_stage_stopping_app">மீட்டெடுக்கச் செயலியைத் தயார்செய்தல்</string>
@@ -1151,7 +1098,6 @@
     <string name="shortcut_toggle_shortcuts">குறுக்குவழிப் பலகையைத் திற அல்லது மூடு</string>
     <string name="select_songs">பாடல்களைத் தேர்ந்தெடு</string>
     <string name="wizard_no_models">மாடல்கள் எதுவும் கிடைக்கவில்லை</string>
-    <string name="youtube_playlists">YouTube பாடல் பட்டியல்கள்</string>
     <string name="no_recognized_songs_yet">இன்னும் பாடல்கள் எதையும் அடையாளம் காணவில்லை</string>
     <string name="advanced">மேம்பட்டவை</string>
     <string name="repeat">மீண்டும் இயக்கு</string>
@@ -1207,12 +1153,9 @@
     <string name="audio_track_playback_params_description">இயக்க வேகத்துக்கு Android இன் AudioTrack ஐப் பயன்படுத்து. சுருதியை மாற்றும்போது செயலி தானாக மென்பொருள் செயலாக்கத்துக்கு மாறும். இந்த அமைப்புக்குச் செயலியை மீண்டும் தொடங்க வேண்டும்.</string>
     <string name="remove_from_saved_episodes">சேமித்த அத்தியாயங்களிலிருந்து அகற்று</string>
     <string name="lyrics_plus_lighter">பிளஸ் லைட்டர்</string>
-    <string name="settings_layouts">தளவமைப்புகள்</string>
-    <string name="unlock_queue">வரிசைப் பூட்டைத் திற</string>
     <string name="add_to_top_of_queue">வரிசையின் தொடக்கத்தில் சேர்</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">சிறு இசைப்பானில் வீடியோக்களை இயக்கு</string>
     <string name="discord_continue_in_browser">உலாவியில் Discord உள்நுழைவைத் தொடரவும். முடிந்ததும் WAV0க்குத் திரும்பவும்.</string>
-    <string name="settings_app_layout_summary">உள்ளடக்கமும் இசைப்பானும் சாளரத்தைப் பகிரும் முறையைத் தேர்ந்தெடு</string>
     <string name="device_connect_pair_code_message">%1$s இல் இதே குறியீடு உள்ளதா என உறுதிசெய்து இரு சாதனங்களிலும் ஒப்புதல் அளிக்கவும்.</string>
     <string name="enable_song_cache_desc">இயக்கத்தின்போது பாடல்களைத் தானாகத் தற்காலிகமாகச் சேமி</string>
     <string name="start">தொடங்கு</string>
@@ -1268,7 +1211,6 @@
     <string name="rename_playlist_description">பாடல் பட்டியல் பெயரை மாற்று</string>
     <string name="selected">தேர்ந்தெடுத்தவை</string>
     <string name="theme_palette_content">உள்ளடக்கம்</string>
-    <string name="slider_standard">நிலையானது</string>
     <string name="settings_filter_q_summary">தேர்ந்தெடுத்த வடிகட்டியின் அகலம் அல்லது ஒத்ததிர்வை Q கட்டுப்படுத்தும்</string>
     <string name="listenbrainz_connect_title">ListenBrainz ஐ இணை</string>
     <string name="settings_sound">ஒலி</string>
@@ -1280,7 +1222,6 @@
     <string name="blocked_artists">தடுத்த கலைஞர்கள்</string>
     <string name="ok">சரி</string>
     <string name="ai_provider_group_services">மொழிபெயர்ப்புச் சேவைகள்</string>
-    <string name="android_auto_driving_playlists">பயணப் பாடல் பட்டியல்கள்</string>
     <string name="page_load_failed_with_error">பக்கத்தை ஏற்ற முடியவில்லை: %1$s</string>
     <string name="discord_error_denied">Discord அங்கீகாரத்தை மறுத்தது.</string>
     <string name="song_already_in_playlist">இந்தப் பாடல் பட்டியலில் %1$s ஏற்கெனவே உள்ளது.</string>
@@ -1288,7 +1229,6 @@
     <string name="appearance_mini_player">சிறு இசைப்பான்</string>
     <string name="artwork">அட்டைப்படம்</string>
     <string name="device_connect_pair_same_account_message">%1$s அதே கணக்கைப் பயன்படுத்துகிறது. இந்தச் சாதனத்தை அனுமதிக்கவா?</string>
-    <string name="tv_sign_in_warning">ரிமோட் மூலம் Google உள்நுழைவுப் பக்கங்களைப் பயன்படுத்துவது கடினமாக இருக்கலாம். திசைப் பொத்தான்களால் ஒரு புலத்துக்குச் செல்ல முடியாவிட்டால் விசைப்பலகை அல்லது சுட்டியை இணைக்கவும்.</string>
     <string name="listen_together_end_session">அமர்வை முடி</string>
     <string name="artist_monthly_audience">மாதாந்திர நேயர்கள்</string>
     <string name="playback_error_unknown">தெரியாத இயக்கப் பிழை.</string>
@@ -1305,10 +1245,8 @@
     <string name="ai_deepl_formality">மொழிநடை</string>
     <string name="shortcuts_navigation_interface">வழிசெலுத்தலும் இடைமுகமும்</string>
     <string name="choose_cover_image">படத்தைத் தேர்ந்தெடு</string>
-    <string name="settings_floating_search_description">ஸ்பாட்லைட் மேல்தோன்றும் சாளரத்தில் தேடலைத் திற</string>
     <string name="could_not_add_to_playlist">%1$s இல் சேர்க்க முடியவில்லை: %2$s</string>
     <string name="home_unavailable">முகப்பு கிடைக்கவில்லை</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">அறிவிப்புப் பகுதிச் சின்னத்தை வலது கிளிக் செய்தால் WAV0 சாளரம் திறக்கும் அல்லது மூடும்</string>
     <string name="blocked_artists_empty">தடுத்த கலைஞர்கள் இல்லை</string>
     <string name="mute">ஒலியை முடக்கு</string>
     <string name="device_connect_beta">பீட்டா</string>
@@ -1318,10 +1256,8 @@
     <string name="menu_about_metrolist">WAV0 பற்றி</string>
     <string name="song_cache_location_internal_desc">செயலியின் சேமிப்பிடத்தில் மறைந்திருக்கும்</string>
     <string name="about_play_favorite_song">அவர்களுக்குப் பிடித்த பாடலை இயக்க விரும்புகிறீர்களா?</string>
-    <string name="download_not_found">பதிவிறக்கம் கிடைக்கவில்லை</string>
     <string name="playback_error_unable_to_play_link">கோரிய இணைப்பை இயக்க முடியவில்லை.</string>
     <string name="playback_speed">இயக்க வேகம்</string>
-    <string name="android_auto_pinned_playlist_mode">பாடல் பட்டியல் இயக்கம்</string>
     <string name="download_filter_not_in_playlist">பாடல் பட்டியலில் இல்லை</string>
     <string name="menu_set_volume_maximum">அதிகபட்ச ஒலி அளவை அமை</string>
     <string name="apple_music_login_failed">Apple Music உள்நுழைவு தோல்வியடைந்தது</string>
@@ -1332,7 +1268,6 @@
     <string name="recognize_nearby_music">அருகில் ஒலிக்கும் இசையை அடையாளம் காண்</string>
     <string name="import_cancel">இறக்குமதியை ரத்துசெய்</string>
     <string name="romanize_track">பாடலை இலத்தீன் எழுத்துகளுக்கு மாற்று</string>
-    <string name="settings_swipe_sensitivity_summary">விரலை நகர்த்திப் பாடலை மாற்றும் உணர்திறனைச் சரிசெய்</string>
     <string name="history_playlist_weekly">வாரத்தின் முன்னணிப் பாடல்கள்</string>
     <string name="link_copied_to_clipboard">இணைப்பு இடைநிலைப்பலகைக்கு நகலெடுக்கப்பட்டது</string>
     <string name="updates_pending_parenthetical">(புதுப்பிப்பு நிலுவையில் உள்ளது)</string>
@@ -1377,7 +1312,6 @@
     <string name="settings_content_description">மொழி, ஊட்டம், கண்டறிதல்</string>
     <string name="confirm_delete_stored_audio">தேர்ந்தெடுத்த சேமிக்கப்பட்ட ஒலிக் கோப்புகள் நீக்கப்படும்.</string>
     <string name="language_japanese">ஜப்பானியம்</string>
-    <string name="new_label">புதியது</string>
     <string name="artist_lastfm_biography">Last.fm வாழ்க்கைக் குறிப்பு</string>
     <string name="menu_hide_lyrics">பாடல் வரிகளை மறை</string>
     <string name="history_just_now">இப்போதுதான்</string>
@@ -1447,7 +1381,6 @@
     <string name="discord_disconnected">இணைப்பு துண்டிக்கப்பட்டது</string>
     <string name="back_again_to_exit">வெளியேறப் பின்செல் பொத்தானை மீண்டும் அழுத்தவும்</string>
     <string name="library">நூலகம்</string>
-    <string name="settings_swap_player_controls">இசைப்பான் பொத்தான்களையும் பாடல் தகவலையும் இடமாற்று</string>
     <string name="login_failed_with_error">உள்நுழைவு தோல்வியடைந்தது: %1$s</string>
     <string name="update_not_published_stable">தேர்ந்தெடுத்த புதுப்பிப்பு நிலையான பதிப்பாக வெளியிடப்படவில்லை</string>
     <string name="listen_together_sync_volume_desc">விருந்தினர்களுக்கும் நடத்துநரின் ஒலி அளவே இருக்கும்</string>
@@ -1524,7 +1457,6 @@
     <string name="ai_setup_verify_description">“முடிந்தது” என்பதை அழுத்தினால் நீங்கள் தேர்ந்தெடுத்த இலவச மாதிரிக்குச் சிறிய சோதனை உரை அனுப்பப்படும். சோதனை வெற்றிபெற்ற பிறகே மொழிபெயர்ப்பு இயக்கப்படும்.</string>
     <string name="account_keyring_required">உங்கள் கணக்கை மீட்டெடுக்க WAV0க்குக் கணினியின் விசைத்தொகுப்பை அணுக வேண்டும். விசைத்தொகுப்பின் பூட்டைத் திறக்கவும். WAV0 தானாக மீண்டும் முயலும்.</string>
     <string name="language_chinese">சீனம்</string>
-    <string name="settings_quick_add_summary">Android Auto இல் “பாடல் பட்டியலில் சேர்” பொத்தானுக்கான பாடல் பட்டியல்</string>
     <string name="ai_provider_group_custom">தனிப்பயன் முனையங்கள்</string>
     <string name="menu_repeat">மீண்டும் இயக்கு</string>
     <string name="discord_button1_text_default">YouTube Music இல் கேளுங்கள்</string>
@@ -1563,8 +1495,6 @@
     <string name="prevent_duplicate_tracks_in_queue_desc">வரிசையிலுள்ள பாடலை மீண்டும் சேர்க்கும்போது பழைய பதிவை அகற்று</string>
     <string name="suggested_tracks">பரிந்துரைத்தவை</string>
     <string name="statistics_top_tracks">முன்னணிப் பாடல்கள்</string>
-    <string name="appearance_mini_player_swipe_sensitivity">விரல் நகர்வின் உணர்திறன்</string>
-    <string name="settings_player_layout_summary">அட்டைப்படத்தையும் இயக்கக் கட்டுப்பாடுகளையும் இடமாற்றி அமை</string>
     <string name="integration_on_account">இயக்கத்தில் · %1$s</string>
     <string name="saved_to_library">நூலகத்தில் சேமிக்கப்பட்டது</string>
     <string name="no_bio_title">வாழ்க்கைக் குறிப்பு இல்லை</string>
@@ -1641,7 +1571,6 @@
     <string name="hide_video_songs">வீடியோப் பாடல்களை மறை</string>
     <string name="hide_non_musical_videos">இசையற்ற வீடியோக்களை மறை</string>
     <string name="account_update_available">v%1$s கிடைக்கிறது</string>
-    <string name="wavy">அலை வடிவம்</string>
     <string name="spotify_import_error_import_failed">Spotify பாடல் பட்டியல் இறக்குமதி தோல்வியடைந்தது.</string>
     <string name="delete_playlist_question">பாடல் பட்டியலை நீக்கவா?</string>
     <string name="add_to_library">நூலகத்தில் சேர்</string>
@@ -1654,7 +1583,6 @@
     <string name="persistent_shuffle_desc">புதிய பாடல்களையோ பாடல் பட்டியல்களையோ தொடங்கும்போதும் கலக்குவதைத் தொடர்க</string>
     <string name="integration_off">முடக்கத்தில்</string>
     <string name="background">பின்னணி</string>
-    <string name="queue_move_hint">நகர்த்த: பாடலை எடுக்க அல்லது வைக்க OK, நகர்த்த மேல்/கீழ், முடிக்க பின்செல் பொத்தானை அழுத்தவும்.</string>
     <string name="cast_unsupported_stream">இந்தப் பாடலுக்குத் திரையிட ஏற்ற ஒளிபரப்பு இல்லை.</string>
     <string name="download_notification_paused">பதிவிறக்கங்கள் இடைநிறுத்தப்பட்டன</string>
     <string name="device_has_no_microphone">இந்தச் சாதனத்தில் மைக்ரோஃபோன் இல்லை.</string>
@@ -1687,7 +1615,6 @@
     <string name="make_available_offline">இணையமின்றி இயக்க வசதி செய்</string>
     <string name="settings_about_title">WAV0 பற்றி</string>
     <string name="lyrics_curated_by">(சமர்ப்பித்தவர் %1$s)</string>
-    <string name="queue_move">நகர்த்து</string>
     <string name="device_connect_available">கிடைக்கிறது</string>
     <string name="widget_recognizer_mic_desc">பாடலை அடையாளம் காண்</string>
     <string name="use_search_text">தேடல் உரையைப் பயன்படுத்து</string>
@@ -1700,7 +1627,6 @@
     <string name="app_font_picker_desc">TTF அல்லது OTF கோப்பைத் தேர்ந்தெடுக்கவும். WAV0 அதைச் செயலியின் தனிச் சேமிப்பிடத்துக்கு நகலெடுக்கும்.</string>
     <string name="listen_together_username_required">பயனர் பெயர் தேவை</string>
     <string name="restore_replaces_data">இது உங்கள் தற்போதைய அமைப்புகள், உள்நுழைவுச் சான்றுகள், கணக்குகள் மற்றும் நூலகத் தரவை மாற்றிவிடும். WAV0 தானாக மீண்டும் தொடங்கும்.</string>
-    <string name="settings_disable_wayland_fix_description">Wayland அமர்வுகளில் அளவைத் தானாகக் கண்டறிவதை முடக்கு. மறுதொடக்கம் தேவை.</string>
     <string name="settings_normalization_summary">பாடல்களுக்கு இடையே பெரிய வேறுபாடுகளைத் தவிர்க்க ஒலி அளவைச் சமப்படுத்து</string>
     <string name="history_deleting_title">வரலாற்றுப் பதிவு நீக்கப்படுகிறது</string>
     <string name="auto_playlist_downloaded_title">பதிவிறக்கியவை</string>
@@ -1776,7 +1702,6 @@
     <string name="view_song_info">பாடல் தகவலைக் காண்க</string>
     <string name="listen_together_host">நடத்துநர்</string>
     <string name="import_deezer_picker_description">இறக்குமதி செய்ய வேண்டிய பாடல் பட்டியல்களைத் தேர்ந்தெடு</string>
-    <string name="android_auto_quick_add_playlist">விரைவாகச் சேர்ப்பதற்கான பாடல் பட்டியல்</string>
     <string name="shortcut_toggle_shuffle">கலக்குவதை இயக்கு அல்லது முடக்கு</string>
     <string name="menu_enter_full_screen">முழுத்திரைக்குச் செல்</string>
     <string name="ai_translation_model">மொழிபெயர்ப்பு மாதிரி</string>
@@ -1860,7 +1785,6 @@
     <string name="stopping_after_current_song">தற்போதைய பாடல் முடிந்ததும் நிற்கும்</string>
     <string name="restore_stage_reading_settings">பழைய அமைப்புகளைப் படித்தல்</string>
     <string name="cast_playback_failed">திரையிடும் சாதனத்தால் அந்த இயக்கச் செயலை முடிக்க முடியவில்லை.</string>
-    <string name="updates_nightly_builds_desc">ஒவ்வொரு மாற்றத்துக்குப் பிறகும் புதிய பதிப்பைப் பெறுங்கள். இரவுப் பதிப்புகள் நிலையற்றதாக இருக்கலாம்.</string>
     <string name="updates_error">புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை</string>
     <string name="ai_translation_trigger">தூண்டுதல்</string>
     <string name="ai_setup_description">OpenRouter கணக்கை உருவாக்கி உள்நுழைந்து இலவச மாதிரியைத் தேர்ந்தெடுக்கவும்.</string>
@@ -1877,7 +1801,6 @@
     <string name="retry_cleanup">மீண்டும் அகற்ற முயல்</string>
     <string name="auto_playlist">தானியங்கு பாடல் பட்டியல்</string>
     <string name="edit_artist">கலைஞரைத் திருத்து</string>
-    <string name="settings_layout_canvas">கேன்வாஸ்</string>
     <string name="remove_recent_search_question">சமீபத்திய தேடலை அகற்றவா?</string>
     <string name="lyrics_romanization_show_original">அசலைக் காட்டு</string>
     <string name="guest">விருந்தினர்</string>
@@ -1894,7 +1817,6 @@
     <string name="choose_youtube_channel">YouTube சேனலைத் தேர்ந்தெடு</string>
     <string name="import_status_matching_tracks_short">பொருத்தம் தேடப்படுகிறது: %2$d இல் %1$d…</string>
     <string name="remove_recent_search_item_action">சமீபத்திய தேடல்களிலிருந்து அகற்று</string>
-    <string name="progress_bar">முன்னேற்றப் பட்டி</string>
     <string name="hidden_home_items_desc">முகப்பில் மறைத்த கலைஞர்களையும் பாட்காஸ்ட்களையும் பார்த்து மீண்டும் காட்டலாம். விரைவுத் தேர்வில் நீங்களே பொருத்தியவை தொடர்ந்து தெரியும்.</string>
     <string name="ai_test_connection_description">தற்போதைய அமைப்புகளுடன் மாதிரிப் பாடல் வரிக் கோரிக்கையை அனுப்பு</string>
     <string name="blocked_users">தடுத்த பயனர்கள்</string>
@@ -1947,7 +1869,6 @@
     <string name="spotify_track_limit_warning">Spotify இலிருந்து ஒவ்வொரு பாடல் பட்டியலின் முதல் 5,000 பாடல்களை மட்டுமே இறக்குமதி செய்யலாம்.</string>
     <string name="import_connect_apple_music_account">Apple Music கணக்குடன் உள்நுழை</string>
     <string name="spotify_import_error_no_playlists">Spotify பாடல் பட்டியல்கள் எதுவும் கிடைக்கவில்லை.</string>
-    <string name="settings_system_window_frame_description">தனிப்பயன் அலங்காரங்களுக்குப் பதிலாகக் கணினிச் சாளரச் சட்டத்தைப் பயன்படுத்து. மறுதொடக்கம் தேவை.</string>
     <string name="discord_browser_open_failed">உலாவியைத் திறக்க முடியவில்லை. மீண்டும் திறக்க முயலவும்.</string>
     <string name="equalizer_invalid_profile">இது அளவுரு EQ சுயவிவரக் கோப்பு அல்ல</string>
     <string name="show_interval_indicator">இடைவெளிக் குறி</string>
@@ -1980,7 +1901,6 @@
     <string name="enable_song_cache">பாடல் தற்காலிகச் சேமிப்பு</string>
     <string name="import_amazon_picker_description">இறக்குமதி செய்ய வேண்டிய பாடல் பட்டியல்களைத் தேர்ந்தெடு</string>
     <string name="video_stats_container_format">கொள்கலன் வடிவம்</string>
-    <string name="appearance_enable_swipe_to_change_track">பாடலை மாற்ற அட்டைப்படத்தில் விரலை நகர்த்தவும்</string>
     <string name="import_duplicate_playlist_skip">தவிர்</string>
     <string name="library_empty">உங்கள் நூலகம் காலியாக உள்ளது</string>
     <string name="cd_account_menu">கணக்கு மெனு</string>
@@ -1997,7 +1917,6 @@
     <string name="blurred_artwork">மங்கலான அட்டைப்படம்</string>
     <string name="no_matches">பொருத்தங்கள் இல்லை</string>
     <string name="ai_models">மாதிரிகள்</string>
-    <string name="library_uploaded_songs">நீங்கள் பதிவேற்றிய பாடல்கள்</string>
     <string name="save_episode">அத்தியாயத்தைச் சேமி</string>
     <string name="album_link">ஆல்பம் இணைப்பு</string>
     <string name="listen_together_no_blocked_users">தடுத்த பயனர்கள் இல்லை</string>
@@ -2098,7 +2017,6 @@
     <string name="lyrics_provider_kugou_description">நீளம் பொருந்தும், வரி வாரியாக ஒத்திசைத்த LRC. குறிப்பாகச் சீன மற்றும் ஆசிய இசைக்கு உதவும்</string>
     <string name="settings_mini_player_progress_summary">சிறு இசைப்பானின் அட்டைப்படத்தைச் சுற்றி இயக்க முன்னேற்றத்தைக் காட்டு</string>
     <string name="listen_together_android_user">Android பயனர்</string>
-    <string name="sign_in_on_tv">டிவியில் உள்நுழை</string>
     <string name="video_stats_render_latency">காட்சியாக்கத் தாமதம்</string>
     <string name="discord_error_missing_code">Discord பதிலில் அங்கீகாரக் குறியீடு இல்லை.</string>
     <string name="account_webview_remove_failed">WebView உள்நுழைவுச் சுயவிவரத்தை அகற்ற முடியவில்லை.</string>
@@ -2108,12 +2026,9 @@
     <string name="save_podcast">பாட்காஸ்டைச் சேமி</string>
     <string name="ai_model_search">மாதிரிகளைத் தேடு</string>
     <string name="spotify_import_existing_playlists">ஏற்கெனவே உள்ள பாடல் பட்டியல்கள்</string>
-    <string name="android_auto_pinned_playlist_mode_desc">பொருத்திய பயணப் பாடல் பட்டியல்கள் எப்படித் தொடங்க வேண்டும் என்பதைத் தேர்ந்தெடு</string>
     <string name="seek_seconds_addup">படிப்படியாக அதிகரிக்கும் தாவல்</string>
     <string name="ai_setup_step">படி %1$d, மொத்தம் %2$d</string>
-    <string name="appearance_show_uploaded_playlist">பதிவேற்றிய பாடல் பட்டியல்</string>
     <string name="windows_login_helper">Windows உள்நுழைவு உதவி</string>
-    <string name="appearance_show_cached_playlist">தற்காலிகமாகச் சேமித்த பாடல் பட்டியல்</string>
     <string name="lyrics_share_auto_fit">தானாகப் பொருந்தும் அளவுக்கு மீட்டமை</string>
     <string name="lyrics_capability_line_unsynced">வரி மற்றும் ஒத்திசைக்காதவை</string>
     <string name="delete_playlist_confirm">பாடல் பட்டியலை நீக்கவா?</string>
@@ -2146,11 +2061,9 @@
     <string name="settings_about_overview">பங்களிப்பாளர்கள், சமூக இணைப்புகள் மற்றும் உரிமங்கள்</string>
     <string name="remove_custom_image">தனிப்பயன் படத்தை அகற்று</string>
     <string name="listen_together_add_queue_title">%1$s ஐச் சேர்க்கவா?</string>
-    <string name="settings_crop_album_art_description">இசைப்பான் இடைமுகத்துக்கேற்ப ஆல்பம் அட்டையைச் செதுக்கு</string>
     <string name="no_bio_hint">இந்தக் கலைஞருக்கு இன்னும் வாழ்க்கைக் குறிப்பு இல்லை. அவரது Last.fm சுயவிவரத்தைத் திருத்தி உதவலாம்.</string>
     <string name="lyrics_romanize_as_main">இலத்தீன் எழுத்துகளில் பாடல் வரிகளுக்கு முன்னுரிமை</string>
     <string name="export_format_m3u_description">YouTube Music இணைப்புகளுடன் பாடல் பட்டியல் கோப்பு</string>
-    <string name="player_type_expressive">உணர்வுமிக்க</string>
     <string name="ai_model_load_failed">மாதிரிகளை ஏற்ற முடியவில்லை</string>
     <string name="menu_share">பகிர்</string>
     <string name="close_search">தேடலை மூடு</string>
@@ -2173,7 +2086,6 @@
     <string name="search_songs">பாடல்களைத் தேடு</string>
     <string name="lyrics_editor_delete_line">தேர்ந்தெடுத்த வரிகளை நீக்கு</string>
     <string name="appearance_show_downloaded_playlist">பதிவிறக்கிய பாடல் பட்டியல்</string>
-    <string name="song_gestures">பாடல் சைகைகள்</string>
     <string name="menu_keyboard_shortcuts">விசைப்பலகைக் குறுக்குவழிகள்</string>
     <string name="add">சேர்</string>
     <string name="lyrics_share_artwork_failed">அட்டைப்படத்தை ஏற்ற முடியவில்லை. ஒரே நிறப் பின்னணியுடன் பகிரலாம்.</string>
@@ -2182,7 +2094,6 @@
     <string name="wizard_multiple_variants">பல வகைகள் உள்ளன</string>
     <string name="sign_in_discord">Discord இல் உள்நுழை</string>
     <string name="ai_test_connection_failed">இணைப்பு தோல்வியடைந்தது. உள்நுழைவு விவரங்களையும் மாதிரிகளையும் சரிபார்க்கவும்.</string>
-    <string name="search_music">இசையைத் தேடு</string>
     <string name="statistics_period_summary_no_time">%1$s: %2$s.</string>
     <string name="settings_privacy_description">வரலாறு, திரைப்பிடிப்புக் கட்டுப்பாடுகள்</string>
     <string name="block_artist">கலைஞரைத் தடு</string>
@@ -2253,7 +2164,6 @@
     <string name="ai_translation_mode_transcribed">ஒலிபெயர்ப்பு</string>
     <string name="import_action_choose_file">கோப்பைத் தேர்ந்தெடு</string>
     <string name="menu_application_logs">செயலிப் பதிவுகள்</string>
-    <string name="settings_crop_album_art">ஆல்பம் அட்டையைச் செதுக்கு</string>
     <string name="top_playlist_title">எனது முதல் 100</string>
     <string name="sensitive_backup">தனிப்பட்ட தரவுள்ள காப்புப்பிரதி</string>
     <string name="import_error_empty_input">உள்ளீடு காலியாக இருக்கக்கூடாது</string>
@@ -2261,7 +2171,6 @@
     <string name="settings_notification_access_summary">WAV0க்கு Android அனுமதிக்கும் அறிவிப்புகளைத் தேர்ந்தெடு</string>
     <string name="app_icon_original">அசல்</string>
     <string name="device_connect_enable">இயக்கு</string>
-    <string name="updates_nightly_builds">இரவுப் பதிப்புகள்</string>
     <string name="listen_together_disconnected">இணைப்பு துண்டிக்கப்பட்டது</string>
     <string name="album_charts">முன்னணி ஆல்பங்கள்</string>
     <string name="lyrics_text_color">பாடல் வரிகளின் உரை நிறம்</string>
@@ -2282,7 +2191,6 @@
     <string name="privacy_diagnostics">பிழை கண்டறிதல்</string>
     <string name="credits_creator">Metrolist உருவாக்கியவர்</string>
     <string name="theme_mode">கருப்பொருள் பயன்முறை</string>
-    <string name="collection_sort_newest">புதியவை முதலில்</string>
     <string name="ai_deepl_formality_more">முறையான நடை</string>
     <string name="playlist_removed_from_youtube">இந்தப் பாடல் பட்டியல் YouTube Music இல் இனி கிடைக்காததால் உங்கள் நூலகத்திலிருந்து அகற்றப்பட்டது. பதிவிறக்கிய பாடல்கள் தொடர்ந்து கிடைக்கும்.</string>
     <string name="sync_playlist">பாடல் பட்டியலை ஒத்திசை</string>
@@ -2311,7 +2219,6 @@
     <string name="lyrics_provider_lyrics_plus_description">பல சேவைகளிலிருந்து சொல் அல்லது வரி நேரங்கள், பாடகர் பங்குகள், பின்னணிக் குரல்கள் மற்றும் ஒலிபெயர்ப்புகளை வழங்கும் மூலம்</string>
     <string name="credits">நன்றிகள்</string>
     <string name="switch_youtube_channel">YouTube சேனலை மாற்று</string>
-    <string name="android_auto_pinned_playlists_count">பொருத்தியவை: %2$d இல் %1$d</string>
     <string name="done">முடிந்தது</string>
     <string name="create_backup_dialog_title">WAV0 காப்புப்பிரதியை உருவாக்கு</string>
     <string name="menu_back">பின்செல்</string>
@@ -2327,11 +2234,8 @@
     <string name="search_episodes">அத்தியாயங்களைத் தேடு</string>
     <string name="duration_three_units">%1$s, %2$s, %3$s</string>
     <string name="switch_to_video">வீடியோவுக்கு மாறு</string>
-    <string name="matugen_colors_description">~/.config/metrolist/matugen.properties இல் Matugen சேமிக்கும் பின்னணிப் பட வண்ணங்களைப் பயன்படுத்து</string>
     <string name="duration_two_units">%1$s, %2$s</string>
-    <string name="matugen_colors">Matugen வண்ணங்கள்</string>
     <string name="charts">தரவரிசைகள்</string>
-    <string name="cached_playlist">தற்காலிகமாகச் சேமித்தவை</string>
     <string name="customize_colors">வண்ணங்களைத் தனிப்பயனாக்கு</string>
     <string name="cancel">ரத்துசெய்</string>
     <string name="share_lyrics">பாடல் வரிகளைப் பகிர்</string>
@@ -2367,7 +2271,6 @@
     </plurals>
     <string name="classic_recommendations">பழைய பரிந்துரை முறை</string>
     <string name="classic_recommendations_desc">Metrolist 13 போல, நீங்கள் கேட்ட வரலாற்றிலிருந்து விரைவான தேர்வுகளை உருவாக்கி, YouTube உங்களுக்காகத் தேர்ந்தெடுத்த அடுத்த பாடல்களை வரிசையாக இயக்கு</string>
-    <string name="classic_recommendations_desc_desktop">Metrolist 13 போல, YouTube உங்களுக்காகத் தேர்ந்தெடுத்த அடுத்த பாடல்களை வரிசையாக இயக்கு</string>
     <string name="clearing_search_history">தேடல் வரலாறு அழிக்கப்படுகிறது…</string>
     <string name="clearing_search_history_progress">தேடல் வரலாறு அழிக்கப்படுகிறது… அகற்றுவதற்காக YouTube Music க்கு அனுப்பிய தேடல்கள்: %1$d</string>
     <string name="credits_desktop_lead">முதன்மை கணினிச் செயலி நிரலாளர்</string>
@@ -2378,8 +2281,6 @@
     <string name="discord_browsing">உலாவுகிறார்</string>
     <string name="metro_easter_egg_enabled">🚇 மெட்ரோவுக்கு வரவேற்கிறோம்! இடைவெளியைக் கவனியுங்கள்.</string>
     <string name="metro_easter_egg_disabled">மெட்ரோ பயன்முறை முடக்கப்பட்டது</string>
-    <string name="metro_easter_egg_title">மெட்ரோ பயன்முறை</string>
-    <string name="metro_easter_egg_description">இயக்க முன்னேற்றப் பட்டியில் MP14 ரயிலில் பயணியுங்கள். ரயில் ஓவியம் @ipsumhh (x.com/ipsumhh).</string>
     <string name="devtools_playback_log_title">செயலி நிகழ்வுப் பதிவு</string>
     <string name="devtools_playback_log_count">%1$d நிகழ்வுகள் பதிவாயின</string>
     <string name="devtools_playback_log_cleared">செயலிப் பதிவு அழிக்கப்பட்டது</string>
@@ -2414,18 +2315,6 @@
         <item quantity="one">%1$d கலைஞர் தடுக்கப்பட்டார்</item>
         <item quantity="other">%1$d கலைஞர்கள் தடுக்கப்பட்டனர்</item>
     </plurals>
-    <string name="android_auto_show_tracks">பாடல்களைக் காட்டு</string>
-    <string name="android_auto_song_playback_mode">தேடலில் பாடல் இயக்கம்</string>
-    <string name="android_auto_song_playback_mode_desc">தேடல் முடிவுகளில் ஒரு பாடலைக் கிளிக் செய்யும்போது எதை இயக்க வேண்டும் எனத் தேர்ந்தெடு</string>
-    <string name="android_auto_play_queue">தேடல் முடிவுகளின் வரிசை</string>
-    <string name="android_auto_play_single_song">தேர்ந்தெடுத்த பாடல் மட்டும்</string>
-    <string name="android_auto_play_radio">தேர்ந்தெடுத்த பாடலின் வானொலிக் கலவை</string>
-    <string name="android_auto_templates">ஓட்டுநருக்கான கார் திரைகள்</string>
-    <string name="android_auto_templates_desc">Android Auto இல் முகப்புப் பகுதிகளையும் முழு இயக்கத் திரையையும் காட்டு. வழக்கமான ஊடக உலாவியைப் பயன்படுத்த இதை முடக்கவும். மாற்றத்தைப் பயன்படுத்தத் தொலைபேசியை மீண்டும் இணைக்கவும்.</string>
-    <string name="android_auto_voice_search_name_conflict">குரல் தேடலில் பெயர் முரண்பாடுகள்</string>
-    <string name="android_auto_voice_search_name_conflict_desc">ஒரே பெயர் பாடலுக்கும் கலைஞருக்கும் பொருந்தினால் அந்தப் பாடலை இயக்குவதா அல்லது கலைஞரின் பாடல்களை இயக்குவதா எனத் தேர்ந்தெடுக்கவும்.</string>
-    <string name="android_auto_voice_search_prefer_song">பாடலுக்கு முன்னுரிமை</string>
-    <string name="android_auto_voice_search_prefer_artist">கலைஞருக்கு முன்னுரிமை</string>
     <string name="resume_on_open_title">மூடும்போது இசை இயங்கியிருந்தால்</string>
     <string name="resume_on_open_nothing">எதுவும் செய்யாதே</string>
     <string name="resume_on_open_continue">செயலியைத் திறந்ததும் தொடர்க</string>
@@ -2465,14 +2354,6 @@
     <string name="clear_fetched_lyrics">பெற்ற பாடல் வரிகளை அழி</string>
     <string name="clear_fetched_lyrics_description">தற்போதைய வழங்குநர்களிடம் மீண்டும் பாடல் வரிகளைப் பெறு. உங்கள் சொந்த வரிகள், பாடலுக்காக நீங்கள் தேர்ந்தெடுத்த வரிகள் மற்றும் நேரத் திருத்தங்கள் அப்படியே இருக்கும்.</string>
     <string name="clear_fetched_lyrics_confirm">வழங்குநர்களிடம் பெற்ற எல்லா வரிகளையும் நீக்கவா? ஒவ்வொரு பாடலும் அடுத்து இயங்கும்போது வரிகள் மீண்டும் பெறப்படும்.</string>
-    <string name="updates_install_method">புதுப்பிப்புகளை நிறுவும் முறை</string>
-    <string name="updates_install_method_desc">Root மற்றும் Shizuku உறுதிப்படுத்தல் கேட்காமல் புதுப்பிப்புகளை நிறுவும்.</string>
-    <string name="updates_install_method_system">Android தொகுப்பு நிறுவி</string>
-    <string name="updates_install_method_root">Root</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">Root அணுகல் மறுக்கப்பட்டது அல்லது கிடைக்கவில்லை</string>
-    <string name="updates_shizuku_unavailable">Shizuku இயங்கவில்லை</string>
-    <string name="updates_shizuku_denied">Shizuku அனுமதி மறுக்கப்பட்டது</string>
     <string name="updates_auto_install">புதுப்பிப்புகளைத் தானாக நிறுவு</string>
     <string name="updates_auto_install_desc">எதுவும் இயங்காதபோது புதுப்பிப்புகளைப் பதிவிறக்கி நிறுவு. இதற்கு root, Shizuku அல்லது செயலிகளை நிறுவ அனுமதியுள்ள Android 12 அல்லது பிந்தைய பதிப்பு தேவை.</string>
     <string name="listenbrainz_server_url">சேவையக URL</string>
@@ -2501,7 +2382,6 @@
     <string name="minimum_song_duration_desc">%1$d வினாடிகளுக்குக் குறைவான பாடல்களை மறை</string>
     <string name="block_ai_slop_artists">AI உருவாக்கிய இசையை மறை</string>
     <string name="block_ai_slop_artists_desc">திரையில் தெரியும் பாடல்களை YouTube Music மூலம் சரிபார்த்து AI உருவாக்கியதாகக் குறித்தவற்றை மறை. Override92/AiSList இல் உள்ள கலைஞர்களையும் மறை. CC BY-NC 4.0 பட்டியல் தினமும் புதுப்பிக்கப்படும். இணையமின்றியும் செயல்படும்.</string>
-    <string name="slider_standard_buffered">இடையகத்துடன் நிலையானது</string>
     <plurals name="equalizer_profile_count">
         <item quantity="one">%1$d சுயவிவரம்</item>
         <item quantity="other">%1$d சுயவிவரங்கள்</item>
@@ -2675,8 +2555,6 @@
         <item quantity="other">இந்தச் சாதனத்திலிருந்து %1$d பாடல்களை அகற்றவா?</item>
     </plurals>
     <string name="go_forward">முன்செல்</string>
-    <string name="pin_miniplayer_on_hyprland">எல்லாப் பணியிடங்களிலும் சிறு இசைப்பானைக் காட்டு</string>
-    <string name="pin_miniplayer_on_hyprland_description">அடுத்த முறை சிறு இசைப்பானைத் திறக்கும்போது Hyprland இல் மிதக்கும் சாளரத்தைப் பொருத்து</string>
     <string name="shortcut_play_pause">இயக்கு / இடைநிறுத்து</string>
     <string name="shortcut_seek_backward_forward">5 வினாடிகள் பின்னே / முன்னே தாவு</string>
     <string name="shortcut_volume_up_down">ஒலியை 10% உயர்த்து / குறை</string>
@@ -2707,8 +2585,6 @@
         <item quantity="one">%1$d நிமி</item>
         <item quantity="other">%1$d நிமி</item>
     </plurals>
-    <string name="desktop_show_taskbar_progress">பணிப்பட்டியில் இயக்க முன்னேற்றத்தைக் காட்டு</string>
-    <string name="desktop_show_taskbar_progress_desc">பணிப்பட்டிச் சின்னத்தில் தற்போதைய பாடலின் முன்னேற்றத்தைக் காட்டு</string>
     <string name="tray_hide_miniplayer">சிறு இசைப்பானை மறை</string>
     <string name="login_webview2_unavailable">இந்தக் கணினியில் Microsoft Edge WebView2 இல்லை அல்லது தடுக்கப்பட்டுள்ளது. அதனால் உள்நுழைவுச் சாளரத்தைத் திறக்க முடியாது. டோக்கன் மூலம் உள்நுழையவும்.</string>
     <string name="import_status_fetching_tracks">பாடல்கள் ஏற்றப்படுகின்றன: %1$d / %2$s…</string>
@@ -2772,7 +2648,6 @@
     <string name="discord_time_left">மீதம் %1$s</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">நீங்கள் இசையைத் தொடங்கினீர்கள்.</string>
     <string name="wrapped_time_heading">பயனுள்ள நேரம்</string>
     <string name="wrapped_year">உங்கள் %1$s Wrapped</string>

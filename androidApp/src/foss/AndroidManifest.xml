@@ -16,8 +16,5 @@
         <receiver
             android:name="com.metrolist.android.update.UpdateInstallReceiver"
             tools:node="remove" />
-        <provider
-            android:name="rikka.shizuku.ShizukuProvider"
-            tools:node="remove" />
     </application>
 </manifest>

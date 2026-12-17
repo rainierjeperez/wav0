@@ -79,13 +79,11 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.model.LyricsProvider
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.settings.SliderStyle
 import com.metrolist.shared.settings.ThemeMode
 import com.metrolist.shared.ui.components.ExpressiveSwitch
 import com.metrolist.shared.ui.components.ReorderMenu
 import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.components.singleLineMarquee
-import com.metrolist.shared.ui.components.sliders.PlaybackProgressSlider
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -307,85 +305,6 @@ internal fun ThemeModePreview(
             }
         }
     }
-}
-
-@Composable
-internal fun sliderStyleChoices(): List<SettingsChoice> =
-    buildList {
-        add(
-            SettingsChoice(
-                SliderStyle.DEFAULT.name,
-                stringResource(Res.string.slider_standard),
-                preview = { SliderStylePreview(SliderStyle.DEFAULT) },
-            ),
-        )
-        add(
-            SettingsChoice(
-                SliderStyle.DEFAULT_BUFFERED.name,
-                stringResource(Res.string.slider_standard_buffered),
-                preview = { SliderStylePreview(SliderStyle.DEFAULT_BUFFERED, bufferedFraction = 0.85f) },
-            ),
-        )
-        add(
-            SettingsChoice(
-                SliderStyle.WAVY.name,
-                stringResource(Res.string.wavy),
-                preview = { SliderStylePreview(SliderStyle.WAVY) },
-            ),
-        )
-        add(
-            SettingsChoice(
-                SliderStyle.SLIM.name,
-                stringResource(Res.string.slim),
-                preview = { SliderStylePreview(SliderStyle.SLIM) },
-            ),
-        )
-        add(
-            SettingsChoice(
-                SliderStyle.SQUIGGLY.name,
-                stringResource(Res.string.squiggly),
-                preview = { SliderStylePreview(SliderStyle.SQUIGGLY) },
-            ),
-        )
-        if (Settings.shared.metroEasterEggUnlocked || Settings.shared.sliderStyle == SliderStyle.METRO) {
-            add(
-                SettingsChoice(
-                    SliderStyle.METRO.name,
-                    stringResource(Res.string.metro_easter_egg_title),
-                    preview = { SliderStylePreview(SliderStyle.METRO) },
-                ),
-            )
-        }
-    }
-
-@Composable
-internal fun SliderStylePreview(
-    style: SliderStyle,
-    modifier: Modifier = Modifier.width(72.dp),
-    trackThicknessDp: Float = Settings.shared.sliderTrackThicknessDp,
-    bufferedFraction: Float = 0f,
-) {
-    val defaultColors = SliderDefaults.colors()
-    val colors =
-        SliderDefaults.colors(
-            disabledThumbColor = defaultColors.thumbColor,
-            disabledActiveTrackColor = defaultColors.activeTrackColor,
-            disabledActiveTickColor = defaultColors.activeTickColor,
-            disabledInactiveTrackColor = defaultColors.inactiveTrackColor,
-            disabledInactiveTickColor = defaultColors.inactiveTickColor,
-        )
-    PlaybackProgressSlider(
-        value = 0.6f,
-        onValueChange = {},
-        onValueChangeFinished = {},
-        modifier = modifier.clearAndSetSemantics {},
-        style = style,
-        colors = colors,
-        isPlaying = true,
-        bufferedFraction = bufferedFraction,
-        trackThicknessDp = trackThicknessDp,
-        enabled = false,
-    )
 }
 
 @Composable

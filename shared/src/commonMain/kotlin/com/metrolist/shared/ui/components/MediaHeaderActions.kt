@@ -77,10 +77,8 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.clear_search
 import com.metrolist.shared.generated.resources.search_songs
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.playback.retainPlaybackKeyFocus
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -102,12 +100,11 @@ fun InlineSearchRow(
     val searchButtonFocus = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
     val inputModeManager = LocalInputModeManager.current
-    val isTv = LocalIsTv.current
     var wasSearchOpen by remember { mutableStateOf(false) }
     var restoreFocus by remember { mutableStateOf(false) }
     LaunchedEffect(isSearchOpen) {
         if (wasSearchOpen && !isSearchOpen) {
-            restoreFocus = isTv || inputModeManager.inputMode == InputMode.Keyboard
+            restoreFocus = inputModeManager.inputMode == InputMode.Keyboard
             focusManager.clearFocus()
         }
         wasSearchOpen = isSearchOpen
@@ -144,7 +141,7 @@ fun InlineSearchRow(
                     if (onSearchToggle != null) {
                         IconButton(
                             onClick = onSearchToggle,
-                            modifier = Modifier.focusRequester(searchButtonFocus).tvFocusHighlight(CircleShape),
+                            modifier = Modifier.focusRequester(searchButtonFocus),
                             shapes = IconButtonDefaults.shapes(),
                         ) {
                             Icon(MetrolistIcons.Default.Search, placeholder, tint = MaterialTheme.colorScheme.onSurfaceVariant)

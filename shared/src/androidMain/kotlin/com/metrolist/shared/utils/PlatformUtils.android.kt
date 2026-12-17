@@ -64,7 +64,6 @@ actual fun getAppArchitecture(): String = (if (Process.is64Bit()) Build.SUPPORTE
 
 actual val isPullToRefreshSupported: Boolean = true
 
-actual val isDesktop: Boolean = false
 
 actual val pacesLyricsFrames: Boolean = false
 

@@ -29,7 +29,6 @@ import com.metrolist.shared.generated.resources.playlist_reorder
 import com.metrolist.shared.ui.components.DropdownMenuPopup
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.groupedMenuItemShapes
-import com.metrolist.shared.ui.tv.tvFocusHighlight
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -47,7 +46,7 @@ internal fun ReorderMenu(
     Box(modifier) {
         IconButton(
             onClick = { expanded = true },
-            modifier = Modifier.tvFocusHighlight(CircleShape).then(dragHandleModifier),
+            modifier = Modifier.then(dragHandleModifier),
             shapes = IconButtonDefaults.shapes(),
             colors =
                 if (onArtwork) {
@@ -69,7 +68,7 @@ internal fun ReorderMenu(
                 DropdownMenuItem(
                     text = { Text(stringResource(Res.string.move_to_top)) },
                     shape = groupedMenuItemShapes(0, 4).shape,
-                    modifier = Modifier.tvFocusHighlight(),
+                    modifier = Modifier,
                     enabled = onMoveToTop != null,
                     onClick = {
                         expanded = false
@@ -79,7 +78,7 @@ internal fun ReorderMenu(
                 DropdownMenuItem(
                     text = { Text(stringResource(Res.string.move_up)) },
                     shape = groupedMenuItemShapes(1, 4).shape,
-                    modifier = Modifier.tvFocusHighlight(),
+                    modifier = Modifier,
                     enabled = onMoveUp != null,
                     onClick = {
                         expanded = false
@@ -89,7 +88,7 @@ internal fun ReorderMenu(
                 DropdownMenuItem(
                     text = { Text(stringResource(Res.string.move_down)) },
                     shape = groupedMenuItemShapes(2, 4).shape,
-                    modifier = Modifier.tvFocusHighlight(),
+                    modifier = Modifier,
                     enabled = onMoveDown != null,
                     onClick = {
                         expanded = false
@@ -99,7 +98,7 @@ internal fun ReorderMenu(
                 DropdownMenuItem(
                     text = { Text(stringResource(Res.string.move_to_bottom)) },
                     shape = groupedMenuItemShapes(3, 4).shape,
-                    modifier = Modifier.tvFocusHighlight(),
+                    modifier = Modifier,
                     enabled = onMoveToBottom != null,
                     onClick = {
                         expanded = false

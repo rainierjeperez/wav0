@@ -46,20 +46,16 @@ import org.jetbrains.compose.resources.pluralStringResource
 fun AlbumHeader(
     album: AlbumItem,
     songs: List<SongItem>,
-    isWide: Boolean,
     modifier: Modifier = Modifier,
     onArtistClick: (String) -> Unit,
     description: String?,
     showMoreLabel: String,
     showLessLabel: String,
-    isMedium: Boolean = false,
     mediumArtworkSize: Dp = 176.dp,
     actions: @Composable (() -> Unit)? = null,
     titleModifier: Modifier = Modifier,
 ) {
     CollectionHeader(
-        isWide = isWide,
-        isMedium = isMedium,
         modifier = modifier,
         mediumArtworkSize = mediumArtworkSize,
         artwork = { artworkModifier, cornerRadius -> AlbumHeaderArtwork(album, artworkModifier, cornerRadius) },

@@ -20,19 +20,12 @@ import androidx.compose.ui.Modifier
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.AndroidRefreshRateMode
 import com.metrolist.shared.settings.AnimatedCoverResolution
-import com.metrolist.shared.settings.AppLayout
 import com.metrolist.shared.settings.DensityScale
-import com.metrolist.shared.settings.LibraryGridColumnsRange
-import com.metrolist.shared.settings.MiniPlayerType
 import com.metrolist.shared.settings.MusicVideoQuality
 import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.PlayerThumbnailStyle
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.settings.SliderStyle
 import com.metrolist.shared.settings.ThemeMode
-import com.metrolist.shared.settings.desktopDefaultOpenTab
-import com.metrolist.shared.settings.desktopDefaultOpenTabs
-import com.metrolist.shared.settings.isDesktopMac
 import com.metrolist.shared.settings.normalizeDefaultOpenTab
 import com.metrolist.shared.settings.updateDefaultOpenTab
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -106,21 +99,12 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     ) { host.onHostChoiceSelected(SettingsHostChoice.APP_ICON, it) }
                 }
             }
-            if (host.platform == SettingsPlatform.DESKTOP) {
-                switch(
-                    id = "matugen",
-                    title = stringResource(Res.string.matugen_colors),
-                    description = stringResource(Res.string.matugen_colors_description),
-                    checked = settings.matugenTheme,
-                ) { settings.matugenTheme = it }
-            }
-            val matugenActive = host.platform == SettingsPlatform.DESKTOP && settings.matugenTheme
             switch(
                 id = "materialYou",
                 title = stringResource(Res.string.material_you),
                 description = stringResource(Res.string.material_you_description),
                 checked = settings.materialYouEnabled,
-                enabled = !matugenActive,
+                enabled = true,
             ) { settings.materialYouEnabled = it }
             switch(
                 id = "uiEnhancements",
@@ -128,7 +112,7 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 description = stringResource(Res.string.ui_enhancements_description),
                 checked = settings.uiEnhancements,
             ) { settings.uiEnhancements = it }
-            if (!settings.materialYouEnabled && !matugenActive) {
+            if (!settings.materialYouEnabled) {
                 custom(
                     id = "themeColor",
                     title = stringResource(Res.string.settings_theme_color),
@@ -150,7 +134,7 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 title = stringResource(Res.string.song_artwork_colors),
                 description = stringResource(Res.string.song_artwork_colors_description),
                 checked = settings.dynamicTheme,
-                enabled = settings.materialYouEnabled && !matugenActive,
+                enabled = settings.materialYouEnabled,
             ) { settings.dynamicTheme = it }
             if (SettingsPageId.FONTS in host.availablePages) {
                 navigation(
@@ -169,20 +153,7 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 checked = settings.multilineSongTitles,
             ) { settings.multilineSongTitles = it }
         }
-        if (host.platform == SettingsPlatform.DESKTOP) {
-            group("libraryGrid", stringResource(Res.string.library)) {
-                choice(
-                    id = "libraryGridColumns",
-                    title = stringResource(Res.string.settings_library_grid_columns),
-                    valueLabel = settings.libraryGridColumns.toString(),
-                    choices = LibraryGridColumnsRange.map { SettingsChoice(it.toString(), it.toString()) },
-                    selectedChoiceId = settings.libraryGridColumns.toString(),
-                    description = stringResource(Res.string.settings_library_density_summary),
-                ) { settings.libraryGridColumns = it.toInt() }
-            }
-        }
-        if (host.platform == SettingsPlatform.ANDROID || host.platform == SettingsPlatform.DESKTOP ||
-            host.platform == SettingsPlatform.IOS
+        if (host.platform == SettingsPlatform.ANDROID || host.platform == SettingsPlatform.IOS
         ) {
             val densityChoices =
                 DensityScale.entries.map { scale ->
@@ -245,285 +216,126 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 }
             }
         }
-        if (host.platform == SettingsPlatform.DESKTOP) {
-            group("tabs", stringResource(Res.string.appearance_navigation_tabs)) {
-                val tabChoices =
-                    settings.desktopDefaultOpenTabs().map { tab ->
-                        SettingsChoice(
-                            tab,
-                            stringResource(
-                                when (tab) {
-                                    "HOME" -> Res.string.home
-                                    "SEARCH" -> Res.string.search
-                                    "TRACKS" -> Res.string.tracks
-                                    "FAVORITES" -> Res.string.favorites
-                                    "DOWNLOADS" -> Res.string.downloads
-                                    "ARTISTS" -> Res.string.artists
-                                    "ALBUMS" -> Res.string.albums
-                                    "PLAYLISTS" -> Res.string.playlists
-                                    "PODCASTS" -> Res.string.podcasts
-                                    else -> Res.string.library
-                                },
-                            ),
-                        )
-                    }
-                val selectedTab = settings.desktopDefaultOpenTab()
-                choice(
-                    id = "defaultOpenTab",
-                    title = stringResource(Res.string.appearance_default_open_tab),
-                    valueLabel = tabChoices.first { it.id == selectedTab }.label,
-                    choices = tabChoices,
-                    selectedChoiceId = selectedTab,
-                    description = stringResource(Res.string.settings_initial_tab_summary),
-                ) { settings.updateDefaultOpenTab(it) }
-            }
-        }
-        if (host.platform == SettingsPlatform.DESKTOP) {
-            val appLayoutChoices =
-                listOf(
-                    SettingsChoice(AppLayout.EXPRESS.name, stringResource(Res.string.settings_layout_canvas)),
-                    SettingsChoice(AppLayout.FOCUSED.name, stringResource(Res.string.settings_layout_stage)),
+        group("playerAppearance", stringResource(Res.string.appearance_player)) {
+            if (SettingsPageId.PLAYER_STYLE in host.availablePages) {
+                navigation(
+                    id = "playerStyle",
+                    title = stringResource(Res.string.appearance_player_style),
+                    destination = SettingsPageId.PLAYER_STYLE,
+                    description = stringResource(Res.string.appearance_player_style_description),
                 )
-            val selectedAppLayout =
-                when (settings.appLayout) {
-                    AppLayout.COMFORTABLE -> AppLayout.EXPRESS
-                    AppLayout.DYNAMIC -> AppLayout.FOCUSED
-                    else -> settings.appLayout
-                }
-            group("desktopLayouts", stringResource(Res.string.settings_layouts)) {
-                choice(
-                    id = "appLayout",
-                    title = stringResource(Res.string.settings_app_layout),
-                    valueLabel = appLayoutChoices.first { it.id == selectedAppLayout.name }.label,
-                    choices = appLayoutChoices,
-                    selectedChoiceId = selectedAppLayout.name,
-                    description = stringResource(Res.string.settings_app_layout_summary),
-                ) { settings.appLayout = AppLayout.valueOf(it) }
-                switch(
-                    id = "floatingSearch",
-                    title = stringResource(Res.string.settings_floating_search),
-                    description = stringResource(Res.string.settings_floating_search_description),
-                    checked = settings.floatingSearch,
-                ) { settings.floatingSearch = it }
-                switch(
-                    id = "systemWindowFrame",
-                    title = stringResource(Res.string.settings_system_window_frame),
-                    description = stringResource(Res.string.settings_system_window_frame_description),
-                    checked = settings.enableSystemWindowFrame,
-                ) {
-                    settings.enableSystemWindowFrame = it
-                    host.onSettingChanged(SettingsChangeEffect.RESTART, null)
-                }
-                switch(
-                    id = "disableWaylandScaleFix",
-                    title = stringResource(Res.string.settings_disable_wayland_fix),
-                    description = stringResource(Res.string.settings_disable_wayland_fix_description),
-                    checked = settings.disableWaylandScaleFix,
-                ) {
-                    settings.disableWaylandScaleFix = it
-                    host.onSettingChanged(SettingsChangeEffect.RESTART, null)
-                }
-                switch(
-                    id = "minimizeToTrayOnClose",
-                    title = stringResource(Res.string.desktop_minimize_to_tray),
-                    description = stringResource(Res.string.desktop_minimize_to_tray_desc),
-                    checked = settings.minimizeToTrayOnClose,
-                ) { settings.minimizeToTrayOnClose = it }
-                switch(
-                    id = "desktopTrayToggleOnClick",
-                    title = stringResource(Res.string.desktop_tray_toggle_on_click),
-                    description =
-                        stringResource(
-                            if (isDesktopMac()) {
-                                Res.string.desktop_tray_toggle_on_click_desc_mac
-                            } else {
-                                Res.string.desktop_tray_toggle_on_click_desc
-                            },
-                        ),
-                    checked = settings.desktopTrayToggleOnClick,
-                ) { settings.desktopTrayToggleOnClick = it }
-                switch(
-                    id = "showTaskbarProgress",
-                    title = stringResource(Res.string.desktop_show_taskbar_progress),
-                    description = stringResource(Res.string.desktop_show_taskbar_progress_desc),
-                    checked = settings.showTaskbarProgress,
-                ) { settings.showTaskbarProgress = it }
             }
-            if (host.supportsHyprlandMiniplayerPin) {
-                group("desktopMiniplayer", stringResource(Res.string.miniplayer)) {
-                    switch(
-                        id = "pinMiniplayerOnHyprland",
-                        title = stringResource(Res.string.pin_miniplayer_on_hyprland),
-                        description = stringResource(Res.string.pin_miniplayer_on_hyprland_description),
-                        checked = settings.pinMiniplayerOnHyprland,
-                    ) { settings.pinMiniplayerOnHyprland = it }
-                }
+            if (SettingsPageId.PLAYER_ARTWORK in host.availablePages) {
+                navigation(
+                    id = "playerArtwork",
+                    title = stringResource(Res.string.artwork),
+                    destination = SettingsPageId.PLAYER_ARTWORK,
+                    description = stringResource(Res.string.settings_artwork_overview),
+                )
             }
+            if (SettingsPageId.MINI_PLAYER_STYLE in host.availablePages) {
+                navigation(
+                    id = "miniPlayerStyle",
+                    title = stringResource(Res.string.appearance_mini_player),
+                    destination = SettingsPageId.MINI_PLAYER_STYLE,
+                    description = stringResource(Res.string.settings_mini_player_overview),
+                )
+            }
+            switch(
+                id = "playVideosInMiniPlayer",
+                title = stringResource(Res.string.appearance_play_videos_in_mini_player),
+                description =
+                    stringResource(
+                        if (settings.musicVideoPlaybackEnabled) {
+                            Res.string.appearance_play_videos_in_mini_player_desc
+                        } else {
+                            Res.string.mini_player_video_prerequisite
+                        },
+                    ),
+                enabled = settings.musicVideoPlaybackEnabled,
+                checked = settings.playVideosInMiniPlayer,
+            ) { settings.playVideosInMiniPlayer = it }
         }
-        if (host.platform != SettingsPlatform.DESKTOP) {
-            group("playerAppearance", stringResource(Res.string.appearance_player)) {
-                if (SettingsPageId.PLAYER_STYLE in host.availablePages) {
-                    navigation(
-                        id = "playerStyle",
-                        title = stringResource(Res.string.appearance_player_style),
-                        destination = SettingsPageId.PLAYER_STYLE,
-                        description = stringResource(Res.string.appearance_player_style_description),
-                    )
-                }
-                if (SettingsPageId.PLAYER_ARTWORK in host.availablePages) {
-                    navigation(
-                        id = "playerArtwork",
-                        title = stringResource(Res.string.artwork),
-                        destination = SettingsPageId.PLAYER_ARTWORK,
-                        description = stringResource(Res.string.settings_artwork_overview),
-                    )
-                }
-                if (SettingsPageId.MINI_PLAYER_STYLE in host.availablePages) {
-                    navigation(
-                        id = "miniPlayerStyle",
-                        title = stringResource(Res.string.appearance_mini_player),
-                        destination = SettingsPageId.MINI_PLAYER_STYLE,
-                        description = stringResource(Res.string.settings_mini_player_overview),
-                    )
-                }
-                switch(
-                    id = "playVideosInMiniPlayer",
-                    title = stringResource(Res.string.appearance_play_videos_in_mini_player),
-                    description =
-                        stringResource(
-                            if (settings.musicVideoPlaybackEnabled) {
-                                Res.string.appearance_play_videos_in_mini_player_desc
-                            } else {
-                                Res.string.mini_player_video_prerequisite
-                            },
-                        ),
-                    enabled = settings.musicVideoPlaybackEnabled,
-                    checked = settings.playVideosInMiniPlayer,
-                ) { settings.playVideosInMiniPlayer = it }
+        group("tabs", stringResource(Res.string.appearance_navigation_tabs)) {
+            switch(
+                id = "showHomeTab",
+                title = stringResource(Res.string.appearance_show_home_tab),
+                checked = settings.showBottomNavHome,
+            ) {
+                settings.showBottomNavHome = it
+                settings.defaultOpenTab =
+                    normalizeDefaultOpenTab(settings.defaultOpenTab, it, settings.showBottomNavSearch, settings.showBottomNavLibrary)
             }
-            group("tabs", stringResource(Res.string.appearance_navigation_tabs)) {
-                switch(
-                    id = "showHomeTab",
-                    title = stringResource(Res.string.appearance_show_home_tab),
-                    checked = settings.showBottomNavHome,
-                ) {
-                    settings.showBottomNavHome = it
-                    settings.defaultOpenTab =
-                        normalizeDefaultOpenTab(settings.defaultOpenTab, it, settings.showBottomNavSearch, settings.showBottomNavLibrary)
-                }
-                switch(
-                    id = "showSearchTab",
-                    title = stringResource(Res.string.appearance_show_search_tab),
-                    checked = settings.showBottomNavSearch,
-                ) {
-                    settings.showBottomNavSearch = it
-                    settings.defaultOpenTab =
-                        normalizeDefaultOpenTab(settings.defaultOpenTab, settings.showBottomNavHome, it, settings.showBottomNavLibrary)
-                }
-                switch(
-                    id = "showLibraryTab",
-                    title = stringResource(Res.string.appearance_show_library_tab),
-                    checked = settings.showBottomNavLibrary,
-                ) {
-                    settings.showBottomNavLibrary = it
-                    settings.defaultOpenTab =
-                        normalizeDefaultOpenTab(settings.defaultOpenTab, settings.showBottomNavHome, settings.showBottomNavSearch, it)
-                }
-                val tabChoices =
-                    buildList {
-                        if (settings.showBottomNavHome) add(SettingsChoice("HOME", stringResource(Res.string.home)))
-                        if (settings.showBottomNavSearch) add(SettingsChoice("SEARCH", stringResource(Res.string.search)))
-                        if (settings.showBottomNavLibrary) {
-                            add(SettingsChoice("LIBRARY", stringResource(Res.string.library)))
-                            if (host.platform == SettingsPlatform.ANDROID) {
-                                add(SettingsChoice("TRACKS", stringResource(Res.string.tracks)))
-                                add(SettingsChoice("FAVORITES", stringResource(Res.string.favorites)))
-                            }
-                            add(SettingsChoice("DOWNLOADS", stringResource(Res.string.downloads)))
-                            add(SettingsChoice("ARTISTS", stringResource(Res.string.artists)))
-                            add(SettingsChoice("ALBUMS", stringResource(Res.string.albums)))
-                            add(SettingsChoice("PLAYLISTS", stringResource(Res.string.playlists)))
-                            if (!settings.hidePodcasts) {
-                                add(SettingsChoice("PODCASTS", stringResource(Res.string.podcasts)))
-                            }
+            switch(
+                id = "showSearchTab",
+                title = stringResource(Res.string.appearance_show_search_tab),
+                checked = settings.showBottomNavSearch,
+            ) {
+                settings.showBottomNavSearch = it
+                settings.defaultOpenTab =
+                    normalizeDefaultOpenTab(settings.defaultOpenTab, settings.showBottomNavHome, it, settings.showBottomNavLibrary)
+            }
+            switch(
+                id = "showLibraryTab",
+                title = stringResource(Res.string.appearance_show_library_tab),
+                checked = settings.showBottomNavLibrary,
+            ) {
+                settings.showBottomNavLibrary = it
+                settings.defaultOpenTab =
+                    normalizeDefaultOpenTab(settings.defaultOpenTab, settings.showBottomNavHome, settings.showBottomNavSearch, it)
+            }
+            val tabChoices =
+                buildList {
+                    if (settings.showBottomNavHome) add(SettingsChoice("HOME", stringResource(Res.string.home)))
+                    if (settings.showBottomNavSearch) add(SettingsChoice("SEARCH", stringResource(Res.string.search)))
+                    if (settings.showBottomNavLibrary) {
+                        add(SettingsChoice("LIBRARY", stringResource(Res.string.library)))
+                        if (host.platform == SettingsPlatform.ANDROID) {
+                            add(SettingsChoice("TRACKS", stringResource(Res.string.tracks)))
+                            add(SettingsChoice("FAVORITES", stringResource(Res.string.favorites)))
                         }
-                        if (isEmpty()) add(SettingsChoice("MYSTERIOUS", stringResource(Res.string.mysterious_fourth_tab)))
+                        add(SettingsChoice("DOWNLOADS", stringResource(Res.string.downloads)))
+                        add(SettingsChoice("ARTISTS", stringResource(Res.string.artists)))
+                        add(SettingsChoice("ALBUMS", stringResource(Res.string.albums)))
+                        add(SettingsChoice("PLAYLISTS", stringResource(Res.string.playlists)))
+                        if (!settings.hidePodcasts) {
+                            add(SettingsChoice("PODCASTS", stringResource(Res.string.podcasts)))
+                        }
                     }
-                val normalized =
-                    normalizeDefaultOpenTab(
-                        settings.defaultOpenTab,
-                        settings.showBottomNavHome,
-                        settings.showBottomNavSearch,
-                        settings.showBottomNavLibrary,
-                        settings.hidePodcasts,
-                    )
-                choice(
-                    id = "defaultOpenTab",
-                    title = stringResource(Res.string.appearance_default_open_tab),
-                    valueLabel = tabChoices.firstOrNull { it.id == normalized }?.label,
-                    choices = tabChoices,
-                    selectedChoiceId = normalized,
-                    description = stringResource(Res.string.settings_initial_tab_summary),
-                ) { settings.updateDefaultOpenTab(it) }
-                if (host.platform == SettingsPlatform.ANDROID) {
-                    switch(
-                        id = "voiceSearch",
-                        title = stringResource(Res.string.voice_search),
-                        description = stringResource(Res.string.voice_search_setting_desc),
-                        checked = settings.voiceSearchEnabled,
-                    ) { settings.voiceSearchEnabled = it }
+                    if (isEmpty()) add(SettingsChoice("MYSTERIOUS", stringResource(Res.string.mysterious_fourth_tab)))
                 }
-            }
-        }
-        if (host.platform == SettingsPlatform.DESKTOP) {
-            group("playerAppearance", stringResource(Res.string.appearance_player)) {
-                if (SettingsPageId.PLAYER_STYLE in host.availablePages) {
-                    navigation(
-                        id = "playerStyle",
-                        title = stringResource(Res.string.appearance_player_style),
-                        destination = SettingsPageId.PLAYER_STYLE,
-                        description = stringResource(Res.string.appearance_player_style_description),
-                    )
-                }
-                if (SettingsPageId.PLAYER_ARTWORK in host.availablePages) {
-                    navigation(
-                        id = "playerArtwork",
-                        title = stringResource(Res.string.artwork),
-                        destination = SettingsPageId.PLAYER_ARTWORK,
-                        description = stringResource(Res.string.settings_artwork_overview),
-                    )
-                }
-            }
-        }
-        if (host.platform != SettingsPlatform.DESKTOP) {
-            group("gestures", stringResource(Res.string.song_gestures)) {
-                // Applies to both the player artwork swipe and the mini player swipe.
-                inlineSlider(
-                    id = "swipeSensitivity",
-                    title = stringResource(Res.string.appearance_mini_player_swipe_sensitivity),
-                    valueLabel = "${settings.swipeSensitivity.roundToInt()}${stringResource(Res.string.percent_symbol)}",
-                    value = settings.swipeSensitivity,
-                    defaultValue = settings.defaultValue(settings::swipeSensitivity),
-                    range = 0f..100f,
-                    steps = 99,
-                    description = stringResource(Res.string.settings_swipe_sensitivity_summary),
-                ) { settings.swipeSensitivity = it }
+            val normalized =
+                normalizeDefaultOpenTab(
+                    settings.defaultOpenTab,
+                    settings.showBottomNavHome,
+                    settings.showBottomNavSearch,
+                    settings.showBottomNavLibrary,
+                    settings.hidePodcasts,
+                )
+            choice(
+                id = "defaultOpenTab",
+                title = stringResource(Res.string.appearance_default_open_tab),
+                valueLabel = tabChoices.firstOrNull { it.id == normalized }?.label,
+                choices = tabChoices,
+                selectedChoiceId = normalized,
+                description = stringResource(Res.string.settings_initial_tab_summary),
+            ) { settings.updateDefaultOpenTab(it) }
+            if (host.platform == SettingsPlatform.ANDROID) {
                 switch(
-                    id = "swipeThumbnail",
-                    title = stringResource(Res.string.appearance_enable_swipe_to_change_track),
-                    checked = settings.swipeThumbnail,
-                ) { settings.swipeThumbnail = it }
+                    id = "voiceSearch",
+                    title = stringResource(Res.string.voice_search),
+                    description = stringResource(Res.string.voice_search_setting_desc),
+                    checked = settings.voiceSearchEnabled,
+                ) { settings.voiceSearchEnabled = it }
             }
         }
-        if (host.platform != SettingsPlatform.DESKTOP) {
-            group("misc", stringResource(Res.string.appearance_misc)) {
-                switch(
-                    id = "haptics",
-                    title = stringResource(Res.string.appearance_enable_haptic_feedback),
-                    description = stringResource(Res.string.appearance_enable_haptic_feedback_description),
-                    checked = settings.enableHapticFeedback,
-                ) { settings.enableHapticFeedback = it }
-            }
+        group("misc", stringResource(Res.string.appearance_misc)) {
+            switch(
+                id = "haptics",
+                title = stringResource(Res.string.appearance_enable_haptic_feedback),
+                description = stringResource(Res.string.appearance_enable_haptic_feedback_description),
+                checked = settings.enableHapticFeedback,
+            ) { settings.enableHapticFeedback = it }
         }
     }
 
@@ -584,13 +396,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 add(SettingsChoice(PlayerBackgroundStyle.LIQUID.name, stringResource(Res.string.liquid)))
             }
         val selectedBackground = settings.playerBackgroundStyle
-        val selectedSliderStyle =
-            when (settings.sliderStyle) {
-                SliderStyle.LINEAR -> SliderStyle.SLIM
-                SliderStyle.LINEAR_WAVY -> SliderStyle.WAVY
-                else -> settings.sliderStyle
-            }
-        val sliderChoices = sliderStyleChoices()
         page(
             id = SettingsPageId.PLAYER_STYLE,
             title = stringResource(Res.string.appearance_player_style),
@@ -627,34 +432,18 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     settings.playerThumbnailStyle = style
                 }
                 // The desktop player has its own layout.
-                if (host.platform != SettingsPlatform.DESKTOP) {
-                    switch(
-                        id = "immersivePlayer",
-                        title = stringResource(Res.string.immersive_player),
-                        description = stringResource(Res.string.immersive_player_description),
-                        checked = settings.immersivePlayer,
-                    ) { settings.immersivePlayer = it }
-                }
+                switch(
+                    id = "immersivePlayer",
+                    title = stringResource(Res.string.immersive_player),
+                    description = stringResource(Res.string.immersive_player_description),
+                    checked = settings.immersivePlayer,
+                ) { settings.immersivePlayer = it }
                 switch(
                     id = "monochromePlayerControls",
                     title = stringResource(Res.string.monochrome_player_controls),
                     description = stringResource(Res.string.monochrome_player_controls_description),
                     checked = settings.monochromePlayerControls,
                 ) { settings.monochromePlayerControls = it }
-                if (host.platform == SettingsPlatform.DESKTOP) {
-                    switch(
-                        id = "cropAlbumArt",
-                        title = stringResource(Res.string.settings_crop_album_art),
-                        description = stringResource(Res.string.settings_crop_album_art_description),
-                        checked = settings.cropAlbumArt,
-                    ) { settings.cropAlbumArt = it }
-                    switch(
-                        id = "swapPlayerControls",
-                        title = stringResource(Res.string.settings_swap_player_controls),
-                        description = stringResource(Res.string.settings_swap_player_controls_description),
-                        checked = settings.swapPlayerControls,
-                    ) { settings.swapPlayerControls = it }
-                }
             }
             group("background", stringResource(Res.string.background)) {
                 choice(
@@ -664,43 +453,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     choices = playerBackgroundChoices,
                     selectedChoiceId = selectedBackground.name,
                 ) { settings.playerBackgroundStyle = PlayerBackgroundStyle.valueOf(it) }
-            }
-            group("progress", stringResource(Res.string.progress_bar)) {
-                choice(
-                    id = "sliderStyle",
-                    title = stringResource(Res.string.slider_style),
-                    valueLabel = sliderChoices.firstOrNull { it.id == selectedSliderStyle.name }?.label ?: sliderChoices.first().label,
-                    choices = sliderChoices,
-                    selectedChoiceId = selectedSliderStyle.name,
-                ) { selected ->
-                    val newStyle =
-                        when (SliderStyle.valueOf(selected)) {
-                            SliderStyle.WAVY -> SliderStyle.LINEAR_WAVY
-                            SliderStyle.SLIM -> SliderStyle.LINEAR
-                            else -> SliderStyle.valueOf(selected)
-                        }
-                    settings.sliderStyle = newStyle
-                }
-                inlineSlider(
-                    id = "sliderThickness",
-                    enabled = !selectedSliderStyle.isStock && selectedSliderStyle != SliderStyle.METRO,
-                    title = stringResource(Res.string.slider_track_thickness),
-                    valueLabel = settings.sliderTrackThicknessDp.roundToInt().toString(),
-                    value = settings.sliderTrackThicknessDp.coerceIn(2f, 10f),
-                    defaultValue = settings.defaultValue(settings::sliderTrackThicknessDp),
-                    range = 2f..10f,
-                    steps = 7,
-                ) { settings.sliderTrackThicknessDp = it.roundToInt().toFloat() }
-                if (settings.metroEasterEggUnlocked) {
-                    switch(
-                        id = "metroEasterEgg",
-                        title = stringResource(Res.string.metro_easter_egg_title),
-                        description = stringResource(Res.string.metro_easter_egg_description),
-                        checked = selectedSliderStyle == SliderStyle.METRO,
-                    ) { enabled ->
-                        settings.sliderStyle = if (enabled) SliderStyle.METRO else SliderStyle.DEFAULT
-                    }
-                }
             }
         }
     }
@@ -744,14 +496,12 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     description = stringResource(Res.string.enable_animated_covers_desc),
                     checked = settings.enableAnimatedCovers,
                 ) { settings.enableAnimatedCovers = it }
-                if (host.platform != SettingsPlatform.DESKTOP) {
-                    switch(
-                        id = "disableAnimatedArtworkOnMobileData",
-                        title = stringResource(Res.string.disable_animated_artwork_on_mobile_data),
-                        description = stringResource(Res.string.disable_animated_artwork_on_mobile_data_desc),
-                        checked = settings.disableAnimatedArtworkOnMobileData,
-                    ) { settings.disableAnimatedArtworkOnMobileData = it }
-                }
+                switch(
+                    id = "disableAnimatedArtworkOnMobileData",
+                    title = stringResource(Res.string.disable_animated_artwork_on_mobile_data),
+                    description = stringResource(Res.string.disable_animated_artwork_on_mobile_data_desc),
+                    checked = settings.disableAnimatedArtworkOnMobileData,
+                ) { settings.disableAnimatedArtworkOnMobileData = it }
                 choice(
                     id = "animatedCoverResolution",
                     title = stringResource(Res.string.animated_cover_resolution),
@@ -766,12 +516,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
     }
 
     if (SettingsPageId.MINI_PLAYER_STYLE in host.availablePages) {
-        val miniPlayerTypeChoices =
-            listOf(
-                SettingsChoice(MiniPlayerType.EXPRESSIVE.name, stringResource(Res.string.player_type_expressive)),
-                SettingsChoice(MiniPlayerType.MODERN.name, stringResource(Res.string.player_type_modern)),
-                SettingsChoice(MiniPlayerType.VINTAGE.name, stringResource(Res.string.player_type_vintage)),
-            )
         val miniPlayerBackgroundChoices =
             listOf(
                 SettingsChoice("DEFAULT", stringResource(Res.string.themed)),
@@ -789,108 +533,67 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
             tone = SettingsTone.ROSE,
         ) {
             group("style", stringResource(Res.string.appearance_style)) {
-                choice(
-                    id = "miniPlayerType",
-                    title = stringResource(Res.string.appearance_mini_player_type),
-                    description = stringResource(Res.string.settings_player_layout_summary),
-                    valueLabel = miniPlayerTypeChoices.first { it.id == settings.miniPlayerType.name }.label,
-                    choices = miniPlayerTypeChoices,
-                    selectedChoiceId = settings.miniPlayerType.name,
-                ) { settings.miniPlayerType = MiniPlayerType.valueOf(it) }
-                if (settings.miniPlayerType != MiniPlayerType.EXPRESSIVE) {
-                    choice(
-                        id = "miniPlayerBackground",
-                        title = stringResource(Res.string.player_background_style),
-                        valueLabel = miniPlayerBackgroundChoices.first { it.id == selectedMiniPlayerBackground }.label,
-                        choices = miniPlayerBackgroundChoices,
-                        selectedChoiceId = selectedMiniPlayerBackground,
-                    ) { settings.miniPlayerBackgroundStyle = it }
-                }
             }
-            if (settings.miniPlayerType == MiniPlayerType.EXPRESSIVE) {
-                group("expressiveControls", stringResource(Res.string.menu_controls)) {
+            group("expressiveControls", stringResource(Res.string.menu_controls)) {
+                switch(
+                    id = "expressiveMiniPlayerCookieArtwork",
+                    title = stringResource(Res.string.mini_player_cookie_artwork),
+                    checked = settings.expressiveMiniPlayerCookieArtwork,
+                ) { settings.expressiveMiniPlayerCookieArtwork = it }
+                if (settings.expressiveMiniPlayerCookieArtwork) {
                     switch(
-                        id = "expressiveMiniPlayerCookieArtwork",
-                        title = stringResource(Res.string.mini_player_cookie_artwork),
-                        checked = settings.expressiveMiniPlayerCookieArtwork,
-                    ) { settings.expressiveMiniPlayerCookieArtwork = it }
-                    if (settings.expressiveMiniPlayerCookieArtwork) {
-                        switch(
-                            id = "expressiveMiniPlayerShapeMotion",
-                            title = stringResource(Res.string.mini_player_shape_motion),
-                            checked = settings.expressiveMiniPlayerShapeMotion,
-                        ) { settings.expressiveMiniPlayerShapeMotion = it }
-                    }
-                    switch(
-                        id = "showExpressiveMiniPlayerProgress",
-                        title = stringResource(Res.string.mini_player_progress_overlay),
-                        checked = settings.showExpressiveMiniPlayerProgress,
-                        description = stringResource(Res.string.settings_mini_player_progress_summary),
-                    ) { settings.showExpressiveMiniPlayerProgress = it }
-                    switch(
-                        id = "expressiveMiniPlayerArtworkPlayback",
-                        title = stringResource(Res.string.mini_player_artwork_playback),
-                        checked = settings.expressiveMiniPlayerArtworkPlayback,
-                    ) { settings.expressiveMiniPlayerArtworkPlayback = it }
-                    switch(
-                        id = "showExpressiveMiniPlayerPreviousButton",
-                        title = stringResource(Res.string.previous),
-                        checked = settings.showExpressiveMiniPlayerPreviousButton,
-                        description = stringResource(Res.string.settings_mini_player_control_summary),
-                    ) { settings.showExpressiveMiniPlayerPreviousButton = it }
-                    switch(
-                        id = "showExpressiveMiniPlayerPlayPauseButton",
-                        title = stringResource(Res.string.mini_player_play_pause_button),
-                        checked = settings.showExpressiveMiniPlayerPlayPauseButton,
-                        description = stringResource(Res.string.settings_mini_player_control_summary),
-                    ) { settings.showExpressiveMiniPlayerPlayPauseButton = it }
-                    switch(
-                        id = "showExpressiveMiniPlayerNextButton",
-                        title = stringResource(Res.string.next),
-                        checked = settings.showExpressiveMiniPlayerNextButton,
-                        description = stringResource(Res.string.settings_mini_player_control_summary),
-                    ) { settings.showExpressiveMiniPlayerNextButton = it }
-                    switch(
-                        id = "showExpressiveMiniPlayerPlaylistButton",
-                        title = stringResource(Res.string.add_to_playlist),
-                        checked = settings.showExpressiveMiniPlayerPlaylistButton,
-                        description = stringResource(Res.string.settings_mini_player_control_summary),
-                    ) { settings.showExpressiveMiniPlayerPlaylistButton = it }
-                    switch(
-                        id = "showExpressiveMiniPlayerSubscribeButton",
-                        title = stringResource(Res.string.subscribe),
-                        checked = settings.showExpressiveMiniPlayerSubscribeButton,
-                        description = stringResource(Res.string.settings_mini_player_control_summary),
-                    ) { settings.showExpressiveMiniPlayerSubscribeButton = it }
-                    switch(
-                        id = "showExpressiveMiniPlayerLikeButton",
-                        title = stringResource(Res.string.action_like),
-                        checked = settings.showExpressiveMiniPlayerLikeButton,
-                        description = stringResource(Res.string.settings_mini_player_control_summary),
-                    ) { settings.showExpressiveMiniPlayerLikeButton = it }
+                        id = "expressiveMiniPlayerShapeMotion",
+                        title = stringResource(Res.string.mini_player_shape_motion),
+                        checked = settings.expressiveMiniPlayerShapeMotion,
+                    ) { settings.expressiveMiniPlayerShapeMotion = it }
                 }
-            }
-            if (settings.miniPlayerType == MiniPlayerType.MODERN) {
-                group("controls", stringResource(Res.string.menu_controls)) {
-                    switch(
-                        id = "showMiniPlayerPlaylistButton",
-                        title = stringResource(Res.string.add_to_playlist),
-                        checked = settings.showMiniPlayerPlaylistButton,
-                        description = stringResource(Res.string.settings_mini_player_control_summary),
-                    ) { settings.showMiniPlayerPlaylistButton = it }
-                    switch(
-                        id = "showMiniPlayerLikeButton",
-                        title = stringResource(Res.string.action_like),
-                        checked = settings.showMiniPlayerLikeButton,
-                        description = stringResource(Res.string.settings_mini_player_control_summary),
-                    ) { settings.showMiniPlayerLikeButton = it }
-                    switch(
-                        id = "showMiniPlayerSubscribeButton",
-                        title = stringResource(Res.string.subscribe),
-                        checked = settings.showMiniPlayerSubscribeButton,
-                        description = stringResource(Res.string.settings_mini_player_control_summary),
-                    ) { settings.showMiniPlayerSubscribeButton = it }
-                }
+                switch(
+                    id = "showExpressiveMiniPlayerProgress",
+                    title = stringResource(Res.string.mini_player_progress_overlay),
+                    checked = settings.showExpressiveMiniPlayerProgress,
+                    description = stringResource(Res.string.settings_mini_player_progress_summary),
+                ) { settings.showExpressiveMiniPlayerProgress = it }
+                switch(
+                    id = "expressiveMiniPlayerArtworkPlayback",
+                    title = stringResource(Res.string.mini_player_artwork_playback),
+                    checked = settings.expressiveMiniPlayerArtworkPlayback,
+                ) { settings.expressiveMiniPlayerArtworkPlayback = it }
+                switch(
+                    id = "showExpressiveMiniPlayerPreviousButton",
+                    title = stringResource(Res.string.previous),
+                    checked = settings.showExpressiveMiniPlayerPreviousButton,
+                    description = stringResource(Res.string.settings_mini_player_control_summary),
+                ) { settings.showExpressiveMiniPlayerPreviousButton = it }
+                switch(
+                    id = "showExpressiveMiniPlayerPlayPauseButton",
+                    title = stringResource(Res.string.mini_player_play_pause_button),
+                    checked = settings.showExpressiveMiniPlayerPlayPauseButton,
+                    description = stringResource(Res.string.settings_mini_player_control_summary),
+                ) { settings.showExpressiveMiniPlayerPlayPauseButton = it }
+                switch(
+                    id = "showExpressiveMiniPlayerNextButton",
+                    title = stringResource(Res.string.next),
+                    checked = settings.showExpressiveMiniPlayerNextButton,
+                    description = stringResource(Res.string.settings_mini_player_control_summary),
+                ) { settings.showExpressiveMiniPlayerNextButton = it }
+                switch(
+                    id = "showExpressiveMiniPlayerPlaylistButton",
+                    title = stringResource(Res.string.add_to_playlist),
+                    checked = settings.showExpressiveMiniPlayerPlaylistButton,
+                    description = stringResource(Res.string.settings_mini_player_control_summary),
+                ) { settings.showExpressiveMiniPlayerPlaylistButton = it }
+                switch(
+                    id = "showExpressiveMiniPlayerSubscribeButton",
+                    title = stringResource(Res.string.subscribe),
+                    checked = settings.showExpressiveMiniPlayerSubscribeButton,
+                    description = stringResource(Res.string.settings_mini_player_control_summary),
+                ) { settings.showExpressiveMiniPlayerSubscribeButton = it }
+                switch(
+                    id = "showExpressiveMiniPlayerLikeButton",
+                    title = stringResource(Res.string.action_like),
+                    checked = settings.showExpressiveMiniPlayerLikeButton,
+                    description = stringResource(Res.string.settings_mini_player_control_summary),
+                ) { settings.showExpressiveMiniPlayerLikeButton = it }
             }
         }
     }

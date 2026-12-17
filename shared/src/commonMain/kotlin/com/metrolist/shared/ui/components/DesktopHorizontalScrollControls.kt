@@ -25,7 +25,6 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.next
 import com.metrolist.shared.generated.resources.previous
 import com.metrolist.shared.ui.icons.MetrolistIcons
-import com.metrolist.shared.utils.isDesktop
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
@@ -36,10 +35,8 @@ fun DesktopHorizontalScrollControls(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    if (!isDesktop) {
-        content()
-        return
-    }
+    content()
+    return
     val scrollState = horizontalScrollState(state)
     val scope = rememberCoroutineScope()
     val animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()

@@ -103,7 +103,6 @@ import com.metrolist.shared.model.isVideoShelf
 import com.metrolist.shared.settings.LibraryFilterType
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
-import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.DesktopHorizontalScrollControls
 import com.metrolist.shared.ui.components.GenreCard
@@ -123,7 +122,6 @@ import com.metrolist.shared.ui.utils.carouselScroll
 import com.metrolist.shared.ui.utils.desktopArrowScroll
 import com.metrolist.shared.ui.utils.rememberGalleryFlingBehavior
 import com.metrolist.shared.utils.formatDuration
-import com.metrolist.shared.utils.isDesktop
 import com.metrolist.shared.viewmodels.HomePaginationTrigger
 import com.metrolist.shared.viewmodels.HomeViewModel.HomeUiState
 import org.jetbrains.compose.resources.stringResource
@@ -245,7 +243,7 @@ fun HomeContent(
 
         DragScrollableColumn(
             state = listState,
-            cacheWindow = if (isDesktop) LazyListDefaults.cacheWindow(listState) else mobileCacheWindow,
+            cacheWindow = mobileCacheWindow,
             modifier = Modifier.fillMaxSize().nestedScroll(scrollConnection).desktopArrowScroll(listState),
             contentPadding = contentPadding,
             verticalArrangement = Arrangement.spacedBy(if (isWide) 16.dp else 8.dp),
@@ -357,7 +355,7 @@ private fun rememberHomePagination(
 
     // Desktop mouse dragging and arrow keys scroll the list directly, without nested scroll events.
     LaunchedEffect(listState, connection) {
-        if (!isDesktop) return@LaunchedEffect
+        return@LaunchedEffect
         var previous = listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset
         snapshotFlow { listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset }.collect { position ->
             if (position.first > previous.first || (position.first == previous.first && position.second > previous.second)) {
@@ -866,7 +864,7 @@ private fun CarouselItem(
             carouselItemDrawInfo = carouselItemDrawInfo,
             contentPadding = 0.dp,
             largeText = isWide,
-            clickableMetadata = isWide && !LocalIsTv.current,
+            clickableMetadata = isWide,
         )
     }
 }
@@ -999,7 +997,7 @@ private fun GridShelfItem(
             isCurrent = playback.isCurrent,
             isPlaying = playback.isPlaying,
             enabled = enabled,
-            clickableMetadata = isWide && !LocalIsTv.current,
+            clickableMetadata = isWide,
         )
     }
 }
@@ -1101,23 +1099,6 @@ private fun HomeGallery(
                 }
             }
         }
-    }
-    if (isDesktop) {
-        val state = rememberLazyListState()
-        val flingBehavior = rememberGalleryFlingBehavior()
-        DesktopHorizontalScrollControls(state) {
-            LazyRow(
-                state = state,
-                horizontalArrangement = Arrangement.spacedBy(pageSpacing),
-                contentPadding = contentPadding,
-                modifier = galleryModifier.carouselScroll(state, flingBehavior),
-            ) {
-                items(pageCount, key = { page -> shelf.items[page * rows].homeKey(shelf.key, page * rows) }) { page ->
-                    pageContent(page)
-                }
-            }
-        }
-        return
     }
     val state = rememberPagerState { pageCount }
     val flingBehavior =
@@ -1229,7 +1210,7 @@ private fun HomeListItem(
         isCurrent = playback.isCurrent,
         isPlaying = playback.isPlaying,
         enabled = enabled,
-        clickableMetadata = isWide && !LocalIsTv.current,
+        clickableMetadata = isWide,
     )
 }
 

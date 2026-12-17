@@ -35,7 +35,6 @@
     <string name="reset">Visszaállítás</string>
     <string name="details">Részletek</string>
     <string name="edit">Szerkesztés</string>
-    <string name="start_radio">Rádió indítása</string>
     <string name="play">Lejátszás</string>
     <string name="play_next">Lejátszás következőként</string>
     <string name="add_to_queue">Hozzáadás a lejátszási sorhoz</string>
@@ -103,7 +102,6 @@
     <string name="repeat_mode_all">Lejátszási sor ismétlése</string>
     <string name="settings">Beállítások</string>
     <string name="pure_black">Tiszta fekete</string>
-    <string name="squiggly">Hullámos</string>
     <string name="action_logout">Kijelentkezés</string>
     <string name="action_login">Bejelentkezés</string>
     <string name="audio_quality">Hangminőség</string>
@@ -276,14 +274,6 @@
     <string name="playlist_add_progress">%1$d / %2$d dal feldolgozva</string>
     <string name="playlist_add_stopped">%1$d dal hozzáadva vagy már szerepel a listán; %2$d dal hozzáadása még nincs megerősítve. A sikeresen hozzáadott dalok megmaradtak.</string>
     <string name="playlist_add_uncertain">Lehet, hogy az utolsó kérés sikeres volt. Újrapróbálkozás előtt ellenőrizd a lejátszási listát.</string>
-    <string name="upload_sign_in_required">Dalok feltöltése előtt jelentkezz be a YouTube Musicba.</string>
-    <string name="upload_unsupported_type">A YouTube Music nem támogatja ezt a fájlformátumot. Feltöltés előtt alakítsd át MP3, M4A, WMA, FLAC vagy OGG formátumra. Az Ogg Opus-fájlok (.opus) is támogatottak.</string>
-    <string name="upload_empty_file">A kiválasztott fájl üres, vagy a mérete nem érhető el.</string>
-    <string name="upload_too_large">A YouTube Musicba feltöltött fájloknak 300 MB-nál kisebbnek kell lenniük.</string>
-    <string name="upload_http_error">A feltöltés sikertelen (%1$d).</string>
-    <string name="upload_already_exists">Ez a dal már szerepel a YouTube Music-feltöltéseid között.</string>
-    <string name="delete_upload">Feltöltés törlése</string>
-    <string name="delete_upload_question">Törlöd ezt a feltöltést a YouTube Musicból?</string>
     <string name="like_all">Összes kedvelése</string>
     <string name="dislike_all">Összes nem kedvelése</string>
     <string name="import_error_playlist_tracks_unavailable">Nem sikerült betölteni a lejátszási lista számait a(z) %1$s szolgáltatásból. Exportáld a lejátszási listát, és illeszd be a számok listáját.</string>
@@ -316,7 +306,6 @@
     <string name="library_load_failed">Nem sikerült betölteni a könyvtáradat. Ellenőrizd a kapcsolatot, majd próbáld újra.</string>
     <string name="recognition_microphone_permission_description">Engedélyezd a mikrofonhoz való hozzáférést a zenefelismeréshez. Ha az engedélykérés már nem jelenik meg, engedélyezd az alkalmazás beállításaiban.</string>
     <string name="app_font_reset_confirm">Eltávolítod az importált betűtípust, és a rendszer betűtípusát használod?</string>
-    <string name="android_auto_playlists_load_failed">Nem sikerült betölteni az összes YouTube-lejátszási listát.</string>
     <string name="import_choose_single_playlist">Válassz egy lejátszási listát vagy a kedvelt dalokat a külön célhelyre való importáláshoz.</string>
     <string name="import_error_track_limit">Válassz kevesebb lejátszási listát. Egy importálás legfeljebb %1$d dalt tartalmazhat.</string>
     <string name="updates_notification_settings">Android-értesítési beállítások</string>
@@ -435,7 +424,6 @@
     <string name="song_cache_location_custom">Egyéni mappa</string>
     <string name="song_cache_location_custom_desc">A Storage Access Frameworkön keresztül kiválasztott egyéni mappa</string>
     <string name="settings_appearance_overview">Téma, betűtípusok és a lejátszó megjelenése</string>
-    <string name="settings_android_auto_overview">Autós lejátszási listák és a gyors hozzáadás célja</string>
     <string name="settings_about_overview">Közreműködők, közösségi hivatkozások és licencek</string>
     <string name="settings_supported_links_overview">Válaszd ki, mely YouTube-hivatkozásokat nyissa meg a WAV0</string>
     <string name="settings_equalizer_overview">Előre beállított hangzások, frekvenciasávok és profilok</string>
@@ -461,12 +449,9 @@
     <string name="settings_artist_banner_summary">Válassz fejlécképeket a YouTube, Apple Music, Last.fm kínálatából vagy saját képeidből</string>
     <string name="settings_auto_playlist_summary">Jelenjen meg ez az automatikus lejátszási lista a könyvtárban</string>
     <string name="settings_palette_style_summary">Módosítsd, hogyan kombinálja az alkalmazás a létrehozott témaszíneket</string>
-    <string name="settings_library_density_summary">Oszlopok száma a könyvtár rácsában</string>
     <string name="settings_interface_density_summary">A szöveg, ikonok és vezérlők mérete az egész alkalmazásban</string>
     <string name="settings_initial_tab_summary">Válaszd ki, melyik lap nyíljon meg az alkalmazás indításakor</string>
     <string name="settings_bottom_navigation_summary">Széles képernyőn is alul maradjon a navigáció</string>
-    <string name="settings_app_layout_summary">Válaszd ki a tartalom és a lejátszó elrendezését az ablakban</string>
-    <string name="settings_swipe_sensitivity_summary">Állítsd be, milyen könnyen váltson dalt egy csúsztatás</string>
     <string name="settings_player_control_summary">Jelenjen meg ez a vezérlő a kibontott lejátszóban</string>
     <string name="settings_mini_player_control_summary">Jelenjen meg ez a vezérlő a minilejátszóban</string>
     <string name="settings_mini_player_progress_summary">Jelenjen meg a lejátszás állása a minilejátszó borítója körül</string>
@@ -483,7 +468,6 @@
     <string name="settings_discord_activity_type_summary">Válaszd ki, hogyan nevezze meg a Discord a zenei tevékenységedet</string>
     <string name="settings_discord_activity_name_summary">A tevékenységtípus mellett megjelenő név a Discordon</string>
     <string name="settings_discord_link_button_summary">Jelenjen meg egy hivatkozásgomb a Discord-profilodon</string>
-    <string name="settings_quick_add_summary">Lejátszási lista az Android Auto Hozzáadás a listához gombjához</string>
     <string name="settings_room_server_summary">Válaszd ki a szoba tagjait összekötő kiszolgálót</string>
     <string name="settings_room_blocks_summary">Akiknek megtiltod a csatlakozást a szobáidhoz</string>
     <string name="settings_room_help_summary">Szobakódok, házigazdai vezérlők és daljavaslatok</string>
@@ -498,7 +482,6 @@
     <string name="settings_thumbnail_shape_summary">Válaszd ki a borítók alakját a kibontott lejátszóban</string>
     <string name="settings_audio_quality_summary">A jobb minőség több adatot és tárhelyet használ</string>
     <string name="settings_resume_prompt_summary">Csak akkor érvényes, ha az alkalmazás bezárásakor lejátszás volt folyamatban</string>
-    <string name="settings_player_layout_summary">Módosítsd a borítók és a lejátszásvezérlők elrendezését</string>
     <string name="settings_filter_q_summary">A Q a kiválasztott szűrő szélességét vagy rezonanciáját szabályozza</string>
     <string name="remove_from_speed_dial">Eltávolítás a gyorstárcsázóról</string>
     <string name="lyrics_auto_scroll_desc">Időzített dalszöveg automatikus görgetése a lejátszással együtt</string>
@@ -515,35 +498,28 @@
     <string name="lyrics_share_failed">Nem sikerült létrehozni vagy exportálni a képet. Próbáld újra.</string>
     <string name="spotify_import_destination_description">Hozz létre egy szinkronizált YouTube Music-lejátszási listát, vagy add hozzá ezeket a dalokat egy általad szerkeszthető listához.</string>
     <string name="foreign_import_title">Importálás másik alkalmazásból</string>
-    <string name="settings_layout_stage">Színpad</string>
     <string name="auto_playlist_top_title">Saját top 100</string>
     <string name="cached_songs_empty">Nincsenek gyorsítótárazott dalok</string>
     <string name="settings_search_placeholder">Keresés a beállításokban</string>
     <string name="tempo_pitch_save_preset">Előbeállítás mentése</string>
     <string name="log_in">Bejelentkezés</string>
-    <string name="removed_download">Letöltés eltávolítva</string>
     <string name="equalizer_create_custom">Egyéni hangszínbeállítás létrehozása</string>
     <string name="fonts">Betűtípusok</string>
     <string name="playlist_rename_action">Átnevezés</string>
     <string name="immersive_player_description">Rendszersávok elrejtése a lejátszó kibontásakor</string>
-    <string name="player_type_modern">Modern</string>
     <string name="clear_artist_alias">Előadó álnevének törlése</string>
     <string name="updates_pending_title">Függőben lévő frissítés</string>
-    <string name="android_auto_no_playlists">Nincs elérhető lejátszási lista.</string>
     <string name="device_connect_paired">Párosítva</string>
     <string name="menu_account">Fiók</string>
     <string name="ai_setup_model_description">Ez a modell az OpenRouter korlátain belül ingyen fordítja a dalszövegeidet. Egy dalhoz több kérésre is szükség lehet. A speciális beállításokban fizetős modelleket és más szolgáltatókat is választhatsz.</string>
-    <string name="android_auto_quick_add_playlist_not_set">Válassz lejátszási listát a gyors hozzáadáshoz az Android Auto beállításaiban.</string>
     <string name="tray_next_track">Következő szám</string>
     <string name="openrouter_signed_in_description">Bejelentkeztél. Amíg be vagy jelentkezve, az alkalmazás figyelmen kívül hagyja az API-kulcsodat.</string>
     <string name="configured">Beállítva</string>
     <string name="lyrics_romanization_show_romanization">Latin betűs átírás megjelenítése</string>
     <string name="clear_recent_searches_question">Törlöd a legutóbbi kereséseket?</string>
     <string name="ai_test_detection_result">Felismerés: fordítás szükséges = %1$s</string>
-    <string name="collection_sort_oldest">Legrégebbi</string>
     <string name="updates_checking">Frissítések keresése…</string>
     <string name="library_favorite_songs">Kedvenc dalok</string>
-    <string name="android_auto_pinned_playlists_desc">Válassz legfeljebb hat lejátszási listát. Ezek a kiválasztás sorrendjében az autó kezdőképernyőjének elejére kerülnek, és egy koppintással elindíthatók.</string>
     <string name="hidden_playlists_empty">Nincsenek rejtett könyvtárelemek</string>
     <string name="settings_home_section_items">%1$d elem</string>
     <string name="album_no_songs">Az albumon nincsenek dalok</string>
@@ -613,12 +589,10 @@
     <string name="play_latest">Legújabb lejátszása</string>
     <string name="lyrics_editor_later">+0,5 mp</string>
     <string name="devtools_render_backend_software">Szoftveres</string>
-    <string name="lock_queue">Lejátszási sor zárolása</string>
     <string name="auto_playlist_liked_subtitle">Kedvenc dalok</string>
     <string name="app_font_checking">Telepített betűtípus ellenőrzése…</string>
     <string name="lyrics_show_on_player_desc">Az aktuális dalszövegsor megjelenítése a lejátszóban</string>
     <string name="import_error_details_title">Importálás részletei és hibái</string>
-    <string name="settings_system_window_frame">Rendszerablakkeret</string>
     <string name="top_results">Legjobb találatok</string>
     <string name="updates_release_unavailable">Ez a kiadás nem tartalmaz kompatibilis APK-t.</string>
     <string name="content_undo_hint">Itt vonhatod vissza: %1$s.</string>
@@ -653,7 +627,6 @@
     <string name="import_status_fetching_metadata">Lejátszási lista metaadatainak lekérése…</string>
     <string name="discord_rich_presence">Részletes aktivitásjelzés</string>
     <string name="lyrics_editor_revert">A szolgáltató dalszövegének visszaállítása</string>
-    <string name="settings_floating_search">Lebegő keresés</string>
     <string name="listen_together_server">Szerver</string>
     <string name="sort_options">Rendezési lehetőségek</string>
     <string name="lyrics_provided_by">Dalszöveg forrása: %1$s</string>
@@ -692,7 +665,6 @@
     <string name="navigation">Navigáció</string>
     <string name="lastfm_now_playing_description">Az éppen játszott szám megjelenítése a Last.fm-en</string>
     <string name="account_picker_title">YouTube-csatorna kiválasztása</string>
-    <string name="uploaded_song_to_youtube_music">Dal feltöltve a YouTube Musicba</string>
     <string name="statistics_save_image">Statisztikák mentése képként</string>
     <string name="device_connect_rescan">Új keresés</string>
     <string name="listen_together_users">Felhasználók</string>
@@ -705,11 +677,9 @@
     <string name="podcast">Podcast</string>
     <string name="lyrics_provider_better_lyrics_description">Szavanként időzített TTML, ha elérhető, az énekesek megjelölésével, háttérvokállal és átírással</string>
     <string name="restoring_backup">Biztonsági mentés visszaállítása…\nA WAV0 automatikusan újraindul.</string>
-    <string name="settings_library_grid_columns">Könyvtár rácsának oszlopai</string>
     <string name="spotify_import_alert_title">Importálás a Spotifyból</string>
     <string name="remove">Eltávolítás</string>
     <string name="settings_home_sections_description">Válaszd ki, mely szakaszok jelenjenek meg a kezdőlapon</string>
-    <string name="uploaded_playlist_name">Feltöltött</string>
     <string name="import_provider_spotify_desc">Csatlakoztasd a fiókodat, vagy illessz be egy Spotify-hivatkozást</string>
     <string name="settings_view_application_logs">Alkalmazásnaplók megtekintése</string>
     <string name="ai_setup_privacy_settings">Adatvédelmi beállítások megnyitása</string>
@@ -732,7 +702,6 @@
     <string name="downloading_percent">Letöltés… %1$d%2$s</string>
     <string name="import_error_no_library_matches">A zenekönyvtárban egyetlen számhoz sem található egyezés</string>
     <string name="themed">Témához igazodó</string>
-    <string name="queued_song">Sorba állítva: %1$s</string>
     <string name="devtools_render_backend_description">A módosítások újraindítás után lépnek életbe. A környezetben és a JVM-ben megadott megjelenítési API elsőbbséget élvez. Ha a kiválasztott motor nem indul el, a Skiko másikra válthat.</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>
     <string name="cached_audio">Gyorsítótárazott hanganyag</string>
@@ -751,7 +720,6 @@
     <string name="search_no_results">Nincs találat</string>
     <string name="listenbrainz_enable_description">Lejátszott számok beküldése a ListenBrainznek</string>
     <string name="shortcut_reload_app">Alkalmazás újratöltése</string>
-    <string name="android_auto_play_in_order">Lejátszás sorrendben</string>
     <string name="metroeq_save_as">Mentés másként</string>
     <string name="youtube_login_webview_unwritable">A YouTube-bejelentkezés nem indítható el, mert a hozzá tartozó WebView-adatmappa nem írható.</string>
     <string name="playback_event_log_raw_empty">Még nincs rögzített lejátszási esemény. A diagnosztikai adatok rögzítéséhez játssz le egy számot.</string>
@@ -781,9 +749,7 @@
     <string name="menu_redo">Mégis</string>
     <string name="density_extra_large">Extra nagy (150%)</string>
     <string name="podcasts">Podcastok</string>
-    <string name="library_cached_songs">Gyorsítótárazott dalok</string>
     <string name="content_filters_filtering">Szűrés</string>
-    <string name="spotify_import_error_sign_in_failed">Sikertelen Spotify-bejelentkezés.</string>
     <string name="ai_translation_mode_literal">Fordítás</string>
     <string name="lyrics_capability_unsynced">Időzítés nélküli</string>
     <string name="appearance_enable_haptic_feedback">Rezgő visszajelzés</string>
@@ -796,7 +762,6 @@
     <string name="see_all">Összes megtekintése</string>
     <string name="discord_button2_text_default">A WAV0 felkeresése</string>
     <string name="linear">Lineáris</string>
-    <string name="queue_select_hint">Többszörös kijelölés: az OK gombbal jelölhetsz ki számokat. A műveletek megnyitásához nyomd meg a jobbra gombot, vagy tartsd lenyomva az OK gombot.</string>
     <string name="backup_restore_export_desc">Beállítások, könyvtáradatbázis, lejátszási listák, kedvelések és előzmények exportálása ZIP-fájlba</string>
     <string name="saved">Mentve</string>
     <string name="playlist_url">Lejátszási lista URL-címe vagy azonosítója</string>
@@ -821,7 +786,6 @@
     <string name="scrobble_now_playing">Az éppen játszott szám frissítése</string>
     <string name="lyrics_editor_sync">Időbélyeg beszúrása az aktuális lejátszási pozíciónál</string>
     <string name="appearance_style">Stílus</string>
-    <string name="slider_style">Csúszka stílusa</string>
     <string name="clear_music_video_cache_dialog" tools:ignore="MissingTranslation">Törlöd a zenei videók összes gyorsítótárazott felbontását?</string>
     <string name="openrouter_sign_in_title">Bejelentkezés böngészőben</string>
     <string name="player_type_classic">Klasszikus</string>
@@ -831,7 +795,6 @@
     <string name="import_status_matching_tracks">Szám egyeztetése (%1$d/%2$d): %3$s…</string>
     <string name="history_remote_delete_unavailable">A távoli törlés csak akkor érhető el, ha bejelentkezett állapotban már szinkronizáltad ezt az elemet a YouTube-ról.</string>
     <string name="ai_setup_title">MI-alapú dalszövegfordítás beállítása</string>
-    <string name="android_auto_local_playlist">Mentett lejátszási lista</string>
     <string name="spotify_import_create_new_playlist">Új YouTube Music-lejátszási lista létrehozása</string>
     <string name="block_screenshots_desc">Képernyőképek és képernyőfelvételek készítésének letiltása. Az alkalmazás a legutóbbi alkalmazások között és más nem biztonságos kijelzőkön is elrejti a tartalmát.</string>
     <string name="import_error_youtube_dedicated_flow">A YouTube-lejátszási listákhoz használd a külön erre szolgáló YouTube-importálást</string>
@@ -842,14 +805,12 @@
     <string name="detail_in_library">A könyvtárban</string>
     <string name="settings_artist_source_custom">Egyéni</string>
     <string name="unable_to_load_podcast">Nem sikerült betölteni a podcastot</string>
-    <string name="could_not_queue_download">Nem sikerült sorba állítani a letöltést</string>
     <string name="tray_show_miniplayer">Minilejátszó megjelenítése</string>
     <string name="menu_show_playing_next">Következő számok megjelenítése</string>
     <string name="credits_leads_section">Vezetők</string>
     <string name="auto_approve_suggestions">Daljavaslatok automatikus jóváhagyása</string>
     <string name="import_duplicate_playlist_import_anyway">Importálás mindenképpen</string>
     <string name="lyrics_provider_lrclib_description">Közösségi adatbázis soronként időzített vagy egyszerű dalszövegekkel</string>
-    <string name="desktop_tray_toggle_on_click">Elrejtés vagy megjelenítés a tálcaikonra kattintva</string>
     <string name="recognition_failed">Sikertelen felismerés</string>
     <string name="no">Nem</string>
     <string name="create_playlist_dialog_title">Lejátszási lista létrehozása</string>
@@ -861,10 +822,7 @@
     <string name="download_location">Letöltés helye</string>
     <string name="itag">Itag</string>
     <string name="device_connect_account_mismatch">Másik fiók</string>
-    <string name="appearance_mini_player_type">Minilejátszó típusa</string>
-    <string name="remove_from_device">Eltávolítás az eszközről</string>
     <string name="listen_together_how_it_works">Hogyan működik?</string>
-    <string name="settings_disable_wayland_fix">Wayland-méretezési javítás kikapcsolása</string>
     <string name="lyrics_share_content_scale">Tartalom mérete: %1$d%</string>
     <string name="backup_failed">Sikertelen biztonsági mentés: %1$s</string>
     <string name="downloads_finished">A letöltések befejeződtek</string>
@@ -875,7 +833,6 @@
     <string name="song_cache_location">Dalok gyorsítótárának helye</string>
     <string name="login_window_closed_unfinished">A bejelentkezési ablak a folyamat befejezése előtt bezárult.</string>
     <string name="ai_provider_group_gateways">Átjárók</string>
-    <string name="desktop_minimize_to_tray">Kis méret a tálca értesítési területén</string>
     <string name="menu_help">Súgó</string>
     <string name="switch_to_audio">Váltás hangra</string>
     <string name="liquid">Folyékony</string>
@@ -889,7 +846,6 @@
     <string name="beta_tag">[BÉTA]</string>
     <string name="density_huge">Óriási (175%)</string>
     <string name="restore_stage_validating_database">A mentett adatbázis ellenőrzése</string>
-    <string name="android_auto_pinned_playlists">Vezetéshez rögzített lejátszási listák</string>
     <string name="auto_playlist_downloaded_subtitle">Offline dalok</string>
     <string name="lyrics_romanization_as_main_description">Az eredeti sor megjelenítése alul. A szavankénti kiemelés csak az eredeti szövegben marad meg.</string>
     <string name="profiles">Profilok</string>
@@ -903,10 +859,8 @@
     <string name="device_connect_direct_address">IP-cím és port</string>
     <string name="listen_together_how_it_works_bullets">• Ha te szeretnél lenni a házigazda, hozz létre egy szobát\n• Oszd meg a szobakódot a barátaiddal\n• A vendégek a szobakóddal csatlakozhatnak\n• Csak a házigazda vezérelheti a lejátszást</string>
     <string name="density_very_compact">Nagyon tömör (65%)</string>
-    <string name="desktop_minimize_to_tray_desc">Az ablak bezárásakor a WAV0 a tálca értesítési területére kerül</string>
     <string name="learn_more">További információ</string>
     <string name="lastfm_login_session_invalid">Érvénytelen munkamenetválasz</string>
-    <string name="slider_track_thickness">Csúszka vastagsága</string>
     <string name="account_user_icon">Felhasználó</string>
     <string name="shortcut_toggle_device_connect">Device Connect panel nyitása és zárása</string>
     <string name="import_provider_amazon_desc">Csatlakoztasd a fiókodat, vagy illessz be egy Amazon Music-hivatkozást</string>
@@ -921,7 +875,6 @@
     <string name="menu_pause">Szünet</string>
     <string name="updates_auto_check">Frissítések automatikus keresése</string>
     <string name="lastfm_invalid_credentials">Érvénytelen felhasználónév vagy jelszó. Ellenőrizd a Last.fm bejelentkezési adataidat.</string>
-    <string name="desktop_tray_toggle_on_click_desc">A tálcaikonra bal gombbal kattintva megnyílik vagy bezárul a WAV0 ablaka</string>
     <string name="update_downloading_manager">Frissítéskezelő letöltése</string>
     <string name="liked_songs_subtitle">Kedvenc dalaid</string>
     <string name="calculating">Számítás…</string>
@@ -968,7 +921,6 @@
     <string name="updates_version">WAV0-verzió</string>
     <string name="close_fullscreen_player">Teljes képernyős lejátszó bezárása</string>
     <string name="shortcut_previous_track">Előző szám</string>
-    <string name="seek_duration_description">A nyílbillentyűkkel átugrott másodpercek száma</string>
     <string name="lyrics_offset_earlier">%1$d ms-mal korábban</string>
     <string name="apply">Alkalmazás</string>
     <string name="solid_black">Egyszínű fekete</string>
@@ -1006,10 +958,8 @@
     <string name="default_app_storage">Az alkalmazás alapértelmezett tárhelye</string>
     <string name="recent_searches">Legutóbbi keresések</string>
     <string name="miniplayer">Minilejátszó</string>
-    <string name="settings_swap_player_controls_description">Lejátszásvezérlők középen, a dal adatai a bal oldalon</string>
     <string name="playlist_reorder">Átrendezés</string>
     <string name="lyrics_romanization_languages_description">A kizárólag kínai írásjegyeket tartalmazó sorok pontos pinjin átírásához MI-alapú latin betűs átírás szükséges</string>
-    <string name="android_auto_choose_pinned_playlists">Lejátszási listák kiválasztása vezetéshez</string>
     <string name="client">Kliens</string>
     <string name="removed_dislike">A „Nem tetszik” jelölés eltávolítva</string>
     <string name="or">vagy</string>
@@ -1023,7 +973,6 @@
     <string name="token_login">Bejelentkezés tokennel</string>
     <string name="app_logs">Alkalmazásnaplók</string>
     <string name="playlist_update_failed">A lejátszási lista frissítése sikertelen</string>
-    <string name="music_video_cache" tools:ignore="MissingTranslation">Zenei videók gyorsítótára</string>
     <string name="delete_selected_count">Törlés (%1$d)</string>
     <string name="stored_sort_last_used">Utolsó használat</string>
     <string name="menu_show_lyrics">Dalszöveg megjelenítése</string>
@@ -1031,7 +980,6 @@
     <string name="auto_playlist_cached_title">Gyorsítótárazott</string>
     <string name="lyrics_editor_redo">Mégis</string>
     <string name="update_available">Frissítés érhető el</string>
-    <string name="player_type_vintage">Retró</string>
     <string name="album_type">Album</string>
     <string name="import_provider_file_desc">Lejátszásilista-fájlok importálása (CSV, TSV, M3U, M3U8, JSON)</string>
     <string name="lyrics_provider_paxsenix_description">A Paxsenix az Apple Musicban keres, és szavanként időzített dalszövegeket, háttérvokálokat és átírásokat kér le</string>
@@ -1077,7 +1025,6 @@
     <string name="menu_previous">Előző</string>
     <string name="ai_setup_key_limits">Kulcskorlátok ellenőrzése</string>
     <string name="token_login_save_failed">Nem sikerült ellenőrizni és menteni a tokent. Ellenőrizd a kapcsolatot és a tokent, majd próbáld újra.</string>
-    <string name="settings_app_layout">Alkalmazás elrendezése</string>
     <string name="import_error_no_tracks_to_import">Nincs importálható szám</string>
     <string name="app_data">Alkalmazásadatok</string>
     <string name="listen_together_location_custom">Egyéni</string>
@@ -1107,7 +1054,6 @@
     <string name="audio_boost">Előerősítő</string>
     <string name="ai_setup_daily_hint">Próbáld újra holnap, vagy vásárolj kreditet az OpenRouteren az ingyenes napi kereted növeléséhez. A modellváltás nem oldja fel ezt a korlátot.</string>
     <string name="statistics_calendar_mode">Naptár</string>
-    <string name="queue_multi_select">Többszörös kijelölés</string>
     <string name="automatic_mode">Automatikus mód</string>
     <string name="restore_stage_stopping_app">Az alkalmazás előkészítése a visszaállításra</string>
     <string name="canvas_cache">Vászon gyorsítótára</string>
@@ -1128,7 +1074,6 @@
     <string name="playback_error_track_unavailable">Ez a szám nem érhető el.</string>
     <string name="shortcut_toggle_shortcuts">Billentyűparancsok paneljének nyitása és zárása</string>
     <string name="select_songs">Dalok kijelölése</string>
-    <string name="youtube_playlists">YouTube-lejátszási listák</string>
     <string name="no_recognized_songs_yet">Még nincsenek felismert dalok</string>
     <string name="advanced">Speciális</string>
     <string name="repeat">Ismétlés</string>
@@ -1171,8 +1116,6 @@
     <string name="hide_recent_searches">A „Legutóbbi keresések alapján” rész elrejtése</string>
     <string name="remove_from_saved_episodes">Eltávolítás a mentett epizódok közül</string>
     <string name="lyrics_plus_lighter">Additív világosítás</string>
-    <string name="settings_layouts">Elrendezések</string>
-    <string name="unlock_queue">Lejátszási sor feloldása</string>
     <string name="add_to_top_of_queue">Hozzáadás a lejátszási sor elejéhez</string>
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Videók lejátszása a minilejátszóban</string>
     <string name="discord_continue_in_browser">Folytasd a Discord-bejelentkezést a böngésződben. Ha végeztél, térj vissza a WAV0ba.</string>
@@ -1223,7 +1166,6 @@
     <string name="rename_playlist_description">Lejátszási lista nevének módosítása</string>
     <string name="selected">Kijelölve</string>
     <string name="theme_palette_content">Tartalom</string>
-    <string name="slider_standard">Normál</string>
     <string name="listenbrainz_connect_title">ListenBrainz csatlakoztatása</string>
     <string name="settings_sound">Hangzás</string>
     <string name="android_auto_youtube_playlist">YouTube-lejátszási lista</string>
@@ -1234,7 +1176,6 @@
     <string name="blocked_artists">Letiltott előadók</string>
     <string name="ok">OK</string>
     <string name="ai_provider_group_services">Fordítási szolgáltatások</string>
-    <string name="android_auto_driving_playlists">Lejátszási listák vezetéshez</string>
     <string name="page_load_failed_with_error">Nem sikerült betölteni az oldalt: %1$s</string>
     <string name="discord_error_denied">A Discord megtagadta az engedélyt.</string>
     <string name="song_already_in_playlist">%1$s már szerepel ezen a lejátszási listán.</string>
@@ -1242,7 +1183,6 @@
     <string name="appearance_mini_player">Minilejátszó</string>
     <string name="artwork">Borító</string>
     <string name="device_connect_pair_same_account_message">%1$s ugyanazt a fiókot használja. Jóváhagyod ezt az eszközt?</string>
-    <string name="tv_sign_in_warning">A Google bejelentkezési oldalai távirányítóval nehezen használhatók. Ha az iránygombokkal nem érsz el egy mezőt, csatlakoztass billentyűzetet vagy egeret.</string>
     <string name="listen_together_end_session">Közös zenehallgatás befejezése</string>
     <string name="artist_monthly_audience">Havi hallgatóság</string>
     <string name="playback_error_unknown">Ismeretlen lejátszási hiba.</string>
@@ -1256,10 +1196,8 @@
     <string name="listen_together_you_are_blocked">Le vagy tiltva</string>
     <string name="shortcuts_navigation_interface">Navigáció és felület</string>
     <string name="choose_cover_image">Kép kiválasztása</string>
-    <string name="settings_floating_search_description">Keresés megnyitása kiemelt felugró ablakban</string>
     <string name="could_not_add_to_playlist">Nem sikerült hozzáadni ehhez: %1$s. Hiba: %2$s</string>
     <string name="home_unavailable">A kezdőlap nem érhető el</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">A tálcaikonra jobb gombbal kattintva megnyílik vagy bezárul a WAV0 ablaka</string>
     <string name="blocked_artists_empty">Nincsenek letiltott előadók</string>
     <string name="device_connect_beta">Béta</string>
     <string name="ai_test_connection">Kapcsolat tesztelése</string>
@@ -1268,10 +1206,8 @@
     <string name="menu_about_metrolist">A WAV0 névjegye</string>
     <string name="song_cache_location_internal_desc">Rejtve az alkalmazás tárhelyén</string>
     <string name="about_play_favorite_song">Lejátszod a kedvenc dalát?</string>
-    <string name="download_not_found">A letöltés nem található</string>
     <string name="playback_error_unable_to_play_link">A kért hivatkozás nem játszható le.</string>
     <string name="playback_speed">Lejátszási sebesség</string>
-    <string name="android_auto_pinned_playlist_mode">Lejátszási lista lejátszása</string>
     <string name="download_filter_not_in_playlist">Nem szerepel a lejátszási listán</string>
     <string name="menu_set_volume_maximum">Hangerő beállítása a maximumra</string>
     <string name="apple_music_login_failed">Sikertelen Apple Music-bejelentkezés</string>
@@ -1319,7 +1255,6 @@
     <string name="settings_content_description">Nyelv, hírfolyam, felfedezés</string>
     <string name="confirm_delete_stored_audio">A kijelölt tárolt hangfájlok törlődnek.</string>
     <string name="language_japanese">Japán</string>
-    <string name="new_label">Új</string>
     <string name="artist_lastfm_biography">Életrajz a Last.fm-en</string>
     <string name="menu_hide_lyrics">Dalszöveg elrejtése</string>
     <string name="history_just_now">épp most</string>
@@ -1379,7 +1314,6 @@
     <string name="discord_disconnected">Kapcsolat bontva</string>
     <string name="back_again_to_exit">A kilépéshez nyomd meg újra a Vissza gombot</string>
     <string name="library">Könyvtár</string>
-    <string name="settings_swap_player_controls">Lejátszógombok és daladatok felcserélése</string>
     <string name="login_failed_with_error">Sikertelen bejelentkezés: %1$s</string>
     <string name="update_not_published_stable">A kiválasztott frissítés nem közzétett stabil kiadás</string>
     <string name="delete_failed">Sikertelen törlés</string>
@@ -1479,7 +1413,6 @@
     <string name="import_error_no_tracks_recognized">A megadott szövegből vagy hivatkozásból nem sikerült egyetlen számot sem felismerni</string>
     <string name="suggested_tracks">Ajánlott</string>
     <string name="statistics_top_tracks">Legtöbbet hallgatott számok</string>
-    <string name="appearance_mini_player_swipe_sensitivity">Húzás érzékenysége</string>
     <string name="integration_on_account">Be · %1$s</string>
     <string name="saved_to_library">Könyvtárba mentve</string>
     <string name="no_bio_title">Nincs elérhető életrajz</string>
@@ -1554,7 +1487,6 @@
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="integration_off">Ki</string>
     <string name="background">Háttér</string>
-    <string name="queue_move_hint">Áthelyezés: az OK gombbal foghatsz meg vagy tehetsz le egy számot, a fel és le gombbal mozgathatod, a Vissza gombbal pedig befejezheted a műveletet.</string>
     <string name="cast_unsupported_stream">Ehhez a dalhoz nincs átküldésre alkalmas hangfolyam.</string>
     <string name="download_notification_paused">Letöltések szüneteltetve</string>
     <string name="device_has_no_microphone">Ezen az eszközön nincs mikrofon.</string>
@@ -1581,7 +1513,6 @@
     <string name="make_available_offline">Elérhetővé tétel offline lejátszáshoz</string>
     <string name="settings_about_title">A WAV0 névjegye</string>
     <string name="lyrics_curated_by">(beküldte: %1$s)</string>
-    <string name="queue_move">Áthelyezés</string>
     <string name="device_connect_available">Elérhető</string>
     <string name="use_search_text">Keresési szöveg használata</string>
     <string name="export_format_csv_description">Dallista táblázatkezelőkhöz</string>
@@ -1593,7 +1524,6 @@
     <string name="app_font_picker_desc">Válassz egy TTF- vagy OTF-fájlt. A WAV0 az alkalmazás saját tárhelyére másolja.</string>
     <string name="listen_together_username_required">A felhasználónév megadása kötelező</string>
     <string name="restore_replaces_data">Ez felülírja a jelenlegi beállításaidat, hitelesítő adataidat, fiókjaidat és könyvtáradataidat. A WAV0 automatikusan újraindul.</string>
-    <string name="settings_disable_wayland_fix_description">Az automatikus méretezésfelismerés kikapcsolása Wayland-munkamenetekben. Újraindítást igényel.</string>
     <string name="history_deleting_title">Előzménybejegyzés törlése</string>
     <string name="auto_playlist_downloaded_title">Letöltött</string>
     <string name="updates_share_app">Alkalmazás megosztása</string>
@@ -1657,7 +1587,6 @@
     <string name="view_song_info">Dal adatainak megtekintése</string>
     <string name="listen_together_host">Házigazda</string>
     <string name="import_deezer_picker_description">Válaszd ki az importálandó lejátszási listákat</string>
-    <string name="android_auto_quick_add_playlist">Lejátszási lista gyors hozzáadáshoz</string>
     <string name="shortcut_toggle_shuffle">Keverés be- és kikapcsolása</string>
     <string name="menu_enter_full_screen">Váltás teljes képernyőre</string>
     <string name="ai_translation_model">Fordítási modell</string>
@@ -1729,7 +1658,6 @@
     <string name="stopping_after_current_song">Leállítás az aktuális dal után</string>
     <string name="restore_stage_reading_settings">Régi beállítások beolvasása</string>
     <string name="cast_playback_failed">A fogadóeszköz nem tudta végrehajtani a lejátszási műveletet.</string>
-    <string name="updates_nightly_builds_desc">Új kiadás minden módosítás után. Az éjszakai kiadások instabilak lehetnek.</string>
     <string name="updates_error">Nem sikerült frissítéseket keresni</string>
     <string name="ai_translation_trigger">Indítás módja</string>
     <string name="ai_setup_description">Hozz létre egy OpenRouter-fiókot, jelentkezz be, és válassz egy ingyenes modellt.</string>
@@ -1743,7 +1671,6 @@
     <string name="music_video_unavailable">Nem sikerült lejátszani a zenei videót.</string>
     <string name="retry_cleanup">Tisztítás újrapróbálása</string>
     <string name="edit_artist">Előadó szerkesztése</string>
-    <string name="settings_layout_canvas">Vászon</string>
     <string name="remove_recent_search_question">Eltávolítod a legutóbbi keresést?</string>
     <string name="lyrics_romanization_show_original">Eredeti megjelenítése</string>
     <string name="guest">Vendég</string>
@@ -1759,7 +1686,6 @@
     <string name="choose_youtube_channel">YouTube-csatorna kiválasztása</string>
     <string name="import_status_matching_tracks_short">Egyeztetés: %1$d/%2$d…</string>
     <string name="remove_recent_search_item_action">Eltávolítás a legutóbbi keresések közül</string>
-    <string name="progress_bar">Folyamatjelző</string>
     <string name="hidden_home_items_desc">A kezdőlapon elrejtett előadók és podcastok megtekintése és újbóli megjelenítése. A gyorstárcsázón kézzel rögzített elemek láthatók maradnak.</string>
     <string name="ai_test_connection_description">Dalszövegre vonatkozó próbakérés küldése a jelenlegi beállításokkal</string>
     <string name="blocked_users">Letiltott felhasználók</string>
@@ -1805,7 +1731,6 @@
     <string name="spotify_track_limit_warning">A Spotifyból lejátszási listánként csak az első 5000 szám importálható.</string>
     <string name="import_connect_apple_music_account">Bejelentkezés Apple Music-fiókkal</string>
     <string name="spotify_import_error_no_playlists">Nem található Spotify-lejátszási lista.</string>
-    <string name="settings_system_window_frame_description">A rendszer ablakkeretének használata az egyéni ablakdíszítés helyett. Újraindítást igényel.</string>
     <string name="discord_browser_open_failed">Nem sikerült megnyitni a böngészőt. Próbáld meg újra megnyitni.</string>
     <string name="equalizer_invalid_profile">Ez a fájl nem parametrikus hangszínszabályzó-profil</string>
     <string name="error_audio_output_unavailable">A hangkimenet nem érhető el. Ellenőrizd a rendszer hangbeállításait, majd próbáld újra a lejátszást.</string>
@@ -1833,7 +1758,6 @@
     <string name="playlist_link">Lejátszási lista hivatkozása</string>
     <string name="import_amazon_picker_description">Válaszd ki az importálandó lejátszási listákat</string>
     <string name="video_stats_container_format">Konténerformátum</string>
-    <string name="appearance_enable_swipe_to_change_track">Számváltás a borító elhúzásával</string>
     <string name="import_duplicate_playlist_skip">Kihagyás</string>
     <string name="library_empty">A könyvtárad üres</string>
     <string name="cd_account_menu">Fiókmenü</string>
@@ -1849,7 +1773,6 @@
     <string name="blurred_artwork">Elmosott borító</string>
     <string name="no_matches">Nincs egyezés</string>
     <string name="ai_models">Modellek</string>
-    <string name="library_uploaded_songs">Feltöltött dalaid</string>
     <string name="save_episode">Epizód mentése</string>
     <string name="album_link">Album hivatkozása</string>
     <string name="lastfm_scrobble_percentage">Százalék: %1$d%2$s</string>
@@ -1936,7 +1859,6 @@
     <string name="show_on_home">Megjelenítés a kezdőlapon</string>
     <string name="lyrics_provider_kugou_description">Soronként időzített LRC időtartam szerinti egyeztetéssel, különösen kínai és más ázsiai zenékhez</string>
     <string name="listen_together_android_user">Android-felhasználó</string>
-    <string name="sign_in_on_tv">Bejelentkezés tévén</string>
     <string name="video_stats_render_latency">Megjelenítési késleltetés</string>
     <string name="discord_error_missing_code">A Discord válaszából hiányzik az engedélyezési kód.</string>
     <string name="account_webview_remove_failed">Nem sikerült eltávolítani a WebView bejelentkezési profilját.</string>
@@ -1946,11 +1868,8 @@
     <string name="save_podcast">Podcast mentése</string>
     <string name="ai_model_search">Modellek keresése</string>
     <string name="spotify_import_existing_playlists">Meglévő lejátszási listák</string>
-    <string name="android_auto_pinned_playlist_mode_desc">Válaszd ki, hogyan induljanak a vezetéshez rögzített lejátszási listák</string>
     <string name="ai_setup_step">%1$d. lépés / %2$d</string>
-    <string name="appearance_show_uploaded_playlist">Feltöltött dalok listája</string>
     <string name="windows_login_helper">Windows bejelentkezési segéd</string>
-    <string name="appearance_show_cached_playlist">Gyorsítótárazott dalok listája</string>
     <string name="lyrics_share_auto_fit">Automatikus illesztés visszaállítása</string>
     <string name="lyrics_capability_line_unsynced">Soronkénti és időzítés nélküli</string>
     <string name="delete_playlist_confirm">Törlöd a lejátszási listát?</string>
@@ -1978,10 +1897,8 @@
     <string name="listen_together_settings_description">Állítsd be a szervert és a felhasználónevedet</string>
     <string name="devtools_render_backend_direct3d">Direct3D</string>
     <string name="listen_together_add_queue_title">Hozzáadod ezt: %1$s?</string>
-    <string name="settings_crop_album_art_description">Albumborító körülvágása a lejátszó felületéhez igazítva</string>
     <string name="no_bio_hint">Az előadónak még nincs életrajza, de segíthetsz a Last.fm-profilja szerkesztésével.</string>
     <string name="export_format_m3u_description">Lejátszásilista-fájl YouTube Music-hivatkozásokkal</string>
-    <string name="player_type_expressive">Kifejező</string>
     <string name="ai_model_load_failed">Nem sikerült betölteni a modelleket</string>
     <string name="menu_share">Megosztás</string>
     <string name="close_search">Keresés bezárása</string>
@@ -2003,14 +1920,12 @@
     <string name="search_songs">Dalok keresése</string>
     <string name="lyrics_editor_delete_line">Kijelölt sorok törlése</string>
     <string name="appearance_show_downloaded_playlist">Letöltött dalok listája</string>
-    <string name="song_gestures">Dalok vezérlése kézmozdulatokkal</string>
     <string name="menu_keyboard_shortcuts">Billentyűparancsok</string>
     <string name="add">Hozzáadás</string>
     <string name="lyrics_share_artwork_failed">Nem sikerült betölteni a borítót. Egyszínű háttérrel továbbra is megoszthatod a képet.</string>
     <string name="detail_add_token">Token hozzáadása</string>
     <string name="sign_in_discord">Bejelentkezés a Discordba</string>
     <string name="ai_test_connection_failed">Sikertelen csatlakozás. Ellenőrizd a hitelesítő adatokat és a modelleket.</string>
-    <string name="search_music">Zene keresése</string>
     <string name="statistics_period_summary_no_time">%1$s: %2$s.</string>
     <string name="settings_privacy_description">Előzmények, képernyőképek korlátozása</string>
     <string name="block_artist">Előadó letiltása</string>
@@ -2070,14 +1985,12 @@
     <string name="ai_translation_mode_transcribed">Átírás</string>
     <string name="import_action_choose_file">Fájl kiválasztása</string>
     <string name="menu_application_logs">Alkalmazásnaplók</string>
-    <string name="settings_crop_album_art">Albumborító körülvágása</string>
     <string name="top_playlist_title">Saját top 100</string>
     <string name="sensitive_backup">Érzékeny adatokat tartalmazó mentés</string>
     <string name="import_error_empty_input">A mező nem lehet üres</string>
     <string name="stored_remove_selected_message">A kijelölt tárolt hangfájlok törlődnek.</string>
     <string name="app_icon_original">Eredeti</string>
     <string name="device_connect_enable">Engedélyezés</string>
-    <string name="updates_nightly_builds">Éjszakai kiadások</string>
     <string name="album_charts">Legnépszerűbb albumok</string>
     <string name="lyrics_text_color">Dalszöveg színe</string>
     <string name="discord_error_connection_failed">Nem sikerült csatlakozni a Discordhoz. A WAV0 automatikusan újrapróbálkozik.</string>
@@ -2097,7 +2010,6 @@
     <string name="privacy_diagnostics">Diagnosztika</string>
     <string name="credits_creator">A Metrolist készítője</string>
     <string name="theme_mode">Témamód</string>
-    <string name="collection_sort_newest">Legújabb</string>
     <string name="playlist_removed_from_youtube">Ez a lejátszási lista már nem érhető el a YouTube Musicban, ezért eltűnt a könyvtáradból. A letöltött dalok továbbra is elérhetők.</string>
     <string name="sync_playlist">Lejátszási lista szinkronizálása</string>
     <string name="scrobble_connection_failed">Sikertelen csatlakozás</string>
@@ -2123,7 +2035,6 @@
     <string name="lyrics_provider_lyrics_plus_description">Több szolgáltatást használó forrás szavankénti vagy soronkénti időzítéssel, az énekesek megjelölésével, háttérvokállal és átírással</string>
     <string name="credits">Közreműködők</string>
     <string name="switch_youtube_channel">YouTube-csatorna váltása</string>
-    <string name="android_auto_pinned_playlists_count">Rögzítve: %1$d/%2$d</string>
     <string name="done">Kész</string>
     <string name="create_backup_dialog_title">Biztonsági mentés készítése a WAV0ról</string>
     <string name="menu_back">Vissza</string>
@@ -2138,9 +2049,7 @@
     <string name="search_episodes">Epizódok keresése</string>
     <string name="duration_three_units">%1$s, %2$s, %3$s</string>
     <string name="switch_to_video">Váltás videóra</string>
-    <string name="matugen_colors_description">A háttérkép színpalettájának használata a Matugen által írt ~/.config/metrolist/matugen.properties fájlból</string>
     <string name="duration_two_units">%1$s, %2$s</string>
-    <string name="matugen_colors">Matugen-színek</string>
     <string name="edit_playlist_cover">Lejátszási lista borítójának szerkesztése</string>
     <string name="recognize_music">Zene felismerése</string>
     <string name="my_top">Saját toplista</string>
@@ -2167,7 +2076,6 @@
     <string name="ai_target_language">Célnyelv</string>
     <string name="remember_shuffle_and_repeat_desc">A keverési és ismétlési mód megjegyzése az alkalmazás újraindításakor</string>
     <string name="system_equalizer">Rendszer hangszínszabályzója</string>
-    <string name="slim">Vékony</string>
     <string name="ai_deepl_formality_less">Közvetlenebb</string>
     <string name="import_from_file">Importálás fájlból</string>
     <string name="choose_from_library">Választás a könyvtárból</string>
@@ -2176,7 +2084,6 @@
     <string name="charts">Toplisták</string>
     <string name="yeah">Igen!</string>
     <string name="crossfade_gapless_desc">Ne legyen átkeverés, ha az album számai között nincs szünet</string>
-    <string name="upload_failed">Sikertelen feltöltés</string>
     <string name="add_to_queue_desc">Hozzáadás a lejátszási sor végéhez</string>
     <string name="description">Leírás</string>
     <string name="player_background_style">Háttér</string>
@@ -2253,7 +2160,6 @@
     <string name="connect">Csatlakozás</string>
     <string name="display_density">Megjelenítési sűrűség</string>
     <string name="re_listen">Újbóli meghallgatás</string>
-    <string name="export_playlist">Lejátszási lista exportálása</string>
     <string name="lyrics_line_spacing">Dalszöveg sorköze</string>
     <string name="no_match_found">Nincs találat</string>
     <string name="play_pause">Lejátszás/szünet</string>
@@ -2311,7 +2217,6 @@
     <string name="continue_action">Folytatás</string>
     <string name="ai_base_url">Alap URL-cím</string>
     <string name="approve">Jóváhagyás</string>
-    <string name="cached_playlist">Gyorsítótárazott</string>
     <string name="listen_together_disconnected">Kapcsolat bontva</string>
     <string name="playlist_unavailable">A lejátszási lista nem érhető el</string>
     <string name="enable_landscape_scaling">Méretezés fekvő módban</string>
@@ -2332,7 +2237,6 @@
     <string name="skip_silence_instant">Csend azonnali átugrása</string>
     <string name="remember_shuffle_and_repeat">Keverés és ismétlés megjegyzése</string>
     <string name="show_more">Több megjelenítése</string>
-    <string name="wavy">Hullámos</string>
     <string name="show_less">Kevesebb megjelenítése</string>
     <string name="close">Bezárás</string>
     <string name="recognition_notification_no_match">Nincs találat</string>
@@ -2369,7 +2273,6 @@
     </plurals>
     <string name="classic_recommendations">Klasszikus ajánlások</string>
     <string name="classic_recommendations_desc">A Gyors választások összeállítása a hallgatási előzményeid alapján és a YouTube által neked ajánlott következő dalok lejátszása sorrendben, ahogy a Metrolist 13-ban</string>
-    <string name="classic_recommendations_desc_desktop">A YouTube által neked ajánlott következő dalok lejátszása sorrendben, ahogy a Metrolist 13-ban</string>
     <string name="clearing_search_history">Keresési előzmények törlése…</string>
     <string name="clearing_search_history_progress">Keresési előzmények törlése… %1$d törlési kérés elküldve a YouTube Musicnak</string>
     <string name="credits_desktop_lead">Az asztali alkalmazás vezető fejlesztője</string>
@@ -2380,8 +2283,6 @@
     <string name="discord_browsing">Böngészés</string>
     <string name="metro_easter_egg_enabled">🚇 Üdv a metrón! Vigyázz a peron és a szerelvény közötti résre!</string>
     <string name="metro_easter_egg_disabled">Metró mód kikapcsolva</string>
-    <string name="metro_easter_egg_title">Metró mód</string>
-    <string name="metro_easter_egg_description">Utazz az MP14-es szerelvényen a lejátszási folyamatjelző mentén! A szerelvényt @ipsumhh rajzolta (x.com/ipsumhh).</string>
     <string name="devtools_playback_log_title">Alkalmazás eseménynaplója</string>
     <string name="devtools_playback_log_count">%1$d esemény rögzítve</string>
     <string name="devtools_playback_log_cleared">Alkalmazásnapló törölve</string>
@@ -2416,18 +2317,6 @@
         <item quantity="one">%1$d előadó letiltva</item>
         <item quantity="other">%1$d előadó letiltva</item>
     </plurals>
-    <string name="android_auto_show_tracks">Számok megjelenítése</string>
-    <string name="android_auto_song_playback_mode">Keresésben talált dal lejátszása</string>
-    <string name="android_auto_song_playback_mode_desc">Válaszd ki, mi szóljon, amikor egy dalra kattintasz a keresési találatok között</string>
-    <string name="android_auto_play_queue">Keresési találatok lejátszási sora</string>
-    <string name="android_auto_play_single_song">Csak a kiválasztott dal</string>
-    <string name="android_auto_play_radio">A kiválasztott dal rádiómixe</string>
-    <string name="android_auto_templates">Vezetéshez tervezett autós képernyők</string>
-    <string name="android_auto_templates_desc">A kezdőlap szakaszainak és a teljes lejátszóképernyőnek a megjelenítése az Android Autóban. Kikapcsolva a szokásos médiaböngészőt használhatod. A módosításhoz csatlakoztasd újra a telefonodat.</string>
-    <string name="android_auto_voice_search_name_conflict">Névegyezések hangalapú kereséskor</string>
-    <string name="android_auto_voice_search_name_conflict_desc">Válaszd ki, hogy ha egy dal címe és egy előadó neve megegyezik, a dal vagy az előadó dalai induljanak el.</string>
-    <string name="android_auto_voice_search_prefer_song">Dal előnyben részesítése</string>
-    <string name="android_auto_voice_search_prefer_artist">Előadó előnyben részesítése</string>
     <string name="resume_on_open_title">Ha bezáráskor szólt a zene</string>
     <string name="resume_on_open_nothing">Ne tegyen semmit</string>
     <string name="resume_on_open_continue">Folytatás az alkalmazás megnyitásakor</string>
@@ -2467,14 +2356,6 @@
     <string name="clear_fetched_lyrics">Lekért dalszövegek törlése</string>
     <string name="clear_fetched_lyrics_description">Dalszövegek újbóli lekérése a jelenlegi szolgáltatóktól. A saját dalszövegeid, a dalokhoz kiválasztott dalszövegek és az időzítési eltolások megmaradnak.</string>
     <string name="clear_fetched_lyrics_confirm">Törlöd a szolgáltatóktól lekért összes dalszöveget? Az alkalmazás az egyes dalok következő lejátszásakor újra lekéri őket.</string>
-    <string name="updates_install_method">Frissítések telepítésének módja</string>
-    <string name="updates_install_method_desc">Rootjoggal vagy a Shizukuval a frissítések megerősítés nélkül települnek.</string>
-    <string name="updates_install_method_system">Android-csomagtelepítő</string>
-    <string name="updates_install_method_root">Root</string>
-    <string name="updates_install_method_shizuku">Shizuku</string>
-    <string name="updates_root_unavailable">A rendszer megtagadta a roothozzáférést, vagy az nem érhető el</string>
-    <string name="updates_shizuku_unavailable">A Shizuku nem fut</string>
-    <string name="updates_shizuku_denied">A Shizuku nem kapott engedélyt</string>
     <string name="updates_auto_install">Frissítések automatikus telepítése</string>
     <string name="updates_auto_install_desc">Frissítések letöltése és telepítése, amikor nincs lejátszás. Ehhez rootjog, Shizuku vagy alkalmazástelepítési engedéllyel rendelkező Android 12 vagy újabb rendszer szükséges.</string>
     <string name="listenbrainz_server_url">Szerver URL-címe</string>
@@ -2503,7 +2384,6 @@
     <string name="minimum_song_duration_desc">%1$d másodpercnél rövidebb dalok elrejtése</string>
     <string name="block_ai_slop_artists">MI-vel készített zenék elrejtése</string>
     <string name="block_ai_slop_artists_desc">A látható dalok ellenőrzése a YouTube Musicban és az MI-vel készítettként megjelöltek elrejtése. Az Override92/AiSList listán szereplő előadók is rejtve maradnak. A CC BY-NC 4.0 licencű lista naponta frissül, és offline is működik.</string>
-    <string name="slider_standard_buffered">Normál, pufferjelzővel</string>
     <plurals name="equalizer_profile_count">
         <item quantity="one">%1$d profil</item>
         <item quantity="other">%1$d profil</item>
@@ -2677,8 +2557,6 @@
         <item quantity="other">Eltávolítasz %1$d dalt erről az eszközről?</item>
     </plurals>
     <string name="go_forward">Előrelépés</string>
-    <string name="pin_miniplayer_on_hyprland">Minilejátszó megjelenítése minden munkaterületen</string>
-    <string name="pin_miniplayer_on_hyprland_description">A lebegő ablak rögzítése Hyprlanden a minilejátszó következő megnyitásakor</string>
     <string name="shortcut_play_pause">Lejátszás / szünet</string>
     <string name="shortcut_seek_backward_forward">Ugrás vissza / előre 5 másodperccel</string>
     <string name="shortcut_volume_up_down">Hangerő növelése / csökkentése 10 százalékkal</string>
@@ -2709,8 +2587,6 @@
         <item quantity="one">%1$d perc</item>
         <item quantity="other">%1$d perc</item>
     </plurals>
-    <string name="desktop_show_taskbar_progress">Lejátszás állapotának megjelenítése a tálcán</string>
-    <string name="desktop_show_taskbar_progress_desc">Az aktuális szám lejátszási folyamatjelzőjének megjelenítése a tálcaikonon</string>
     <string name="tray_hide_miniplayer">Minilejátszó elrejtése</string>
     <string name="login_webview2_unavailable">A Microsoft Edge WebView2 hiányzik vagy le van tiltva ezen a számítógépen, így a bejelentkezési ablak nem nyitható meg. Használd a Bejelentkezés tokennel lehetőséget.</string>
     <string name="import_status_fetching_tracks">Számok betöltése: %1$d / %2$s…</string>
@@ -2772,7 +2648,6 @@
     <string name="discord_time_left">Hátralévő idő: %1$s</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <string name="wrapped">WAV0 Wrapped</string>
-    <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">Megnyomtad a lejátszás gombot.</string>
     <string name="wrapped_time_heading">Jól eltöltött idő</string>
     <string name="wrapped_year">A te Wrapped összefoglalód: %1$s</string>

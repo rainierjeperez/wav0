@@ -94,7 +94,6 @@ import com.metrolist.shared.generated.resources.youtube_music
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.state.GlobalYouTubeRepository
-import com.metrolist.shared.ui.components.Scrollbar
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.components.loadingShimmer
 import com.metrolist.shared.ui.components.playbackMarquee
@@ -107,7 +106,6 @@ import com.metrolist.shared.ui.utils.segmentedGroupShape
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
 import com.metrolist.shared.utils.formatDuration
 import com.metrolist.shared.utils.formatLoudness
-import com.metrolist.shared.utils.isDesktop
 import com.metrolist.shared.utils.parseAudienceCount
 import com.metrolist.shared.youtube.playback.PlaybackResource
 import org.jetbrains.compose.resources.pluralStringResource
@@ -327,11 +325,6 @@ fun SongDetailsContent(
                         if (index > 0) Spacer(Modifier.height(4.dp))
                         SongDetailsSection(sectionTitle, icon, rows, index == 0, index == sections.lastIndex)
                     }
-                }
-            }
-            if (isDesktop) {
-                Box(Modifier.matchParentSize()) {
-                    Scrollbar(scrollState, Modifier.align(Alignment.CenterEnd))
                 }
             }
         }

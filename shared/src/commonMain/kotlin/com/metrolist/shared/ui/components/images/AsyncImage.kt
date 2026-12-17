@@ -26,7 +26,6 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import coil3.size.Scale
 import com.metrolist.shared.ui.player.ShareMiniPlayerArtwork
-import com.metrolist.shared.utils.isDesktop
 import com.metrolist.shared.utils.rememberCachedArtworkPreview
 
 @Composable
@@ -79,11 +78,7 @@ fun AsyncImage(
             (if (shape != null) modifier.clip(shape) else modifier)
                 .then(sizeResolver)
                 .then(
-                    if (isDesktop && showPlaceholderBackground) {
-                        Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                    } else {
-                        Modifier
-                    },
+                    Modifier,
                 ),
     ) {
         if (showPlaceholderBackground && !url.isNullOrBlank() && preview == null) {

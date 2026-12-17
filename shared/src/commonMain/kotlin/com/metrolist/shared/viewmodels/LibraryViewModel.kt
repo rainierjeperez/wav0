@@ -18,12 +18,10 @@ import com.metrolist.shared.db.refreshHistoryPlaylists
 import com.metrolist.shared.db.repairRemotePlaylistMembership
 import com.metrolist.shared.db.syncRemoteLibraryItems
 import com.metrolist.shared.db.syncRemotePlaylists
-import com.metrolist.shared.db.synchronizeUploadedSongs
 import com.metrolist.shared.db.withDatabaseTransaction
 import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.ArtistItem
 import com.metrolist.shared.model.ArtistTiny
-import com.metrolist.shared.model.BrowseItem
 import com.metrolist.shared.model.EpisodeItem
 import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.PodcastItem
@@ -624,7 +622,7 @@ class LibraryViewModel(
                     } else {
                         Result.success(emptyList<PodcastItem>()) to Result.success(emptyList<EpisodeItem>())
                     }
-                if (musicResult.items.isEmpty() && musicResult.uploadedSongs == null && podcastsResult.isFailure &&
+                if (musicResult.items.isEmpty() && podcastsResult.isFailure &&
                     episodesResult.isFailure
                 ) {
                     throw podcastsResult.exceptionOrNull() ?: episodesResult.exceptionOrNull()
@@ -661,7 +659,6 @@ class LibraryViewModel(
                         podcasts,
                         episodes,
                         reconcile = canReconcile && completeRefresh,
-                        uploadedSongs = musicResult.uploadedSongs.takeIf { canReconcile },
                         bookmarkSnapshot = bookmarkSnapshot,
                     )
                 }
@@ -1280,7 +1277,6 @@ class LibraryViewModel(
         podcasts: List<PodcastItem>,
         episodes: List<EpisodeItem>,
         reconcile: Boolean,
-        uploadedSongs: List<SongItem>? = null,
         bookmarkSnapshot: LibraryBookmarkSnapshot = LibraryBookmarkMutations.capture(),
     ): Unit =
         LibraryBookmarkMutations.withLock {
@@ -1294,7 +1290,6 @@ class LibraryViewModel(
             PodcastLibrary.synchronize(database, podcasts, episodes)
             database.syncRemotePlaylists(items.filterIsInstance<PlaylistItem>(), newerChoices.keys)
             database.syncRemoteLibraryItems(items, now, newerChoices.keys)
-            uploadedSongs?.let { database.synchronizeUploadedSongs(it) }
             if (reconcile) {
                 val librarySongs = dao.songsByCreateDateAsc().first()
                 val uploadedKeys = librarySongs.filter { it.song.isUploaded && !it.song.isLocal }.map { "song:${it.song.id}" }
