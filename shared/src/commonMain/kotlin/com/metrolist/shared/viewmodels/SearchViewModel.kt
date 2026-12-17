@@ -109,11 +109,18 @@ class SearchViewModel(
     private var browseCountry: String? = null
     private var chartPollJob: Job? = null
 
+    // Items have a "type" property, so the polymorphic tag needs another name.
+    private val browseCacheJson =
+        Json {
+            ignoreUnknownKeys = true
+            classDiscriminator = "wav0Kind"
+        }
+
     // The charts of the content country, saved so Search shows them at once next time.
     private var countryChartSections: List<HomeSection> =
         Settings.shared.searchBrowseCacheJson
             .takeIf { it.isNotBlank() }
-            ?.let { runCatching { json.decodeFromString<List<HomeSection>>(it) }.getOrNull() }
+            ?.let { runCatching { browseCacheJson.decodeFromString<List<HomeSection>>(it) }.getOrNull() }
             .orEmpty()
 
     /**
@@ -150,7 +157,10 @@ class SearchViewModel(
                 if (sections.isNotEmpty()) {
                     browseCountry = country
                     countryChartSections = sections
-                    Settings.shared.searchBrowseCacheJson = json.encodeToString(sections)
+                    // A failed save only costs the instant start next time; it must never crash Search.
+                    runCatching { browseCacheJson.encodeToString(sections) }.getOrNull()?.let {
+                        Settings.shared.searchBrowseCacheJson = it
+                    }
                     publishBrowseSections()
                 }
             }

@@ -112,7 +112,9 @@ object ChartPlaylists {
             val snapshot = _state.value.copy(savedAt = Clock.System.now().toEpochMilliseconds())
             _state.value = snapshot
             if (snapshot.countries.isNotEmpty() || snapshot.global.isNotEmpty()) {
-                Settings.shared.chartPlaylistsCacheJson = json.encodeToString(ChartPlaylistsSnapshot.serializer(), snapshot)
+                runCatching { json.encodeToString(ChartPlaylistsSnapshot.serializer(), snapshot) }.getOrNull()?.let {
+                    Settings.shared.chartPlaylistsCacheJson = it
+                }
             }
         }
 
