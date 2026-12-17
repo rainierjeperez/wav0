@@ -7,6 +7,11 @@
 
 package com.metrolist.shared.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -42,6 +47,7 @@ import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.SearchBarValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberSearchBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -74,6 +80,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.cancel
 import com.metrolist.shared.generated.resources.remove_recent_search_action
 import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.SearchFilter
@@ -130,6 +137,7 @@ fun SearchScreen(
     showSearchBar: Boolean = true,
     searchBarEndPadding: Dp = 0.dp,
     onAlbumPlay: ((AlbumItem) -> Unit)? = null,
+    userPlaylists: List<YTItem> = emptyList(),
 ) {
     val query = uiState.query
     val isQuerySubmitted = uiState.isQuerySubmitted
@@ -140,6 +148,8 @@ fun SearchScreen(
         keyboardController?.hide()
         focusManager.clearFocus()
     }
+
+    var searchFieldFocused by remember { mutableStateOf(false) }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -158,8 +168,13 @@ fun SearchScreen(
                         modifier = Modifier.fillMaxWidth().padding(end = searchBarEndPadding),
                         contentAlignment = Alignment.TopCenter,
                     ) {
-                        Box(modifier = if (isWide) Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth() else Modifier.fillMaxWidth()) {
+                        Row(
+                            modifier = if (isWide) Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth() else Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
                             SearchBar(
+                                modifier = Modifier.weight(1f),
+                                onFocusChange = { searchFieldFocused = it },
                                 query = query,
                                 onQueryChange = onQueryChange,
                                 onSearch = onSearch,
@@ -173,6 +188,22 @@ fun SearchScreen(
                                 backLabel = text.back,
                                 clearLabel = text.clear,
                             )
+                            AnimatedVisibility(
+                                visible = searchFieldFocused && !isQuerySubmitted,
+                                enter = fadeIn() + expandHorizontally(),
+                                exit = fadeOut() + shrinkHorizontally(),
+                            ) {
+                                TextButton(
+                                    onClick = {
+                                        onQueryChange("")
+                                        dismissKeyboard()
+                                        searchFieldFocused = false
+                                    },
+                                    modifier = Modifier.padding(end = 8.dp),
+                                ) {
+                                    Text(stringResource(Res.string.cancel))
+                                }
+                            }
                         }
                     }
                 }
@@ -212,6 +243,8 @@ fun SearchScreen(
                     contentPadding = contentPadding,
                     modifier = Modifier.weight(1f),
                     onAlbumPlay = onAlbumPlay,
+                    isSearchFieldFocused = searchFieldFocused,
+                    userPlaylists = userPlaylists,
                 )
             }
         }
@@ -237,6 +270,7 @@ fun SearchBar(
     history: List<String> = emptyList(),
     onHistoryItemClick: (String) -> Unit = {},
     onRemoveHistoryItem: (String) -> Unit = {},
+    onFocusChange: (Boolean) -> Unit = {},
 ) {
     val textFieldState = rememberTextFieldState(initialText = query)
     val searchBarState = rememberSearchBarState(initialValue = SearchBarValue.Expanded)
@@ -285,7 +319,8 @@ fun SearchBar(
                         modifier =
                             Modifier
                                 .fillMaxWidth()
-                                .focusRequester(focusRequester),
+                                .focusRequester(focusRequester)
+                                .onFocusChanged { onFocusChange(it.isFocused) },
                         placeholder = { Text(text = placeholder, maxLines = 1, overflow = TextOverflow.Clip) },
                         leadingIcon = {
                             if (isQuerySubmitted) {
@@ -380,6 +415,7 @@ fun SearchBar(
                                 .focusRequester(focusRequester)
                                 .onFocusChanged {
                                     isFocused = it.isFocused
+                                    onFocusChange(it.isFocused)
                                 },
                         keyboardOptions = KeyboardOptions(showKeyboardOnFocus = true),
                         textStyle =

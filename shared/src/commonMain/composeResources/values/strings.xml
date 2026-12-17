@@ -5818,4 +5818,5 @@
     <string name="wav0_about_description">WAV0 is a public project run by a single person and AI, based on Metrolist. WAV0 exists only because of its creator\'s own taste.</string>
     <string name="wav0_recognition_capture_notice_title">How song recognition listens</string>
     <string name="wav0_recognition_capture_notice_message">To recognize music playing on this phone, Android asks for permission to share the screen. WAV0 only listens to the sound for a few seconds to identify the song; it does not record or see your screen.</string>
+    <string name="wav0_search_your_playlists">Your playlists</string>
 </resources>

@@ -9,6 +9,7 @@ package com.metrolist.shared.ui.screens
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -100,16 +101,19 @@ import com.metrolist.shared.generated.resources.clearing_search_history_progress
 import com.metrolist.shared.generated.resources.explicit
 import com.metrolist.shared.generated.resources.loading
 import com.metrolist.shared.generated.resources.more_options
+import com.metrolist.shared.generated.resources.recently_played
 import com.metrolist.shared.generated.resources.retry
 import com.metrolist.shared.generated.resources.saved
 import com.metrolist.shared.generated.resources.search_load_more_failed
 import com.metrolist.shared.generated.resources.search_online_failed
 import com.metrolist.shared.generated.resources.song_type
+import com.metrolist.shared.generated.resources.wav0_search_your_playlists
 import com.metrolist.shared.generated.resources.youtube_request_failed
 import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.ArtistItem
 import com.metrolist.shared.model.ArtistTiny
 import com.metrolist.shared.model.EpisodeItem
+import com.metrolist.shared.model.HomeSection
 import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.PodcastItem
 import com.metrolist.shared.model.SearchFilter
@@ -259,6 +263,8 @@ fun SearchContent(
     onMixClick: (YTItem) -> Unit = {},
     itemContainer: @Composable (YTItem, @Composable () -> Unit) -> Unit = { _, content -> content() },
     onAlbumPlay: ((AlbumItem) -> Unit)? = null,
+    isSearchFieldFocused: Boolean = true,
+    userPlaylists: List<YTItem> = emptyList(),
 ) {
     val query = uiState.query
     val isQuerySubmitted = uiState.isQuerySubmitted
@@ -294,23 +300,46 @@ fun SearchContent(
                     }
 
                     SearchPresentation.IDLE -> {
-                        SearchEmptyState(
-                            recentSearchItems = if (Settings.shared.hideRecentSearches) emptyList() else uiState.recentSearchItems,
-                            searchHistory = uiState.searchHistory,
-                            searchHistoryRemovalCount = uiState.searchHistoryRemovalCount,
-                            onRecentItemClick = onItemClick,
-                            onVideoItemClick = onVideoItemClick,
-                            onHistoryItemClick = onHistoryItemClick,
-                            onHistoryItemInsert = onHistoryItemInsert,
-                            onRemoveHistoryItem = onRemoveHistoryItem,
-                            onClearHistory = onClearHistory,
-                            onRemoveRecentItem = onRemoveRecentItem,
-                            onClearRecentItems = onClearRecentItems,
-                            text = text,
-                            bottomContentPadding = contentPadding.calculateBottomPadding(),
-                            isWide = isWide,
-                            modifier = Modifier.fillMaxSize(),
-                        )
+                        val recentItems = if (Settings.shared.hideRecentSearches) emptyList() else uiState.recentSearchItems
+                        // Before typing, Search shows music to play; the search field shows only past searches.
+                        val showStartPage =
+                            !isSearchFieldFocused &&
+                                (userPlaylists.isNotEmpty() || uiState.browseSections.isNotEmpty() || recentItems.isNotEmpty())
+                        Crossfade(targetState = showStartPage, label = "Search start page") { startPage ->
+                            if (startPage) {
+                                SearchStartPage(
+                                    userPlaylists = userPlaylists,
+                                    recentItems = recentItems,
+                                    browseSections = uiState.browseSections,
+                                    onItemClick = onItemClick,
+                                    onVideoItemClick = onVideoItemClick,
+                                    onItemLongClick = onItemLongClick,
+                                    onRemoveRecentItem = onRemoveRecentItem,
+                                    text = text,
+                                    bottomContentPadding = contentPadding.calculateBottomPadding(),
+                                    isWide = isWide,
+                                    modifier = Modifier.fillMaxSize(),
+                                )
+                            } else {
+                                SearchEmptyState(
+                                    recentSearchItems = if (isSearchFieldFocused) emptyList() else recentItems,
+                                    searchHistory = uiState.searchHistory,
+                                    searchHistoryRemovalCount = uiState.searchHistoryRemovalCount,
+                                    onRecentItemClick = onItemClick,
+                                    onVideoItemClick = onVideoItemClick,
+                                    onHistoryItemClick = onHistoryItemClick,
+                                    onHistoryItemInsert = onHistoryItemInsert,
+                                    onRemoveHistoryItem = onRemoveHistoryItem,
+                                    onClearHistory = onClearHistory,
+                                    onRemoveRecentItem = onRemoveRecentItem,
+                                    onClearRecentItems = onClearRecentItems,
+                                    text = text,
+                                    bottomContentPadding = contentPadding.calculateBottomPadding(),
+                                    isWide = isWide,
+                                    modifier = Modifier.fillMaxSize(),
+                                )
+                            }
+                        }
                     }
 
                     SearchPresentation.RESULTS -> {
@@ -569,6 +598,116 @@ private fun SearchEmptyState(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(horizontal = 16.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun SearchStartPage(
+    userPlaylists: List<YTItem>,
+    recentItems: List<YTItem>,
+    browseSections: List<HomeSection>,
+    onItemClick: (YTItem) -> Unit,
+    onVideoItemClick: (YTItem) -> Unit,
+    onItemLongClick: (YTItem) -> Unit,
+    onRemoveRecentItem: (YTItem) -> Unit,
+    text: SearchContentText,
+    bottomContentPadding: Dp = 0.dp,
+    isWide: Boolean = false,
+    modifier: Modifier = Modifier,
+) {
+    val listState = rememberLazyListState()
+    DragScrollableColumn(
+        state = listState,
+        modifier = modifier.fillMaxWidth().desktopArrowScroll(listState),
+        contentPadding = PaddingValues(top = 8.dp, bottom = 8.dp + bottomContentPadding),
+        verticalArrangement = Arrangement.spacedBy(24.dp),
+    ) {
+        if (userPlaylists.isNotEmpty()) {
+            item(key = "your_playlists") {
+                SearchStartRow(
+                    title = stringResource(Res.string.wav0_search_your_playlists),
+                    items = userPlaylists,
+                    onItemClick = onItemClick,
+                    onItemLongClick = onItemLongClick,
+                    longClickLabel = text.moreOptions,
+                    text = text,
+                    isWide = isWide,
+                )
+            }
+        }
+        if (recentItems.isNotEmpty()) {
+            item(key = "recently_played") {
+                SearchStartRow(
+                    title = stringResource(Res.string.recently_played),
+                    items = recentItems.take(10),
+                    onItemClick = { if (it is SongItem && recentItems.isVideoShelf()) onVideoItemClick(it) else onItemClick(it) },
+                    onItemLongClick = onRemoveRecentItem,
+                    longClickLabel = text.removeRecentSearchItemAction,
+                    text = text,
+                    isWide = isWide,
+                )
+            }
+        }
+        browseSections.forEachIndexed { index, section ->
+            item(key = "browse_${index}_${section.browseId ?: section.title}") {
+                SearchStartRow(
+                    title = section.title,
+                    items = section.items,
+                    onItemClick = onItemClick,
+                    onItemLongClick = onItemLongClick,
+                    longClickLabel = text.moreOptions,
+                    text = text,
+                    isWide = isWide,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SearchStartRow(
+    title: String,
+    items: List<YTItem>,
+    onItemClick: (YTItem) -> Unit,
+    onItemLongClick: (YTItem) -> Unit,
+    longClickLabel: String,
+    text: SearchContentText,
+    isWide: Boolean,
+) {
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        Column(Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth()) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
+            Spacer(Modifier.height(12.dp))
+            val rowState = rememberLazyListState()
+            val rowFling = rememberGalleryFlingBehavior()
+            LazyRow(
+                state = rowState,
+                flingBehavior = rowFling.forLazyRow(),
+                modifier = Modifier.focusGroup().focusRestorer().carouselScroll(rowState, rowFling),
+                horizontalArrangement = Arrangement.spacedBy(if (isWide) 16.dp else 12.dp),
+                contentPadding = PaddingValues(horizontal = 16.dp),
+            ) {
+                items(items, key = { it.id }) { item ->
+                    RecentSearchItemCard(
+                        item = item,
+                        text = text,
+                        onClick = { onItemClick(item) },
+                        onLongClickLabel = longClickLabel,
+                        onLongClick = { onItemLongClick(item) },
+                        isWide = isWide,
                     )
                 }
             }

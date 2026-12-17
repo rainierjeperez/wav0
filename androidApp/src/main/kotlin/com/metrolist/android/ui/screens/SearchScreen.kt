@@ -88,6 +88,8 @@ import com.metrolist.android.utils.copyToClipboard
 import com.metrolist.android.utils.startActivitySafely
 import com.metrolist.android.viewmodels.SearchViewModel
 import com.metrolist.innertubex.utils.YouTubeUrlParser
+import com.metrolist.shared.db.MusicDatabase
+import com.metrolist.shared.db.entities.toPlaylistItem
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.album_link
 import com.metrolist.shared.generated.resources.artist_link
@@ -135,10 +137,12 @@ import com.metrolist.shared.utils.ShareUrls
 import com.metrolist.shared.utils.parseYouTubeStartPositionMs
 import com.metrolist.shared.utils.parseYouTubeUrl
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -273,7 +277,16 @@ fun SearchScreen(
 
     LaunchedEffect(Unit) {
         searchViewModel.shared.refreshSearchHistory()
+        searchViewModel.shared.loadBrowseSections()
     }
+
+    val database = koinInject<MusicDatabase>()
+    val userPlaylists by remember(database) {
+        database
+            .dao()
+            .playlistsByUpdatedDateAsc()
+            .map { playlists -> playlists.asReversed().take(12).map { it.playlist.toPlaylistItem(it.songCount) } }
+    }.collectAsState(initial = emptyList())
 
     val routeYouTubeUrl: (String) -> Boolean = { text ->
         dismissKeyboardAndFocus()
@@ -507,6 +520,7 @@ fun SearchScreen(
                         onFilterSelected = { filter ->
                             if (filter == null) searchViewModel.shared.clearFilter() else searchViewModel.shared.searchFiltered(filter)
                         },
+                        userPlaylists = userPlaylists,
                         onLoadMore = searchViewModel.shared::loadMoreFilteredResults,
                         onRetryLoadMore = searchViewModel.shared::retryLoadMoreFilteredResults,
                         currentSongId = currentSong?.id,

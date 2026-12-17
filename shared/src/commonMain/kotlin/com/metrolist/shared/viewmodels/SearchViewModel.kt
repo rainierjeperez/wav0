@@ -4,6 +4,10 @@ import com.metrolist.innertubex.utils.YouTubeUrlParser
 import com.metrolist.shared.api.YouTubeRepository
 import com.metrolist.shared.auth.isDelegationInstallationOf
 import com.metrolist.shared.auth.isVisitorPublicationOf
+import com.metrolist.shared.model.AlbumItem
+import com.metrolist.shared.model.ArtistItem
+import com.metrolist.shared.model.HomeSection
+import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.SearchFilter
 import com.metrolist.shared.model.SearchResultPage
 import com.metrolist.shared.model.SearchSuggestions
@@ -94,6 +98,47 @@ class SearchViewModel(
         unfilteredRecentSearchItems = loadRecentPlayedSearchSongs().orEmpty()
         _uiState.update { it.copy(recentSearchItems = BlockedContent.filterItems(unfilteredRecentSearchItems)) }
     }
+
+    private var browseJob: Job? = null
+    private var browseCountry: String? = null
+
+    /**
+     * Loads the YouTube Music playlists shown on the search start page: the charts for the
+     * content country (top songs, top videos, trending) and new releases.
+     */
+    fun loadBrowseSections() {
+        val country = Settings.shared.contentCountry
+        if (browseJob?.isActive == true) return
+        if (browseCountry == country && _uiState.value.browseSections.isNotEmpty()) return
+        browseJob =
+            scope.launch {
+                val sections =
+                    BROWSE_PAGES.flatMap { browseId ->
+                        try {
+                            repository.getHomePageData(browseId = browseId).sections.searchBrowseSections()
+                        } catch (cancelled: CancellationException) {
+                            throw cancelled
+                        } catch (_: Exception) {
+                            emptyList()
+                        }
+                    }
+                if (sections.isNotEmpty()) {
+                    browseCountry = country
+                    _uiState.update { it.copy(browseSections = sections.take(MAX_BROWSE_SECTIONS)) }
+                }
+            }
+    }
+
+    private fun List<HomeSection>.searchBrowseSections(): List<HomeSection> =
+        filter { section -> !section.isCategoryComponent && section.hasTitle }
+            .map { section ->
+                section.copy(
+                    items =
+                        BlockedContent.filterItems(
+                            section.items.filter { it is PlaylistItem || it is AlbumItem || it is ArtistItem },
+                        ),
+                )
+            }.filter { it.items.size >= 2 }
 
     private fun persistSearchHistory(history: List<String>) {
         localSearchHistory = history
@@ -655,6 +700,11 @@ class SearchViewModel(
         historyMutationJob?.cancel()
     }
 
+    private companion object {
+        val BROWSE_PAGES = listOf("FEmusic_charts", "FEmusic_explore")
+        const val MAX_BROWSE_SECTIONS = 5
+    }
+
     data class SearchUiState(
         val query: String = "",
         val isSearching: Boolean = false,
@@ -675,6 +725,7 @@ class SearchViewModel(
         val isLoadingMore: Boolean = false,
         val searchFailed: Boolean = false,
         val loadMoreFailed: Boolean = false,
+        val browseSections: List<HomeSection> = emptyList(),
     ) {
         val isClearingSearchHistory: Boolean get() = searchHistoryRemovalCount != null
     }
