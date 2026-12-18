@@ -7,8 +7,7 @@
 
 package com.metrolist.shared.ui.design.expressive.components
 
-import com.metrolist.shared.ui.theme.rememberPlayerArtworkColorScheme
-import androidx.compose.ui.graphics.luminance
+import com.metrolist.shared.ui.theme.ArtworkColorsTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.animation.core.Animatable
@@ -118,12 +117,6 @@ fun ExpressiveMiniPlayer(
     playbackActionIcon: ImageVector? = null,
 ) {
     // WAV0: with cover colours on, the mini player takes the song's colours like the full player.
-    val artworkScheme =
-        if (Settings.shared.playerArtworkColors && Settings.shared.miniPlayerArtworkColors) {
-            rememberPlayerArtworkColorScheme(MaterialTheme.colorScheme.surface.luminance() < 0.5f)
-        } else {
-            null
-        }
     val body = @Composable {
         ExpressiveMiniPlayerBody(
             song = song,
@@ -148,7 +141,7 @@ fun ExpressiveMiniPlayer(
             playbackActionIcon = playbackActionIcon,
         )
     }
-    if (artworkScheme != null) MaterialTheme(colorScheme = artworkScheme) { body() } else body()
+    ArtworkColorsTheme(body)
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

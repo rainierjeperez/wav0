@@ -7,6 +7,9 @@
 
 package com.metrolist.shared.ui.theme
 
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.material3.MaterialTheme
+import com.metrolist.shared.settings.Settings
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialExpressiveTheme
@@ -31,6 +34,7 @@ import com.materialkolor.PaletteStyle
 import com.materialkolor.dynamiccolor.ColorSpec
 import com.materialkolor.hct.Hct
 import com.materialkolor.material3.dynamicColorScheme
+import com.materialkolor.quantize.QuantizerCelebi
 import com.materialkolor.score.Score
 import com.metrolist.shared.ui.haptics.MetrolistHapticsProvider
 import com.metrolist.shared.ui.settings.IosAppearanceProvider
@@ -55,6 +59,26 @@ val LocalPlayerArtworkSeedColor = compositionLocalOf<Color?> { null }
 fun rememberPlayerArtworkColorScheme(isDark: Boolean): ColorScheme? {
     val seed = LocalPlayerArtworkSeedColor.current ?: return null
     return remember(seed, isDark) { themeColorScheme(seed, isDark, seedFromArtwork = true) }
+}
+
+/** WAV0: true inside [ArtworkColorsTheme] while it is using the cover's colours. */
+val LocalArtworkTinted = staticCompositionLocalOf { false }
+
+/**
+ * WAV0: the mini player and the navigation bar take the playing song's cover colours when
+ * "Cover colours" and its mini player switch are on. Without a song it keeps the app's colours.
+ */
+@Composable
+fun ArtworkColorsTheme(content: @Composable () -> Unit) {
+    val enabled = Settings.shared.playerArtworkColors && Settings.shared.miniPlayerArtworkColors
+    val scheme = if (enabled) rememberPlayerArtworkColorScheme(MaterialTheme.colorScheme.surface.luminance() < 0.5f) else null
+    if (scheme == null) {
+        content()
+    } else {
+        MaterialTheme(colorScheme = scheme) {
+            CompositionLocalProvider(LocalArtworkTinted provides true, content = content)
+        }
+    }
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -190,39 +214,55 @@ fun Color.toHsv(): FloatArray {
     return floatArrayOf(normalizedH, s, max)
 }
 
+/**
+ * WAV0: reads the cover as a map of its main colours instead of exact pixels. The cover is grouped
+ * into up to 64 colours, each weighted by the area it covers. A colour only leads when it fills a
+ * real part of the cover, so a small red detail no longer turns the whole player red, and a mostly
+ * grey or black cover stays neutral.
+ */
 fun selectArtworkSeedColor(
     width: Int,
     height: Int,
     pixelAt: (x: Int, y: Int) -> Int,
 ): Color {
     if (width <= 0 || height <= 0) return DefaultThemeColor
-    val sampleWidth = minOf(width, 128)
-    val sampleHeight = minOf(height, 128)
-    val sampleCount = sampleWidth * sampleHeight
-    // The sample is bounded; keep its exact colors so sparse accents are not merged into neutrals.
-    // Counted in primitive arrays in first-seen order, so Score sees the same map without boxing every pixel.
-    val keys = IntArray(sampleCount)
-    val counts = IntArray(sampleCount)
-    val mask = ((sampleCount * 2 - 1).takeHighestOneBit() shl 1) - 1
-    val slots = IntArray(mask + 1) { -1 }
-    var unique = 0
-    for (index in 0 until sampleCount) {
+    val sampleWidth = minOf(width, 112)
+    val sampleHeight = minOf(height, 112)
+    val pixels = IntArray(sampleWidth * sampleHeight)
+    var opaque = 0
+    for (index in pixels.indices) {
         val pixel = pixelAt((index % sampleWidth) * width / sampleWidth, (index / sampleWidth) * height / sampleHeight)
         if (pixel ushr 24 < 128) continue
-        val color = pixel or 0xFF000000.toInt()
-        var slot = (color * -0x61c88647) ushr 8 and mask
-        while (slots[slot] >= 0 && keys[slots[slot]] != color) slot = (slot + 1) and mask
-        if (slots[slot] < 0) {
-            slots[slot] = unique
-            keys[unique++] = color
-        }
-        counts[slots[slot]]++
+        pixels[opaque++] = pixel or 0xFF000000.toInt()
     }
-    if (unique == 0) return ArtworkFallbackSeedColor
-    val colors = LinkedHashMap<Int, Int>(unique * 2)
-    for (i in 0 until unique) colors[keys[i]] = counts[i]
-    return Color(Score.score(colors, fallbackColorArgb = ArtworkFallbackSeedColor.toArgb()).first())
+    if (opaque == 0) return ArtworkFallbackSeedColor
+    val colorMap = QuantizerCelebi.quantize(pixels.copyOf(opaque), 64)
+    if (colorMap.isEmpty()) return ArtworkFallbackSeedColor
+    val total = colorMap.values.sum().toDouble()
+    val shades = colorMap.map { (argb, count) -> Hct.fromInt(argb) to count / total }
+    val colourful = shades.filter { (hct, _) -> hct.chroma >= MIN_SEED_CHROMA && hct.tone in 12.0..92.0 }
+    // Mostly black, white or grey covers keep the neutral palette.
+    if (colourful.sumOf { it.second } < MIN_COLOURFUL_SHARE) return ArtworkFallbackSeedColor
+
+    fun shareNear(hue: Double) =
+        colourful.sumOf { (hct, share) ->
+            val distance = kotlin.math.abs(hct.hue - hue).let { minOf(it, 360.0 - it) }
+            if (distance <= HUE_FAMILY_DEGREES) share else 0.0
+        }
+
+    val candidates = Score.score(colorMap, 4, ArtworkFallbackSeedColor.toArgb(), true)
+    val ranked = candidates.map { argb -> argb to shareNear(Hct.fromInt(argb).hue) }
+    val chosen =
+        ranked.firstOrNull { (argb, share) -> argb != ArtworkFallbackSeedColor.toArgb() && share >= MIN_LEADING_SHARE }?.first
+            ?: colourful.maxByOrNull { (hct, share) -> share * (0.5 + minOf(hct.chroma, 60.0) / 60.0) }?.first?.toInt()
+            ?: return ArtworkFallbackSeedColor
+    return Color(chosen)
 }
+
+private const val MIN_SEED_CHROMA = 12.0
+private const val MIN_COLOURFUL_SHARE = 0.08
+private const val MIN_LEADING_SHARE = 0.12
+private const val HUE_FAMILY_DEGREES = 20.0
 
 internal fun isArtworkBright(argbPixels: List<Int>): Boolean {
     if (argbPixels.isEmpty()) return false

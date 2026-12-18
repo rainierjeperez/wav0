@@ -2,6 +2,8 @@
 
 package com.metrolist.shared.ui.navigation
 
+import com.metrolist.shared.ui.theme.ArtworkColorsTheme
+import com.metrolist.shared.ui.theme.LocalArtworkTinted
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
@@ -401,29 +403,35 @@ fun <T> AdaptiveNavigationScaffold(
                                     onFloatingNavigationOccupiedHeightChanged(with(density) { size.height.toDp() })
                                 },
                         ) {
-                            FloatingNavigation(
-                                items = visibleItems,
-                                selectedKey = selectedKey,
-                                onSelect = onSelect,
-                                navigationVisible = navigationVisible,
-                                itemModifier = itemModifier,
-                                onBarHeightChanged = onFloatingNavigationHeightChanged,
-                                collapsed = collapseState?.collapsed == true,
-                                onExpand = { collapseState?.expand() },
-                            )
+                            // WAV0: the bar takes the playing song's cover colours, like the mini player.
+                            ArtworkColorsTheme {
+                                FloatingNavigation(
+                                    items = visibleItems,
+                                    selectedKey = selectedKey,
+                                    onSelect = onSelect,
+                                    navigationVisible = navigationVisible,
+                                    itemModifier = itemModifier,
+                                    onBarHeightChanged = onFloatingNavigationHeightChanged,
+                                    collapsed = collapseState?.collapsed == true,
+                                    onExpand = { collapseState?.expand() },
+                                )
+                            }
                         }
                     }
                 }
                 if (slimBar) {
-                    SlimNavigationBar(
-                        items = visibleItems,
-                        selectedKey = selectedKey,
-                        onSelect = onSelect,
-                        navigationVisible = navigationVisible,
-                        containerColor = containerColor,
-                        itemModifier = itemModifier,
-                        navigationSuiteType = navigationSuiteType,
-                    )
+                    ArtworkColorsTheme {
+                        SlimNavigationBar(
+                            items = visibleItems,
+                            selectedKey = selectedKey,
+                            onSelect = onSelect,
+                            navigationVisible = navigationVisible,
+                            containerColor =
+                                if (LocalArtworkTinted.current) MaterialTheme.colorScheme.surfaceContainer else containerColor,
+                            itemModifier = itemModifier,
+                            navigationSuiteType = navigationSuiteType,
+                        )
+                    }
                 }
             }
         }

@@ -271,6 +271,20 @@ class Settings(
             "deviceConnectRequireApproval",
             "deviceConnectLastUsedDeviceId",
         )
+        lockWav0LyricsSettings()
+    }
+
+    /**
+     * WAV0: these lyric options are no longer in Settings. They stay fixed: the active line, timed
+     * highlighting, progressive blur and per-singer positions on, and lyrics centred.
+     */
+    private fun lockWav0LyricsSettings() {
+        settings.putBoolean(ShowLyricsOnPlayerKey, true)
+        settings.putBoolean(LyricsActiveByRealTimingKey, true)
+        settings.putBoolean(LyricsProgressiveBlurKey, true)
+        settings.putBoolean("respectAgentPositioning", true)
+        settings.putString("lyricsTextPosition", "CENTER")
+        settings.putString(ActiveLyricsTextPositionKey, "CENTER")
     }
 
     fun migrateLegacyV13AccountSettings() {
@@ -487,9 +501,9 @@ class Settings(
     var lyricsAlwaysShowBackgroundLines by preference(LyricsAlwaysShowBackgroundLinesKey, false)
     var subtitleTextSize by preference(16f)
     var lyricsClickToSeek by preference(true)
-    var showLyricsOnPlayer by preference(ShowLyricsOnPlayerKey, false)
-    var lyricsActiveByRealTiming by preference(LyricsActiveByRealTimingKey, false)
-    var lyricsProgressiveBlur by preference(LyricsProgressiveBlurKey, false)
+    var showLyricsOnPlayer by preference(ShowLyricsOnPlayerKey, true)
+    var lyricsActiveByRealTiming by preference(LyricsActiveByRealTimingKey, true)
+    var lyricsProgressiveBlur by preference(LyricsProgressiveBlurKey, true)
 
     var lyricsTextPosition by preference("CENTER")
     var activeLyricsTextPosition by preference(ActiveLyricsTextPositionKey, "CENTER")

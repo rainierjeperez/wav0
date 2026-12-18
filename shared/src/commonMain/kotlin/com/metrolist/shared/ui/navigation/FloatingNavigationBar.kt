@@ -2,6 +2,7 @@
 
 package com.metrolist.shared.ui.navigation
 
+import com.metrolist.shared.ui.theme.LocalArtworkTinted
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -226,12 +227,16 @@ private fun <T> FloatingNavigationItem(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // WAV0: with cover colours, the selected tab (Home and the rest) wears the cover's colour.
+    val tinted = LocalArtworkTinted.current
+    val selectedIndicator = if (tinted) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest
+    val selectedContent = if (tinted) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
     val indicator by animateColorAsState(
-        if (selected) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0f),
+        if (selected) selectedIndicator else selectedIndicator.copy(alpha = 0f),
         label = "floatingItemIndicator",
     )
     val contentColor by animateColorAsState(
-        if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+        if (selected) selectedContent else MaterialTheme.colorScheme.onSurfaceVariant,
         label = "floatingItemContent",
     )
     Column(

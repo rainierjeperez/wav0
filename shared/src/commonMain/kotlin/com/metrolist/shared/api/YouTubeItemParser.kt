@@ -650,7 +650,7 @@ internal object YouTubeItemParser {
                     id.startsWith("MPSP") || endpoint.browsePageType() == "MUSIC_PAGE_TYPE_PODCAST_SHOW_DETAIL_PAGE"
                 }
             }
-        return Metadata(artists, album, duration, playCountText, type, podcastId)
+        return Metadata(artists.withoutPlaceCredits(), album, duration, playCountText, type, podcastId)
     }
 
     private fun JsonObject.musicThumbnail(): String? {

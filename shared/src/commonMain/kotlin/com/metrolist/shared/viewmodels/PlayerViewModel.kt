@@ -1046,7 +1046,17 @@ class PlayerViewModel(
         _uiState.value = _uiState.value.copy(isLyricsExpanded = expanded)
     }
 
+    /** WAV0: the song whose full lyrics search has finished, found or not. */
+    private var lyricsSearchedSongId: String? = null
+
     fun setLyricsVisible(visible: Boolean) {
+        val state = _uiState.value
+        // WAV0: with no lyrics for this song, the lyrics button does nothing.
+        if (visible && !state.isLyricsVisible && state.lyrics.isEmpty() && !state.isLyricsLoading &&
+            state.currentSong?.id != null && state.currentSong.id == lyricsSearchedSongId
+        ) {
+            return
+        }
         _uiState.value =
             _uiState.value.copy(
                 isLyricsVisible = visible,
@@ -1369,7 +1379,10 @@ class PlayerViewModel(
                             }
                         }
                     }
-                    if (parsedLyrics.isEmpty()) return@launch
+                    if (parsedLyrics.isEmpty()) {
+                        if (!isCustomQuery && _uiState.value.lyrics.isEmpty()) lyricsSearchedSongId = songId
+                        return@launch
+                    }
 
                     val enrichedLyrics = enrichLyrics(songId, parsedLyrics, requestId, forceAiTranslation)
                     if (!isCurrentLyricsRequest(songId, requestId)) return@launch

@@ -194,9 +194,13 @@ class MusicQueue {
         displayedEntries =
             if (isShuffled) {
                 // Inserting each song at a random upcoming position keeps later pages mixed with the loaded ones.
+                // WAV0: a song that is already in the queue goes to the end, so it can't come back a few songs later.
                 displayedEntries.toMutableList().apply {
                     val firstUpcoming = (_currentIndex.value + 1).coerceIn(0, size)
-                    entries.forEach { add(Random.nextInt(firstUpcoming, size + 1), it) }
+                    val queuedIds = mapTo(mutableSetOf()) { it.song.id }
+                    val (fresh, repeats) = entries.partition { queuedIds.add(it.song.id) }
+                    fresh.forEach { add(Random.nextInt(firstUpcoming, size + 1), it) }
+                    addAll(repeats.shuffled())
                 }
             } else {
                 displayedEntries + entries
@@ -429,12 +433,25 @@ class MusicQueue {
             prefix +
             if (isShuffled) {
                 val (recommendations, explicit) = upcoming.partition { it.song.queueSourceTitle.isRecommendationGeneratedQueueSource() }
-                explicit.shuffled() + recommendations
+                spreadRepeats(explicit.shuffled(), prefix) + recommendations
             } else {
                 upcoming
             }
         if (!isShuffled) originalEntries = displayedEntries
         publishItems(prefix.lastIndex)
+    }
+
+    /**
+     * WAV0: every song plays once before any copy of it comes back. Copies of songs already played
+     * (or already earlier in the shuffle) wait at the end, themselves shuffled.
+     */
+    private fun spreadRepeats(
+        shuffled: List<Entry>,
+        played: List<Entry>,
+    ): List<Entry> {
+        val seen = played.mapTo(mutableSetOf()) { it.song.id }
+        val (firstTimes, repeats) = shuffled.partition { seen.add(it.song.id) }
+        return if (repeats.isEmpty()) firstTimes else firstTimes + spreadRepeats(repeats.shuffled(), emptyList())
     }
 
     private fun publishItems(index: Int = _currentIndex.value) {

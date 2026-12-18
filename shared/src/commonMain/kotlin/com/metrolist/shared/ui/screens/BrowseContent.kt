@@ -165,6 +165,8 @@ fun BrowseContent(
                         }
                     }
                 },
+                // WAV0: one colour whether or not content is under the bar, so the edge stretch can't flash it.
+                colors = TopAppBarDefaults.topAppBarColors(scrolledContainerColor = MaterialTheme.colorScheme.surface),
                 scrollBehavior = scrollBehavior,
             )
         },

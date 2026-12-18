@@ -5,6 +5,7 @@
 
 package com.metrolist.android.ui.screens
 
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import kotlin.coroutines.resume
@@ -697,7 +698,11 @@ fun PlaylistScreen(
     }
 
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
-    val isTopBarCollapsed by remember(scrollBehavior) { derivedStateOf { scrollBehavior.state.overlappedFraction > 0.5f } }
+    // WAV0: follow the list's real position, not the bar's overlap, which jumps while the edge stretches.
+    val collapseAfterPx = with(LocalDensity.current) { 96.dp.toPx() }
+    val isTopBarCollapsed by remember(listState, collapseAfterPx) {
+        derivedStateOf { listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > collapseAfterPx }
+    }
     val miniPlayerInset = LocalMiniPlayerBottomInset.current
 
     val selectionBar: @Composable () -> Unit = {

@@ -1005,6 +1005,13 @@ fun MobileApp(
                                             } else {
                                                 MaterialTheme.colorScheme.surface
                                             },
+                                        // WAV0: the same colour when scrolled, so the bar can't flash at the list's ends.
+                                        scrolledContainerColor =
+                                            if (pureBlack) {
+                                                Color.Black
+                                            } else {
+                                                MaterialTheme.colorScheme.surface
+                                            },
                                         titleContentColor = MaterialTheme.colorScheme.onSurface,
                                         actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                     ),

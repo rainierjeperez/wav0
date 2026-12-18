@@ -77,7 +77,8 @@ fun CollapsingTopAppBar(
             title = {},
             collapsedHeight = collapsedHeight,
             expandedHeight = expandedHeight,
-            colors = colors,
+            // WAV0: one colour whether or not content is under the bar, so the edge stretch can't flash it.
+            colors = colors.copy(scrolledContainerColor = colors.containerColor),
             scrollBehavior = scrollBehavior,
         )
         Layout(

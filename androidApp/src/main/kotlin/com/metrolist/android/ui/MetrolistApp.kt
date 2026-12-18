@@ -2,6 +2,7 @@
 
 package com.metrolist.android.ui
 
+import androidx.compose.ui.graphics.toArgb
 import android.app.SearchManager
 import android.content.Context
 import android.content.Intent
@@ -429,6 +430,10 @@ fun MetrolistApp(
         playerArtworkSeed = artworkSeedColor,
     ) {
         val appBackground = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surface
+        // WAV0: the window behind every screen uses the app's background, not the phone's dark mode,
+        // so a screen that is still loading (or the edge of a transition) never shows a black or grey frame.
+        val rootView = LocalView.current
+        SideEffect { rootView.rootView.setBackgroundColor(appBackground.toArgb()) }
         val horizontalSystemBars = WindowInsets.navigationBars.union(WindowInsets.displayCutout)
         val playerBackgroundOpaque = MaterialTheme.colorScheme.surfaceContainer.alpha == 1f
         val deviceConnectState by AndroidDeviceConnect.manager.state.collectAsState()

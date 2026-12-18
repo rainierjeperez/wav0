@@ -61,28 +61,7 @@ internal fun SettingsUiRegistryBuilder.registerLyricsSettings(host: SharedSettin
         icon = MetrolistIcons.Outlined.Lyrics,
         tone = SettingsTone.ROSE,
     ) {
-        group("alignment", stringResource(Res.string.lyrics_alignment)) {
-            choice(
-                id = "lyricsPosition",
-                title = stringResource(Res.string.lyrics_alignment),
-                valueLabel = lyricsPositionChoices.firstOrNull { it.id == settings.lyricsTextPosition.uppercase() }?.label,
-                choices = lyricsPositionChoices,
-                selectedChoiceId = settings.lyricsTextPosition.uppercase(),
-            ) { settings.lyricsTextPosition = it }
-            choice(
-                id = "activeLyricsPosition",
-                title = stringResource(Res.string.active_lyrics_alignment),
-                valueLabel = lyricsPositionChoices.firstOrNull { it.id == settings.activeLyricsTextPosition.uppercase() }?.label,
-                choices = lyricsPositionChoices,
-                selectedChoiceId = settings.activeLyricsTextPosition.uppercase(),
-            ) { settings.activeLyricsTextPosition = it }
-            switch(
-                id = "respectAgentPositioning",
-                title = stringResource(Res.string.lyrics_respect_agent_positioning),
-                description = stringResource(Res.string.lyrics_respect_agent_positioning_desc),
-                checked = settings.respectAgentPositioning,
-            ) { settings.respectAgentPositioning = it }
-        }
+        // WAV0: alignment is fixed (centred, per-singer positions on) and no longer shown here.
         group("behavior", stringResource(Res.string.lyrics_behavior)) {
             switch(
                 id = "preferWordSyncedLyrics",
@@ -119,12 +98,6 @@ internal fun SettingsUiRegistryBuilder.registerLyricsSettings(host: SharedSettin
                 description = stringResource(Res.string.lyrics_change_on_tap_desc),
                 checked = settings.lyricsClickToSeek,
             ) { settings.lyricsClickToSeek = it }
-            switch(
-                id = "showLyricsOnPlayer",
-                title = stringResource(Res.string.lyrics_show_on_player),
-                description = stringResource(Res.string.lyrics_show_on_player_desc),
-                checked = settings.showLyricsOnPlayer,
-            ) { settings.showLyricsOnPlayer = it }
         }
         group("display", stringResource(Res.string.lyrics_display)) {
             val colorChoices =
@@ -181,20 +154,7 @@ internal fun SettingsUiRegistryBuilder.registerLyricsSettings(host: SharedSettin
                 steps = 29,
             ) { settings.subtitleTextSize = it.roundToInt().toFloat() }
         }
-        group("accessibility", stringResource(Res.string.lyrics_accessibility)) {
-            switch(
-                id = "lyricsActiveByRealTiming",
-                title = stringResource(Res.string.lyrics_active_by_real_timing),
-                description = stringResource(Res.string.lyrics_active_by_real_timing_description),
-                checked = settings.lyricsActiveByRealTiming,
-            ) { settings.lyricsActiveByRealTiming = it }
-            switch(
-                id = "lyricsProgressiveBlur",
-                title = stringResource(Res.string.lyrics_progressive_blur),
-                description = stringResource(Res.string.lyrics_progressive_blur_description),
-                checked = settings.lyricsProgressiveBlur,
-            ) { settings.lyricsProgressiveBlur = it }
-        }
+        // WAV0: timed highlighting and progressive blur are always on and no longer shown here.
         group("lyricsAdvanced", stringResource(Res.string.lyrics_settings_title)) {
             if (SettingsPageId.LYRICS_SOURCES in host.availablePages) {
                 navigation(

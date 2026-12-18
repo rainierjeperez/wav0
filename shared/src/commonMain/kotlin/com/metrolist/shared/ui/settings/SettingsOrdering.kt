@@ -21,7 +21,7 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
             }
 
             SettingsPageId.LYRICS -> {
-                listOf("behavior", "lyricsAdvanced", "display", "accessibility", "alignment")
+                listOf("behavior", "lyricsAdvanced", "display")
             }
 
             SettingsPageId.CONTENT -> {
@@ -123,7 +123,7 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                 }
 
                 SettingsPageId.LYRICS to "behavior" -> {
-                    listOf("showLyricsOnPlayer", "lyricsAutoScroll", "lyricsClickToSeek")
+                    listOf("lyricsAutoScroll", "lyricsClickToSeek")
                 }
 
                 SettingsPageId.LYRICS to "display" -> {
@@ -135,10 +135,6 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                         "lyricsLineSpacing",
                         "subtitleTextSize",
                     )
-                }
-
-                SettingsPageId.LYRICS to "accessibility" -> {
-                    listOf("lyricsActiveByRealTiming", "lyricsProgressiveBlur")
                 }
 
                 SettingsPageId.PRIVACY to "history" -> {

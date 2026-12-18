@@ -7,6 +7,7 @@
 
 package com.metrolist.shared.ui.screens
 
+import com.metrolist.shared.ui.navigation.NavigationBackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
@@ -150,7 +151,17 @@ fun SearchScreen(
         focusManager.clearFocus()
     }
 
+    // WAV0: once the field is tapped, Search stays on its history until Cancel or the back gesture.
+    // Closing the keyboard by scrolling no longer sends it back to the start page or the top.
     var searchFieldFocused by remember { mutableStateOf(false) }
+
+    fun closeSearch() {
+        onQueryChange("")
+        dismissKeyboard()
+        searchFieldFocused = false
+    }
+
+    NavigationBackHandler(enabled = searchFieldFocused && !isQuerySubmitted, onBack = ::closeSearch)
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -175,10 +186,13 @@ fun SearchScreen(
                         ) {
                             SearchBar(
                                 modifier = Modifier.weight(1f),
-                                onFocusChange = { searchFieldFocused = it },
+                                onFocusChange = { focused -> if (focused) searchFieldFocused = true },
                                 query = query,
                                 onQueryChange = onQueryChange,
-                                onSearch = onSearch,
+                                onSearch = {
+                                    searchFieldFocused = false
+                                    onSearch(it)
+                                },
                                 onClear = { onQueryChange("") },
                                 onBack = onBack,
                                 onMicrophoneClick = onMicrophoneClick,
@@ -195,11 +209,7 @@ fun SearchScreen(
                                 exit = fadeOut() + shrinkHorizontally(),
                             ) {
                                 TextButton(
-                                    onClick = {
-                                        onQueryChange("")
-                                        dismissKeyboard()
-                                        searchFieldFocused = false
-                                    },
+                                    onClick = ::closeSearch,
                                     modifier = Modifier.padding(end = 8.dp),
                                 ) {
                                     Text(stringResource(Res.string.cancel))
@@ -224,6 +234,7 @@ fun SearchScreen(
                     onSongSave = onSongSave,
                     onHistoryItemClick = {
                         dismissKeyboard()
+                        searchFieldFocused = false
                         onHistoryItemClick(it)
                     },
                     onHistoryItemInsert = onHistoryItemInsert,

@@ -5,6 +5,7 @@
 
 package com.metrolist.android.ui.screens
 
+import androidx.compose.ui.platform.LocalDensity
 import com.metrolist.shared.ui.components.CollectionDownload
 import com.metrolist.android.ui.menu.rememberMediaDownloadAction
 import android.content.Intent
@@ -242,9 +243,11 @@ fun AlbumScreen(
         }.distinctUntilChanged()
             .collect { if (error == null) viewModel.shared.loadMore(it) }
     }
-    val isTopBarCollapsed by remember {
+    // WAV0: a small margin keeps the bar from flipping between clear and solid at the very top.
+    val collapseAfterPx = with(LocalDensity.current) { 96.dp.toPx() }
+    val isTopBarCollapsed by remember(listState, collapseAfterPx) {
         derivedStateOf {
-            listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0
+            listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > collapseAfterPx
         }
     }
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
