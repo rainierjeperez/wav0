@@ -290,14 +290,13 @@ internal fun PlayerBottomControls(
 internal fun shouldShowVideoButton(
     isListenTogetherGuest: Boolean,
     hideVideoSongs: Boolean,
-    videoPlaybackEnabled: Boolean,
     songId: String?,
     musicVideoType: String?,
     isLocalSong: Boolean,
     isUploadedSong: Boolean,
 ): Boolean {
     if (isListenTogetherGuest) return false
-    if (hideVideoSongs || !videoPlaybackEnabled) return false
+    if (hideVideoSongs) return false
     if (songId == null) return false
     if (isLocalSong || isUploadedSong || songId.startsWith("local_")) return false
     return true

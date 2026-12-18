@@ -126,7 +126,6 @@ import com.metrolist.shared.ui.navigation.NavigationBackHandler
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.navigation.widthBreakpoint
 import com.metrolist.shared.ui.theme.gridCellShape
-import com.metrolist.shared.ui.theme.uiEnhanced
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.ui.utils.desktopArrowScroll
 import com.metrolist.shared.ui.utils.segmentedGroupShape
@@ -506,7 +505,7 @@ private fun PodcastArtwork(
         url = page.podcast.thumbnail,
         contentDescription = null,
         contentScale = ContentScale.Crop,
-        modifier = modifier.clip(RoundedCornerShape(uiEnhanced(8.dp, 16.dp))),
+        modifier = modifier.clip(RoundedCornerShape(16.dp)),
     )
 }
 
@@ -578,7 +577,7 @@ private fun EpisodeRow(
                         modifier = Modifier.size(64.dp).clip(gridCellShape()),
                     )
                     SongThumbnailPlayingIndicator(
-                        isActive = isActive && !Settings.shared.uiEnhancements,
+                        isActive = false,
                         isPlaying = isPlaying,
                         shape = gridCellShape(),
                     )

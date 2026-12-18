@@ -124,7 +124,6 @@ import com.metrolist.shared.model.LyricsEntry
 import com.metrolist.shared.model.LyricsTranslationProgress
 import com.metrolist.shared.model.MlxMeta
 import com.metrolist.shared.playback.PlaybackSeekSource
-import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.zoomedLyricsTextSize
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
@@ -264,7 +263,6 @@ fun LyricsView(
     isCasting: Boolean = false,
     isBuffering: Boolean = false,
     isVisible: Boolean = true,
-    isLiquidBackground: Boolean = Settings.shared.effectivePlayerBackgroundStyle == PlayerBackgroundStyle.LIQUID,
 ) {
     val compactLines = LocalCompactPlayerLyrics.current
     val itemGap = if (compactLines) 2.dp else 16.dp
@@ -273,7 +271,6 @@ fun LyricsView(
     val shimmerColor = MaterialTheme.colorScheme.primary
     val globalOffsetMs = Settings.shared.globalLyricsOffsetMs
     val effectiveOffsetMs = LyricsUtils.combinedLyricsOffsetMs(timingOffsetMs, globalOffsetMs)
-    val isPlusLighter = isLiquidBackground && Settings.shared.lyricsPlusLighter && textColor.luminance() > 0.5f
     val lyricsActiveByRealTiming = Settings.shared.lyricsActiveByRealTiming
     val alwaysShowBackgroundLines = Settings.shared.lyricsAlwaysShowBackgroundLines
     val selection = selectionState ?: remember(songId, lyrics) { LyricsSelectionState() }
@@ -1190,7 +1187,7 @@ fun LyricsView(
                                 .fadingEdge(
                                     top = fadeTop,
                                     bottom = fadeBottom,
-                                    blendMode = if (isPlusLighter) BlendMode.Plus else BlendMode.SrcOver,
+                                    blendMode = BlendMode.SrcOver,
                                 ).artworkVerticalProgressiveBlur(
                                     topStartFraction = { 0f },
                                     topEndFraction = blurTopEndFraction,
@@ -1570,7 +1567,6 @@ fun LyricsView(
                                                             isPlaying = isPlaying && isVisible,
                                                             flipShifter = scrollShifter,
                                                             flipIndex = index,
-                                                            isPlusLighter = isPlusLighter,
                                                             translationShimmer =
                                                                 translationShimmer.takeIf {
                                                                     idx in

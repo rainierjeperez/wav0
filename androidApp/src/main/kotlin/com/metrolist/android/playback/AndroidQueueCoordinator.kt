@@ -63,7 +63,6 @@ internal class AndroidQueueCoordinator(
     private val _shuffleModeEnabled: MutableStateFlow<Boolean>,
     private val onSave: () -> Unit,
     private val onSessionReset: () -> Unit,
-    private val onVideoSelected: (SongItem) -> Unit = {},
     private val castState: () -> CastState = { CastState() },
     private val onRemotePlay: () -> Unit = {},
 ) {
@@ -458,7 +457,6 @@ internal class AndroidQueueCoordinator(
         songsOnly: Boolean = false,
         startPositionMs: Long = 0L,
         startPlaying: Boolean = true,
-        startVideo: Boolean = false,
         radioQueue: Boolean = false,
     ) {
         val (playableSongs, adjustedStartIndex) =
@@ -487,7 +485,6 @@ internal class AndroidQueueCoordinator(
             return
         }
         replaceQueueSession(playableSongs, adjustedStartIndex, queueTitle, finite ?: true, playlistPage, radioQueue) {
-            if (startVideo && !fromRemote) onVideoSelected(playableSongs[adjustedStartIndex])
             player.setQueue(
                 songs = playableSongs,
                 startIndex = adjustedStartIndex,
@@ -674,7 +671,6 @@ internal class AndroidQueueCoordinator(
         song: SongItem,
         startPositionMs: Long,
         startPlaying: Boolean,
-        startVideo: Boolean,
     ) {
         val previousSessionId = queueSessionId
         playQueue(
@@ -682,7 +678,6 @@ internal class AndroidQueueCoordinator(
             finite = false,
             startPositionMs = startPositionMs,
             startPlaying = startPlaying,
-            startVideo = startVideo,
             radioQueue = true,
         )
         if (queueSessionId == previousSessionId) return

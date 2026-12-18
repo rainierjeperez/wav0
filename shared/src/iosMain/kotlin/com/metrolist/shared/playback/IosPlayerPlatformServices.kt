@@ -5,7 +5,6 @@ import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
-import com.metrolist.shared.ui.components.clearLiquidBackgroundArtCache
 import com.metrolist.shared.ui.player.clearFullscreenArtworkBleedCache
 import com.metrolist.shared.ui.settings.IosNativeFiles
 import com.metrolist.shared.ui.theme.ThemeColorExtractor
@@ -35,7 +34,6 @@ internal object IosMemoryPressure {
     fun onMemoryWarning() {
         SingletonImageLoader.get(PlatformContext.INSTANCE).memoryCache?.clear()
         clearFullscreenArtworkBleedCache()
-        clearLiquidBackgroundArtCache()
         playerTrim?.invoke()
         NSURLCache.sharedURLCache.removeAllCachedResponses()
         GC.collect()

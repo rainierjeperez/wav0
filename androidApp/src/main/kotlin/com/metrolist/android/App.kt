@@ -7,7 +7,6 @@ package com.metrolist.android
 
 import android.app.Application
 import android.app.UiModeManager
-import android.app.WallpaperManager
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
@@ -220,7 +219,6 @@ class App :
         }
     }
 
-    private var wallpaperColorsListener: WallpaperManager.OnColorsChangedListener? = null
     private var widgetThemeObservationStarted = false
 
     private fun refreshWidgetsAfterRestore() {
@@ -257,20 +255,6 @@ class App :
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             getSystemService(UiModeManager::class.java)?.addContrastChangeListener(mainExecutor) {
                 get<CoroutineScope>().launch { refreshInstalledWidgetsTheme() }
-            }
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1 && wallpaperColorsListener == null) {
-            runCatching {
-                val listener =
-                    WallpaperManager.OnColorsChangedListener { _, _ ->
-                        if (Settings.shared.materialYouEnabled) {
-                            get<CoroutineScope>().launch { refreshInstalledWidgetsTheme() }
-                        }
-                    }
-                WallpaperManager.getInstance(this).addOnColorsChangedListener(listener, Handler(Looper.getMainLooper()))
-                wallpaperColorsListener = listener
-            }.onFailure { error ->
-                Timber.tag(TAG).w(error, "Could not observe wallpaper color changes for widgets")
             }
         }
     }

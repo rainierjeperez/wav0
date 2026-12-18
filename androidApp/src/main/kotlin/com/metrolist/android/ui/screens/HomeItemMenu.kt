@@ -155,7 +155,7 @@ internal fun HomeItemMenu(
                     song = song,
                     isLiked = SongLikeState.isLikedAsState(song.id),
                     onDismiss = { onDismiss() },
-                    onPlay = { playSong(song, playerConnection, scope, startVideo = false) },
+                    onPlay = { playSong(song, playerConnection, scope) },
                     onPlayNext = { playerConnection?.addToQueue(song, playNext = true) },
                     onAddToQueue = { playerConnection?.addToQueue(song) },
                     onLike = { SongLikeState.toggleLike(song) },

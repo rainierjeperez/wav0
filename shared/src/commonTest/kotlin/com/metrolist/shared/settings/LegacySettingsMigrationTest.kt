@@ -420,12 +420,11 @@ class LegacySettingsMigrationTest {
 
     @Test
     fun convertsEnumsAndLegacyNumericTypesBeforeDelegatesRead() {
-        val backing = MapSettings("themeMode" to "DARK", "selectedThemeColor" to 42, "topListLength" to "75")
+        val backing = MapSettings("themeMode" to "DARK", "topListLength" to "75")
 
         val settings = Settings(backing)
 
         assertEquals(ThemeMode.DARK, settings.themeMode)
-        assertEquals(42L, settings.selectedThemeColor)
         assertFalse(backing.hasKey("topListLength"))
     }
 
@@ -699,7 +698,7 @@ class LegacySettingsMigrationTest {
             )
 
         assertEquals("canonical", portable.entries.single { it.key == "lastFmUsername" }.value)
-        assertEquals("7", portable.entries.single { it.key == "selectedThemeColor" }.value)
+        assertFalse(portable.entries.any { it.key == "selectedThemeColor" })
         assertEquals(ThemeMode.PURE_BLACK.ordinal.toString(), portable.entries.single { it.key == "themeMode" }.value)
         assertFalse(portable.entries.any { it.key == "topListLength" })
         assertEquals("false", portable.entries.single { it.key == "autoLoadMore" }.value)

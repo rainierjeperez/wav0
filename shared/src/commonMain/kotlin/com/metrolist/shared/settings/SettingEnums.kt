@@ -74,20 +74,6 @@ enum class PlayerBackgroundStyle {
     BLURRED_ARTWORK,
     SOLID,
     GRADIENT,
-    ANIMATED_GRADIENT,
-    LIQUID,
-}
-
-enum class ThemePaletteStyle {
-    TONAL_SPOT,
-    VIBRANT,
-    EXPRESSIVE,
-    RAINBOW,
-    FRUIT_SALAD,
-    MONOCHROME,
-    NEUTRAL,
-    CONTENT,
-    DYNAMIC,
 }
 
 enum class LibraryViewType {

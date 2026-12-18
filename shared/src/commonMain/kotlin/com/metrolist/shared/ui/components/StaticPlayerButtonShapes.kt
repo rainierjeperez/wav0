@@ -74,13 +74,11 @@ fun PlayerGroupToggleButton(
                 checkedContainerColor =
                     when {
                         keepContainerWhenChecked -> playerInactiveControlContainerColor()
-                        usesAdaptiveMonochromePlayerControls() -> playerAccentContainerColor()
                         else -> MaterialTheme.colorScheme.secondary
                     },
                 checkedContentColor =
                     when {
                         keepContainerWhenChecked -> playerControlContentColor()
-                        usesAdaptiveMonochromePlayerControls() -> playerOnAccentContentColor()
                         else -> MaterialTheme.colorScheme.onSecondary
                     },
             ),

@@ -281,7 +281,6 @@ import com.metrolist.shared.ui.settings.rememberIosFontActions
 import com.metrolist.shared.ui.settings.rememberIosLogExportAction
 import com.metrolist.shared.ui.theme.MetrolistTheme
 import com.metrolist.shared.ui.theme.rememberArtworkSeedColor
-import com.metrolist.shared.ui.theme.resolveThemeSeedColor
 import com.metrolist.shared.ui.utils.rememberFileSizeFormatter
 import com.metrolist.shared.ui.utils.setText
 import com.metrolist.shared.utils.BlockScreenshots
@@ -851,19 +850,12 @@ fun MobileApp(
         rememberArtworkSeedColor(
             playbackState.currentSong
                 ?.thumbnail
-                ?.takeIf { Settings.shared.materialYouEnabled && Settings.shared.dynamicTheme },
+                ?.takeIf { Settings.shared.playerArtworkColors },
         )
     MetrolistTheme(
-        seedColor =
-            resolveThemeSeedColor(
-                materialYouEnabled = Settings.shared.materialYouEnabled,
-                songArtworkColorsEnabled = Settings.shared.dynamicTheme,
-                selectedThemeColor = Settings.shared.selectedThemeColor,
-                artworkSeedColor = artworkSeedColor,
-            ),
         darkTheme = darkTheme,
         pureBlack = pureBlack,
-        seedFromArtwork = artworkSeedColor != null,
+        playerArtworkSeed = artworkSeedColor,
     ) {
         deviceConnectManager?.let { manager ->
             val deviceState by manager.state.collectAsState()
@@ -1451,7 +1443,6 @@ fun MobileApp(
                                         isAudioProcessingAvailable = playerState.isAudioProcessingAvailable,
                                         onClose = ::back,
                                         onOpenArtist = { open(MobileRoute.Artist(it, "")) },
-                                        onSeedColorSelected = { appRevision++ },
                                         onClearSearchHistory = searchViewModel::clearSearchHistory,
                                         availablePages =
                                             buildSet {
@@ -1464,7 +1455,6 @@ fun MobileApp(
                                                         SettingsPageId.PRIVACY,
                                                         SettingsPageId.PLAYER_STYLE,
                                                         SettingsPageId.PLAYER_ARTWORK,
-                                                        SettingsPageId.MINI_PLAYER_STYLE,
                                                         SettingsPageId.LYRICS_SOURCES,
                                                         SettingsPageId.HIDDEN_HOME_ITEMS,
                                                         SettingsPageId.HIDDEN_LIBRARY_ITEMS,

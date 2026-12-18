@@ -150,7 +150,6 @@ fun HomeSectionScreen(
                 scope,
                 onNavigateToBrowse,
                 queue.filter(isItemEnabled),
-                startVideo = visiblePage.sections.any { item in it.items && it.items.isVideoShelf() },
             )
         },
         onItemLongClick = { selectedMenuItem = it },
@@ -169,7 +168,7 @@ fun HomeSectionScreen(
             if (showSongActions) {
                 {
                     HomeSectionActions(
-                        onPlayAll = { playerConnection?.playQueue(songs, queueTitle = title, startVideo = false) },
+                        onPlayAll = { playerConnection?.playQueue(songs, queueTitle = title) },
                         onShuffle = { playerConnection?.shuffleQueue(songs, queueTitle = title) },
                     )
                 }

@@ -68,7 +68,6 @@ private val artistArtworkShapeCache = arrayOfNulls<Shape>(artistArtworkPolygons.
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun artistArtworkShape(seed: String): Shape {
-    if (!Settings.shared.uiEnhancements) return CircleShape
     val hash = seed.hashCode() and Int.MAX_VALUE
     val polygonIndex = hash % artistArtworkPolygons.size
     val rotationStep = (hash / artistArtworkPolygons.size) % 8

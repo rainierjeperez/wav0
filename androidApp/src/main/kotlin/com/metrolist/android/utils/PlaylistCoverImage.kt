@@ -20,7 +20,7 @@ private const val PLAYLIST_COVER_SIZE = 1024
 
 internal fun readPlaylistCover(input: InputStream): ByteArray {
     val bytes = requireNotNull(input.readBoundedBytes(MAX_PLAYLIST_COVER_BYTES))
-    val bitmap =
+    val decoded =
         if (Build.VERSION.SDK_INT >=
             Build.VERSION_CODES.P
         ) {
@@ -28,6 +28,7 @@ internal fun readPlaylistCover(input: InputStream): ByteArray {
         } else {
             orientLegacyCover(decodeScaledLegacy(bytes), bytes)
         }
+    val bitmap = decoded.centerSquare()
     return try {
         ByteArrayOutputStream().use { output ->
             check(bitmap.compress(Bitmap.CompressFormat.JPEG, 90, output))
@@ -79,6 +80,16 @@ private fun decodeScaledLegacy(bytes: ByteArray): Bitmap {
         )
     if (scaled !== sampled) sampled.recycle()
     return scaled
+}
+
+// WAV0: covers are square everywhere, so an own cover is cropped to its centre instead of being shrunk to fit
+// (YouTube pads non-square uploads with bars).
+private fun Bitmap.centerSquare(): Bitmap {
+    if (width == height) return this
+    val side = minOf(width, height)
+    val square = Bitmap.createBitmap(this, (width - side) / 2, (height - side) / 2, side, side)
+    if (square !== this) recycle()
+    return square
 }
 
 private fun orientLegacyCover(

@@ -204,16 +204,6 @@ internal class AndroidVideoModeController(
         if ((_isVideoModeActive.value || _isVideoModeResolving.value) && song?.id != videoModeSongId) clearVideoMode()
     }
 
-    fun selectVideoForQueue(song: SongItem) {
-        if (!song.isVideoSong || song.isPodcast || !Settings.shared.musicVideoPlaybackEnabled || song.isLocal ||
-            song.id.startsWith("local_")
-        ) {
-            return
-        }
-        clearVideoMode()
-        setVideoViewerVisible(true)
-    }
-
     fun onPreloadedPlaybackCommitted(
         song: SongItem,
         resource: PlaybackResource,
@@ -240,7 +230,7 @@ internal class AndroidVideoModeController(
     }
 
     fun toggleVideoMode() {
-        if (!Settings.shared.musicVideoPlaybackEnabled || _isVideoModeResolving.value) return
+        if (_isVideoModeResolving.value) return
         val sync = AndroidDeviceConnect.manager.remote
         if (AndroidListenTogetherManager.isGuestPlaybackLocked) {
             if (sync.isActive) sync.reportError(DcSyncError.NOT_ALLOWED)
@@ -252,7 +242,6 @@ internal class AndroidVideoModeController(
 
     fun setVideoMode(wantVideo: Boolean) {
         if (AndroidDeviceConnect.manager.remote.isFollowing) return
-        if (wantVideo && !Settings.shared.musicVideoPlaybackEnabled) return
         if (!wantVideo && _isVideoModeResolving.value && !_isVideoModeActive.value) {
             clearVideoMode(resetViewerPreference = true)
         } else if (wantVideo && !_isVideoModeActive.value) {
@@ -271,7 +260,6 @@ internal class AndroidVideoModeController(
     }
 
     private fun requestVideoMode(wantVideo: Boolean) {
-        if (wantVideo && !Settings.shared.musicVideoPlaybackEnabled) return
         val sourceSong = player.currentSong.value ?: return
         val sync = AndroidDeviceConnect.manager.remote
         val syncSessionId = sync.state.value.sessionId
@@ -399,7 +387,6 @@ internal class AndroidVideoModeController(
                     } else if (shouldResolveMusicTrackCounterpart(
                             sourceSong.isVideoSong,
                             wantVideo,
-                            Settings.shared.musicVideoPlaybackEnabled,
                         )
                     ) {
                         if (!hasCachedAudio(sourceSong.id)) {
@@ -458,8 +445,7 @@ internal class AndroidVideoModeController(
                     }
 
                     fun canCommit(): Boolean =
-                        (!wantVideo || Settings.shared.musicVideoPlaybackEnabled) &&
-                            isCurrentVideoModeTarget(target, generation) &&
+                        isCurrentVideoModeTarget(target, generation) &&
                             (playbackSong.id == sourceSong.id || (!sync.isActive && !AndroidListenTogetherManager.isGuestPlaybackLocked))
 
                     if (!canCommit()) return@launch

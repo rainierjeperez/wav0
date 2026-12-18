@@ -45,7 +45,6 @@ fun BrowseScreen(
     browseId: String,
     params: String? = null,
     title: String? = null,
-    startVideo: Boolean = false,
     artistId: String? = null,
     onBackClick: () -> Unit = {},
     onNavigateToAlbum: (String) -> Unit = {},
@@ -97,7 +96,6 @@ fun BrowseScreen(
                 scope,
                 onNavigateToBrowse,
                 songs,
-                startVideo = startVideo,
             )
         },
         onItemLongClick = {
@@ -119,7 +117,7 @@ fun BrowseScreen(
             if (showSongActions) {
                 {
                     HomeSectionActions(
-                        onPlayAll = { playerConnection?.playQueue(songs, queueTitle = pageTitle, startVideo = false) },
+                        onPlayAll = { playerConnection?.playQueue(songs, queueTitle = pageTitle) },
                         onShuffle = { playerConnection?.shuffleQueue(songs, queueTitle = pageTitle) },
                     )
                 }

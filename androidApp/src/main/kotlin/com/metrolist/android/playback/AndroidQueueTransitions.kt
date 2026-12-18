@@ -351,7 +351,6 @@ internal class AndroidQueueTransitions(
                 isVideoModeActive = Settings.shared.videoViewerVisible,
                 isLocal = nextSong.isLocal || nextSong.id.startsWith("local_"),
                 isPodcast = nextSong.isPodcast,
-                videoPlaybackEnabled = Settings.shared.musicVideoPlaybackEnabled,
             )
         val attempt = NextTrackPreloadAttempt(trigger.currentPlaybackInstanceId, nextSong.id, wantNextVideo)
         if (nextTrackPreloadAttempt == attempt) return
@@ -375,7 +374,6 @@ internal class AndroidQueueTransitions(
                         cachedAudio = cachedAudio,
                         allowCounterpartLookup =
                             canSwapToAudioCounterpart(
-                                videoPlaybackEnabled = Settings.shared.musicVideoPlaybackEnabled,
                                 networkConnected = PlaybackNetworkStateStore.current.connected,
                                 remotePlaybackActive = AndroidDeviceConnect.manager.remote.isActive,
                                 guestPlaybackLocked = AndroidListenTogetherManager.isGuestPlaybackLocked,
@@ -863,7 +861,6 @@ internal class AndroidQueueTransitions(
             song = sourceSong,
             requestedWantVideo = attempt.wantVideo,
             currentVideoViewerVisible = Settings.shared.videoViewerVisible,
-            videoPlaybackEnabled = Settings.shared.musicVideoPlaybackEnabled,
         )
     }
 
@@ -899,7 +896,6 @@ internal class AndroidQueueTransitions(
                 isVideoModeActive = Settings.shared.videoViewerVisible,
                 isLocal = nextSong.isLocal || nextSong.id.startsWith("local_"),
                 isPodcast = nextSong.isPodcast,
-                videoPlaybackEnabled = Settings.shared.musicVideoPlaybackEnabled,
             ) == wantVideo
 
     internal data class NextTrackPreloadAttempt(

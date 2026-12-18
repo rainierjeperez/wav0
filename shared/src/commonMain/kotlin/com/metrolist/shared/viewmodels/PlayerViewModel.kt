@@ -63,7 +63,6 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
-import com.metrolist.shared.ui.components.clearLiquidBackgroundArtCache
 import com.metrolist.shared.ui.player.clearFullscreenArtworkBleedCache
 import com.metrolist.shared.ui.theme.DefaultThemeColor
 import com.metrolist.shared.utils.Logger
@@ -209,7 +208,6 @@ class PlayerViewModel(
             gradientColorsCache.clear()
             canvasPreloader.clear()
             clearFullscreenArtworkBleedCache()
-            clearLiquidBackgroundArtCache()
         }
         combine(playerConnection.currentSong, SongMetadataState.revision) { song, _ ->
             song?.let(SongMetadataState::apply)
@@ -357,9 +355,7 @@ class PlayerViewModel(
                 snapshotFlow { Settings.shared.effectivePlayerBackgroundStyle },
             ) { (id, thumbnail), style ->
                 id to
-                    thumbnail.takeIf {
-                        style == PlayerBackgroundStyle.GRADIENT || style == PlayerBackgroundStyle.ANIMATED_GRADIENT
-                    }
+                    thumbnail.takeIf { style == PlayerBackgroundStyle.GRADIENT }
             }.distinctUntilChanged().collectLatestWhileVisible(artworkVisible) { (id, thumbnail) ->
                 extractColors(id, thumbnail)
             }

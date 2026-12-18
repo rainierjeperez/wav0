@@ -2794,4 +2794,5 @@
     <string name="wav0_sort_artist">Artista</string>
     <string name="wav0_sort_most_played">Más escuchadas</string>
     <string name="wav0_sort_duration">Duración</string>
+    <string name="wav0_player_artwork_colors_description">Colorea el reproductor completo con la portada de la canción. El resto de la app sigue en blanco y negro.</string>
 </resources>

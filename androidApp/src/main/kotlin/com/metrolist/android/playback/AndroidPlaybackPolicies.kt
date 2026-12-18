@@ -268,25 +268,23 @@ internal fun shouldRequestQueueVideo(
     isVideoModeActive: Boolean? = null,
     isLocal: Boolean = false,
     isPodcast: Boolean = false,
-    videoPlaybackEnabled: Boolean = true,
 ): Boolean {
-    if (!videoPlaybackEnabled || isLocal) return false
-    return isVideoModeActive ?: (isVideoSong && !isPodcast)
+    // WAV0: video only plays after the video button is tapped; it then stays on for the queue until turned off.
+    if (isLocal || isPodcast) return false
+    return isVideoModeActive ?: false
 }
 
-// With music videos turned off, a requested video plays its own audio; only Song mode trades it for the album track.
+// Song mode trades a requested video for its album track.
 internal fun canSwapToAudioCounterpart(
-    videoPlaybackEnabled: Boolean,
     networkConnected: Boolean,
     remotePlaybackActive: Boolean = false,
     guestPlaybackLocked: Boolean = false,
-): Boolean = videoPlaybackEnabled && networkConnected && !remotePlaybackActive && !guestPlaybackLocked
+): Boolean = networkConnected && !remotePlaybackActive && !guestPlaybackLocked
 
 internal fun isQueuePlaybackModeCurrent(
     song: SongItem,
     requestedWantVideo: Boolean,
     currentVideoViewerVisible: Boolean,
-    videoPlaybackEnabled: Boolean = true,
 ): Boolean =
     requestedWantVideo ==
         shouldRequestQueueVideo(
@@ -294,14 +292,12 @@ internal fun isQueuePlaybackModeCurrent(
             isVideoModeActive = currentVideoViewerVisible,
             isLocal = song.isLocal || song.id.startsWith("local_"),
             isPodcast = song.isPodcast,
-            videoPlaybackEnabled = videoPlaybackEnabled,
         )
 
 internal fun shouldResolveMusicTrackCounterpart(
     sourceIsVideoSong: Boolean,
     wantVideo: Boolean,
-    videoPlaybackEnabled: Boolean,
-): Boolean = sourceIsVideoSong && !wantVideo && videoPlaybackEnabled
+): Boolean = sourceIsVideoSong && !wantVideo
 
 internal enum class CastQueueReplacementResult {
     REMOTE,
@@ -445,7 +441,7 @@ private const val SABR_UPSWITCH_HEADROOM = 1.5
 internal fun SongItem.toAndroidContentHints(wantVideo: Boolean) =
     toContentHints().let { hints ->
         hints.copy(
-            wantVideo = wantVideo && Settings.shared.musicVideoPlaybackEnabled,
+            wantVideo = wantVideo,
             maxVideoHeight = androidVideoMaxHeight(Settings.shared.musicVideoQuality, hints.maxVideoHeight),
         )
     }

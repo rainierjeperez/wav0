@@ -453,7 +453,7 @@ fun SearchScreen(
                             dismissKeyboardAndFocus()
                             if (item is SongItem) {
                                 searchViewModel.shared.addPlayedSearchSong(item)
-                                playSong(item, playerConnection, scope, startVideo = true)
+                                playSong(item, playerConnection, scope)
                             }
                         },
                         onItemClick = { item ->

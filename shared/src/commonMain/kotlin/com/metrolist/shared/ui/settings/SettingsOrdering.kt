@@ -55,11 +55,7 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                 SettingsPageId.APPEARANCE to "theme" -> {
                     listOf(
                         "themeMode",
-                        "matugen",
-                        "materialYou",
-                        "themeColor",
-                        "dynamicTheme",
-                        "paletteStyle",
+                        "playerArtworkColors",
                         "fonts",
                         "appIcon",
                     )
@@ -142,7 +138,7 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                 }
 
                 SettingsPageId.LYRICS to "accessibility" -> {
-                    listOf("lyricsActiveByRealTiming", "lyricsProgressiveBlur", "lyricsPlusLighter")
+                    listOf("lyricsActiveByRealTiming", "lyricsProgressiveBlur")
                 }
 
                 SettingsPageId.PRIVACY to "history" -> {
@@ -165,13 +161,11 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                 SettingsPageId.PLAYER_STYLE to "layout" -> {
                     listOf(
                         "playerType",
-                        "playerActionsAtBottom",
                         "playerThumbnailStyle",
+                        "playerBackground",
                         "roundedPlayButton",
-                        "monochromePlayerControls",
                         "immersivePlayer",
                         "showPlayerCastButton",
-                        "musicVideoPlaybackEnabled",
                         "showPlayerVideoButton",
                         "musicVideoQuality",
                     )

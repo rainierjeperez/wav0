@@ -109,7 +109,6 @@ import com.metrolist.shared.ui.settings.SettingsChoice
 import com.metrolist.shared.ui.settings.SettingsPageId
 import com.metrolist.shared.ui.theme.IosDensityProvider
 import com.metrolist.shared.ui.theme.MetrolistTheme
-import com.metrolist.shared.ui.theme.parseThemeSeedColor
 import com.metrolist.shared.update.IosUpdateNotice
 import com.metrolist.shared.utils.ArtworkSizingInterceptor
 import com.metrolist.shared.utils.Logger
@@ -535,7 +534,6 @@ private fun MetrolistIOSContent() {
         if (showOnboarding) {
             Settings.shared.systemInDarkTheme = isSystemInDarkTheme()
             MetrolistTheme(
-                seedColor = parseThemeSeedColor(Settings.shared.selectedThemeColor),
                 darkTheme = Settings.shared.getCurrentThemeIsDark(),
                 pureBlack = Settings.shared.isPureBlackTheme(),
             ) {

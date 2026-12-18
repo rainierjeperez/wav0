@@ -27,7 +27,6 @@ import com.metrolist.shared.api.lyrics.AiProviderPresets
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.repository.LyricsRepository
 import com.metrolist.shared.settings.LyricsTextSizeRange
-import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.lyrics.LyricsOffsetEditor
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -201,14 +200,6 @@ internal fun SettingsUiRegistryBuilder.registerLyricsSettings(host: SharedSettin
                 description = stringResource(Res.string.lyrics_progressive_blur_description),
                 checked = settings.lyricsProgressiveBlur,
             ) { settings.lyricsProgressiveBlur = it }
-            if (settings.playerBackgroundStyle == PlayerBackgroundStyle.LIQUID) {
-                switch(
-                    id = "lyricsPlusLighter",
-                    title = stringResource(Res.string.lyrics_plus_lighter),
-                    description = stringResource(Res.string.lyrics_plus_lighter_desc),
-                    checked = settings.lyricsPlusLighter,
-                ) { settings.lyricsPlusLighter = it }
-            }
         }
         group("lyricsAdvanced", stringResource(Res.string.lyrics_settings_title)) {
             if (SettingsPageId.LYRICS_SOURCES in host.availablePages) {

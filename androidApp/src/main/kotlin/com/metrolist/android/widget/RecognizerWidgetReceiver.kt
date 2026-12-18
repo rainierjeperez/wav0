@@ -89,7 +89,7 @@ object RecognizerWidgets : KoinComponent {
             if (status != MusicRecognitionService.status.value) return@withLock
             val config = WidgetThemeConfig.fromSettings()
             val artworkSeed =
-                if (config.materialYouEnabled && config.dynamicTheme) {
+                if (config.artworkColors) {
                     rawArtwork?.extractThemeColor()
                 } else {
                     null

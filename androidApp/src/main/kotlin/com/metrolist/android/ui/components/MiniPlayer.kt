@@ -7,8 +7,6 @@
 
 package com.metrolist.android.ui.components
 
-import android.os.SystemClock
-import android.widget.Toast
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -55,9 +53,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -85,7 +81,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -110,34 +105,21 @@ import coil3.request.SuccessResult
 import coil3.request.allowHardware
 import coil3.toBitmap
 import com.metrolist.android.LocalListenTogetherManager
-import com.metrolist.android.LocalPlaylistAdder
 import com.metrolist.android.playback.LocalPlayerConnection
 import com.metrolist.shared.constants.ModernMiniPlayerHorizontalPadding
-import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.generated.resources.Res
-import com.metrolist.shared.generated.resources.error_occurred
 import com.metrolist.shared.generated.resources.mute
 import com.metrolist.shared.generated.resources.next
 import com.metrolist.shared.generated.resources.previous
-import com.metrolist.shared.generated.resources.subscribed_to_artist
 import com.metrolist.shared.generated.resources.unmute
 import com.metrolist.shared.listentogether.ListenTogetherRoomRole
-import com.metrolist.shared.model.isLive
 import com.metrolist.shared.model.previewThumbnailUrl
-import com.metrolist.shared.playback.interpolatePlaybackPosition
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
-import com.metrolist.shared.state.GlobalYouTubeRepository
-import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
-import com.metrolist.shared.state.rememberArtistSubscription
-import com.metrolist.shared.state.toggleArtistSubscription
 import com.metrolist.shared.ui.components.BottomSheetState
 import com.metrolist.shared.ui.components.isLikedAsState
 import com.metrolist.shared.ui.components.rememberTrackMarquee
-import com.metrolist.shared.ui.components.sliders.collectPlaybackDisplayState
-import com.metrolist.shared.ui.components.sliders.progressAtPixel
-import com.metrolist.shared.ui.components.sliders.progressStepDelayMs
 import com.metrolist.shared.ui.design.expressive.components.ExpressiveMiniPlayer
 import com.metrolist.shared.ui.design.expressive.components.ExpressiveMiniPlayerHeight
 import com.metrolist.shared.ui.haptics.HapticEvent
@@ -151,13 +133,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
 import timber.log.Timber
-import kotlin.math.PI
 import kotlin.math.absoluteValue
-import kotlin.math.roundToInt
 
-private val MiniPlayerProgressDiameter = 48.dp
 
 @UnstableApi
 @Composable
@@ -182,77 +160,8 @@ fun MiniPlayer(
     val isListenTogetherGuest = isInListenTogetherRoom && listenTogetherRole == ListenTogetherRoomRole.GUEST
     val isMuted = volume <= 0.01f
     val isPlaybackLoading by playerConnection.isPlaybackLoading.collectAsState(initial = false)
-    val playbackResource by playerConnection.currentPlaybackResource.collectAsState(initial = null)
-    val isLive = currentSong?.isLive == true || playbackResource?.isLive == true
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val miniPlayerActive = bottomSheetState?.isCollapsed != false && lifecycleState == Lifecycle.State.RESUMED
-    val expressiveProgressEnabled = Settings.shared.showExpressiveMiniPlayerProgress
-    val progressActive = miniPlayerActive && (expressiveProgressEnabled) && !isLive
-    var progressWidthPx by remember { mutableIntStateOf(0) }
-    val progressLengthPx =
-        if (expressiveProgressEnabled) {
-            (with(LocalDensity.current) { MiniPlayerProgressDiameter.toPx() } * PI).roundToInt()
-        } else {
-            progressWidthPx
-        }
-    val duration by playerConnection.duration.collectAsState(initial = 0L)
-    val playbackSpeed by playerConnection.playbackSpeedFlow.collectPlaybackDisplayState(progressActive) { it }
-    val isCasting by playerConnection.castState.collectPlaybackDisplayState(progressActive) { it.isConnected }
-    val interpolationSpeed = if (isCasting) 1f else playbackSpeed
-    val isProgressAnimating = progressActive && duration > 0L && isPlaying && !isPlaybackLoading
-    val progress =
-        key(
-            playerConnection,
-            currentSong?.id,
-            progressActive,
-            isLive,
-            duration,
-            interpolationSpeed,
-            isProgressAnimating,
-            progressLengthPx,
-        ) {
-            fun positionProgress(position: Long): Float =
-                if (isLive) {
-                    1f
-                } else if (duration > 0L) {
-                    progressAtPixel(position.toFloat() / duration, progressLengthPx)
-                } else {
-                    0f
-                }
-
-            produceState(remember { positionProgress(playerConnection.currentPosition.value) }) {
-                if (!progressActive || duration <= 0L) return@produceState
-                if (isProgressAnimating) {
-                    var sampledPosition = playerConnection.currentPosition.value
-                    var sampleAtMs = SystemClock.elapsedRealtime()
-                    val stepDelayMs = progressStepDelayMs(duration, progressLengthPx, interpolationSpeed)
-                    while (true) {
-                        val nowMs = SystemClock.elapsedRealtime()
-                        val newSample = playerConnection.currentPosition.value
-                        if (newSample != sampledPosition) {
-                            sampledPosition = newSample
-                            sampleAtMs = nowMs
-                        }
-                        value =
-                            positionProgress(
-                                interpolatePlaybackPosition(
-                                    sampledPositionMs = sampledPosition,
-                                    elapsedRealtimeMs = (nowMs - sampleAtMs).coerceAtLeast(0L),
-                                    playbackSpeed = interpolationSpeed,
-                                    durationMs = duration,
-                                ),
-                            )
-                        delay(stepDelayMs)
-                    }
-                } else {
-                    playerConnection.currentPosition.collect { value = positionProgress(it) }
-                }
-            }
-        }
-    val bufferedProgress =
-        playerConnection.bufferedProgress.collectPlaybackDisplayState(false) {
-            if (isLive) 1f else progressAtPixel(it, progressLengthPx)
-        }
     val canSkipNext by playerConnection.canSkipNext.collectAsState(initial = false)
     val canSkipPrevious by playerConnection.canSkipPrevious.collectAsState(initial = false)
     val crossfadeState = if (miniPlayerActive) playerConnection.crossfadeState.collectAsState() else remember { mutableStateOf(null) }
@@ -284,7 +193,6 @@ fun MiniPlayer(
 
     val coroutineScope = rememberCoroutineScope()
     val hapticManager = rememberMetrolistHaptics()
-    val context = LocalContext.current
 
     val layoutDirection = LocalLayoutDirection.current
     val dragOffset = remember { mutableStateOf(Offset.Zero) }
@@ -340,18 +248,6 @@ fun MiniPlayer(
                     onSkipPrevious = { playerConnection.skipToPrevious() },
                 ),
     ) {
-        val database: MusicDatabase = koinInject()
-        val artist = song.artists.firstOrNull { !it.id.isNullOrBlank() }
-        val artistId = artist?.id
-        val isArtistSubscribed =
-            if (miniPlayerActive && Settings.shared.showExpressiveMiniPlayerSubscribeButton) {
-                rememberArtistSubscription(database, artistId)
-            } else {
-                false
-            }
-        val subscribedMessage = stringResource(Res.string.subscribed_to_artist, artist?.displayName.orEmpty())
-        val subscriptionError = stringResource(Res.string.error_occurred)
-        val addToPlaylist = LocalPlaylistAdder.current
         ExpressiveMiniPlayer(
             song = song,
             isPlaying = isPlaying,
@@ -402,30 +298,6 @@ fun MiniPlayer(
                     null
                 },
             swipeEnabled = false,
-            progress = { progress.value },
-            progressAvailable = !isLive && duration > 0L,
-            isLiked = SongLikeState.isLikedAsState(song.id),
-            isArtistSubscribed = isArtistSubscribed,
-            onLike = { SongLikeState.toggleLike(song) },
-            onSubscribeToggle =
-                if (artistId != null) {
-                    {
-                        toggleArtistSubscription(
-                            coroutineScope,
-                            database,
-                            GlobalYouTubeRepository.instance,
-                            artistId,
-                            artist.displayName,
-                            onSubscriptionChanged = { subscribed ->
-                                if (subscribed) Toast.makeText(context, subscribedMessage, Toast.LENGTH_SHORT).show()
-                            },
-                            onError = { Toast.makeText(context, subscriptionError, Toast.LENGTH_SHORT).show() },
-                        )
-                    }
-                } else {
-                    null
-                },
-            onAddToPlaylist = { addToPlaylist(listOf(song)) },
         )
     }
 }

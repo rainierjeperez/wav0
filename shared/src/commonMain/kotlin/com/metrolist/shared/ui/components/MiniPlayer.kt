@@ -154,13 +154,6 @@ fun MiniPlayer(
         swipeThresholdPx = with(LocalDensity.current) { 80.dp.toPx() } * pixelSensitivity,
         isVisible = true,
         modifier = modifier.padding(horizontal = 12.dp),
-        progress = { if (durationMs > 0L) (positionMs().toFloat() / durationMs).coerceIn(0f, 1f) else 0f },
-        progressAvailable = !song.isLive && durationMs > 0L,
-        isLiked = isLiked,
-        isArtistSubscribed = isArtistSubscribed,
-        onLike = onLike,
-        onSubscribeToggle = onSubscribeToggle.takeIf { !artistId.isNullOrBlank() },
-        onAddToPlaylist = onAddToPlaylist,
     )
     return
     val isModern = false

@@ -40,7 +40,6 @@ enum class SettingsPageId {
     FONTS,
     PLAYER_STYLE,
     PLAYER_ARTWORK,
-    MINI_PLAYER_STYLE,
     LYRICS_SOURCES,
     LYRICS_AI_TRANSLATION,
     LYRICS_AI_SETUP,
@@ -74,7 +73,6 @@ enum class SettingsChangeEffect {
     PLAYBACK_SPEED,
     PLAYBACK_PITCH,
     LOGGING,
-    VIDEO_PLAYBACK,
 }
 
 enum class SettingsHostChoice {
@@ -116,7 +114,6 @@ data class SharedSettingsHost(
     val hostChoices: Map<SettingsHostChoice, List<SettingsChoice>> = emptyMap(),
     val onHostChoiceSelected: (SettingsHostChoice, String) -> Unit = { _, _ -> },
     val onAppIconClick: (() -> Unit)? = null,
-    val onSeedColorSelected: (Long) -> Unit = {},
     val lyricsPreview: @Composable (Modifier) -> Unit = { LyricsSettingsPreview(it) },
     val playbackSpeedEnabled: Boolean = true,
     val isAudioProcessingAvailable: Boolean = true,

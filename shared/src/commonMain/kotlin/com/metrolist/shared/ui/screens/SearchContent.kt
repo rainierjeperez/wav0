@@ -164,7 +164,6 @@ import com.metrolist.shared.ui.navigation.widthBreakpoint
 import com.metrolist.shared.ui.theme.ComponentShapes
 import com.metrolist.shared.ui.theme.gridCellInset
 import com.metrolist.shared.ui.theme.gridCellShape
-import com.metrolist.shared.ui.theme.uiEnhanced
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.ui.utils.artistArtworkShape
 import com.metrolist.shared.ui.utils.artworkBlur
@@ -1454,7 +1453,7 @@ private fun TopResultCard(
                                 Modifier
                                     .weight(0.45f)
                                     .fillMaxHeight()
-                                    .clip(RoundedCornerShape(uiEnhanced(6.dp, 12.dp)))
+                                    .clip(RoundedCornerShape(12.dp))
                                     .clickable {
                                         CollectionPreviews.record(mainItem)
                                         onItemClick(mainItem)
@@ -1699,7 +1698,7 @@ private fun TopResultCard(
                                         modifier =
                                             Modifier
                                                 .size(if (isWide) 120.dp else 80.dp)
-                                                .clip(RoundedCornerShape(uiEnhanced(6.dp, 12.dp)))
+                                                .clip(RoundedCornerShape(12.dp))
                                                 .background(MaterialTheme.colorScheme.secondaryContainer),
                                         contentAlignment = Alignment.Center,
                                     ) {
@@ -1714,7 +1713,7 @@ private fun TopResultCard(
                                         }
                                         if (mainItem is SongItem) {
                                             SongThumbnailPlayingIndicator(
-                                                isActive = mainItem.id == currentSongId && !Settings.shared.uiEnhancements,
+                                                isActive = false,
                                                 isPlaying = isPlaying,
                                                 shape = RoundedCornerShape(6.dp),
                                             )
@@ -1964,7 +1963,7 @@ private fun TopResultItem(
             modifier =
                 Modifier
                     .squareArtworkSlot(56.dp, item.thumbnailAspectRatio)
-                    .clip(RoundedCornerShape(uiEnhanced(6.dp, 12.dp)))
+                    .clip(RoundedCornerShape(12.dp))
                     .background(MaterialTheme.colorScheme.secondaryContainer),
             contentAlignment = Alignment.Center,
         ) {

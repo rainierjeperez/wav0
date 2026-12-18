@@ -711,7 +711,7 @@ private fun PodcastLibraryEpisodeRow(
                     modifier = Modifier.fillMaxSize(),
                 )
                 SongThumbnailPlayingIndicator(
-                    isActive = isActive && !Settings.shared.uiEnhancements,
+                    isActive = false,
                     isPlaying = isPlaying,
                     shape = gridCellShape(),
                 )

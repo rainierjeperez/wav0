@@ -7,7 +7,6 @@
 
 package com.metrolist.shared.ui.design.expressive.components
 
-import com.metrolist.shared.ui.components.WavStarGold
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -15,7 +14,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -26,11 +24,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -81,18 +77,12 @@ import com.metrolist.shared.generated.resources.previous
 import com.metrolist.shared.generated.resources.remove_from_favorites
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.previewThumbnailUrl
-import com.metrolist.shared.settings.ExpressiveMiniPlayerButton
-import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
-import com.metrolist.shared.settings.expressiveMiniPlayerButtons
 import com.metrolist.shared.ui.components.PlayerSheetSurface
-import com.metrolist.shared.ui.components.WavyCircularProgressIndicator
 import com.metrolist.shared.ui.components.currentSongArtworkShape
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.components.rememberArtworkShapeRotation
 import com.metrolist.shared.ui.components.rememberTrackMarquee
-import com.metrolist.shared.ui.haptics.HapticEvent
-import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.theme.rememberReducedMotion
 import kotlinx.coroutines.launch
@@ -100,8 +90,6 @@ import org.jetbrains.compose.resources.stringResource
 
 val ExpressiveMiniPlayerHeight = 64.dp
 private val ExpressiveMiniPlayerCornerRadius = 32.dp
-private val ExpressiveMiniPlayerRingedArtworkSize = 38.dp
-private val ExpressiveMiniPlayerProgressRingSize = 54.dp
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -121,31 +109,20 @@ fun ExpressiveMiniPlayer(
     isVisible: Boolean,
     modifier: Modifier = Modifier,
     swipeEnabled: Boolean = true,
-    progress: () -> Float,
-    progressAvailable: Boolean,
-    isLiked: Boolean,
-    isArtistSubscribed: Boolean,
-    onLike: (() -> Unit)?,
-    onSubscribeToggle: (() -> Unit)?,
-    onAddToPlaylist: (() -> Unit)?,
     onDpadExpand: () -> Unit = onExpand,
     playbackActionLabel: String? = null,
     playbackActionIcon: ImageVector? = null,
 ) {
-    val settings = Settings.shared
-    val buttons = settings.expressiveMiniPlayerButtons
-    val haptics = rememberMetrolistHaptics()
     val scheme = MaterialTheme.colorScheme
     val containerColor = scheme.surfaceContainerHigh
     val onContainer = scheme.onSurface
-    val artworkShape = if (settings.expressiveMiniPlayerCookieArtwork) currentSongArtworkShape() else CircleShape
+    // WAV0: the cookie-shaped cover always turns while playing; the mini player keeps previous, play and next.
+    val artworkShape = currentSongArtworkShape()
     val marquee = rememberTrackMarquee(song.id, active, 3_000L)
     val layoutDirection = LocalLayoutDirection.current
     val scope = rememberCoroutineScope()
     val artworkMotionScale = scope.coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f
-    val artworkMotionEnabled =
-        settings.expressiveMiniPlayerCookieArtwork && settings.expressiveMiniPlayerShapeMotion &&
-            artworkMotionScale > 0f && !rememberReducedMotion()
+    val artworkMotionEnabled = artworkMotionScale > 0f && !rememberReducedMotion()
     val artworkShapeRotation =
         rememberArtworkShapeRotation(
             spinning = active && isPlaying,
@@ -219,8 +196,6 @@ fun ExpressiveMiniPlayer(
                 modifier = Modifier.fillMaxWidth().height(ExpressiveMiniPlayerHeight),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                val showProgress = settings.showExpressiveMiniPlayerProgress && progressAvailable
-                val artworkSize = if (showProgress) ExpressiveMiniPlayerRingedArtworkSize else 44.dp
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier.size(44.dp),
@@ -229,22 +204,9 @@ fun ExpressiveMiniPlayer(
                         contentAlignment = Alignment.Center,
                         modifier =
                             Modifier
-                                .size(artworkSize)
+                                .size(44.dp)
                                 .graphicsLayer { rotationZ = artworkShapeRotation.value }
-                                .clip(artworkShape)
-                                .then(
-                                    if (settings.expressiveMiniPlayerArtworkPlayback) {
-                                        Modifier
-                                            .clickable(
-                                                enabled = playbackEnabled,
-                                                role = Role.Button,
-                                                onClickLabel = playLabel,
-                                                onClick = onTogglePlay,
-                                            ).semantics { contentDescription = playLabel }
-                                    } else {
-                                        Modifier
-                                    },
-                                ),
+                                .clip(artworkShape),
                     ) {
                         Box(
                             contentAlignment = Alignment.Center,
@@ -259,31 +221,14 @@ fun ExpressiveMiniPlayer(
                                 modifier = Modifier.fillMaxSize(),
                                 contentScale = ContentScale.Crop,
                             )
-                            // Darkens the artwork only behind the white loading indicator.
-                            if (showProgress && isLoading && active) {
-                                Box(
-                                    Modifier
-                                        .fillMaxSize()
-                                        .background(Color.Black.copy(alpha = 0.45f)),
-                                )
-                            }
                             if (isLoading && active) {
                                 val loadingText = stringResource(Res.string.loading)
                                 LoadingIndicator(
                                     modifier = Modifier.size(24.dp).semantics { contentDescription = loadingText },
-                                    color = if (showProgress) Color.White else onContainer,
+                                    color = onContainer,
                                 )
                             }
                         }
-                    }
-                    if (showProgress) {
-                        WavyCircularProgressIndicator(
-                            progress = progress,
-                            modifier = Modifier.requiredSize(ExpressiveMiniPlayerProgressRingSize),
-                            color = onContainer,
-                            trackColor = onContainer.copy(alpha = 0.25f),
-                            animate = active && isPlaying && !isLoading,
-                        )
                     }
                 }
                 Spacer(Modifier.width(12.dp))
@@ -312,109 +257,38 @@ fun ExpressiveMiniPlayer(
                         modifier = marquee,
                     )
                 }
-                if (buttons.isNotEmpty()) {
-                    Spacer(Modifier.width(8.dp))
-                    Row(
-                        modifier = Modifier.widthIn(max = controlsMaxWidth).height(48.dp).horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        buttons.forEach { button ->
-                            when (button) {
-                                ExpressiveMiniPlayerButton.PREVIOUS -> {
-                                    ExpressiveMiniButton(
-                                        icon = MetrolistIcons.Rounded.SkipPrevious,
-                                        description = stringResource(Res.string.previous),
-                                        background = Color.Transparent,
-                                        tint = onContainer,
-                                        enabled = canSkipPrevious,
-                                        onClick = onSkipPrevious,
-                                    )
-                                }
-
-                                ExpressiveMiniPlayerButton.PLAY_PAUSE -> {
-                                    ExpressiveMiniButton(
-                                        icon =
-                                            playbackActionIcon
-                                                ?: if (isPlaying) MetrolistIcons.Rounded.Pause else MetrolistIcons.Rounded.PlayArrow,
-                                        description = playLabel,
-                                        background = scheme.primary,
-                                        tint = scheme.onPrimary,
-                                        enabled = playbackEnabled,
-                                        onClick = onTogglePlay,
-                                    )
-                                }
-
-                                ExpressiveMiniPlayerButton.NEXT -> {
-                                    ExpressiveMiniButton(
-                                        icon = MetrolistIcons.Rounded.SkipNext,
-                                        description = stringResource(Res.string.next),
-                                        background = Color.Transparent,
-                                        tint = onContainer,
-                                        enabled = canSkipNext,
-                                        onClick = onSkipNext,
-                                    )
-                                }
-
-                                ExpressiveMiniPlayerButton.PLAYLIST -> {
-                                    ExpressiveMiniButton(
-                                        icon = MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd,
-                                        description = stringResource(Res.string.add_to_playlist),
-                                        background = Color.Transparent,
-                                        tint = onContainer,
-                                        enabled = onAddToPlaylist != null,
-                                        onClick = {
-                                            haptics.perform(HapticEvent.PRESS)
-                                            onAddToPlaylist?.invoke()
-                                        },
-                                    )
-                                }
-
-                                ExpressiveMiniPlayerButton.SUBSCRIBE -> {
-                                    ExpressiveMiniButton(
-                                        icon =
-                                            if (isArtistSubscribed) {
-                                                MetrolistIcons.Filled.PersonRemove
-                                            } else {
-                                                MetrolistIcons.Filled.PersonAdd
-                                            },
-                                        description =
-                                            stringResource(
-                                                if (isArtistSubscribed) {
-                                                    Res.string.mini_player_unsubscribe_artist
-                                                } else {
-                                                    Res.string.mini_player_subscribe_artist
-                                                },
-                                            ),
-                                        background = Color.Transparent,
-                                        tint = onContainer,
-                                        enabled = onSubscribeToggle != null,
-                                        onClick = {
-                                            haptics.toggle(!isArtistSubscribed)
-                                            onSubscribeToggle?.invoke()
-                                        },
-                                    )
-                                }
-
-                                ExpressiveMiniPlayerButton.LIKE -> {
-                                    ExpressiveMiniButton(
-                                        icon = if (isLiked) MetrolistIcons.Filled.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
-                                        description =
-                                            stringResource(
-                                                if (isLiked) Res.string.remove_from_favorites else Res.string.add_to_favorites,
-                                            ),
-                                        background = Color.Transparent,
-                                        tint = if (isLiked) WavStarGold else onContainer,
-                                        enabled = onLike != null,
-                                        onClick = {
-                                            haptics.toggle(!isLiked)
-                                            onLike?.invoke()
-                                        },
-                                    )
-                                }
-                            }
-                        }
-                    }
+                Spacer(Modifier.width(8.dp))
+                Row(
+                    modifier = Modifier.widthIn(max = controlsMaxWidth).height(48.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    ExpressiveMiniButton(
+                        icon = MetrolistIcons.Rounded.SkipPrevious,
+                        description = stringResource(Res.string.previous),
+                        background = Color.Transparent,
+                        tint = onContainer,
+                        enabled = canSkipPrevious,
+                        onClick = onSkipPrevious,
+                    )
+                    ExpressiveMiniButton(
+                        icon =
+                            playbackActionIcon
+                                ?: if (isPlaying) MetrolistIcons.Rounded.Pause else MetrolistIcons.Rounded.PlayArrow,
+                        description = playLabel,
+                        background = scheme.primary,
+                        tint = scheme.onPrimary,
+                        enabled = playbackEnabled,
+                        onClick = onTogglePlay,
+                    )
+                    ExpressiveMiniButton(
+                        icon = MetrolistIcons.Rounded.SkipNext,
+                        description = stringResource(Res.string.next),
+                        background = Color.Transparent,
+                        tint = onContainer,
+                        enabled = canSkipNext,
+                        onClick = onSkipNext,
+                    )
                 }
             }
         }

@@ -18,7 +18,6 @@ import com.metrolist.shared.generated.resources.updates_available_title
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.theme.MetrolistTheme
-import com.metrolist.shared.ui.theme.parseThemeSeedColor
 import com.metrolist.shared.utils.openUrl
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.darwin.Darwin
@@ -64,7 +63,6 @@ internal fun IosUpdateNotice() {
         release = null
     }
     MetrolistTheme(
-        seedColor = parseThemeSeedColor(Settings.shared.selectedThemeColor),
         darkTheme = Settings.shared.getCurrentThemeIsDark(),
         pureBlack = Settings.shared.isPureBlackTheme(),
     ) {

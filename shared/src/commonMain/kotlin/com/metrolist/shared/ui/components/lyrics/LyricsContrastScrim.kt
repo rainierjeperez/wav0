@@ -87,7 +87,6 @@ fun LyricsContrastScrim(
     artworkScrimAlpha: Float = 0f,
     artworkWhiteAlpha: Float = 0f,
     artworkSaturation: Float = 1f,
-    isLiquid: Boolean = false,
     visible: Boolean = true,
     foregroundColor: Color = Color.White,
 ) {
@@ -111,8 +110,8 @@ fun LyricsContrastScrim(
             }
         val underlay = backgroundColors.fold(Color.Black) { bound, color -> bound.upperBound(color) }
         val (sourceUpperBound, hasTransparency) =
-            remember(bitmap, artworkSaturation, isLiquid) {
-                val matrix = ColorMatrix().apply { setToSaturation(if (isLiquid) 2.5f else artworkSaturation) }
+            remember(bitmap, artworkSaturation) {
+                val matrix = ColorMatrix().apply { setToSaturation(artworkSaturation) }
                 bitmap?.toPixelMap()?.let { pixels ->
                     var bound = Color.Black
                     var transparent = false
@@ -126,7 +125,7 @@ fun LyricsContrastScrim(
                     bound to transparent
                 } ?: (Color.White to true)
             }
-        val artworkUpperBound = if (isLiquid || hasTransparency) sourceUpperBound.upperBound(underlay) else sourceUpperBound
+        val artworkUpperBound = if (hasTransparency) sourceUpperBound.upperBound(underlay) else sourceUpperBound
         var previousUpperBound by remember { mutableStateOf(artworkUpperBound) }
         LaunchedEffect(artworkUpperBound) {
             previousUpperBound = previousUpperBound.upperBound(artworkUpperBound)
@@ -137,8 +136,8 @@ fun LyricsContrastScrim(
             if (artworkUrl != null) {
                 val bound = artworkUpperBound.upperBound(previousUpperBound)
                 val treated =
-                    Color.White.copy(alpha = if (isLiquid) 13f / 255f else artworkWhiteAlpha).compositeOver(
-                        Color.Black.copy(alpha = if (isLiquid) 128f / 255f else artworkScrimAlpha).compositeOver(bound),
+                    Color.White.copy(alpha = artworkWhiteAlpha).compositeOver(
+                        Color.Black.copy(alpha = artworkScrimAlpha).compositeOver(bound),
                     )
                 if (bitmap == null) backgroundColors + treated else listOf(treated)
             } else {

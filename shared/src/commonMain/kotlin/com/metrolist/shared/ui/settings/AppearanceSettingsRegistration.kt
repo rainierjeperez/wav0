@@ -99,43 +99,13 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     ) { host.onHostChoiceSelected(SettingsHostChoice.APP_ICON, it) }
                 }
             }
+            // WAV0: the app is always black and white; this colours only the full player with the cover.
             switch(
-                id = "materialYou",
-                title = stringResource(Res.string.material_you),
-                description = stringResource(Res.string.material_you_description),
-                checked = settings.materialYouEnabled,
-                enabled = true,
-            ) { settings.materialYouEnabled = it }
-            switch(
-                id = "uiEnhancements",
-                title = stringResource(Res.string.ui_enhancements),
-                description = stringResource(Res.string.ui_enhancements_description),
-                checked = settings.uiEnhancements,
-            ) { settings.uiEnhancements = it }
-            if (!settings.materialYouEnabled) {
-                custom(
-                    id = "themeColor",
-                    title = stringResource(Res.string.settings_theme_color),
-                    description = stringResource(Res.string.settings_theme_color_description),
-                ) {
-                    ThemeSeedColorSetting(
-                        title = stringResource(Res.string.settings_theme_color),
-                        description = stringResource(Res.string.settings_theme_color_description),
-                        selectedValue = settings.selectedThemeColor,
-                        onColorSelected = { color ->
-                            settings.selectedThemeColor = color
-                            host.onSeedColorSelected(color)
-                        },
-                    )
-                }
-            }
-            switch(
-                id = "dynamicTheme",
+                id = "playerArtworkColors",
                 title = stringResource(Res.string.song_artwork_colors),
-                description = stringResource(Res.string.song_artwork_colors_description),
-                checked = settings.dynamicTheme,
-                enabled = settings.materialYouEnabled,
-            ) { settings.dynamicTheme = it }
+                description = stringResource(Res.string.wav0_player_artwork_colors_description),
+                checked = settings.playerArtworkColors,
+            ) { settings.playerArtworkColors = it }
             if (SettingsPageId.FONTS in host.availablePages) {
                 navigation(
                     id = "fonts",
@@ -233,26 +203,10 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     description = stringResource(Res.string.settings_artwork_overview),
                 )
             }
-            if (SettingsPageId.MINI_PLAYER_STYLE in host.availablePages) {
-                navigation(
-                    id = "miniPlayerStyle",
-                    title = stringResource(Res.string.appearance_mini_player),
-                    destination = SettingsPageId.MINI_PLAYER_STYLE,
-                    description = stringResource(Res.string.settings_mini_player_overview),
-                )
-            }
             switch(
                 id = "playVideosInMiniPlayer",
                 title = stringResource(Res.string.appearance_play_videos_in_mini_player),
-                description =
-                    stringResource(
-                        if (settings.musicVideoPlaybackEnabled) {
-                            Res.string.appearance_play_videos_in_mini_player_desc
-                        } else {
-                            Res.string.mini_player_video_prerequisite
-                        },
-                    ),
-                enabled = settings.musicVideoPlaybackEnabled,
+                description = stringResource(Res.string.appearance_play_videos_in_mini_player_desc),
                 checked = settings.playVideosInMiniPlayer,
             ) { settings.playVideosInMiniPlayer = it }
         }
@@ -392,10 +346,10 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 add(SettingsChoice(PlayerBackgroundStyle.BLURRED_ARTWORK.name, stringResource(Res.string.blurred_artwork)))
                 add(SettingsChoice(PlayerBackgroundStyle.SOLID.name, stringResource(Res.string.settings_solid)))
                 add(SettingsChoice(PlayerBackgroundStyle.GRADIENT.name, stringResource(Res.string.gradient)))
-                add(SettingsChoice(PlayerBackgroundStyle.ANIMATED_GRADIENT.name, stringResource(Res.string.animated_gradient)))
-                add(SettingsChoice(PlayerBackgroundStyle.LIQUID.name, stringResource(Res.string.liquid)))
             }
-        val selectedBackground = settings.playerBackgroundStyle
+        val selectedBackground =
+            settings.playerBackgroundStyle.takeIf { style -> playerBackgroundChoices.any { it.id == style.name } }
+                ?: PlayerBackgroundStyle.SOLID
         page(
             id = SettingsPageId.PLAYER_STYLE,
             title = stringResource(Res.string.appearance_player_style),
@@ -411,14 +365,13 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     enabled = settings.castEnabled,
                     description = stringResource(Res.string.settings_player_control_summary),
                 ) { settings.showPlayerCastButton = it }
-                if (host.platform != SettingsPlatform.IOS) videoPlaybackSettings(host)
                 switch(
                     id = "showPlayerVideoButton",
                     title = stringResource(Res.string.show_player_video_button),
                     checked = settings.showPlayerVideoButton,
-                    enabled = settings.musicVideoPlaybackEnabled,
                     description = stringResource(Res.string.settings_player_control_summary),
                 ) { settings.showPlayerVideoButton = it }
+                if (host.platform != SettingsPlatform.IOS) videoPlaybackSettings()
 
                 choice(
                     id = "playerThumbnailStyle",
@@ -431,6 +384,16 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     val style = PlayerThumbnailStyle.valueOf(selected)
                     settings.playerThumbnailStyle = style
                 }
+                // WAV0: a fullscreen cover is the background, so the choice only opens up with the compact cover.
+                // The pick is kept either way and comes back when switching to compact again.
+                choice(
+                    id = "playerBackground",
+                    title = stringResource(Res.string.player_background_style),
+                    valueLabel = playerBackgroundChoices.first { it.id == selectedBackground.name }.label,
+                    choices = playerBackgroundChoices,
+                    selectedChoiceId = selectedBackground.name,
+                    enabled = selectedThumbnailStyle != PlayerThumbnailStyle.FULLSCREEN,
+                ) { settings.playerBackgroundStyle = PlayerBackgroundStyle.valueOf(it) }
                 // The desktop player has its own layout.
                 switch(
                     id = "immersivePlayer",
@@ -438,21 +401,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     description = stringResource(Res.string.immersive_player_description),
                     checked = settings.immersivePlayer,
                 ) { settings.immersivePlayer = it }
-                switch(
-                    id = "monochromePlayerControls",
-                    title = stringResource(Res.string.monochrome_player_controls),
-                    description = stringResource(Res.string.monochrome_player_controls_description),
-                    checked = settings.monochromePlayerControls,
-                ) { settings.monochromePlayerControls = it }
-            }
-            group("background", stringResource(Res.string.background)) {
-                choice(
-                    id = "playerBackground",
-                    title = stringResource(Res.string.player_background_style),
-                    valueLabel = playerBackgroundChoices.first { it.id == selectedBackground.name }.label,
-                    choices = playerBackgroundChoices,
-                    selectedChoiceId = selectedBackground.name,
-                ) { settings.playerBackgroundStyle = PlayerBackgroundStyle.valueOf(it) }
             }
         }
     }
@@ -514,93 +462,10 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
             }
         }
     }
-
-    if (SettingsPageId.MINI_PLAYER_STYLE in host.availablePages) {
-        val miniPlayerBackgroundChoices =
-            listOf(
-                SettingsChoice("DEFAULT", stringResource(Res.string.themed)),
-                SettingsChoice("BLURRED_ARTWORK", stringResource(Res.string.blurred_artwork)),
-                SettingsChoice("GRADIENT", stringResource(Res.string.gradient)),
-                SettingsChoice("SOLID_BLACK", stringResource(Res.string.solid_black)),
-            )
-        val selectedMiniPlayerBackground =
-            settings.miniPlayerBackgroundStyle.takeIf { selected -> miniPlayerBackgroundChoices.any { it.id == selected } } ?: "DEFAULT"
-        page(
-            id = SettingsPageId.MINI_PLAYER_STYLE,
-            title = stringResource(Res.string.appearance_mini_player),
-            subtitle = stringResource(Res.string.settings_mini_player_overview),
-            icon = MetrolistIcons.Outlined.PlayArrow,
-            tone = SettingsTone.ROSE,
-        ) {
-            group("style", stringResource(Res.string.appearance_style)) {
-            }
-            group("expressiveControls", stringResource(Res.string.menu_controls)) {
-                switch(
-                    id = "expressiveMiniPlayerCookieArtwork",
-                    title = stringResource(Res.string.mini_player_cookie_artwork),
-                    checked = settings.expressiveMiniPlayerCookieArtwork,
-                ) { settings.expressiveMiniPlayerCookieArtwork = it }
-                if (settings.expressiveMiniPlayerCookieArtwork) {
-                    switch(
-                        id = "expressiveMiniPlayerShapeMotion",
-                        title = stringResource(Res.string.mini_player_shape_motion),
-                        checked = settings.expressiveMiniPlayerShapeMotion,
-                    ) { settings.expressiveMiniPlayerShapeMotion = it }
-                }
-                switch(
-                    id = "showExpressiveMiniPlayerProgress",
-                    title = stringResource(Res.string.mini_player_progress_overlay),
-                    checked = settings.showExpressiveMiniPlayerProgress,
-                    description = stringResource(Res.string.settings_mini_player_progress_summary),
-                ) { settings.showExpressiveMiniPlayerProgress = it }
-                switch(
-                    id = "expressiveMiniPlayerArtworkPlayback",
-                    title = stringResource(Res.string.mini_player_artwork_playback),
-                    checked = settings.expressiveMiniPlayerArtworkPlayback,
-                ) { settings.expressiveMiniPlayerArtworkPlayback = it }
-                switch(
-                    id = "showExpressiveMiniPlayerPreviousButton",
-                    title = stringResource(Res.string.previous),
-                    checked = settings.showExpressiveMiniPlayerPreviousButton,
-                    description = stringResource(Res.string.settings_mini_player_control_summary),
-                ) { settings.showExpressiveMiniPlayerPreviousButton = it }
-                switch(
-                    id = "showExpressiveMiniPlayerPlayPauseButton",
-                    title = stringResource(Res.string.mini_player_play_pause_button),
-                    checked = settings.showExpressiveMiniPlayerPlayPauseButton,
-                    description = stringResource(Res.string.settings_mini_player_control_summary),
-                ) { settings.showExpressiveMiniPlayerPlayPauseButton = it }
-                switch(
-                    id = "showExpressiveMiniPlayerNextButton",
-                    title = stringResource(Res.string.next),
-                    checked = settings.showExpressiveMiniPlayerNextButton,
-                    description = stringResource(Res.string.settings_mini_player_control_summary),
-                ) { settings.showExpressiveMiniPlayerNextButton = it }
-                switch(
-                    id = "showExpressiveMiniPlayerPlaylistButton",
-                    title = stringResource(Res.string.add_to_playlist),
-                    checked = settings.showExpressiveMiniPlayerPlaylistButton,
-                    description = stringResource(Res.string.settings_mini_player_control_summary),
-                ) { settings.showExpressiveMiniPlayerPlaylistButton = it }
-                switch(
-                    id = "showExpressiveMiniPlayerSubscribeButton",
-                    title = stringResource(Res.string.subscribe),
-                    checked = settings.showExpressiveMiniPlayerSubscribeButton,
-                    description = stringResource(Res.string.settings_mini_player_control_summary),
-                ) { settings.showExpressiveMiniPlayerSubscribeButton = it }
-                switch(
-                    id = "showExpressiveMiniPlayerLikeButton",
-                    title = stringResource(Res.string.action_like),
-                    checked = settings.showExpressiveMiniPlayerLikeButton,
-                    description = stringResource(Res.string.settings_mini_player_control_summary),
-                ) { settings.showExpressiveMiniPlayerLikeButton = it }
-            }
-        }
-    }
 }
 
 @Composable
-private fun SettingsGroupRegistryBuilder.videoPlaybackSettings(host: SharedSettingsHost) {
+private fun SettingsGroupRegistryBuilder.videoPlaybackSettings() {
     val settings = Settings.shared
     val musicVideoQualityChoices =
         MusicVideoQuality.entries.map { quality ->
@@ -613,15 +478,6 @@ private fun SettingsGroupRegistryBuilder.videoPlaybackSettings(host: SharedSetti
                 },
             )
         }
-    switch(
-        id = "musicVideoPlaybackEnabled",
-        title = stringResource(Res.string.play_music_videos),
-        description = stringResource(Res.string.play_music_videos_description),
-        checked = settings.musicVideoPlaybackEnabled,
-    ) { enabled ->
-        settings.musicVideoPlaybackEnabled = enabled
-        host.onSettingChanged(SettingsChangeEffect.VIDEO_PLAYBACK, enabled)
-    }
     choice(
         id = "musicVideoQuality",
         title = stringResource(Res.string.music_video_quality),
@@ -629,7 +485,6 @@ private fun SettingsGroupRegistryBuilder.videoPlaybackSettings(host: SharedSetti
         valueLabel = musicVideoQualityChoices.firstOrNull { it.id == settings.musicVideoQuality.name }?.label,
         choices = musicVideoQualityChoices,
         selectedChoiceId = settings.musicVideoQuality.name,
-        enabled = settings.musicVideoPlaybackEnabled,
     ) { choiceId ->
         runCatching { MusicVideoQuality.valueOf(choiceId) }.getOrNull()?.let {
             settings.musicVideoQuality = it

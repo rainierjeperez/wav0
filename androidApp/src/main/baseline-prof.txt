@@ -3969,9 +3969,6 @@ HPLcom/metrolist/shared/ui/components/LazyListScrollbarKt;->Scrollbar(Landroidx/
 HPLcom/metrolist/shared/ui/components/LazyListScrollbarKt;->Scrollbar$lambda$9$0(Landroidx/compose/foundation/gestures/ScrollableState;FJJLandroidx/compose/ui/graphics/drawscope/DrawScope;)Lkotlin/Unit;
 HPLcom/metrolist/shared/ui/components/LazyListScrollbarKt;->scrollbarMetrics(Landroidx/compose/foundation/gestures/ScrollableState;FF)Lcom/metrolist/shared/ui/components/ScrollbarMetrics;
 SPLcom/metrolist/shared/ui/components/LibraryCoversKt;->libraryArtwork(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-HSPLcom/metrolist/shared/ui/components/LiquidBackgroundKt$LiquidBackground$1$1;->create(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
-HSPLcom/metrolist/shared/ui/components/LiquidBackgroundKt$LiquidBackground$2$1;->create(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
-HPLcom/metrolist/shared/ui/components/LiquidBackgroundKt$LiquidBackground$2$1$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
 HPLcom/metrolist/shared/ui/components/LoadingShimmerKt;->expressiveEntrance(Landroidx/compose/ui/Modifier;ILandroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;
 HPLcom/metrolist/shared/ui/components/LoadingShimmerKt;->expressiveEntrance$lambda$2$0(Landroidx/compose/animation/core/Animatable;FLandroidx/compose/ui/graphics/GraphicsLayerScope;)Lkotlin/Unit;
 SPLcom/metrolist/shared/ui/components/LoadingShimmerKt;->loadingShimmer(Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
@@ -4011,8 +4008,6 @@ HSPLcom/metrolist/shared/ui/components/ModalSheetState;->isVisible()Z
 SPLcom/metrolist/shared/ui/components/ModalSheetState$drag$2;-><init>(Lkotlin/jvm/internal/Ref$BooleanRef;Lcom/metrolist/shared/ui/components/ModalSheetState;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)V
 HSPLcom/metrolist/shared/ui/components/ModalSheetStateKt;->rememberModalSheetState(Landroidx/compose/material3/SheetValue;Ljava/util/Set;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Lcom/metrolist/shared/ui/components/ModalSheetState;
 SPLcom/metrolist/shared/ui/components/ModalSheetStateKt;->rememberModalSheetState$lambda$3$0(Landroidx/compose/material3/SheetValue;Ljava/util/Set;FLandroidx/compose/animation/core/FiniteAnimationSpec;Landroidx/compose/runtime/State;)Lcom/metrolist/shared/ui/components/ModalSheetState;
-SPLcom/metrolist/shared/ui/components/PlatformLiquidBackgroundCanvas_androidKt;->PlatformArtworkBackgroundCanvas(Landroidx/compose/ui/graphics/ImageBitmap;Landroidx/compose/ui/Modifier;Lcom/metrolist/shared/ui/components/ArtworkBackdropStyle;Landroidx/compose/runtime/Composer;I)V
-SPLcom/metrolist/shared/ui/components/PlatformLiquidBackgroundCanvas_androidKt$PlatformArtworkBackgroundCanvas$2$1$1;->create(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
 HPLcom/metrolist/shared/ui/components/PlaybackAnimationFrameKt;->withPlaybackAnimationFrame-KLykuaI(JLkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 SPLcom/metrolist/shared/ui/components/PlayerArtworkPrefetchKt;-><clinit>()V
 HSPLcom/metrolist/shared/ui/components/PlayerArtworkPrefetchKt;->PrefetchPlayerArtwork-XZDtTMs(Lcoil3/request/ImageRequest;JLjava/util/List;Landroidx/compose/runtime/Composer;II)V
@@ -11254,7 +11249,6 @@ Lcom/metrolist/shared/ui/components/HomeLoadingPlaceholderKt;
 Lcom/metrolist/shared/ui/components/ItemPlayback;
 Lcom/metrolist/shared/ui/components/MemoizedOutlineShape;
 Lcom/metrolist/shared/ui/components/ModalSheetState;
-Lcom/metrolist/shared/ui/components/PlatformLiquidBackgroundCanvas_androidKt;
 Lcom/metrolist/shared/ui/components/PlayerArtworkPrefetchKt;
 Lcom/metrolist/shared/ui/components/PlayerControlAction;
 Lcom/metrolist/shared/ui/components/PlayerSheetClipShape;

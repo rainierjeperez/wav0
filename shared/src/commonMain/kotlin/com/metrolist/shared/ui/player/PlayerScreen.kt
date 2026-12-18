@@ -213,19 +213,14 @@ import com.metrolist.shared.ui.components.BottomSheetState
 import com.metrolist.shared.ui.components.COLLAPSED_ANCHOR
 import com.metrolist.shared.ui.components.CrossfadeArtwork
 import com.metrolist.shared.ui.components.ExplicitBadge
-import com.metrolist.shared.ui.components.LiquidBackground
 import com.metrolist.shared.ui.components.LoadingScreen
-import com.metrolist.shared.ui.components.LocalPlayerAdaptiveBackdrop
 import com.metrolist.shared.ui.components.LocalPlayerAppColorScheme
 import com.metrolist.shared.ui.components.LocalPlayerArtworkPrefetchUrls
-import com.metrolist.shared.ui.components.LocalPlayerBackdropIsDark
 import com.metrolist.shared.ui.components.LocalPlayerControlBlendMode
 import com.metrolist.shared.ui.components.PlayerControlColors
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.components.TopRoundedSurfaceShape
-import com.metrolist.shared.ui.components.adaptivePlayerControlContainerColor
-import com.metrolist.shared.ui.components.adaptivePlayerControlContentColor
 import com.metrolist.shared.ui.components.adjacentArtworkUrls
 import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.components.hasPreviousTrack
@@ -244,7 +239,6 @@ import com.metrolist.shared.ui.components.previousArtworkUrl
 import com.metrolist.shared.ui.components.rememberBottomSheetState
 import com.metrolist.shared.ui.components.rememberTrackMarquee
 import com.metrolist.shared.ui.components.sheetBackContent
-import com.metrolist.shared.ui.components.usesAdaptiveMonochromePlayerControls
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -252,6 +246,7 @@ import com.metrolist.shared.ui.navigation.NavigationBackHandler
 import com.metrolist.shared.ui.navigation.blockInput
 import com.metrolist.shared.ui.theme.ComponentShapes
 import com.metrolist.shared.ui.theme.LocalPlayerDarkThemeColorScheme
+import com.metrolist.shared.ui.theme.rememberPlayerArtworkColorScheme
 import com.metrolist.shared.ui.utils.supportsNativeBlur
 import com.metrolist.shared.utils.Logger
 import com.metrolist.shared.viewmodels.PlayerViewModel
@@ -931,7 +926,6 @@ fun PlayerScreen(
             shouldShowVideoButton(
                 isListenTogetherGuest = isListenTogetherGuest,
                 hideVideoSongs = Settings.shared.hideVideoSongs,
-                videoPlaybackEnabled = Settings.shared.musicVideoPlaybackEnabled,
                 songId = currentSong?.id,
                 musicVideoType = currentSong?.musicVideoType,
                 isLocalSong = currentSong?.isLocal == true,
@@ -1012,7 +1006,6 @@ fun PlayerScreen(
             artworkAllowedOnNetwork,
             Settings.shared.isCanvasEnabled,
             Settings.shared.enableAnimatedCovers,
-            Settings.shared.musicVideoPlaybackEnabled,
             Settings.shared.animatedCoverResolution,
             prefersTallCover,
         ) { if (artworkAllowedOnNetwork) canvasLayers.select(currentSong, platform, preferTall = prefersTallCover) else null }
@@ -1072,14 +1065,14 @@ fun PlayerScreen(
         playerBackground != PlayerBackgroundStyle.SOLID ||
             isCanvasBackdropVisible ||
             (usesFullscreenThumbnail && currentSong?.displayThumbnail != null && !uiState.isLyricsVisible)
-    val usesAdaptiveControls = Settings.shared.monochromePlayerControls && usesArtworkBackdrop
-    val backdropIsDark = remember { mutableStateOf(true) }
     val usesDarkBackdropPalette = !Settings.shared.getCurrentThemeIsDark() && usesArtworkBackdrop
+    // WAV0: "Song artwork colours" tints only the full player with the cover; the app stays black and white.
+    val artworkColorScheme = rememberPlayerArtworkColorScheme(usesDarkBackdropPalette || Settings.shared.getCurrentThemeIsDark())
     val playerColorScheme =
-        if (usesDarkBackdropPalette) {
-            LocalPlayerDarkThemeColorScheme.current ?: playerAppColorScheme
-        } else {
-            playerAppColorScheme
+        when {
+            artworkColorScheme != null -> artworkColorScheme
+            usesDarkBackdropPalette -> LocalPlayerDarkThemeColorScheme.current ?: playerAppColorScheme
+            else -> playerAppColorScheme
         }
     val useRoundedRectPlayButton = Settings.shared.useRoundedRectPlayButton
     val playPauseFocusRequester = remember { FocusRequester() }
@@ -1140,15 +1133,7 @@ fun PlayerScreen(
         }
     }
 
-    val backgroundColor =
-        when (playerBackground) {
-            PlayerBackgroundStyle.BLURRED_ARTWORK,
-            PlayerBackgroundStyle.GRADIENT,
-            PlayerBackgroundStyle.ANIMATED_GRADIENT,
-            PlayerBackgroundStyle.SOLID,
-            PlayerBackgroundStyle.LIQUID,
-            -> MaterialTheme.colorScheme.surfaceContainer
-        }
+    val backgroundColor = MaterialTheme.colorScheme.surfaceContainer
 
     val palette = MaterialTheme.colorScheme
 
@@ -1157,7 +1142,7 @@ fun PlayerScreen(
             val stops = playerGradientStops(gradientColors)
             if (stops.isNotEmpty()) {
                 stops
-            } else if (playerBackground == PlayerBackgroundStyle.GRADIENT || playerBackground == PlayerBackgroundStyle.ANIMATED_GRADIENT) {
+            } else if (playerBackground == PlayerBackgroundStyle.GRADIENT) {
                 arrayOf(
                     0.0f to palette.primaryContainer,
                     0.5f to palette.tertiaryContainer,
@@ -1192,23 +1177,14 @@ fun PlayerScreen(
             } == PlayerLayoutMode.LANDSCAPE
     PlayerControlColors(
         LocalPlayerAppColorScheme provides playerAppColorScheme,
-        LocalPlayerAdaptiveBackdrop provides usesAdaptiveControls,
-        LocalPlayerBackdropIsDark provides backdropIsDark,
         LocalPlayerImmersiveMode provides shouldHideSystemBars,
         LocalCompactPlayerLyrics provides compactLyrics,
         darkBackdrop = playerColorScheme.surface.luminance() < 0.5f,
         colorScheme = playerColorScheme,
     ) {
         val (sideButtonContainerColor, sideButtonContentColor) =
-            if (usesAdaptiveMonochromePlayerControls()) {
-                Pair(adaptivePlayerControlContainerColor(), adaptivePlayerControlContentColor())
-            } else if (isCanvasBackdropVisible) {
+            if (isCanvasBackdropVisible) {
                 Pair(Color.Black.copy(alpha = 0.2f), Color.White)
-            } else if (Settings.shared.monochromePlayerControls && playerBackground == PlayerBackgroundStyle.SOLID) {
-                Pair(
-                    playerInactiveControlContainerColor(),
-                    if (usesDarkBackdropPalette || !isLightPlayerAppTheme()) Color.White else Color.Black,
-                )
             } else {
                 Pair(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer)
             }
@@ -1233,11 +1209,7 @@ fun PlayerScreen(
                     if (
                         isCanvasBackdropVisible ||
                         (
-                            usesFullscreenThumbnail && currentSong?.displayThumbnail != null && !uiState.isLyricsVisible &&
-                                !(
-                                    useLandscapeLayout && !showVideoSurface && playerBackground == PlayerBackgroundStyle.LIQUID &&
-                                        playerColorScheme.surface.luminance() >= 0.5f
-                                )
+                            usesFullscreenThumbnail && currentSong?.displayThumbnail != null && !uiState.isLyricsVisible
                         )
                     ) {
                         Color.White
@@ -1246,11 +1218,7 @@ fun PlayerScreen(
                             PlayerBackgroundStyle.BLURRED_ARTWORK,
                             -> if (currentSong?.displayThumbnail != null) Color.White else playerColorScheme.onSurface
 
-                            PlayerBackgroundStyle.LIQUID -> if (playerColorScheme.surface.luminance() >= 0.5f) Color.Black else Color.White
-
-                            PlayerBackgroundStyle.GRADIENT,
-                            PlayerBackgroundStyle.ANIMATED_GRADIENT,
-                            -> Color.White
+                            PlayerBackgroundStyle.GRADIENT -> Color.White
 
                             PlayerBackgroundStyle.SOLID -> playerColorScheme.onSurface
                         }
@@ -1472,9 +1440,6 @@ fun PlayerScreen(
                 label = "MetadataColor",
             )
             // This scope never reads the animated colour while composing, so a SideEffect would keep the previous contrast.
-            LaunchedEffect(backdropIsDark) {
-                snapshotFlow { metadataColor.luminance() >= 0.5f }.collect { backdropIsDark.value = it }
-            }
             val favoriteColor by animateColorAsState(
                 targetValue = currentArtworkContrast?.favoriteColor ?: textBackgroundColor,
                 animationSpec = if (!playerContentState.isActive) snap() else spring(),
@@ -1546,14 +1511,6 @@ fun PlayerScreen(
                                         isLyricsVisible = uiState.isLyricsVisible,
                                     )
                                 }
-                            } else if (playerBackground == PlayerBackgroundStyle.LIQUID && currentSong?.displayThumbnail != null &&
-                                !(showFullscreenThumbnailBackground && !uiState.isLyricsVisible && !showVideoSurface)
-                            ) {
-                                LiquidBackground(
-                                    artworkUrl = currentSong.displayThumbnail,
-                                    modifier = Modifier.fillMaxSize(),
-                                    animate = LocalPlayerBackgroundAnimating.current,
-                                )
                             } else if (uiState.isLyricsVisible) {
                                 LyricsPlayerBackground(
                                     playerBackground = playerBackground,
@@ -1565,10 +1522,7 @@ fun PlayerScreen(
                                 )
                             }
                             if (playerBackground != PlayerBackgroundStyle.SOLID) {
-                                val hasArtwork =
-                                    playerBackground == PlayerBackgroundStyle.BLURRED_ARTWORK ||
-                                        playerBackground == PlayerBackgroundStyle.LIQUID
-                                val isLiquid = playerBackground == PlayerBackgroundStyle.LIQUID
+                                val hasArtwork = playerBackground == PlayerBackgroundStyle.BLURRED_ARTWORK
                                 if (!hasArtwork || currentSong?.displayThumbnail != null) {
                                     LyricsContrastScrim(
                                         backgroundColors =
@@ -1583,7 +1537,6 @@ fun PlayerScreen(
                                         artworkUrl = currentSong?.displayThumbnail.takeIf { hasArtwork },
                                         artworkScrimAlpha = 0.3f,
                                         artworkWhiteAlpha = 0.12f,
-                                        isLiquid = isLiquid,
                                         visible = uiState.isLyricsVisible,
                                         foregroundColor = textBackgroundColor,
                                     )
@@ -1648,16 +1601,9 @@ fun PlayerScreen(
                                 if (
                                     !showFullscreenThumbnailBackground &&
                                     gradientColorStops.isNotEmpty() &&
-                                    (
-                                        playerBackground == PlayerBackgroundStyle.GRADIENT ||
-                                            playerBackground == PlayerBackgroundStyle.ANIMATED_GRADIENT
-                                    )
+                                    playerBackground == PlayerBackgroundStyle.GRADIENT
                                 ) {
-                                    val stops =
-                                        rememberAnimatedGradientStops(
-                                            gradientColorStops = gradientColorStops,
-                                            animate = playerBackground == PlayerBackgroundStyle.ANIMATED_GRADIENT,
-                                        )
+                                    val stops = rememberGradientStops(gradientColorStops)
                                     Box(
                                         Modifier
                                             .fillMaxSize()
@@ -1909,28 +1855,9 @@ fun PlayerScreen(
                                                     val useLightClassicActionColors =
                                                         false
                                                     // Metadata contrast does not describe the artwork behind the top buttons.
-                                                    val protectTopActionContrast =
-                                                        staticFullscreenArtwork && usesAdaptiveMonochromePlayerControls()
                                                     val topActionContainerColor =
-                                                        if (protectTopActionContrast) {
-                                                            MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.8f)
-                                                        } else if (usesAdaptiveMonochromePlayerControls()) {
-                                                            adaptivePlayerControlContainerColor()
-                                                        } else if (Settings.shared.monochromePlayerControls &&
-                                                            playerBackground == PlayerBackgroundStyle.SOLID
-                                                        ) {
-                                                            playerInactiveControlContainerColor()
-                                                        } else {
-                                                            playerInactiveControlContainerColor().copy(alpha = 0.8f)
-                                                        }
-                                                    val topActionContentColor =
-                                                        if (protectTopActionContrast) {
-                                                            MaterialTheme.colorScheme.onSecondaryContainer
-                                                        } else if (usesAdaptiveMonochromePlayerControls()) {
-                                                            adaptivePlayerControlContentColor()
-                                                        } else {
-                                                            playerControlContentColor()
-                                                        }
+                                                        playerInactiveControlContainerColor().copy(alpha = 0.8f)
+                                                    val topActionContentColor = playerControlContentColor()
 
                                                     if (showVideoButton) {
                                                         ButtonGroup(
@@ -2607,12 +2534,7 @@ fun PlayerScreen(
                                                         color =
                                                             metadataColor.copy(
                                                                 alpha =
-                                                                    if ((currentArtworkContrast != null) ||
-                                                                        (
-                                                                            playerBackground == PlayerBackgroundStyle.LIQUID &&
-                                                                                MaterialTheme.colorScheme.surface.luminance() >= 0.5f
-                                                                        )
-                                                                    ) {
+                                                                    if (currentArtworkContrast != null) {
                                                                         1f
                                                                     } else {
                                                                         0.7f

@@ -131,121 +131,33 @@ data class PlayerControlAction(
 
 @Composable
 internal fun playerInactiveControlContainerColor(): Color {
-    if (usesAdaptiveMonochromePlayerControls()) return adaptivePlayerControlContainerColor()
-    if (usesSolidMonochromePlayerControls()) {
-        return if (LocalPlayerDarkBackdrop.current) {
-            Color.White.copy(alpha = 0.14f)
-        } else {
-            Color.Black.copy(alpha = 0.14f)
-        }
-    }
     val darkTheme = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     return MaterialTheme.colorScheme.secondaryContainer.copy(alpha = if (darkTheme) 0.5f else 1f)
 }
 
-internal fun usesSolidMonochromePlayerControls(): Boolean =
-    Settings.shared.monochromePlayerControls && Settings.shared.effectivePlayerBackgroundStyle == PlayerBackgroundStyle.SOLID
-
 internal val LocalPlayerDarkBackdrop = staticCompositionLocalOf { false }
 
-/**
- * True while monochrome controls sit over an artwork or animated backdrop (blur, liquid, gradients, animated cover,
- * canvas). Solid backgrounds keep their own colours.
- */
-internal val LocalPlayerAdaptiveBackdrop = staticCompositionLocalOf { false }
+/** Filled accent buttons (play, checked toggles). */
+@Composable
+internal fun playerAccentContainerColor(): Color = MaterialTheme.colorScheme.primary
 
 @Composable
-internal fun usesAdaptiveMonochromePlayerControls(): Boolean =
-    Settings.shared.monochromePlayerControls && LocalPlayerAdaptiveBackdrop.current
-
-/**
- * Whether the backdrop behind the controls is dark. The player writes the colour it picked for text over the backdrop
- * (white on dark, black on light, including per-artwork contrast on fullscreen artwork).
- */
-internal val LocalPlayerBackdropIsDark = staticCompositionLocalOf<State<Boolean>?> { null }
-
-@Composable
-internal fun adaptiveBackdropIsDark(): Boolean = LocalPlayerBackdropIsDark.current?.value ?: LocalPlayerDarkBackdrop.current
-
-/** Container shared by every player button: a light tint on a dark backdrop, the solid-light dark tint on a light one. */
-@Composable
-internal fun adaptivePlayerControlContainerColor(): Color =
-    if (adaptiveBackdropIsDark()) Color.White.copy(alpha = 0.22f) else Color.Black.copy(alpha = 0.14f)
-
-/** Icon colour paired with [adaptivePlayerControlContainerColor]: white on a dark backdrop, black on a light one. */
-@Composable
-internal fun adaptivePlayerControlContentColor(): Color = if (adaptiveBackdropIsDark()) Color.White else Color.Black
-
-/** Filled accent buttons (play, checked toggles): white on a dark backdrop, black on a light one. */
-@Composable
-internal fun playerAccentContainerColor(): Color =
-    if (usesAdaptiveMonochromePlayerControls()) adaptivePlayerControlContentColor() else MaterialTheme.colorScheme.primary
-
-@Composable
-internal fun playerOnAccentContentColor(): Color =
-    if (usesAdaptiveMonochromePlayerControls()) {
-        if (adaptiveBackdropIsDark()) Color.Black else Color.White
-    } else {
-        MaterialTheme.colorScheme.onPrimary
-    }
+internal fun playerOnAccentContentColor(): Color = MaterialTheme.colorScheme.onPrimary
 
 /** Icon colour of tonal player buttons. */
 @Composable
-internal fun playerControlContentColor(): Color =
-    if (usesAdaptiveMonochromePlayerControls()) adaptivePlayerControlContentColor() else MaterialTheme.colorScheme.onSecondaryContainer
+internal fun playerControlContentColor(): Color = MaterialTheme.colorScheme.onSecondaryContainer
 
-/**
- * Container color the classic player shares between its audio/video switcher and the cast, collapse and other
- * top-bar buttons. Light app themes draw a black scrim so the controls read over artwork; dark ones reuse the
- * translucent inactive control container.
- */
+/** Container color the classic player shares between its audio/video switcher and its top-bar buttons. */
 @Composable
-internal fun classicPlayerControlContainerColor(): Color =
-    when {
-        usesAdaptiveMonochromePlayerControls() -> {
-            adaptivePlayerControlContainerColor()
-        }
-
-        Settings.shared.monochromePlayerControls && Settings.shared.effectivePlayerBackgroundStyle == PlayerBackgroundStyle.SOLID -> {
-            playerInactiveControlContainerColor()
-        }
-
-        Settings.shared.monochromePlayerControls && isLightPlayerAppTheme() -> {
-            Color.Black.copy(alpha = 0.5f)
-        }
-
-        Settings.shared.monochromePlayerControls && MaterialTheme.colorScheme.surface.luminance() < 0.5f -> {
-            playerInactiveControlContainerColor()
-        }
-
-        Settings.shared.monochromePlayerControls -> {
-            MaterialTheme.colorScheme.onSecondaryContainer
-        }
-
-        else -> {
-            playerInactiveControlContainerColor()
-        }
-    }
+internal fun classicPlayerControlContainerColor(): Color = playerInactiveControlContainerColor()
 
 /** Content color paired with [classicPlayerControlContainerColor]. */
 @Composable
-internal fun classicPlayerControlContentColor(): Color =
-    if (usesAdaptiveMonochromePlayerControls()) {
-        adaptivePlayerControlContentColor()
-    } else if (Settings.shared.monochromePlayerControls) {
-        if (Settings.shared.effectivePlayerBackgroundStyle == PlayerBackgroundStyle.SOLID) {
-            if (isLightPlayerAppTheme()) Color.Black else Color.White
-        } else if (isLightPlayerAppTheme()) {
-            Color.White
-        } else {
-            MaterialTheme.colorScheme.primary
-        }
-    } else {
-        MaterialTheme.colorScheme.onSecondaryContainer
-    }
+internal fun classicPlayerControlContentColor(): Color = MaterialTheme.colorScheme.onSecondaryContainer
 
 /**
- * Replaces the theme accents with white (dark backdrop) or black (light backdrop) when monochrome player controls are on.
+ * Applies the player's own [colorScheme] (artwork colours or the dark backdrop palette) to its controls.
  * [darkBackdrop] defaults to the effective color scheme; pass it when the player draws its own backdrop.
  * [values] are provided to [content] so callers that already provide locals avoid another nesting level.
  */
@@ -256,32 +168,10 @@ fun PlayerControlColors(
     colorScheme: ColorScheme? = null,
     content: @Composable () -> Unit,
 ) {
-    val baseColorScheme = colorScheme ?: MaterialTheme.colorScheme
-    if (!Settings.shared.monochromePlayerControls && colorScheme == null) {
+    if (colorScheme == null) {
         return CompositionLocalProvider(*values, content = content)
     }
-
-    val accent = if (darkBackdrop) Color.White else Color.Black
-    val onAccent = if (darkBackdrop) Color.Black else Color.White
-    // Opaque because callers re-alpha container colors.
-    val container = accent.copy(alpha = 0.16f).compositeOver(onAccent)
-    MaterialTheme(
-        colorScheme =
-            if (Settings.shared.monochromePlayerControls) {
-                baseColorScheme.copy(
-                    primary = accent,
-                    onPrimary = onAccent,
-                    secondary = accent,
-                    onSecondary = onAccent,
-                    primaryContainer = container,
-                    onPrimaryContainer = accent,
-                    secondaryContainer = container,
-                    onSecondaryContainer = accent,
-                )
-            } else {
-                baseColorScheme
-            },
-    ) {
+    MaterialTheme(colorScheme = colorScheme) {
         CompositionLocalProvider(
             LocalPlayerDarkBackdrop provides darkBackdrop,
             *values,
@@ -431,13 +321,7 @@ fun PlayerPrimaryControls(
                 colors =
                     ButtonDefaults.filledTonalButtonColors(
                         containerColor =
-                            if (usesSolidMonochromePlayerControls() ||
-                                usesAdaptiveMonochromePlayerControls()
-                            ) {
-                                sideButtonContainerColor
-                            } else {
-                                sideButtonContainerColor.copy(alpha = 0.8f)
-                            },
+                            sideButtonContainerColor.copy(alpha = 0.8f),
                         contentColor = sideButtonContentColor,
                     ),
                 contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp),
@@ -459,18 +343,8 @@ fun PlayerPrimaryControls(
                 interactionSource = playPauseInteractionSource,
                 colors =
                     ButtonDefaults.filledTonalButtonColors(
-                        containerColor =
-                            if (usesAdaptiveMonochromePlayerControls()) {
-                                playerAccentContainerColor()
-                            } else {
-                                centerButtonContainerColor
-                            },
-                        contentColor =
-                            if (usesAdaptiveMonochromePlayerControls()) {
-                                playerOnAccentContentColor()
-                            } else {
-                                centerButtonContentColor
-                            },
+                        containerColor = centerButtonContainerColor,
+                        contentColor = centerButtonContentColor,
                     ),
                 contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp),
                 modifier =
@@ -521,13 +395,7 @@ fun PlayerPrimaryControls(
                 colors =
                     ButtonDefaults.filledTonalButtonColors(
                         containerColor =
-                            if (usesSolidMonochromePlayerControls() ||
-                                usesAdaptiveMonochromePlayerControls()
-                            ) {
-                                sideButtonContainerColor
-                            } else {
-                                sideButtonContainerColor.copy(alpha = 0.85f)
-                            },
+                            sideButtonContainerColor.copy(alpha = 0.85f),
                         contentColor = sideButtonContentColor,
                     ),
                 contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp),

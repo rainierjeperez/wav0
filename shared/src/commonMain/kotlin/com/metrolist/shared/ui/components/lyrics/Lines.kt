@@ -801,7 +801,6 @@ internal fun InlineLyricsLine(
     isPlaying: Boolean = true,
     flipShifter: LyricsScrollShifter? = null,
     flipIndex: Int = 0,
-    isPlusLighter: Boolean = false,
     translationShimmer: State<Float>? = null,
     backgroundTranslationShimmer: State<Float>? = null,
 ) {
@@ -892,8 +891,6 @@ internal fun InlineLyricsLine(
     val unlitAlpha =
         if (compactLines) {
             0.58f
-        } else if (isPlusLighter) {
-            0.2f
         } else {
             0.35f
         }

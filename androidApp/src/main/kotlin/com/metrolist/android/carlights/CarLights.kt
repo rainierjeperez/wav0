@@ -17,13 +17,9 @@ import coil3.toBitmap
 import com.metrolist.android.App
 import com.metrolist.android.playback.PlayerConnection
 import com.metrolist.android.ui.theme.extractThemeColor
-import com.metrolist.android.ui.theme.systemDynamicColorScheme
 import com.metrolist.shared.settings.CarLightRole
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.settings.ThemePaletteStyle
-import com.metrolist.shared.ui.theme.orIfIllegible
-import com.metrolist.shared.ui.theme.resolveThemeSeedColor
-import com.metrolist.shared.ui.theme.shouldUseSystemDynamicColors
+import com.metrolist.shared.ui.theme.DefaultThemeColor
 import com.metrolist.shared.ui.theme.themeColorScheme
 import com.metrolist.shared.utils.artworkColors
 import kotlinx.coroutines.CancellationException
@@ -168,7 +164,7 @@ object CarLights {
                 launch {
                     combine(
                         player.currentSong.map { it?.thumbnail }.distinctUntilChanged(),
-                        snapshotFlow { settings.materialYouEnabled && settings.dynamicTheme },
+                        snapshotFlow { settings.playerArtworkColors },
                     ) { url, enabled -> url.takeIf { enabled } }
                         .distinctUntilChanged()
                         .collectLatest { url ->
@@ -179,10 +175,7 @@ object CarLights {
                     artworkSeed,
                     snapshotFlow {
                         ThemeInputs(
-                            materialYou = settings.materialYouEnabled,
-                            songArtwork = settings.materialYouEnabled && settings.dynamicTheme,
-                            selectedThemeColor = settings.selectedThemeColor,
-                            paletteStyle = settings.themePaletteStyle,
+                            songArtwork = settings.playerArtworkColors,
                             dark = settings.getCurrentThemeIsDark(),
                         )
                     }.distinctUntilChanged(),
@@ -274,10 +267,7 @@ object CarLights {
     )
 
     private data class ThemeInputs(
-        val materialYou: Boolean,
         val songArtwork: Boolean,
-        val selectedThemeColor: Long,
-        val paletteStyle: ThemePaletteStyle,
         val dark: Boolean,
     )
 
@@ -286,30 +276,9 @@ object CarLights {
         artworkSeed: Color?,
         contrast: Float,
     ): ColorScheme {
+        // WAV0: the lights follow the cover when "Song artwork colours" is on, and stay neutral otherwise.
         val seed = artworkSeed.takeIf { inputs.songArtwork }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && inputs.materialYou && seed == null) {
-            val wallpaperSeed = Color(appContext.getColor(android.R.color.system_accent1_500))
-            val generated = { themeColorScheme(wallpaperSeed, inputs.dark, inputs.paletteStyle, contrast.toDouble()) }
-            return if (shouldUseSystemDynamicColors(inputs.paletteStyle, wallpaperSeed)) {
-                systemDynamicColorScheme(appContext, inputs.dark).orIfIllegible(inputs.dark) { generated() }
-            } else {
-                generated()
-            }
-        }
-        val themeColor =
-            resolveThemeSeedColor(
-                materialYouEnabled = inputs.materialYou,
-                songArtworkColorsEnabled = inputs.songArtwork,
-                selectedThemeColor = inputs.selectedThemeColor,
-                artworkSeedColor = seed,
-            )
-        return themeColorScheme(
-            themeColor,
-            inputs.dark,
-            inputs.paletteStyle,
-            contrast.toDouble(),
-            seedFromArtwork = inputs.materialYou && seed != null,
-        )
+        return themeColorScheme(seed ?: DefaultThemeColor, inputs.dark, contrast.toDouble(), seedFromArtwork = seed != null)
     }
 
     private fun Color.rgb(): Int = toArgb() and 0xFFFFFF

@@ -89,9 +89,6 @@ import com.metrolist.shared.constants.EqualizerCurrentProfileJsonKey
 import com.metrolist.shared.constants.EqualizerEnabledKey
 import com.metrolist.shared.constants.EqualizerProfilesJsonKey
 import com.metrolist.shared.constants.ExplicitOnlyKey
-import com.metrolist.shared.constants.ExpressiveMiniPlayerArtworkPlaybackKey
-import com.metrolist.shared.constants.ExpressiveMiniPlayerCookieArtworkKey
-import com.metrolist.shared.constants.ExpressiveMiniPlayerShapeMotionKey
 import com.metrolist.shared.constants.ForceBottomNavBarKey
 import com.metrolist.shared.constants.GitHubNTransformConfigUrlKey
 import com.metrolist.shared.constants.GitHubNTransformEnabledKey
@@ -139,18 +136,14 @@ import com.metrolist.shared.constants.LyricsAlwaysShowBackgroundLinesKey
 import com.metrolist.shared.constants.LyricsNeutralColorKey
 import com.metrolist.shared.constants.LyricsOpenRouterOAuthKey
 import com.metrolist.shared.constants.LyricsOpenRouterOAuthSessionKey
-import com.metrolist.shared.constants.LyricsPlusLighterKey
 import com.metrolist.shared.constants.LyricsProgressiveBlurKey
 import com.metrolist.shared.constants.LyricsShareImageStyleKey
 import com.metrolist.shared.constants.LyricsShowOriginalLyricsKey
 import com.metrolist.shared.constants.LyricsYoutubeCaptionsEnabledKey
-import com.metrolist.shared.constants.MatugenThemeKey
 import com.metrolist.shared.constants.MetroEasterEggUnlockedKey
 import com.metrolist.shared.constants.MinimumSongDurationSecondsKey
-import com.metrolist.shared.constants.MonochromePlayerControlsKey
 import com.metrolist.shared.constants.MultilineSongTitlesKey
 import com.metrolist.shared.constants.MusicVideoCacheJsonKey
-import com.metrolist.shared.constants.MusicVideoPlaybackEnabledKey
 import com.metrolist.shared.constants.MusicVideoQualityKey
 import com.metrolist.shared.constants.PauseOnMuteKey
 import com.metrolist.shared.constants.PendingContinuePlaybackKey
@@ -164,7 +157,6 @@ import com.metrolist.shared.constants.PlaybackClientStatsJsonKey
 import com.metrolist.shared.constants.PlaybackClientStatsLaunchesKey
 import com.metrolist.shared.constants.PlaybackPitchKey
 import com.metrolist.shared.constants.PlaybackSpeedKey
-import com.metrolist.shared.constants.PlayerActionsAtBottomKey
 import com.metrolist.shared.constants.PlayerConfigRemoteEtagKey
 import com.metrolist.shared.constants.PlayerConfigRemoteSourceUrlKey
 import com.metrolist.shared.constants.PlaylistCollectionSortingsKey
@@ -184,13 +176,6 @@ import com.metrolist.shared.constants.SentryEnabledKey
 import com.metrolist.shared.constants.ShowBottomNavHomeKey
 import com.metrolist.shared.constants.ShowBottomNavLibraryKey
 import com.metrolist.shared.constants.ShowBottomNavSearchKey
-import com.metrolist.shared.constants.ShowExpressiveMiniPlayerLikeButtonKey
-import com.metrolist.shared.constants.ShowExpressiveMiniPlayerNextButtonKey
-import com.metrolist.shared.constants.ShowExpressiveMiniPlayerPlayPauseButtonKey
-import com.metrolist.shared.constants.ShowExpressiveMiniPlayerPlaylistButtonKey
-import com.metrolist.shared.constants.ShowExpressiveMiniPlayerPreviousButtonKey
-import com.metrolist.shared.constants.ShowExpressiveMiniPlayerProgressKey
-import com.metrolist.shared.constants.ShowExpressiveMiniPlayerSubscribeButtonKey
 import com.metrolist.shared.constants.ShowLyricsOnPlayerKey
 import com.metrolist.shared.constants.ShowMiniPlayerLikeButtonKey
 import com.metrolist.shared.constants.ShowMiniPlayerPlaylistButtonKey
@@ -369,17 +354,10 @@ class Settings(
     var knownUploadIdsJson by preference(KnownUploadIdsJsonKey, "")
     var hasNewUploads by preference(HasNewUploadsKey, false)
 
-    var materialYouEnabled by preference(true)
-    var uiEnhancements by preference(true)
-    var dynamicTheme by preference(true)
+    // WAV0: the app is always black and white; this only colours the full player with the cover.
+    var playerArtworkColors by preference(false)
     var themeMode by preference(ThemeMode.AUTO)
     var autoPureBlack by preference(AutoPureBlackKey, false)
-    var selectedThemeColor by preference(0L)
-    // WAV0: the palette is always monochrome.
-    var themePaletteStyle: ThemePaletteStyle
-        get() = ThemePaletteStyle.MONOCHROME
-        set(@Suppress("UNUSED_PARAMETER") value) {}
-    var matugenTheme by preference(MatugenThemeKey, false)
 
     var appFont by preference(FontOption.SYSTEM)
     var androidCustomFontFile by preference(AndroidCustomFontFileKey, "")
@@ -388,7 +366,6 @@ class Settings(
     var iosCustomFontFile by preference(IosCustomFontFileKey, "")
     var iosCustomFontName by preference(IosCustomFontNameKey, "")
     var iosCustomFontRevision by preference(IosCustomFontRevisionKey, 0L)
-    var animatedGradient by preference(true)
     var appIcon by preference(AppIconKey, "ORIGINAL")
     var enableHapticFeedback by preference(EnableHapticFeedbackKey, true)
 
@@ -399,16 +376,6 @@ class Settings(
     var showMiniPlayerPlaylistButton by preference(ShowMiniPlayerPlaylistButtonKey, true)
     var showMiniPlayerLikeButton by preference(ShowMiniPlayerLikeButtonKey, true)
     var showMiniPlayerSubscribeButton by preference(ShowMiniPlayerSubscribeButtonKey, false)
-    var showExpressiveMiniPlayerPreviousButton by preference(ShowExpressiveMiniPlayerPreviousButtonKey, true)
-    var showExpressiveMiniPlayerPlayPauseButton by preference(ShowExpressiveMiniPlayerPlayPauseButtonKey, true)
-    var showExpressiveMiniPlayerNextButton by preference(ShowExpressiveMiniPlayerNextButtonKey, true)
-    var showExpressiveMiniPlayerPlaylistButton by preference(ShowExpressiveMiniPlayerPlaylistButtonKey, false)
-    var showExpressiveMiniPlayerSubscribeButton by preference(ShowExpressiveMiniPlayerSubscribeButtonKey, false)
-    var showExpressiveMiniPlayerLikeButton by preference(ShowExpressiveMiniPlayerLikeButtonKey, false)
-    var showExpressiveMiniPlayerProgress by preference(ShowExpressiveMiniPlayerProgressKey, false)
-    var expressiveMiniPlayerArtworkPlayback by preference(ExpressiveMiniPlayerArtworkPlaybackKey, false)
-    var expressiveMiniPlayerCookieArtwork by preference(ExpressiveMiniPlayerCookieArtworkKey, true)
-    var expressiveMiniPlayerShapeMotion by preference(ExpressiveMiniPlayerShapeMotionKey, true)
 
     var miniplayerFocusMode by preference(false)
     var pinMiniplayerOnHyprland by preference(PinMiniplayerOnHyprlandKey, false)
@@ -453,10 +420,6 @@ class Settings(
     var audioBoostDb by preference(AudioBoostDbKey, 0f)
     val miniPlayerType: MiniPlayerType get() = MiniPlayerType.EXPRESSIVE
     var useRoundedRectPlayButton by preference(false)
-    var playerActionsAtBottom by preference(PlayerActionsAtBottomKey, false)
-    var monochromePlayerControls by preference(MonochromePlayerControlsKey, false)
-    var cropAlbumArt by preference(true)
-    var swapPlayerControls by preference(false)
     var immersivePlayer by preference(false)
     var isExpanded by preference(false)
     var densityScaleFactor by preference(DensityScaleKey, 1f)
@@ -528,7 +491,6 @@ class Settings(
     var lyricsAnimationStyle by preference("Apple")
     var lyricsTextSize by preference(36f)
     var lyricsLineSpacing by preference(1.3f)
-    var lyricsPlusLighter by preference(LyricsPlusLighterKey, true)
     var lyricsNeutralColor by preference(LyricsNeutralColorKey, false)
     var lyricsAlwaysShowBackgroundLines by preference(LyricsAlwaysShowBackgroundLinesKey, false)
     var subtitleTextSize by preference(16f)
@@ -809,7 +771,6 @@ class Settings(
     var animatedArtworkCacheSize by preference(AnimatedArtworkCacheSizeKey, 2048)
 
     var musicVideoCacheJson by preference(MusicVideoCacheJsonKey, "{}")
-    var musicVideoPlaybackEnabled by preference(MusicVideoPlaybackEnabledKey, true)
     var musicVideoQuality by preference(MusicVideoQualityKey, MusicVideoQuality.AUTO)
 
     var libraryViewType by preference(LibraryViewType.LIST)
@@ -1447,8 +1408,14 @@ class Settings(
         darkTheme && (themeMode == ThemeMode.PURE_BLACK || (themeMode == ThemeMode.AUTO && autoPureBlack))
 
     /** Player background that is drawn: pure black keeps the player, lyrics and queue black too. */
+    // WAV0: a fullscreen cover is its own background; the saved pick returns with the compact cover.
     val effectivePlayerBackgroundStyle: PlayerBackgroundStyle
-        get() = if (isPureBlackTheme()) PlayerBackgroundStyle.SOLID else playerBackgroundStyle
+        get() =
+            if (isPureBlackTheme() || playerThumbnailStyle == PlayerThumbnailStyle.FULLSCREEN) {
+                PlayerBackgroundStyle.SOLID
+            } else {
+                playerBackgroundStyle
+            }
 
     companion object {
         private val backupCredentialKeys =

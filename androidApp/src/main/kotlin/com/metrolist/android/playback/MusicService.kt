@@ -638,7 +638,6 @@ class MusicService :
                     streamRecoveryVideoId = null
                     streamRecoveryBudget = null
                 },
-                onVideoSelected = { song -> videoMode.selectVideoForQueue(song) },
                 castState = { castManager.state.value },
                 onRemotePlay = { serviceScope.launch { castManager.play() } },
             )
@@ -2174,7 +2173,6 @@ class MusicService :
                                 song = request.song,
                                 requestedWantVideo = expectedWantVideo,
                                 currentVideoViewerVisible = Settings.shared.videoViewerVisible,
-                                videoPlaybackEnabled = Settings.shared.musicVideoPlaybackEnabled,
                             )
                     )
             }
@@ -2266,7 +2264,6 @@ class MusicService :
             shouldRequestQueueVideo(
                 isVideoSong = request.song.isVideoSong,
                 isVideoModeActive = Settings.shared.videoViewerVisible,
-                videoPlaybackEnabled = Settings.shared.musicVideoPlaybackEnabled,
                 isLocal = request.song.isLocal || request.song.id.startsWith("local_"),
                 isPodcast = request.song.isPodcast,
             )
@@ -2319,7 +2316,6 @@ class MusicService :
                         cachedAudio = cachedAudio,
                         allowCounterpartLookup =
                             canSwapToAudioCounterpart(
-                                videoPlaybackEnabled = Settings.shared.musicVideoPlaybackEnabled,
                                 networkConnected = PlaybackNetworkStateStore.current.connected,
                                 guestPlaybackLocked = AndroidListenTogetherManager.isGuestPlaybackLocked,
                             ),
@@ -2701,7 +2697,6 @@ class MusicService :
                         song = request.song,
                         requestedWantVideo = expectedWantVideo,
                         currentVideoViewerVisible = Settings.shared.videoViewerVisible,
-                        videoPlaybackEnabled = Settings.shared.musicVideoPlaybackEnabled,
                     )
             )
 
@@ -3310,7 +3305,6 @@ class MusicService :
         songsOnly: Boolean = false,
         startPositionMs: Long = 0L,
         startPlaying: Boolean = true,
-        startVideo: Boolean = false,
     ) {
         playbackBenchmark.cancel()
         queueCoordinator.playQueue(
@@ -3324,7 +3318,6 @@ class MusicService :
             songsOnly,
             startPositionMs,
             startPlaying,
-            startVideo,
         )
     }
 
@@ -3332,10 +3325,9 @@ class MusicService :
         song: SongItem,
         startPositionMs: Long,
         startPlaying: Boolean,
-        startVideo: Boolean,
     ) {
         playbackBenchmark.cancel()
-        queueCoordinator.playSongRadio(song, startPositionMs, startPlaying, startVideo)
+        queueCoordinator.playSongRadio(song, startPositionMs, startPlaying)
     }
 
     suspend fun playQueueFromRemote(

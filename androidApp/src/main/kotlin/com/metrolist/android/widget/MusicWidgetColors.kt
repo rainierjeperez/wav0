@@ -14,14 +14,10 @@ import android.widget.RemoteViews
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import com.metrolist.android.ui.theme.systemDynamicColorScheme
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.ThemeMode
-import com.metrolist.shared.settings.ThemePaletteStyle
-import com.metrolist.shared.ui.theme.orIfIllegible
+import com.metrolist.shared.ui.theme.DefaultThemeColor
 import com.metrolist.shared.ui.theme.pureBlack
-import com.metrolist.shared.ui.theme.resolveThemeSeedColor
-import com.metrolist.shared.ui.theme.shouldUseSystemDynamicColors
 import com.metrolist.shared.ui.theme.themeColorScheme
 
 internal data class WidgetColorSchemes(
@@ -38,20 +34,14 @@ internal data class WidgetColorSchemes(
 internal data class WidgetThemeConfig(
     val themeMode: ThemeMode,
     val autoPureBlack: Boolean,
-    val materialYouEnabled: Boolean,
-    val dynamicTheme: Boolean,
-    val selectedThemeColor: Long,
-    val paletteStyle: ThemePaletteStyle,
+    val artworkColors: Boolean,
 ) {
     companion object {
         fun fromSettings(): WidgetThemeConfig =
             WidgetThemeConfig(
                 themeMode = Settings.shared.themeMode,
                 autoPureBlack = Settings.shared.autoPureBlack,
-                materialYouEnabled = Settings.shared.materialYouEnabled,
-                dynamicTheme = Settings.shared.dynamicTheme,
-                selectedThemeColor = Settings.shared.selectedThemeColor,
-                paletteStyle = Settings.shared.themePaletteStyle,
+                artworkColors = Settings.shared.playerArtworkColors,
             )
     }
 }
@@ -67,44 +57,17 @@ internal fun resolveWidgetColorSchemes(
         } else {
             0.0
         }
-    val songArtworkColorsEnabled = config.materialYouEnabled && config.dynamicTheme
-    val effectiveArtworkSeed = artworkSeed.takeIf { songArtworkColorsEnabled }
+    // WAV0: a now-playing widget follows "Song artwork colours" like the full player; otherwise it stays black and white.
+    val effectiveArtworkSeed = artworkSeed.takeIf { config.artworkColors }
 
     fun buildScheme(isDark: Boolean): ColorScheme {
         val base =
-            when {
-                effectiveArtworkSeed != null -> {
-                    themeColorScheme(
-                        seedColor = effectiveArtworkSeed,
-                        isDark = isDark,
-                        paletteStyle = config.paletteStyle,
-                        contrastLevel = contrast,
-                        seedFromArtwork = true,
-                    )
-                }
-
-                config.materialYouEnabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-                    val wallpaperSeed = Color(context.getColor(android.R.color.system_accent1_500))
-                    if (shouldUseSystemDynamicColors(config.paletteStyle, wallpaperSeed)) {
-                        systemDynamicColorScheme(context, isDark).orIfIllegible(isDark) {
-                            themeColorScheme(wallpaperSeed, isDark, config.paletteStyle, contrast)
-                        }
-                    } else {
-                        themeColorScheme(wallpaperSeed, isDark, config.paletteStyle, contrast)
-                    }
-                }
-
-                else -> {
-                    val seed =
-                        resolveThemeSeedColor(
-                            materialYouEnabled = config.materialYouEnabled,
-                            songArtworkColorsEnabled = false,
-                            selectedThemeColor = config.selectedThemeColor,
-                            artworkSeedColor = null,
-                        )
-                    themeColorScheme(seed, isDark, config.paletteStyle, contrast)
-                }
-            }
+            themeColorScheme(
+                seedColor = effectiveArtworkSeed ?: DefaultThemeColor,
+                isDark = isDark,
+                contrastLevel = contrast,
+                seedFromArtwork = effectiveArtworkSeed != null,
+            )
         val pureBlack =
             isDark &&
                 (config.themeMode == ThemeMode.PURE_BLACK || (config.themeMode == ThemeMode.AUTO && config.autoPureBlack))

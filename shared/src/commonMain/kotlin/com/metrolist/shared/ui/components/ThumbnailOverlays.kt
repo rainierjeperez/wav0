@@ -219,27 +219,7 @@ fun BoxScope.SongThumbnailPlayOverlay(
     isPlaying: Boolean,
     shape: Shape,
 ) {
-    if (Settings.shared.uiEnhancements) {
-        NowPlayingBarsOverlay(isActive, isPlaying)
-    } else if (isActive) {
-        Box(
-            modifier = Modifier.matchParentSize().clip(shape).background(Color.Black.copy(alpha = ACTIVE_THUMBNAIL_SCRIM_ALPHA)),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (isPlaying) {
-                NowPlayingBars(isPlaying = true, color = Color.White)
-            } else {
-                Icon(
-                    MetrolistIcons.Rounded.PlayArrow,
-                    contentDescription = null,
-                    tint = Color.White,
-                    modifier = Modifier.size(20.dp),
-                )
-            }
-        }
-    } else {
-        OverlayPlayButton(visible = true)
-    }
+    NowPlayingBarsOverlay(isActive, isPlaying)
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -295,15 +275,7 @@ fun BoxScope.AlbumPlayButton(
     visible: Boolean,
     onClick: () -> Unit,
 ) {
-    if (Settings.shared.uiEnhancements) return
-    AnimatedVisibility(
-        visible = visible,
-        enter = fadeIn(),
-        exit = fadeOut(),
-        modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp),
-    ) {
-        OverlayPlayBadge(onClick = onClick, iconSize = 24.dp)
-    }
+    // WAV0: covers no longer carry a play button.
 }
 
 fun albumPlayOverlay(onClick: (() -> Unit)?): (@Composable BoxScope.() -> Unit)? =

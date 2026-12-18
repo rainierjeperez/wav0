@@ -154,7 +154,6 @@ private val enumTypes =
         "sliderStyle" to SliderStyle.entries.map { it.name },
         "playerThumbnailStyle" to PlayerThumbnailStyle.entries.map { it.name },
         "playerBackgroundStyle" to PlayerBackgroundStyle.entries.map { it.name },
-        "themePaletteStyle" to ThemePaletteStyle.entries.map { it.name },
         "libraryViewType" to LibraryViewType.entries.map { it.name },
         "libraryFilter" to LibraryFilterType.entries.map { it.name },
         "libraryContentSort" to LibraryContentSort.entries.map { it.name },
@@ -181,14 +180,9 @@ private val booleanKeys =
         "hidePodcasts",
         "hideShortSongs",
         "blockAiSlopArtists",
-        "materialYouEnabled",
-        "dynamicTheme",
-        "animatedGradient",
         "enableHapticFeedback",
         "showMiniplayer",
         "miniplayerFocusMode",
-        "cropAlbumArt",
-        "swapPlayerControls",
         "immersivePlayer",
         "playerCanvasEnabled",
         "isExpanded",
@@ -281,7 +275,6 @@ private val intKeys =
 
 private val longKeys =
     setOf(
-        "selectedThemeColor",
         "aiSlopBlocklistUpdatedAt",
         "lastUpdateCheckTimestamp",
         "lastUpdateCheckAttemptTimestamp",
@@ -347,9 +340,6 @@ internal fun migrateLegacySettings(settings: MultiplatformSettings) {
     }
 
     normalizeStringSetting(settings, "miniPlayerBackgroundStyle", ::legacyMiniPlayerBackground)
-    if (settings.readLongOrNull("selectedThemeColor") == null) {
-        settings.readIntOrNull("selectedThemeColor")?.toLong()?.let { settings.putLong("selectedThemeColor", it) }
-    }
     settings.readFloatOrNull("swipeSensitivity")?.let { value ->
         legacySwipeSensitivity(value)?.let { settings.putFloat("swipeSensitivity", it) }
     }
@@ -463,10 +453,6 @@ internal fun convertLegacyValue(
 
         (key in localeSettingKeys || key == "visitorData") && value is String -> {
             normalizeLegacyStringSetting(key, value)
-        }
-
-        key == "selectedThemeColor" -> {
-            (value as? Number)?.toLong() ?: (value as? String)?.toLongOrNull()
         }
 
         key == "swipeSensitivity" -> {

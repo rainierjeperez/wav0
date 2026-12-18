@@ -806,7 +806,6 @@ class PlayerConnection(
         song: SongItem,
         url: String,
         startPositionMs: Long = 0L,
-        startVideo: Boolean = false,
     ) {
         Settings.shared.pendingContinuePlayback = false
         if (song.isUnavailable) return
@@ -828,7 +827,7 @@ class PlayerConnection(
         ) {
             return
         }
-        playWhenConnected(generation) { playSongInternal(song, url, startPositionMs, startVideo) }
+        playWhenConnected(generation) { playSongInternal(song, url, startPositionMs) }
     }
 
     private fun localSongChangeStartsPlayback(): Boolean =
@@ -843,14 +842,12 @@ class PlayerConnection(
         song: SongItem,
         url: String,
         startPositionMs: Long = 0L,
-        startVideo: Boolean = false,
     ) {
         if (url.isBlank() && song.startsRadio) {
             musicService?.playSongRadio(
                 song,
                 startPositionMs = startPositionMs,
                 startPlaying = localSongChangeStartsPlayback(),
-                startVideo = startVideo,
             )
         } else if (url.isBlank()) {
             musicService?.playQueue(
@@ -858,7 +855,6 @@ class PlayerConnection(
                 finite = true,
                 startPositionMs = startPositionMs,
                 startPlaying = localSongChangeStartsPlayback(),
-                startVideo = startVideo,
             )
         } else {
             musicService?.player?.play(song, url, startPlaying = localSongChangeStartsPlayback())
@@ -985,7 +981,7 @@ class PlayerConnection(
                     } else if (shuffle) {
                         shuffleQueue(songs, title, finite = true, playlistPage = page)
                     } else {
-                        playQueue(songs, queueTitle = title, finite = true, playlistPage = page, startVideo = false)
+                        playQueue(songs, queueTitle = title, finite = true, playlistPage = page)
                     }
                 } catch (e: CancellationException) {
                     throw e
@@ -1016,7 +1012,6 @@ class PlayerConnection(
             shuffleModeEnabled = true,
             playlistPage = playlistPage,
             songsOnly = songsOnly,
-            startVideo = false,
         )
     }
 
@@ -1028,7 +1023,6 @@ class PlayerConnection(
         shuffleModeEnabled: Boolean? = null,
         playlistPage: PlaylistPage? = null,
         songsOnly: Boolean = false,
-        startVideo: Boolean = false,
     ) {
         Settings.shared.pendingContinuePlayback = false
         if (songs.any { it.isUnavailable }) {
@@ -1042,14 +1036,13 @@ class PlayerConnection(
                     shuffleModeEnabled,
                     playlistPage,
                     songsOnly,
-                    startVideo,
                 )
             }
             return
         }
         val generation = reserveExplicitPlaybackGeneration()
         playWhenConnected(generation) {
-            playConnectedQueue(generation, songs, startIndex, queueTitle, finite, shuffleModeEnabled, playlistPage, songsOnly, startVideo)
+            playConnectedQueue(generation, songs, startIndex, queueTitle, finite, shuffleModeEnabled, playlistPage, songsOnly)
         }
     }
 
@@ -1062,7 +1055,6 @@ class PlayerConnection(
         shuffleModeEnabled: Boolean?,
         playlistPage: PlaylistPage?,
         songsOnly: Boolean,
-        startVideo: Boolean,
     ) {
         // Synced queue snapshots have no continuation cursor in the wire protocol.
         if (playlistPage?.hasMore == true &&
@@ -1088,7 +1080,6 @@ class PlayerConnection(
                                 finite,
                                 shuffleModeEnabled,
                                 songsOnly = songsOnly,
-                                startVideo = startVideo,
                             )
                         }
                     } catch (e: CancellationException) {
@@ -1125,7 +1116,6 @@ class PlayerConnection(
             playlistPage = playlistPage,
             songsOnly = songsOnly,
             startPlaying = localSongChangeStartsPlayback(),
-            startVideo = startVideo,
         )
     }
 

@@ -5829,4 +5829,5 @@
     <string name="wav0_sort_artist">Artist</string>
     <string name="wav0_sort_most_played">Most played</string>
     <string name="wav0_sort_duration">Duration</string>
+    <string name="wav0_player_artwork_colors_description">Colour the full player with the current song\'s cover. The rest of the app stays black and white.</string>
 </resources>

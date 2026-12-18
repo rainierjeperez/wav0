@@ -42,7 +42,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -81,20 +80,15 @@ import coil3.request.SuccessResult
 import coil3.size.Scale
 import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
-import com.metrolist.shared.ui.components.LiquidBackground
-import com.metrolist.shared.ui.components.LocalVisualWorkActive
 import com.metrolist.shared.ui.components.PrefetchPlayerArtwork
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.components.lyrics.lyricsContrastScrimAlpha
-import com.metrolist.shared.ui.components.playbackAnimationDelayMillis
-import com.metrolist.shared.ui.components.playbackAnimationOrigin
 import com.metrolist.shared.ui.utils.artworkHorizontalProgressiveBlur
 import com.metrolist.shared.ui.utils.supportsNativeBlur
 import com.metrolist.shared.ui.utils.toImageBitmap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlin.math.max
@@ -171,14 +165,8 @@ internal fun LyricsPlayerBackground(
             }
         }
 
-        PlayerBackgroundStyle.GRADIENT,
-        PlayerBackgroundStyle.ANIMATED_GRADIENT,
-        -> {
-            val stops =
-                rememberAnimatedGradientStops(
-                    gradientColorStops = gradientColorStops,
-                    animate = playerBackground == PlayerBackgroundStyle.ANIMATED_GRADIENT,
-                )
+        PlayerBackgroundStyle.GRADIENT -> {
+            val stops = rememberGradientStops(gradientColorStops)
             Box(
                 modifier =
                     Modifier
@@ -206,25 +194,6 @@ internal fun LyricsPlayerBackground(
                         .alpha(alpha)
                         .background(backgroundColor),
             )
-        }
-
-        PlayerBackgroundStyle.LIQUID -> {
-            if (thumbnailUrl != null) {
-                LiquidBackground(
-                    artworkUrl = thumbnailUrl,
-                    modifier = Modifier.fillMaxSize().alpha(alpha),
-                    animate = LocalPlayerBackgroundAnimating.current,
-                    isLyricsVisible = true,
-                )
-            } else {
-                Box(
-                    modifier =
-                        Modifier
-                            .fillMaxSize()
-                            .alpha(alpha)
-                            .background(backgroundColor),
-                )
-            }
         }
     }
 }
@@ -374,14 +343,8 @@ internal fun FullscreenThumbnailBackground(
         val isStaticArtwork = !hasVideo && !canvasTall
         if (!isStaticArtwork) {
             when (playerBackground) {
-                PlayerBackgroundStyle.GRADIENT,
-                PlayerBackgroundStyle.ANIMATED_GRADIENT,
-                -> {
-                    val stops =
-                        rememberAnimatedGradientStops(
-                            gradientColorStops,
-                            playerBackground == PlayerBackgroundStyle.ANIMATED_GRADIENT,
-                        )
+                PlayerBackgroundStyle.GRADIENT -> {
+                    val stops = rememberGradientStops(gradientColorStops)
                     if (gradientColorStops.isNotEmpty()) {
                         Box(
                             Modifier
@@ -389,14 +352,6 @@ internal fun FullscreenThumbnailBackground(
                                 .drawBehind { drawRect(Brush.verticalGradient(colorStops = stops())) },
                         )
                     }
-                }
-
-                PlayerBackgroundStyle.LIQUID -> {
-                    LiquidBackground(
-                        artworkUrl = thumbnailUrl,
-                        modifier = Modifier.fillMaxSize(),
-                        animate = LocalPlayerBackgroundAnimating.current,
-                    )
                 }
 
                 PlayerBackgroundStyle.SOLID,
@@ -607,8 +562,8 @@ private fun LandscapeFullscreenThumbnailBackground(
         val fullHeightPx = with(density) { maxHeight.roundToPx().coerceAtLeast(1) }
         val artworkSize = IntSize(fullWidthPx, fullHeightPx)
 
-        if (playerBackground == PlayerBackgroundStyle.GRADIENT || playerBackground == PlayerBackgroundStyle.ANIMATED_GRADIENT) {
-            val stops = rememberAnimatedGradientStops(gradientColorStops, playerBackground == PlayerBackgroundStyle.ANIMATED_GRADIENT)
+        if (playerBackground == PlayerBackgroundStyle.GRADIENT) {
+            val stops = rememberGradientStops(gradientColorStops)
             if (gradientColorStops.isNotEmpty()) {
                 Box(
                     Modifier
@@ -616,16 +571,9 @@ private fun LandscapeFullscreenThumbnailBackground(
                         .drawBehind { drawRect(Brush.horizontalGradient(colorStops = stops())) },
                 )
             }
-        } else if (playerBackground == PlayerBackgroundStyle.LIQUID) {
-            LiquidBackground(
-                artworkUrl = thumbnailUrl,
-                modifier = Modifier.fillMaxSize(),
-                animate = LocalPlayerBackgroundAnimating.current,
-            )
         }
 
-        val foregroundIsDark = playerBackground == PlayerBackgroundStyle.LIQUID && MaterialTheme.colorScheme.surface.luminance() >= 0.5f
-        val backdropScrim = if (foregroundIsDark) Color.White else Color.Black
+        val backdropScrim = Color.Black
         val layoutDirection = LocalLayoutDirection.current
         val cutoutStart = WindowInsets.displayCutout.asPaddingValues().calculateStartPadding(layoutDirection)
 
@@ -1018,25 +966,6 @@ private val FullscreenBackdropBlurRadius = 48.dp
 private val FullscreenBottomBlurRadius = 24.dp
 private const val BLURRED_ARTWORK_SCRIM_ALPHA = 0.12f
 
-@Composable
-fun PlayerGradientBackground(
-    colors: List<Color>,
-    animate: Boolean,
-    modifier: Modifier = Modifier,
-    active: Boolean = true,
-    content: @Composable () -> Unit = {},
-) {
-    val stops = rememberAnimatedGradientStops(remember(colors) { playerGradientStops(colors) }, animate, active)
-    Box(
-        modifier.fillMaxSize().drawBehind {
-            val colorStops = stops()
-            if (colorStops.isNotEmpty()) drawRect(Brush.verticalGradient(colorStops = colorStops))
-        },
-    ) {
-        content()
-    }
-}
-
 internal fun playerGradientStops(colors: List<Color>): Array<Pair<Float, Color>> =
     when {
         colors.size >= 3 -> arrayOf(0.0f to colors[0], 0.5f to colors[1], 1.0f to colors[2])
@@ -1044,56 +973,16 @@ internal fun playerGradientStops(colors: List<Color>): Array<Pair<Float, Color>>
         else -> emptyArray()
     }
 
+/** The gradient's colours, eased over half a second when the song changes. */
 @Composable
-internal fun rememberAnimatedGradientStops(
-    gradientColorStops: Array<Pair<Float, Color>>,
-    animate: Boolean,
-    active: Boolean = true,
-): () -> Array<Pair<Float, Color>> {
+internal fun rememberGradientStops(gradientColorStops: Array<Pair<Float, Color>>): () -> Array<Pair<Float, Color>> {
     val transitioningStops =
         gradientColorStops
             .map { (position, color) ->
                 val animatedColor by animateColorAsState(color, tween(500))
                 position to animatedColor
             }.toTypedArray()
-    if (!animate || transitioningStops.size < 2) return { transitioningStops }
-    val motionEnabled = LocalPlayerBackgroundAnimating.current && active
-    val visibility = LocalVisualWorkActive.current
-
-    val colors = transitioningStops.map { it.second }
-    var gradientPhase by remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(colors.size, motionEnabled, visibility) {
-        if (!motionEnabled) return@LaunchedEffect
-        visibility.collectLatest { shown ->
-            if (!shown) return@collectLatest
-            var lastUpdateTime = playbackAnimationOrigin.elapsedNow().inWholeMilliseconds
-            while (true) {
-                // Step on the playback clock's grid, like Liquid, so these repaints can share frames with other ticks.
-                delay(playbackAnimationDelayMillis(playbackAnimationOrigin.elapsedNow().inWholeMilliseconds, 50L))
-                val updateTime = playbackAnimationOrigin.elapsedNow().inWholeMilliseconds
-                val elapsedMillis = (updateTime - lastUpdateTime).coerceIn(0L, 100L)
-                gradientPhase = (gradientPhase + elapsedMillis * 0.00025f) % colors.size
-                lastUpdateTime = updateTime
-            }
-        }
-    }
-
-    return {
-        val baseIndex = gradientPhase.toInt()
-        val fraction = gradientPhase - baseIndex
-
-        fun colorAt(offset: Int): Color {
-            val start = colors[(baseIndex + offset) % colors.size]
-            val stop = colors[(baseIndex + offset + 1) % colors.size]
-            return interpolatePlayerGradientColor(start, stop, fraction)
-        }
-
-        arrayOf(
-            0.0f to colorAt(0),
-            0.5f to colorAt(1),
-            1.0f to colorAt(2),
-        )
-    }
+    return { transitioningStops }
 }
 
 internal const val ALBUM_ART_SHARED_KEY = "player_album_art"

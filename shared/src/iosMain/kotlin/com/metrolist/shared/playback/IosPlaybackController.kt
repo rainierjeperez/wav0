@@ -1123,15 +1123,6 @@ internal class IosPlaybackController(
                 }
         }
         scope.launch {
-            snapshotFlow { Settings.shared.musicVideoPlaybackEnabled }.distinctUntilChanged().collect { enabled ->
-                if (!enabled) {
-                    videoModeRequestId++
-                    videoModeJob?.cancel()
-                    clearVideoMode()
-                }
-            }
-        }
-        scope.launch {
             var observedSongId = player.currentSong.value?.id
             player.currentSong.collect { song ->
                 val songId = song?.id
@@ -2025,11 +2016,11 @@ internal class IosPlaybackController(
         val pendingSong = pendingPlayback.value?.song
         if (pendingSong != null) {
             deferredVideoModeSongId =
-                pendingSong.id.takeIf { wantVideo && Settings.shared.musicVideoPlaybackEnabled && !guestLocked }
+                pendingSong.id.takeIf { wantVideo && !guestLocked }
             clearVideoMode()
             return
         }
-        if (!wantVideo || !Settings.shared.musicVideoPlaybackEnabled || guestLocked) {
+        if (!wantVideo || guestLocked) {
             deferredVideoModeSongId = null
             clearVideoMode()
             return

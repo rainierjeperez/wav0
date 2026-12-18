@@ -370,7 +370,7 @@ class MetrolistWidgetManager(
     private fun resolveSchemesForArtwork(albumArt: Bitmap?): WidgetColorSchemes {
         val config = WidgetThemeConfig.fromSettings()
         val seed =
-            if (config.materialYouEnabled && config.dynamicTheme) {
+            if (config.artworkColors) {
                 cachedArtworkSeed ?: albumArt?.extractThemeColor()?.also { cachedArtworkSeed = it }
             } else {
                 null

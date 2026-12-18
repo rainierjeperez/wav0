@@ -353,7 +353,6 @@ import com.metrolist.shared.ui.screens.ChartCountriesScreen
 import com.metrolist.shared.ui.screens.pageKey
 import com.metrolist.shared.ui.screens.toHomeSection
 import com.metrolist.shared.ui.settings.SettingsPageId
-import com.metrolist.shared.ui.theme.resolveThemeSeedColor
 import com.metrolist.shared.ui.utils.LocalMouseScrollFactors
 import com.metrolist.shared.utils.BlockScreenshots
 import com.metrolist.shared.utils.extractListenTogetherRoomCode
@@ -393,7 +392,6 @@ fun MetrolistApp(
     onExitApp: () -> Unit = {},
     onIncomingIntentConsumed: (Intent) -> Unit = {},
 ) {
-    val hasDynamicColorSdk = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val context = LocalContext.current
     val directionToNavigationRail = if (LocalLayoutDirection.current == LayoutDirection.Ltr) FocusDirection.Left else FocusDirection.Right
     val stopPlaybackLabel = stringResource(Res.string.menu_stop)
@@ -404,9 +402,6 @@ fun MetrolistApp(
         App.instance.playbackNetworkMonitor.refresh()
         onStopOrDispose { }
     }
-
-    val materialYouEnabled = Settings.shared.materialYouEnabled
-    val songArtworkColorsEnabled = materialYouEnabled && Settings.shared.dynamicTheme
 
     Settings.shared.systemInDarkTheme = isSystemInDarkTheme()
     val darkTheme = Settings.shared.getCurrentThemeIsDark()
@@ -436,23 +431,16 @@ fun MetrolistApp(
         BlockScreenshots()
     }
 
+    // WAV0: the cover's colour reaches only the full player, and only while "Song artwork colours" is on.
     val artworkSeedColor =
         playbackViewModel.seedColor
             .collectAsState()
             .value
-            .takeIf { songArtworkColorsEnabled }
+            .takeIf { Settings.shared.playerArtworkColors }
     MetrolistTheme(
         darkTheme = darkTheme,
-        dynamicColor = materialYouEnabled && hasDynamicColorSdk && artworkSeedColor == null,
-        themeColor =
-            resolveThemeSeedColor(
-                materialYouEnabled = materialYouEnabled,
-                songArtworkColorsEnabled = songArtworkColorsEnabled,
-                selectedThemeColor = Settings.shared.selectedThemeColor,
-                artworkSeedColor = artworkSeedColor,
-            ),
-        themeColorFromArtwork = artworkSeedColor != null,
         pureBlack = pureBlack,
+        playerArtworkSeed = artworkSeedColor,
     ) {
         val appBackground = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surface
         val horizontalSystemBars = WindowInsets.navigationBars.union(WindowInsets.displayCutout)
@@ -1817,13 +1805,21 @@ fun MetrolistApp(
                                 onClose = {
                                     playerBottomSheetState.collapseSoft()
                                 },
+                                // WAV0: open the page under the full player first and fold the player once it has drawn,
+                                // so the new page is not built mid-animation (a stutter and a black frame).
                                 onNavigateToAlbum = { albumId ->
-                                    playerBottomSheetState.collapseSoft()
                                     navigator.navigate(Screen.Album(albumId))
+                                    coroutineScope.launch {
+                                        repeat(2) { withFrameNanos { } }
+                                        playerBottomSheetState.collapseSoft()
+                                    }
                                 },
                                 onNavigateToArtist = { artistId ->
-                                    playerBottomSheetState.collapseSoft()
                                     navigator.navigate(Screen.Artist(artistId))
+                                    coroutineScope.launch {
+                                        repeat(2) { withFrameNanos { } }
+                                        playerBottomSheetState.collapseSoft()
+                                    }
                                 },
                                 onNavigateToListenTogether = {
                                     playerBottomSheetState.collapseSoft()
@@ -2439,7 +2435,6 @@ fun getEntryProvider(
                 browseId = browse.browseId,
                 params = browse.params,
                 title = browse.title,
-                startVideo = browse.startVideo,
                 artistId = browse.artistId,
                 onBackClick = { navigator.goBack() },
                 onNavigateToAlbum = { albumId -> navigator.navigate(Screen.Album(albumId)) },

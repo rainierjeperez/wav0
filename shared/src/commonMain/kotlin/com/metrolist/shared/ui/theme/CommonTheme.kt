@@ -14,6 +14,7 @@ import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,8 +32,6 @@ import com.materialkolor.dynamiccolor.ColorSpec
 import com.materialkolor.hct.Hct
 import com.materialkolor.material3.dynamicColorScheme
 import com.materialkolor.score.Score
-import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.settings.ThemePaletteStyle
 import com.metrolist.shared.ui.haptics.MetrolistHapticsProvider
 import com.metrolist.shared.ui.settings.IosAppearanceProvider
 import com.metrolist.shared.utils.Logger
@@ -48,56 +47,28 @@ val LocalPlayerDarkThemeColorScheme = staticCompositionLocalOf<ColorScheme?> { n
 // Used when the artwork has no usable colour; gray keeps the player black and white.
 val ArtworkFallbackSeedColor = Color(0xFF8A8A87)
 
-fun parseThemeSeedColor(value: Long): Color {
-    if (value == 0L) return DefaultThemeColor
-    val ulong = value.toULong()
-    return try {
-        val color =
-            if (value in Int.MIN_VALUE.toLong()..Int.MAX_VALUE.toLong() || ulong <= 0xFFFFFFFFUL) {
-                Color(color = 0xFF000000L or (value and 0xFFFFFFL))
-            } else {
-                val c = Color(value = ulong)
-                if (c.red.isNaN() || c.green.isNaN() || c.blue.isNaN()) {
-                    Color(color = 0xFF000000L or (value and 0xFFFFFFL))
-                } else {
-                    c
-                }
-            }
-        if (color.red.isNaN() || color.green.isNaN() || color.blue.isNaN()) {
-            DefaultThemeColor
-        } else {
-            color
-        }
-    } catch (_: Exception) {
-        DefaultThemeColor
-    }
-}
+/** WAV0: the cover's colour while "Song artwork colours" is on; only the full player uses it. */
+val LocalPlayerArtworkSeedColor = compositionLocalOf<Color?> { null }
 
-fun resolveThemeSeedColor(
-    materialYouEnabled: Boolean,
-    songArtworkColorsEnabled: Boolean,
-    selectedThemeColor: Long,
-    artworkSeedColor: Color?,
-): Color =
-    when {
-        !materialYouEnabled -> parseThemeSeedColor(selectedThemeColor)
-        songArtworkColorsEnabled && artworkSeedColor != null -> artworkSeedColor
-        else -> DefaultThemeColor
-    }
+/** WAV0: the full player's colours taken from the cover, or null to keep the app's grays. */
+@Composable
+fun rememberPlayerArtworkColorScheme(isDark: Boolean): ColorScheme? {
+    val seed = LocalPlayerArtworkSeedColor.current ?: return null
+    return remember(seed, isDark) { themeColorScheme(seed, isDark, seedFromArtwork = true) }
+}
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun MetrolistTheme(
-    seedColor: Color = DefaultThemeColor,
     darkTheme: Boolean = false,
     pureBlack: Boolean = false,
-    seedFromArtwork: Boolean = false,
+    playerArtworkSeed: Color? = null,
     colorScheme: ColorScheme? = null,
     playerDarkColorScheme: ColorScheme? = null,
     content: @Composable () -> Unit,
 ) {
-    val baseColorScheme = colorScheme ?: rememberDynamicColorScheme(seedColor, darkTheme, seedFromArtwork)
-    val darkPlayerColorScheme = playerDarkColorScheme ?: rememberDynamicColorScheme(seedColor, true, seedFromArtwork)
+    val baseColorScheme = colorScheme ?: rememberDynamicColorScheme(DefaultThemeColor, darkTheme)
+    val darkPlayerColorScheme = playerDarkColorScheme ?: rememberDynamicColorScheme(DefaultThemeColor, true)
 
     val colorScheme =
         remember(baseColorScheme, pureBlack, darkTheme) {
@@ -111,7 +82,10 @@ fun MetrolistTheme(
     val motionScheme = remember { MotionScheme.expressive() }
     val animatedColorScheme = animateColorScheme(colorScheme, motionScheme)
 
-    CompositionLocalProvider(LocalPlayerDarkThemeColorScheme provides darkPlayerColorScheme) {
+    CompositionLocalProvider(
+        LocalPlayerDarkThemeColorScheme provides darkPlayerColorScheme,
+        LocalPlayerArtworkSeedColor provides playerArtworkSeed,
+    ) {
         IosAppearanceProvider {
             MaterialExpressiveTheme(
                 colorScheme = animatedColorScheme,
@@ -129,71 +103,26 @@ fun rememberDynamicColorScheme(
     seedColor: Color,
     isDark: Boolean,
     seedFromArtwork: Boolean = false,
-): ColorScheme {
-    val paletteStyle = Settings.shared.themePaletteStyle
-    return remember(seedColor, isDark, paletteStyle, seedFromArtwork) {
-        themeColorScheme(seedColor, isDark, paletteStyle, seedFromArtwork = seedFromArtwork)
+): ColorScheme =
+    remember(seedColor, isDark, seedFromArtwork) {
+        themeColorScheme(seedColor, isDark, seedFromArtwork = seedFromArtwork)
     }
-}
 
+/** WAV0: the app is always black and white; only a cover's colour (in the full player) brings in colour. */
 fun themeColorScheme(
     seedColor: Color,
     isDark: Boolean,
-    paletteStyle: ThemePaletteStyle,
     contrastLevel: Double = 0.0,
     seedFromArtwork: Boolean = false,
 ): ColorScheme {
     val seed = if (seedColor.isOpaqueAndFinite()) seedColor else seedColor.copy(alpha = 1f).takeIf { it.isOpaqueAndFinite() }
     val contrast = contrastLevel.takeIf { it.isFinite() }?.coerceIn(0.0, 1.0) ?: 0.0
-    val style = resolvePaletteStyle(paletteStyle, seed ?: DefaultThemeColor, seedFromArtwork)
+    val style = if (seedFromArtwork) dynamicArtworkPaletteStyle(seed ?: DefaultThemeColor) else PaletteStyle.Monochrome
     val scheme = generatedColorScheme(seed ?: DefaultThemeColor, isDark, style, contrast)
     if (seed == DefaultThemeColor || scheme.isLegible(isDark)) return scheme
-    Logger.w("Theme", "Generated $paletteStyle palette is illegible; using the default seed")
-    return generatedColorScheme(DefaultThemeColor, isDark, style, contrast)
+    Logger.w("Theme", "Generated artwork palette is illegible; using the default seed")
+    return generatedColorScheme(DefaultThemeColor, isDark, PaletteStyle.Monochrome, contrast)
 }
-
-fun resolvePaletteStyle(
-    paletteStyle: ThemePaletteStyle,
-    seedColor: Color,
-    seedFromArtwork: Boolean,
-): PaletteStyle =
-    when (paletteStyle) {
-        ThemePaletteStyle.TONAL_SPOT -> {
-            PaletteStyle.TonalSpot
-        }
-
-        ThemePaletteStyle.VIBRANT -> {
-            PaletteStyle.Vibrant
-        }
-
-        ThemePaletteStyle.EXPRESSIVE -> {
-            PaletteStyle.Expressive
-        }
-
-        ThemePaletteStyle.RAINBOW -> {
-            PaletteStyle.Rainbow
-        }
-
-        ThemePaletteStyle.FRUIT_SALAD -> {
-            PaletteStyle.FruitSalad
-        }
-
-        ThemePaletteStyle.MONOCHROME -> {
-            PaletteStyle.Monochrome
-        }
-
-        ThemePaletteStyle.NEUTRAL -> {
-            PaletteStyle.Neutral
-        }
-
-        ThemePaletteStyle.CONTENT -> {
-            PaletteStyle.Content
-        }
-
-        ThemePaletteStyle.DYNAMIC -> {
-            if (seedFromArtwork) dynamicArtworkPaletteStyle(seedColor) else PaletteStyle.TonalSpot
-        }
-    }
 
 private fun dynamicArtworkPaletteStyle(seedColor: Color): PaletteStyle {
     if (seedColor == ArtworkFallbackSeedColor) return PaletteStyle.Monochrome
@@ -204,11 +133,6 @@ private fun dynamicArtworkPaletteStyle(seedColor: Color): PaletteStyle {
         else -> PaletteStyle.Vibrant
     }
 }
-
-fun shouldUseSystemDynamicColors(
-    paletteStyle: ThemePaletteStyle,
-    seedColor: Color,
-): Boolean = resolvePaletteStyle(paletteStyle, seedColor, seedFromArtwork = false) == PaletteStyle.TonalSpot
 
 private fun generatedColorScheme(
     seedColor: Color,
