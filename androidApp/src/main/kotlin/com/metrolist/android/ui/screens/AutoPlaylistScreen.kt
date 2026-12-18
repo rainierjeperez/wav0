@@ -140,6 +140,7 @@ import com.metrolist.shared.settings.HiddenLibraryItem
 import com.metrolist.shared.settings.HiddenLibraryItemType
 import com.metrolist.shared.settings.HiddenLibraryItems
 import com.metrolist.shared.settings.SavedPlaylistSongSorting
+import com.metrolist.shared.ui.components.Wav0PlaylistSortControl
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.state.GlobalYouTubeRepository
@@ -289,6 +290,23 @@ fun AutoPlaylistScreen(
                     if (currentType == "liked") Settings.shared.likedSongSortDirection else Settings.shared.playlistSongSortDirection,
                 ).direction,
         )
+    }
+    // WAV0: Liked songs and Downloads keep the order picked with the Sort button; none means newest first.
+    var wav0Sorting by remember(currentType) { mutableStateOf(Settings.shared.wav0PlaylistSorting("special:$currentType")) }
+    LaunchedEffect(currentType, wav0Sorting) {
+        val sort = wav0Sorting?.sort ?: PlaylistSongSort.DATE_ADDED
+        val direction = wav0Sorting?.direction ?: SortDirection.DESCENDING
+        when (currentType) {
+            "liked" -> {
+                playlistSort = sort
+                playlistSortDirection = direction
+            }
+
+            "downloaded" -> {
+                collectionSort = sort.wav0CollectionSort()
+                collectionDirection = direction
+            }
+        }
     }
     var topPeriod by remember { mutableStateOf(TopPlaylistPeriod.ALL_TIME) }
     var topDirection by remember { mutableStateOf(SortDirection.DESCENDING) }
@@ -787,9 +805,15 @@ fun AutoPlaylistScreen(
                         },
                     orderControls = {
                         when {
-                            // WAV0: no sorting or editing in Liked songs and Downloads.
+                            // WAV0: the same quiet Sort button as playlists; no editing here.
                             currentType == "liked" || currentType == "downloaded" -> {
-                                Unit
+                                Wav0PlaylistSortControl(
+                                    sorting = wav0Sorting,
+                                    onSortingChange = {
+                                        wav0Sorting = it
+                                        Settings.shared.setWav0PlaylistSorting("special:$currentType", it)
+                                    },
+                                )
                             }
 
                             isTopCollection -> {
@@ -1002,4 +1026,14 @@ private fun Context.displayName(uri: Uri): String? =
 private fun Context.contentLength(uri: Uri): Long? =
     contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)?.use { cursor ->
         if (cursor.moveToFirst() && !cursor.isNull(0)) cursor.getLong(0).takeIf { it >= 0L } else null
+    }
+
+/** WAV0: Downloads sort by download date, so "Added" means newest download. */
+private fun PlaylistSongSort.wav0CollectionSort(): CollectionSort =
+    when (this) {
+        PlaylistSongSort.TITLE -> CollectionSort.TITLE
+        PlaylistSongSort.ARTIST -> CollectionSort.ARTIST
+        PlaylistSongSort.MOST_PLAYED -> CollectionSort.MOST_PLAYED
+        PlaylistSongSort.DURATION -> CollectionSort.DURATION
+        else -> CollectionSort.NEWEST
     }
