@@ -2787,4 +2787,11 @@
     <string name="wav0_library_pinned">Fijados</string>
     <string name="wav0_search_top_global">Top mundial</string>
     <string name="wav0_search_top_countries">Top por países</string>
+    <string name="wav0_sort">Ordenar</string>
+    <string name="wav0_sort_clear">Quitar orden</string>
+    <string name="wav0_sort_added">Agregadas</string>
+    <string name="wav0_sort_title">Título</string>
+    <string name="wav0_sort_artist">Artista</string>
+    <string name="wav0_sort_most_played">Más escuchadas</string>
+    <string name="wav0_sort_duration">Duración</string>
 </resources>

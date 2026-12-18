@@ -160,6 +160,7 @@ import com.metrolist.shared.ui.components.PlaylistCoverMethodDialog
 import com.metrolist.shared.ui.components.PopupContent
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.components.SongSelectionControls
+import com.metrolist.shared.ui.components.Wav0PlaylistSortControl
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.components.isHiddenByAiLabel
 import com.metrolist.shared.ui.components.isLikedAsState
@@ -265,17 +266,10 @@ fun PlaylistScreen(
             }
     }
     var searchQuery by remember(playlistInfo?.id) { mutableStateOf("") }
-    val sorting =
-        Settings.shared.playlistSongSorting(
-            "playlist:$playlistId",
-            Settings.shared.playlistSongSort,
-            Settings.shared.playlistSongSortDirection,
-        )
-    // WAV0: playlists always show their own order; the owner changes it by hand in edit mode.
-    @Suppress("UNUSED_VARIABLE")
-    val savedSorting = sorting
-    val sortType = PlaylistSongSort.ORIGINAL
-    val sortDirection = SortDirection.ASCENDING
+    // WAV0: each playlist or mix remembers the order picked for it; none means the list's own order.
+    var wav0Sorting by remember(playlistId) { mutableStateOf(Settings.shared.wav0PlaylistSorting(playlistId)) }
+    val sortType = wav0Sorting?.sort ?: PlaylistSongSort.ORIGINAL
+    val sortDirection = wav0Sorting?.direction ?: SortDirection.ASCENDING
     val listState = rememberLazyListState()
     val selection = rememberSelectionState(playlistInfo?.id)
     val isEditablePlaylist =
@@ -988,16 +982,22 @@ fun PlaylistScreen(
                     onMoreOptions = { showMenu = true },
                     onAddSong = if (isEditablePlaylist) ({ showAddSongSheet = true }) else null,
                     // WAV0: in edit mode the row offers name, cover and description; songs move by dragging.
-                    orderControls =
-                        if (reorderMode) {
-                            {
+                    orderControls = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Wav0PlaylistSortControl(
+                                sorting = wav0Sorting,
+                                onSortingChange = {
+                                    wav0Sorting = it
+                                    Settings.shared.setWav0PlaylistSorting(playlistId, it)
+                                },
+                            )
+                            if (reorderMode) {
                                 TextButton(onClick = { openFullEdit() }, shapes = ButtonDefaults.shapes()) {
                                     Text(stringResource(Res.string.edit_playlist))
                                 }
                             }
-                        } else {
-                            null
-                        },
+                        }
+                    },
                     trackTrailingContent =
                         if (selection.active) {
                             { song, _ ->

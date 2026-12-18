@@ -955,6 +955,25 @@ class Settings(
         playlistCollectionSortingsJson = Json.encodeToString(playlistCollectionSortings() + (playlistKey to sorting))
     }
 
+    // WAV0: each playlist or mix remembers its own order; no entry means YouTube's order.
+    private var wav0PlaylistSortingsJson by preference("{}")
+
+    private fun wav0PlaylistSortings(): Map<String, SavedPlaylistSongSorting> =
+        runCatching { Json.decodeFromString<Map<String, SavedPlaylistSongSorting>>(wav0PlaylistSortingsJson) }
+            .getOrDefault(emptyMap())
+
+    fun wav0PlaylistSorting(playlistId: String): SavedPlaylistSongSorting? = wav0PlaylistSortings()[playlistId.removePrefix("VL")]
+
+    fun setWav0PlaylistSorting(
+        playlistId: String,
+        sorting: SavedPlaylistSongSorting?,
+    ) {
+        val key = playlistId.removePrefix("VL")
+        val current = wav0PlaylistSortings()
+        val updated = if (sorting == null) current - key else current + (key to sorting)
+        runCatching { Json.encodeToString(updated) }.getOrNull()?.let { wav0PlaylistSortingsJson = it }
+    }
+
     private fun playlistSongSortings(): Map<String, SavedPlaylistSongSorting> =
         runCatching { Json.decodeFromString<Map<String, SavedPlaylistSongSorting>>(playlistSongSortingsJson) }
             .getOrDefault(emptyMap())

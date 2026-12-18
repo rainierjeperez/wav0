@@ -5822,4 +5822,11 @@
     <string name="wav0_library_pinned">Pinned</string>
     <string name="wav0_search_top_global">Global top</string>
     <string name="wav0_search_top_countries">Top by country</string>
+    <string name="wav0_sort">Sort</string>
+    <string name="wav0_sort_clear">Clear sort</string>
+    <string name="wav0_sort_added">Added</string>
+    <string name="wav0_sort_title">Title</string>
+    <string name="wav0_sort_artist">Artist</string>
+    <string name="wav0_sort_most_played">Most played</string>
+    <string name="wav0_sort_duration">Duration</string>
 </resources>
