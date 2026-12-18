@@ -2,6 +2,8 @@
 
 package com.metrolist.shared.ui.screens
 
+import com.metrolist.shared.ui.components.Wav0CollectionPanes
+import com.metrolist.shared.ui.components.wav0UsesTwoPanes
 import com.metrolist.shared.ui.components.SongSwipeActions
 import com.metrolist.shared.ui.components.CollectionPlayActions
 import com.metrolist.shared.ui.components.CollectionLeadingActions
@@ -211,6 +213,7 @@ fun AlbumContent(
         derivedStateOf { activeListState.firstVisibleItemIndex > headerIndex || titleBottom <= listTop }
     }
 
+    var wideLayout by remember { mutableStateOf(false) }
     Box(modifier.fillMaxSize()) {
         CollectionHeaderNavigation(
             if (isSearchOpen) toggleSearch else onBackClick,
@@ -219,7 +222,7 @@ fun AlbumContent(
                 Box(Modifier.fillMaxWidth()) {
                     AnimatedVisibility(
                         visible =
-                            showCollapsedTitle && !isSearchOpen &&
+                            !wideLayout && showCollapsedTitle && !isSearchOpen &&
                                 !selectionActive,
                         enter = fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()),
                         exit = fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
@@ -237,6 +240,9 @@ fun AlbumContent(
             selectionControls = selectionControls.takeIf { selectionActive },
         ) {
             BoxWithConstraints(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                // WAV0: landscape puts the cover and actions in a fixed column beside the songs.
+                val wide = wav0UsesTwoPanes(maxWidth, maxHeight)
+                SideEffect { wideLayout = wide }
                 LaunchedEffect(effectiveQuery.isNotBlank(), false) {
                     if (effectiveQuery.isNotBlank()) {
                         searchListState.animateScrollToItem(listOfNotNull(header).size + 1)
@@ -268,7 +274,63 @@ fun AlbumContent(
                         null
                     }
 
-                Box(modifier = Modifier.fillMaxSize()) {
+                val headerContent: @Composable () -> Unit = {
+                    AlbumHeader(
+                        modifier = Modifier.onSecondaryClick(onMoreOptions),
+                        titleModifier =
+                            Modifier.onGloballyPositioned {
+                                titleBottom = it.positionInWindow().y + it.size.height
+                            },
+                        album = album,
+                        songs = songs,
+                        onArtistClick = onArtistClick,
+                        description = description,
+                        showMoreLabel = text.showMore,
+                        showLessLabel = text.showLess,
+                        mediumArtworkSize = mediumArtworkSize,
+                        // WAV0: the actions live in the row below, next to sort and search.
+                        actions = null,
+                    )
+                }
+                val showControls = sortAvailable || searchAvailable || showPlayback || onFavorite != null || download != null
+                val controlsContent: @Composable () -> Unit = {
+                    InlineSearchRow(
+                        isSearchOpen = isSearchOpen,
+                        query = effectiveQuery,
+                        onQueryChange = updateQuery,
+                        onClose = toggleSearch,
+                        // WAV0: albums show no sort or search, only download, star, shuffle and play.
+                        onSearchToggle = null,
+                        leadingActions = { CollectionLeadingActions(isFavorite, onFavorite, download) },
+                        trailingActions =
+                            if (showPlayback) {
+                                {
+                                    CollectionPlayActions(
+                                        { playDisplayed(onPlayAll) },
+                                        { playDisplayed(onShuffle) },
+                                        text.play,
+                                        text.shuffle,
+                                    )
+                                }
+                            } else {
+                                null
+                            },
+                    )
+                }
+
+                Wav0CollectionPanes(
+                    wide = wide,
+                    maxWidth = maxWidth,
+                    maxHeight = maxHeight,
+                    contentPadding = contentPadding,
+                    pane = {
+                        header?.invoke()
+                        headerContent()
+                        if (showControls) {
+                            Box(Modifier.padding(horizontal = CollectionHeaderHorizontalPadding)) { controlsContent() }
+                        }
+                    },
+                ) {
                     DragScrollableColumn(
                         state = activeListState,
                         modifier = Modifier.fillMaxSize().onGloballyPositioned { listTop = it.positionInWindow().y },
@@ -286,60 +348,22 @@ fun AlbumContent(
                                 .widthIn(max = ContentMaxWidth)
                                 .fillMaxWidth()
 
-                        if (header != null) {
-                            item(key = "custom_header") {
-                                Box(itemModifier) {
-                                    header()
+                        if (!wide) {
+                            if (header != null) {
+                                item(key = "custom_header") {
+                                    Box(itemModifier) {
+                                        header()
+                                    }
                                 }
                             }
-                        }
 
-                        item(key = "header") {
-                            Box(itemModifier) {
-                                AlbumHeader(
-                                    modifier = Modifier.onSecondaryClick(onMoreOptions),
-                                    titleModifier =
-                                        Modifier.onGloballyPositioned {
-                                            titleBottom = it.positionInWindow().y + it.size.height
-                                        },
-                                    album = album,
-                                    songs = songs,
-                                    onArtistClick = onArtistClick,
-                                    description = description,
-                                    showMoreLabel = text.showMore,
-                                    showLessLabel = text.showLess,
-                                    mediumArtworkSize = mediumArtworkSize,
-                                    // WAV0: the actions live in the row below, next to sort and search.
-                                    actions = null,
-                                )
+                            item(key = "header") {
+                                Box(itemModifier) { headerContent() }
                             }
-                        }
 
-                        if (sortAvailable || searchAvailable || showPlayback || onFavorite != null || download != null) {
-                            item(key = "order_controls") {
-                                Box(itemModifier.then(controlsModifier)) {
-                                    InlineSearchRow(
-                                        isSearchOpen = isSearchOpen,
-                                        query = effectiveQuery,
-                                        onQueryChange = updateQuery,
-                                        onClose = toggleSearch,
-                                        // WAV0: albums show no sort or search, only download, star, shuffle and play.
-                                        onSearchToggle = null,
-                                        leadingActions = { CollectionLeadingActions(isFavorite, onFavorite, download) },
-                                        trailingActions =
-                                            if (showPlayback) {
-                                                {
-                                                    CollectionPlayActions(
-                                                        { playDisplayed(onPlayAll) },
-                                                        { playDisplayed(onShuffle) },
-                                                        text.play,
-                                                        text.shuffle,
-                                                    )
-                                                }
-                                            } else {
-                                                null
-                                            },
-                                    )
+                            if (showControls) {
+                                item(key = "order_controls") {
+                                    Box(itemModifier.then(controlsModifier)) { controlsContent() }
                                 }
                             }
                         }

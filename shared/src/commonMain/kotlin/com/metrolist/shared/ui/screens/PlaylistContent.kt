@@ -94,6 +94,8 @@ import com.metrolist.shared.ui.components.PlaylistHeaderActions
 import com.metrolist.shared.ui.components.ReorderMenu
 import com.metrolist.shared.ui.components.ScrollingAddButton
 import com.metrolist.shared.ui.components.SongListItem
+import com.metrolist.shared.ui.components.Wav0CollectionPanes
+import com.metrolist.shared.ui.components.wav0UsesTwoPanes
 import com.metrolist.shared.ui.components.rememberItemPlayback
 import com.metrolist.shared.ui.components.rememberScrollingFabState
 import com.metrolist.shared.ui.components.totalDurationText
@@ -315,6 +317,7 @@ fun PlaylistContent(
         derivedStateOf { activeListState.firstVisibleItemIndex > headerIndex || titleBottom <= listTop }
     }
 
+    var wideLayout by remember { mutableStateOf(false) }
     Box(modifier.fillMaxSize()) {
         CollectionHeaderNavigation(
             if (isSearchOpen) toggleSearch else onBackClick,
@@ -323,7 +326,7 @@ fun PlaylistContent(
                 Box(Modifier.fillMaxWidth()) {
                     AnimatedVisibility(
                         visible =
-                            showCollapsedTitle && !isSearchOpen &&
+                            !wideLayout && showCollapsedTitle && !isSearchOpen &&
                                 !selectionActive &&
                                 loadingHeader == null,
                         enter = fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()),
@@ -343,6 +346,9 @@ fun PlaylistContent(
             extraActions = topBarActions,
         ) {
             BoxWithConstraints(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                // WAV0: landscape puts the cover and actions in a fixed column beside the songs.
+                val wide = wav0UsesTwoPanes(maxWidth, maxHeight)
+                SideEffect { wideLayout = wide }
                 val updateSearchQuery: (String) -> Unit = { newQuery ->
                     searchListState.preparePlaylistSearch(effectiveQuery, newQuery, listState)
                     updateQuery(newQuery)
@@ -399,7 +405,66 @@ fun PlaylistContent(
                     }
                 }
 
-                Box(modifier = Modifier.fillMaxSize()) {
+                val headerContent: @Composable () -> Unit = {
+                    if (loadingHeader != null) {
+                        loadingHeader()
+                    } else {
+                        PlaylistHeader(
+                            modifier = Modifier.onSecondaryClick(onMoreOptions),
+                            playlist = headerPlaylist,
+                            titleModifier =
+                                Modifier.onGloballyPositioned {
+                                    titleBottom =
+                                        it.positionInWindow().y + it.size.height
+                                },
+                            onEdit = onEdit,
+                            cover = cover,
+                            previewThumbnail = previewThumbnail,
+                            songCountLabel = songCountLabel,
+                            onAuthorClick = onArtistClick,
+                            fallbackIcon = fallbackIcon,
+                            mediumArtworkSize = mediumArtworkSize,
+                            // WAV0: the actions live in the row below, next to sort and search.
+                            actions = null,
+                        )
+                    }
+                }
+                val showControls =
+                    loadingHeader == null &&
+                        (hasActionRow || orderControls != null || aboveOrderControls != null || searchEnabled || isSearchOpen)
+                val controlsContent: @Composable () -> Unit = {
+                    InlineSearchRow(
+                        // WAV0: no song search in the action row.
+                        onSearchToggle = null,
+                        isSearchOpen = isSearchOpen,
+                        query = effectiveQuery,
+                        onQueryChange = updateSearchQuery,
+                        onClose = toggleSearch,
+                        orderControls = orderControls,
+                        aboveOrderControls = aboveOrderControls,
+                        leadingActions = { CollectionLeadingActions(isFavorite, onAddToLibrary, download) },
+                        trailingActions =
+                            if (showPlayback) {
+                                { CollectionPlayActions(onPlayAll, onShuffle, text.play, text.shuffle) }
+                            } else {
+                                null
+                            },
+                    )
+                }
+
+                Wav0CollectionPanes(
+                    wide = wide,
+                    maxWidth = maxWidth,
+                    maxHeight = maxHeight,
+                    contentPadding = contentPadding,
+                    pane = {
+                        header?.invoke()
+                        headerContent()
+                        if (showControls) {
+                            Box(Modifier.padding(horizontal = CollectionHeaderHorizontalPadding)) { controlsContent() }
+                        }
+                    },
+                ) {
                     DragScrollableColumn(
                         state = activeListState,
                         // Detaching a desktop scroll handler also cancels its child reorder gesture.
@@ -425,63 +490,22 @@ fun PlaylistContent(
                                 .widthIn(max = ContentMaxWidth)
                                 .fillMaxWidth()
 
-                        if (header != null) {
-                            item(key = "custom_header") {
-                                Box(itemModifier) {
-                                    header()
+                        if (!wide) {
+                            if (header != null) {
+                                item(key = "custom_header") {
+                                    Box(itemModifier) {
+                                        header()
+                                    }
                                 }
                             }
-                        }
 
-                        item(key = "header") {
-                            Box(itemModifier) {
-                                if (loadingHeader != null) {
-                                    loadingHeader()
-                                } else {
-                                    PlaylistHeader(
-                                        modifier = Modifier.onSecondaryClick(onMoreOptions),
-                                        playlist = headerPlaylist,
-                                        titleModifier =
-                                            Modifier.onGloballyPositioned {
-                                                titleBottom =
-                                                    it.positionInWindow().y + it.size.height
-                                            },
-                                        onEdit = onEdit,
-                                        cover = cover,
-                                        previewThumbnail = previewThumbnail,
-                                        songCountLabel = songCountLabel,
-                                        onAuthorClick = onArtistClick,
-                                        fallbackIcon = fallbackIcon,
-                                        mediumArtworkSize = mediumArtworkSize,
-                                        // WAV0: the actions live in the row below, next to sort and search.
-                                        actions = null,
-                                    )
-                                }
+                            item(key = "header") {
+                                Box(itemModifier) { headerContent() }
                             }
-                        }
 
-                        if (loadingHeader == null &&
-                            (hasActionRow || orderControls != null || aboveOrderControls != null || searchEnabled || isSearchOpen)
-                        ) {
-                            item(key = "order_controls") {
-                                Box(itemModifier.then(controlsModifier)) {
-                                    InlineSearchRow(
-                                        // WAV0: no song search in the action row.
-                                        onSearchToggle = null,
-                                        isSearchOpen = isSearchOpen,
-                                        query = effectiveQuery,
-                                        onQueryChange = updateSearchQuery,
-                                        onClose = toggleSearch,
-                                        orderControls = orderControls,
-                                        aboveOrderControls = aboveOrderControls,
-                                        leadingActions = { CollectionLeadingActions(isFavorite, onAddToLibrary, download) },
-                                        trailingActions =
-                                            if (showPlayback) {
-                                                { CollectionPlayActions(onPlayAll, onShuffle, text.play, text.shuffle) }
-                                            } else {
-                                                null
-                                            },
-                                    )
+                            if (showControls) {
+                                item(key = "order_controls") {
+                                    Box(itemModifier.then(controlsModifier)) { controlsContent() }
                                 }
                             }
                         }

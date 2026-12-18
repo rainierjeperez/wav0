@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -52,6 +53,28 @@ internal fun CollectionHeader(
         when {
             else -> Modifier.fillMaxWidth().padding(horizontal = CollectionHeaderHorizontalPadding).padding(vertical = 8.dp)
         }
+    val paneCover = LocalWav0PaneCoverSize.current
+    if (paneCover != null) {
+        // WAV0: in the landscape side pane the cover sits at the start, beside the title when height is short.
+        Column(modifier.then(headerModifier)) {
+            if (paneCover < Wav0CompactPaneCover) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    artwork(Modifier.size(paneCover), 8.dp)
+                    Spacer(Modifier.width(16.dp))
+                    Column(Modifier.weight(1f)) { CollectionInfoCard(content = content) }
+                }
+            } else {
+                artwork(Modifier.size(paneCover), 10.dp)
+                Spacer(Modifier.height(16.dp))
+                CollectionInfoCard(content = content)
+            }
+            actions?.let {
+                Spacer(Modifier.height(8.dp))
+                it()
+            }
+        }
+        return
+    }
     Column(modifier.then(headerModifier)) {
         // WAV0: a centered cover that leaves the first songs in view, with the title right on the background.
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
