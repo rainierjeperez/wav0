@@ -457,12 +457,10 @@ fun PlaylistContent(
                     maxWidth = maxWidth,
                     maxHeight = maxHeight,
                     contentPadding = contentPadding,
+                    actions = controlsContent.takeIf { showControls },
                     pane = {
                         header?.invoke()
                         headerContent()
-                        if (showControls) {
-                            Box(Modifier.padding(horizontal = CollectionHeaderHorizontalPadding)) { controlsContent() }
-                        }
                     },
                 ) {
                     DragScrollableColumn(

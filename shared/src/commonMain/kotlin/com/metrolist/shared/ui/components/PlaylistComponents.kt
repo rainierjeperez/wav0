@@ -47,6 +47,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.edit_playlist
+import com.metrolist.shared.generated.resources.show_less
+import com.metrolist.shared.generated.resources.show_more
 import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -202,6 +204,12 @@ private fun PlaylistTitleAndDescription(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        // WAV0: in the landscape side pane the actions come before the description, so they are always in view.
+        val paneActions = LocalWav0PaneActions.current
+        paneActions?.let {
+            Spacer(Modifier.height(8.dp))
+            it()
+        }
         AnimatedVisibility(
             visibleState = descriptionVisible,
             enter =
@@ -213,12 +221,22 @@ private fun PlaylistTitleAndDescription(
         ) {
             Column {
                 Spacer(Modifier.height(8.dp))
-                SelectionContainer(modifier = Modifier.retainPlaybackKeyFocus()) {
-                    Text(
-                        description.orEmpty(),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                if (LocalWav0PaneCoverSize.current != null) {
+                    // WAV0: a short description in the side pane, the rest behind "Show more".
+                    ExpandableText(
+                        text = description.orEmpty(),
+                        collapsedMaxLines = Wav0PaneDescriptionLines,
+                        showMoreText = stringResource(Res.string.show_more),
+                        showLessText = stringResource(Res.string.show_less),
                     )
+                } else {
+                    SelectionContainer(modifier = Modifier.retainPlaybackKeyFocus()) {
+                        Text(
+                            description.orEmpty(),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
         }

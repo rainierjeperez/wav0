@@ -82,6 +82,11 @@ fun AlbumHeader(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
+        // WAV0: in the landscape side pane the actions come before the description, so they are always in view.
+        LocalWav0PaneActions.current?.let { paneActions ->
+            Spacer(Modifier.height(8.dp))
+            paneActions()
+        }
         AnimatedVisibility(
             visible = !description.isNullOrBlank(),
             enter =
@@ -95,7 +100,7 @@ fun AlbumHeader(
                 Spacer(Modifier.height(8.dp))
                 ExpandableText(
                     text = description.orEmpty(),
-                    collapsedMaxLines = 2,
+                    collapsedMaxLines = Wav0PaneDescriptionLines,
                     showMoreText = showMoreLabel,
                     showLessText = showLessLabel,
                 )

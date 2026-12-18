@@ -21,6 +21,18 @@ import androidx.compose.ui.unit.dp
 /** WAV0: the cover size a collection header uses inside the side pane; null outside it. */
 val LocalWav0PaneCoverSize = compositionLocalOf<Dp?> { null }
 
+/** WAV0: the action row a header in the side pane draws right under its details, above any description. */
+val LocalWav0PaneActions = compositionLocalOf<(@Composable () -> Unit)?> { null }
+
+/** WAV0: how many lines of a description the side pane shows before "Show more". */
+internal const val Wav0PaneDescriptionLines = 2
+
+/** WAV0: the navigation bar takes this much more height while it is expanded under the mini player. */
+private val ExpandedNavigationExtra = 72.dp
+
+/** WAV0: title, artist, details, the action row and the spacing between them. */
+private val PaneDetailsHeight = 210.dp
+
 /** WAV0: below this cover size the header puts the cover beside the title instead of above it. */
 internal val Wav0CompactPaneCover = 150.dp
 
@@ -40,6 +52,7 @@ fun Wav0CollectionPanes(
     maxWidth: Dp,
     maxHeight: Dp,
     contentPadding: PaddingValues,
+    actions: (@Composable () -> Unit)? = null,
     pane: @Composable () -> Unit,
     list: @Composable BoxScope.() -> Unit,
 ) {
@@ -50,8 +63,12 @@ fun Wav0CollectionPanes(
     val top = contentPadding.calculateTopPadding()
     val bottom = contentPadding.calculateBottomPadding()
     val paneWidth = (maxWidth * 0.42f).coerceIn(320.dp, 440.dp)
-    // Leave room under the cover for the title, details and the action row.
-    val cover = minOf(paneWidth - CollectionHeaderHorizontalPadding * 2, maxHeight - top - bottom - 190.dp)
+    // Size the cover so the details and actions fit above the mini player even while the navigation bar is expanded.
+    val cover =
+        minOf(
+            paneWidth - CollectionHeaderHorizontalPadding * 2,
+            maxHeight - top - bottom - ExpandedNavigationExtra - PaneDetailsHeight,
+        )
     Row(Modifier.fillMaxSize()) {
         Column(
             Modifier
@@ -60,7 +77,10 @@ fun Wav0CollectionPanes(
                 .verticalScroll(rememberScrollState())
                 .padding(top = top, bottom = bottom + 8.dp),
         ) {
-            CompositionLocalProvider(LocalWav0PaneCoverSize provides cover.coerceAtLeast(96.dp)) { pane() }
+            CompositionLocalProvider(
+                LocalWav0PaneCoverSize provides cover.coerceAtLeast(96.dp),
+                LocalWav0PaneActions provides actions,
+            ) { pane() }
         }
         Box(Modifier.weight(1f).fillMaxHeight(), content = list)
     }

@@ -23,6 +23,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
@@ -58,10 +59,18 @@ internal fun CollectionHeader(
         // WAV0: in the landscape side pane the cover sits at the start, beside the title when height is short.
         Column(modifier.then(headerModifier)) {
             if (paneCover < Wav0CompactPaneCover) {
+                // Too narrow beside the cover for the action row, so it goes under the cover and title.
+                val paneActions = LocalWav0PaneActions.current
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     artwork(Modifier.size(paneCover), 8.dp)
                     Spacer(Modifier.width(16.dp))
-                    Column(Modifier.weight(1f)) { CollectionInfoCard(content = content) }
+                    Column(Modifier.weight(1f)) {
+                        CompositionLocalProvider(LocalWav0PaneActions provides null) { CollectionInfoCard(content = content) }
+                    }
+                }
+                paneActions?.let {
+                    Spacer(Modifier.height(8.dp))
+                    it()
                 }
             } else {
                 artwork(Modifier.size(paneCover), 10.dp)
