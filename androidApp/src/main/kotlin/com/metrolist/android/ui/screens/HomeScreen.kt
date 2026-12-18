@@ -7,6 +7,9 @@
 
 package com.metrolist.android.ui.screens
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Surface
+import androidx.compose.foundation.BorderStroke
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -30,11 +33,9 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -438,30 +439,46 @@ private fun HomeFloatingActions(
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            SmallFloatingActionButton(
+            // WAV0: the outline is part of the button's own surface, so it hugs the visible shape
+            // instead of the larger touch area.
+            HomeFloatingButton(
                 onClick = onRecognizeMusic,
-                shape = RoundedCornerShape(8.dp),
-                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                contentColor = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(8.dp)),
-            ) {
-                Icon(
-                    imageVector = MetrolistIcons.Outlined.AudioCapture,
-                    contentDescription = stringResource(Res.string.recognize_music),
-                )
-            }
-            FloatingActionButton(
+                size = 40.dp,
+                corner = 8.dp,
+                icon = MetrolistIcons.Outlined.AudioCapture,
+                contentDescription = stringResource(Res.string.recognize_music),
+            )
+            HomeFloatingButton(
                 onClick = onShuffle,
-                shape = RoundedCornerShape(12.dp),
-                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                contentColor = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp)),
-            ) {
-                Icon(
-                    imageVector = MetrolistIcons.Rounded.Shuffle,
-                    contentDescription = stringResource(Res.string.shuffle),
-                )
-            }
+                size = 56.dp,
+                corner = 12.dp,
+                icon = MetrolistIcons.Rounded.Shuffle,
+                contentDescription = stringResource(Res.string.shuffle),
+            )
+        }
+    }
+}
+
+@Composable
+private fun HomeFloatingButton(
+    onClick: () -> Unit,
+    size: Dp,
+    corner: Dp,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    contentDescription: String,
+) {
+    val shape = RoundedCornerShape(corner)
+    Surface(
+        onClick = onClick,
+        shape = shape,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        shadowElevation = 3.dp,
+        modifier = Modifier.size(size),
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(imageVector = icon, contentDescription = contentDescription)
         }
     }
 }

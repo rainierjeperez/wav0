@@ -38,7 +38,6 @@ import com.metrolist.shared.constants.AudioTrackPlaybackParamsKey
 import com.metrolist.shared.constants.AutoBackupEnabledKey
 import com.metrolist.shared.constants.AutoBackupFrequencyKey
 import com.metrolist.shared.constants.AutoBackupLastSuccessEpochKey
-import com.metrolist.shared.constants.AutoInstallUpdatesKey
 import com.metrolist.shared.constants.AutoPureBlackKey
 import com.metrolist.shared.constants.BlockAiSlopArtistsKey
 import com.metrolist.shared.constants.BlockedArtistsUndoHintShownKey
@@ -351,6 +350,7 @@ class Settings(
 
     // WAV0: the app is always black and white; this only colours the full player with the cover.
     var playerArtworkColors by preference(false)
+    var miniPlayerArtworkColors by preference(true)
     var themeMode by preference(ThemeMode.AUTO)
     var autoPureBlack by preference(AutoPureBlackKey, false)
 
@@ -581,7 +581,6 @@ class Settings(
 
     var respectAgentPositioning by preference(true)
 
-    var lyricsHideStatusBarInFullscreen by preference(false)
 
     var pauseListenHistory by preference(false)
     var pauseSearchHistory by preference(false)
@@ -623,7 +622,6 @@ class Settings(
 
     var checkForUpdates by preference(true)
     var updateNotifications by preference(true)
-    var autoInstallUpdates by preference(AutoInstallUpdatesKey, false)
     var lastUpdateCheckTimestamp by preference(0L)
     var lastUpdateCheckAttemptTimestamp by preference(0L)
     var lastRunAppVersion by preference("")

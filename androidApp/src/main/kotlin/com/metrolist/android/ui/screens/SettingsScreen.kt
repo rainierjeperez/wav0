@@ -55,6 +55,7 @@ import com.metrolist.android.ui.screens.settings.DevtoolsSettingsScreen
 import com.metrolist.android.ui.screens.settings.PlaybackBenchmarkSettingsScreen
 import com.metrolist.android.ui.screens.settings.StorageSettingsScreen
 import com.metrolist.android.ui.screens.settings.UpdateDetailsScreen
+import com.metrolist.android.ui.screens.settings.NotificationsSettingsScreen
 import com.metrolist.android.ui.screens.settings.UpdatesScreen
 import com.metrolist.android.update.AppUpdateManager
 import com.metrolist.android.update.AppUpdateState
@@ -346,6 +347,7 @@ fun SettingsScreen(
             add(SettingsPageId.BLOCKED_SONGS)
             add(SettingsPageId.STORAGE)
             add(SettingsPageId.BACKUP_RESTORE)
+            add(SettingsPageId.NOTIFICATIONS)
             if (BuildConfig.UPDATER_ENABLED) {
                 add(SettingsPageId.UPDATES)
                 add(SettingsPageId.UPDATE_DETAILS)
@@ -376,6 +378,11 @@ fun SettingsScreen(
         context.startActivitySafely(fallback)
     }
 
+    val updateAvailable =
+        appUpdateState is AppUpdateState.Available ||
+            appUpdateState is AppUpdateState.Downloading ||
+            appUpdateState is AppUpdateState.Downloaded ||
+            (appUpdateState as? AppUpdateState.Error)?.release != null
     Box(Modifier.fillMaxSize()) {
         SharedSettingsScreen(
             host =
@@ -408,16 +415,12 @@ fun SettingsScreen(
                             )
                         },
                     updateSummary =
-                        if (
-                            appUpdateState is AppUpdateState.Available ||
-                            appUpdateState is AppUpdateState.Downloading ||
-                            appUpdateState is AppUpdateState.Downloaded ||
-                            (appUpdateState as? AppUpdateState.Error)?.release != null
-                        ) {
+                        if (updateAvailable) {
                             stringResource(Res.string.settings_updates_available_description)
                         } else {
                             stringResource(Res.string.updates_no_updates)
                         },
+                    updateAvailable = updateAvailable,
                     availablePages = availablePages,
                     initialPage = initialPage,
                     externalPages = setOf(SettingsPageId.SUPPORTED_LINKS),
@@ -489,6 +492,10 @@ fun SettingsScreen(
 
                                 SettingsPageId.BACKUP_RESTORE -> {
                                     BackupRestoreScreen(onNavigateBack = onBack)
+                                }
+
+                                SettingsPageId.NOTIFICATIONS -> {
+                                    NotificationsSettingsScreen(onNavigateBack = onBack)
                                 }
 
                                 SettingsPageId.UPDATES -> {

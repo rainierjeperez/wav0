@@ -9,7 +9,6 @@ actual fun IosAppearanceProvider(content: @Composable () -> Unit) = content()
 actual fun IosPlayerVisibilityEffect(
     expandedPlayerVisible: Boolean,
     lyricsVisible: Boolean,
-    lyricsFullscreenVisible: Boolean,
     isPlaying: Boolean,
 ) = Unit
 

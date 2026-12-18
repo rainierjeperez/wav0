@@ -92,6 +92,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -99,7 +101,6 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -108,7 +109,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -121,7 +121,6 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.BlendMode
@@ -225,7 +224,6 @@ import com.metrolist.shared.ui.components.adjacentArtworkUrls
 import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.components.hasPreviousTrack
 import com.metrolist.shared.ui.components.images.AsyncImage
-import com.metrolist.shared.ui.components.isLightPlayerAppTheme
 import com.metrolist.shared.ui.components.lyrics.LocalCompactPlayerLyrics
 import com.metrolist.shared.ui.components.lyrics.LyricsContrastScrim
 import com.metrolist.shared.ui.components.lyrics.LyricsOffsetEditor
@@ -1076,15 +1074,13 @@ fun PlayerScreen(
         }
     val useRoundedRectPlayButton = Settings.shared.useRoundedRectPlayButton
     val playPauseFocusRequester = remember { FocusRequester() }
-    val showControlsInFullscreen = !Settings.shared.lyricsHideStatusBarInFullscreen
-    val controlsVisible = !uiState.isLyricsExpanded || showControlsInFullscreen
     var wasLyricsOffsetEditorOpen by remember { mutableStateOf(false) }
     LaunchedEffect(showLyricsOffsetEditor) {
         wasLyricsOffsetEditorOpen = showLyricsOffsetEditor
     }
 
-    LaunchedEffect(bottomSheetState.isExpanded, requestPlayPauseFocus, currentSong?.id, controlsVisible) {
-        if (bottomSheetState.isExpanded && requestPlayPauseFocus && controlsVisible) {
+    LaunchedEffect(bottomSheetState.isExpanded, requestPlayPauseFocus, currentSong?.id) {
+        if (bottomSheetState.isExpanded && requestPlayPauseFocus) {
             val _ = runCatching { playPauseFocusRequester.requestFocus() }
             onPlayPauseFocusRequested()
         }
@@ -1304,7 +1300,7 @@ fun PlayerScreen(
                     restorePlayerFocusAfterQueue = true
                 } else if (queueSheetState.isCollapsed && restorePlayerFocusAfterQueue) {
                     withFrameNanos { }
-                    if (bottomSheetState.isExpanded && controlsVisible) playPauseFocusRequester.requestFocus()
+                    if (bottomSheetState.isExpanded) playPauseFocusRequester.requestFocus()
                     restorePlayerFocusAfterQueue = false
                 }
             }
@@ -2594,11 +2590,8 @@ fun PlayerScreen(
                                     }
                                 }
 
-                                playerControlsTransition.AnimatedVisibility(
-                                    visible = { (expanded, _) -> !expanded || showControlsInFullscreen },
-                                    enter = lyricsControlsEnter,
-                                    exit = lyricsControlsExit,
-                                ) {
+                                // WAV0: the controls always stay, also under full-screen lyrics.
+                                Box {
                                     Column {
                                         Spacer(modifier = Modifier.height(12.dp))
                                         PlayerProgressSlider(
@@ -2620,7 +2613,7 @@ fun PlayerScreen(
 
                                 playerControlsTransition.AnimatedVisibility(
                                     visible = { (expanded, minimalUi) ->
-                                        (!expanded || showControlsInFullscreen) && !minimalUi
+                                        !minimalUi
                                     },
                                     enter = lyricsControlsEnter,
                                     exit = lyricsControlsExit,
@@ -2894,7 +2887,7 @@ fun PlayerScreen(
 
                     val hasVisibleControlsLoadingIndicator =
                         // Landscape ignores the portrait minimal canvas mode, and overlay controls keep their transport in fullscreen lyrics.
-                        controlsVisible && !isListenTogetherGuest && (!canvasMinimalUi || useLandscapeLayout) &&
+                        !isListenTogetherGuest && (!canvasMinimalUi || useLandscapeLayout) &&
                             (!landscapeLyricsExpanded)
                     if (
                         contentActive &&

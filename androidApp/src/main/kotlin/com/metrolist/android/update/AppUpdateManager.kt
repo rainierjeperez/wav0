@@ -11,7 +11,6 @@ import android.content.pm.PackageInfo
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -28,11 +27,9 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.update.APP_REPOSITORY_API
 import com.metrolist.shared.update.ReleaseVersion
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -46,7 +43,6 @@ import java.io.File
 import java.lang.ref.WeakReference
 import java.security.MessageDigest
 import java.util.UUID
-import java.util.concurrent.atomic.AtomicBoolean
 
 @Serializable
 data class GitHubRelease(
@@ -144,12 +140,6 @@ object AppUpdateManager {
     private val operationMutex = Mutex()
 
     @Volatile private var activeDownload: Call? = null
-    private val autoInstallRunning = AtomicBoolean(false)
-
-    @Volatile private var autoInstallFailed = false
-
-    @Volatile private var backgroundUpdateKey: String? = null
-
     @Volatile private var foregroundActivityRef: WeakReference<Activity>? = null
 
     @Volatile private var activeSessionId: Int = -1
@@ -175,7 +165,6 @@ object AppUpdateManager {
         attemptToken: String? = null,
     ) {
         val detail = errorMessage.trim().takeIf { it.isNotEmpty() } ?: return
-        if (autoInstallRunning.get()) return
         val current = mutableState.value
         if (current is AppUpdateState.Downloading || current is AppUpdateState.Downloaded) return
         val activeToken = currentAttemptToken
@@ -200,9 +189,6 @@ object AppUpdateManager {
         }
     }
 
-    /** True for a release an automatic update downloaded. Screens must not install it on their own; only the Install button may. */
-    fun isBackgroundUpdate(release: GitHubRelease): Boolean = autoInstallRunning.get() || release.updateKey == backgroundUpdateKey
-
     val state: StateFlow<AppUpdateState> = mutableState.asStateFlow()
     val releases: StateFlow<List<GitHubRelease>> = mutableReleases.asStateFlow()
 
@@ -219,10 +205,8 @@ object AppUpdateManager {
             Settings.shared.cachedUpdateReleasesJson = ""
             Settings.shared.pendingUpdateReleaseJson = ""
         }
-        val now = System.currentTimeMillis()
-        val lastAttempt = Settings.shared.lastUpdateCheckAttemptTimestamp
-        val checkIsDue = lastAttempt !in 1..now || now - lastAttempt >= CHECK_INTERVAL_MILLIS
-        if (networkEnabled && checkIsDue) {
+        // WAV0: checked once per cold start; there are no background or timed checks.
+        if (networkEnabled) {
             return check(context, notify = Settings.shared.updateNotifications, preserveInstallError = true)
         }
 
@@ -450,52 +434,6 @@ object AppUpdateManager {
         Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
             context.packageManager.canRequestPackageInstalls()
 
-    /** True when an update can install with no prompt: on Android 12+ when WAV0 may install apps and owns its updates. */
-    fun canInstallWithoutPrompt(context: Context): Boolean =
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-            context.packageManager.canRequestPackageInstalls() &&
-            ownsUpdates(context)
-
-    // Android 12+ skips the prompt when an app updates itself, unless Android 14+ gave update ownership to another store.
-    @RequiresApi(Build.VERSION_CODES.S)
-    private fun ownsUpdates(context: Context): Boolean =
-        Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE ||
-            runCatching {
-                context.packageManager
-                    .getInstallSourceInfo(context.packageName)
-                    .updateOwnerPackageName
-                    .let { it == null || it == context.packageName }
-            }.getOrDefault(false)
-
-    /** Downloads [release] and installs it once the user stops playback. Installing replaces the running app. */
-    suspend fun autoInstall(
-        context: Context,
-        release: GitHubRelease,
-        playbackActive: Flow<Boolean>,
-    ) {
-        // After a failed install (root revoked, Shizuku stopped) wait for the next launch instead of retrying hourly.
-        if (autoInstallFailed || !Settings.shared.autoInstallUpdates || !canInstallWithoutPrompt(context)) return
-        if (!autoInstallRunning.compareAndSet(false, true)) return
-        try {
-            backgroundUpdateKey = release.updateKey
-            try {
-                download(context, release)
-            } finally {
-                // Record the downloaded release even if this job is cancelled.
-                (mutableState.value as? AppUpdateState.Downloaded)
-                    ?.takeIf { it.release.version == release.version }
-                    ?.let { backgroundUpdateKey = it.release.updateKey }
-            }
-            playbackActive.first { !it }
-            val downloaded = mutableState.value as? AppUpdateState.Downloaded ?: return
-            if (downloaded.installing || playbackActive.first()) return
-            if (!Settings.shared.autoInstallUpdates || !canInstallWithoutPrompt(context)) return
-            if (!install(context, downloaded)) autoInstallFailed = true
-        } finally {
-            autoInstallRunning.set(false)
-        }
-    }
-
     suspend fun install(
         context: Context,
         downloaded: AppUpdateState.Downloaded,
@@ -606,7 +544,6 @@ object AppUpdateManager {
         val resolvedMessage = if (success) null else resolveInstallErrorMessage(context, status, message, crashRecovery)
         val current = mutableState.value as? AppUpdateState.Downloaded
         if (current != null) {
-            if (!success) stopAutoInstallAfterFailure(current.release)
             mutableState.value =
                 if (success) {
                     current.copy(installing = false)
@@ -639,7 +576,6 @@ object AppUpdateManager {
             }
         }
         val current = mutableState.value as? AppUpdateState.Downloaded ?: return
-        stopAutoInstallAfterFailure(current.release)
         mutableState.value = current.copy(installing = false)
     }
 
@@ -818,11 +754,6 @@ object AppUpdateManager {
         return true
     }
 
-    // The package installer reports its result after install() returns, so a later rejection or a declined prompt lands here.
-    private fun stopAutoInstallAfterFailure(release: GitHubRelease) {
-        if (release.updateKey == backgroundUpdateKey) autoInstallFailed = true
-    }
-
     fun pendingReleaseForInstalledVersion(): GitHubRelease? =
         runCatching { json.decodeFromString<GitHubRelease>(Settings.shared.pendingUpdateReleaseJson) }
             .getOrNull()
@@ -963,7 +894,6 @@ object AppUpdateManager {
     }
 }
 
-private const val CHECK_INTERVAL_MILLIS = 60 * 60 * 1_000L
 private const val CACHE_SOURCE = "github-releases-metrolist-v1"
 private val PREFERRED_APK_NAMES =
     listOf(

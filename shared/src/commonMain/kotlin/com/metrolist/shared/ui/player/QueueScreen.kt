@@ -1731,7 +1731,8 @@ fun QueueScreen(
                 }
 
                 is QueueEvent.PlayNextTrack -> {
-                    viewModel.playNextQueueEntry(event.entryKey)
+                    // WAV0: swiping a queued song adds a copy to play next and leaves the original where it is.
+                    viewModel.playNextCopyOfQueueEntry(event.entryKey)
                 }
 
                 QueueEvent.Previous -> {

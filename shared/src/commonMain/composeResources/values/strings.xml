@@ -5829,5 +5829,9 @@
     <string name="wav0_sort_artist">Artist</string>
     <string name="wav0_sort_most_played">Most played</string>
     <string name="wav0_sort_duration">Duration</string>
+    <string name="wav0_notifications_title">Notifications</string>
+    <string name="wav0_notifications_overview">Update alerts and the system notification settings</string>
+    <string name="wav0_mini_player_artwork_colors">Cover colours in the mini player</string>
+    <string name="wav0_mini_player_artwork_colors_description">The mini player also takes the current song\'s colours.</string>
     <string name="wav0_player_artwork_colors_description">Colour the full player with the current song\'s cover. The rest of the app stays black and white.</string>
 </resources>

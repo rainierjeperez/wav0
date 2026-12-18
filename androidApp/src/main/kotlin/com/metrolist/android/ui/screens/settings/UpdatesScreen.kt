@@ -2,11 +2,9 @@
 
 package com.metrolist.android.ui.screens.settings
 
-import android.Manifest
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
-import android.icu.text.RelativeDateTimeFormatter
 import android.os.Build
 import android.provider.Settings
 import android.widget.Toast
@@ -41,19 +39,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -64,7 +59,6 @@ import com.metrolist.android.update.AppUpdateManager
 import com.metrolist.android.update.AppUpdateState
 import com.metrolist.android.update.GitHubRelease
 import com.metrolist.android.update.UpdateFailure
-import com.metrolist.android.utils.startActivitySafely
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_download
 import com.metrolist.shared.generated.resources.back
@@ -99,13 +93,10 @@ import com.metrolist.shared.generated.resources.crash_updates_retry
 import com.metrolist.shared.generated.resources.crash_updates_size
 import com.metrolist.shared.generated.resources.crash_updates_version
 import com.metrolist.shared.generated.resources.general
-import com.metrolist.shared.generated.resources.settings_notification_access_summary
 import com.metrolist.shared.generated.resources.settings_release_overview
 import com.metrolist.shared.generated.resources.settings_share_apk_summary
 import com.metrolist.shared.generated.resources.update_pending
 import com.metrolist.shared.generated.resources.updates_auto_check
-import com.metrolist.shared.generated.resources.updates_auto_install
-import com.metrolist.shared.generated.resources.updates_auto_install_desc
 import com.metrolist.shared.generated.resources.updates_changelog
 import com.metrolist.shared.generated.resources.updates_check
 import com.metrolist.shared.generated.resources.updates_checking
@@ -122,8 +113,6 @@ import com.metrolist.shared.generated.resources.updates_installing_prompt_descri
 import com.metrolist.shared.generated.resources.updates_installing_title
 import com.metrolist.shared.generated.resources.updates_last_check
 import com.metrolist.shared.generated.resources.updates_no_updates
-import com.metrolist.shared.generated.resources.updates_notification_settings
-import com.metrolist.shared.generated.resources.updates_notifications
 import com.metrolist.shared.generated.resources.updates_pending_title
 import com.metrolist.shared.generated.resources.updates_release_unavailable
 import com.metrolist.shared.generated.resources.updates_retry
@@ -144,17 +133,12 @@ import com.metrolist.shared.utils.FileSizeUnits
 import com.metrolist.shared.utils.formatFileSize
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import java.text.DateFormat
-import java.time.Instant
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.time.format.DateTimeParseException
 import java.util.Date
 import com.metrolist.shared.settings.Settings as AppSettings
 
@@ -167,21 +151,6 @@ fun UpdatesScreen(
     val state by AppUpdateManager.state.collectAsState()
     val scope = rememberCoroutineScope()
     val shareApkError = stringResource(Res.string.updates_share_apk_error)
-
-    var notificationsAllowed by remember { mutableStateOf(NotificationManagerCompat.from(context).areNotificationsEnabled()) }
-    var autoInstall by remember { mutableStateOf(AppSettings.shared.autoInstallUpdates) }
-    var canAutoInstall by remember { mutableStateOf(AppUpdateManager.canInstallWithoutPrompt(context)) }
-    LifecycleResumeEffect(context) {
-        notificationsAllowed = NotificationManagerCompat.from(context).areNotificationsEnabled()
-        canAutoInstall = AppUpdateManager.canInstallWithoutPrompt(context)
-        onPauseOrDispose { }
-    }
-
-    val notificationPermissionLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            AppSettings.shared.updateNotifications = granted
-            notificationsAllowed = NotificationManagerCompat.from(context).areNotificationsEnabled()
-        }
 
     LaunchedEffect(Unit) {
         AppUpdateManager.loadReleaseHistory()
@@ -203,39 +172,6 @@ fun UpdatesScreen(
                         wrapTitle = true,
                         checked = AppSettings.shared.checkForUpdates,
                         onCheckedChange = { AppSettings.shared.checkForUpdates = it },
-                    ),
-                    switchSettingsItem(
-                        title = stringResource(Res.string.updates_auto_install),
-                        description = stringResource(Res.string.updates_auto_install_desc),
-                        wrapTitle = true,
-                        checked = autoInstall && canAutoInstall,
-                        enabled = canAutoInstall,
-                        onCheckedChange = { enabled ->
-                            AppSettings.shared.autoInstallUpdates = enabled
-                            autoInstall = enabled
-                        },
-                    ),
-                    switchSettingsItem(
-                        title = stringResource(Res.string.updates_notifications),
-                        wrapTitle = true,
-                        checked = AppSettings.shared.updateNotifications && notificationsAllowed,
-                        onCheckedChange = { enabled ->
-                            if (enabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                            } else if (enabled && !notificationsAllowed) {
-                                AppSettings.shared.updateNotifications = true
-                                context.startActivitySafely(appNotificationSettingsIntent(context))
-                            } else {
-                                AppSettings.shared.updateNotifications = enabled
-                            }
-                        },
-                    ),
-                    SettingsSubScreenItem(
-                        title = stringResource(Res.string.updates_notification_settings),
-                        onClick = {
-                            context.startActivitySafely(appNotificationSettingsIntent(context))
-                        },
-                        description = stringResource(Res.string.settings_notification_access_summary),
                     ),
                 ),
         )
@@ -405,8 +341,7 @@ fun UpdateDetailsScreen(
 
     LaunchedEffect(state) {
         val downloaded = state as? AppUpdateState.Downloaded ?: return@LaunchedEffect
-        // A background download installs only once playback stops, so opening this screen must not install it.
-        if (!autoInstallHandled && !downloaded.installing && !AppUpdateManager.isBackgroundUpdate(downloaded.release)) {
+        if (!autoInstallHandled && !downloaded.installing) {
             autoInstallHandled = true
             install(downloaded)
         }
@@ -693,10 +628,3 @@ fun UpdateDetailsScreen(
     }
 }
 
-// Per-app notification settings only exist from Android 8; older versions manage them on the app details page.
-private fun appNotificationSettingsIntent(context: Context): Intent =
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-    } else {
-        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri())
-    }

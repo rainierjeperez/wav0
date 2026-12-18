@@ -85,14 +85,15 @@ fun Wav0PlaylistSortControl(
         defaultDirection = { it.wav0DefaultDirection },
         label = { stringResource(it.wav0Label) },
         onSelect = { option, direction -> onSortingChange(SavedPlaylistSongSorting(option, direction)) },
-        onClear = { onSortingChange(null) },
+        onClear = if (sorting != null) ({ onSortingChange(null) }) else null,
         modifier = modifier,
     )
 }
 
 /**
- * WAV0: the sort control every list shares. [selected] null shows the plain "Sort" label;
- * [onClear] null hides the ×. The arrow reads ↓ for an order's own direction and ↑ once flipped.
+ * WAV0: the sort control every list shares. With nothing picked it reads "Sort". Once an order is
+ * picked the button names it, an arrow beside it flips the direction in one tap, and the × goes
+ * back to the list's own order. [defaultDirection] null means the order has no direction.
  */
 @Composable
 fun <T> Wav0SortControl(
@@ -108,14 +109,6 @@ fun <T> Wav0SortControl(
     var expanded by remember { mutableStateOf(false) }
     val activeColor = MaterialTheme.colorScheme.onSurface
     val idleColor = MaterialTheme.colorScheme.onSurfaceVariant
-    val arrow: (T) -> String = { option ->
-        val own = defaultDirection(option)
-        when {
-            own == null || direction == null -> ""
-            direction == own -> "↓"
-            else -> "↑"
-        }
-    }
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         Box {
             TextButton(
@@ -130,9 +123,7 @@ fun <T> Wav0SortControl(
                 )
                 Spacer(Modifier.width(6.dp))
                 Text(
-                    text =
-                        selected?.let { "${label(it)} ${arrow(it)}".trimEnd() }
-                            ?: stringResource(Res.string.wav0_sort),
+                    text = selected?.let { label(it) } ?: stringResource(Res.string.wav0_sort),
                     style = MaterialTheme.typography.labelLarge,
                     color = if (selected != null) activeColor else idleColor,
                     maxLines = 1,
@@ -149,22 +140,22 @@ fun <T> Wav0SortControl(
                                 color = if (isSelected) activeColor else idleColor,
                             )
                         },
-                        trailingIcon =
-                            if (isSelected && arrow(option).isNotEmpty()) {
-                                { Text(arrow(option), color = activeColor) }
-                            } else {
-                                null
-                            },
                         onClick = {
                             expanded = false
-                            val own = defaultDirection(option) ?: SortDirection.ASCENDING
-                            when {
-                                !isSelected -> onSelect(option, own)
-                                defaultDirection(option) != null -> onSelect(option, (direction ?: own).flipped())
-                            }
+                            if (!isSelected) onSelect(option, defaultDirection(option) ?: SortDirection.ASCENDING)
                         },
                     )
                 }
+            }
+        }
+        val own = selected?.let(defaultDirection)
+        if (selected != null && own != null) {
+            val current = direction ?: own
+            IconButton(
+                onClick = { onSelect(selected, current.flipped()) },
+                modifier = Modifier.size(32.dp),
+            ) {
+                Text(if (current == own) "↓" else "↑", color = activeColor, style = MaterialTheme.typography.titleMedium)
             }
         }
         if (onClear != null) {

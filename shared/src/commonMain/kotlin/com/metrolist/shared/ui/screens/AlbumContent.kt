@@ -274,7 +274,7 @@ fun AlbumContent(
                         null
                     }
 
-                val headerContent: @Composable () -> Unit = {
+                val headerContent: @Composable (actions: (@Composable () -> Unit)?) -> Unit = { headerActions ->
                     AlbumHeader(
                         modifier = Modifier.onSecondaryClick(onMoreOptions),
                         titleModifier =
@@ -288,8 +288,8 @@ fun AlbumContent(
                         showMoreLabel = text.showMore,
                         showLessLabel = text.showLess,
                         mediumArtworkSize = mediumArtworkSize,
-                        // WAV0: the actions live in the row below, next to sort and search.
-                        actions = null,
+                        // WAV0: one layout everywhere: details, then the actions, then the description.
+                        actions = headerActions,
                     )
                 }
                 val showControls = sortAvailable || searchAvailable || showPlayback || onFavorite != null || download != null
@@ -326,7 +326,7 @@ fun AlbumContent(
                     actions = controlsContent.takeIf { showControls },
                     pane = {
                         header?.invoke()
-                        headerContent()
+                        headerContent(null)
                     },
                 ) {
                     DragScrollableColumn(
@@ -335,12 +335,6 @@ fun AlbumContent(
                         contentPadding = contentPadding,
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        val headerPadding = CollectionHeaderHorizontalPadding
-                        val controlsModifier =
-                            Modifier.padding(
-                                start = headerPadding,
-                                end = headerPadding,
-                            )
                         val itemModifier =
                             Modifier
                                 .widthIn(max = ContentMaxWidth)
@@ -356,13 +350,7 @@ fun AlbumContent(
                             }
 
                             item(key = "header") {
-                                Box(itemModifier) { headerContent() }
-                            }
-
-                            if (showControls) {
-                                item(key = "order_controls") {
-                                    Box(itemModifier.then(controlsModifier)) { controlsContent() }
-                                }
+                                Box(itemModifier) { headerContent(controlsContent.takeIf { showControls }) }
                             }
                         }
 

@@ -7,6 +7,8 @@
 
 package com.metrolist.shared.ui.design.expressive.components
 
+import com.metrolist.shared.ui.theme.rememberPlayerArtworkColorScheme
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.animation.core.Animatable
@@ -94,6 +96,64 @@ private val ExpressiveMiniPlayerProgressRingSize = 54.dp
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ExpressiveMiniPlayer(
+    song: SongItem,
+    isPlaying: Boolean,
+    isLoading: Boolean,
+    active: Boolean,
+    onTogglePlay: () -> Unit,
+    onSkipNext: () -> Unit,
+    onSkipPrevious: () -> Unit,
+    onExpand: () -> Unit,
+    canSkipNext: Boolean,
+    canSkipPrevious: Boolean,
+    playbackEnabled: Boolean,
+    swipeThresholdPx: Float,
+    isVisible: Boolean,
+    modifier: Modifier = Modifier,
+    swipeEnabled: Boolean = true,
+    progress: () -> Float = { 0f },
+    progressAvailable: Boolean = false,
+    onDpadExpand: () -> Unit = onExpand,
+    playbackActionLabel: String? = null,
+    playbackActionIcon: ImageVector? = null,
+) {
+    // WAV0: with cover colours on, the mini player takes the song's colours like the full player.
+    val artworkScheme =
+        if (Settings.shared.playerArtworkColors && Settings.shared.miniPlayerArtworkColors) {
+            rememberPlayerArtworkColorScheme(MaterialTheme.colorScheme.surface.luminance() < 0.5f)
+        } else {
+            null
+        }
+    val body = @Composable {
+        ExpressiveMiniPlayerBody(
+            song = song,
+            isPlaying = isPlaying,
+            isLoading = isLoading,
+            active = active,
+            onTogglePlay = onTogglePlay,
+            onSkipNext = onSkipNext,
+            onSkipPrevious = onSkipPrevious,
+            onExpand = onExpand,
+            canSkipNext = canSkipNext,
+            canSkipPrevious = canSkipPrevious,
+            playbackEnabled = playbackEnabled,
+            swipeThresholdPx = swipeThresholdPx,
+            isVisible = isVisible,
+            modifier = modifier,
+            swipeEnabled = swipeEnabled,
+            progress = progress,
+            progressAvailable = progressAvailable,
+            onDpadExpand = onDpadExpand,
+            playbackActionLabel = playbackActionLabel,
+            playbackActionIcon = playbackActionIcon,
+        )
+    }
+    if (artworkScheme != null) MaterialTheme(colorScheme = artworkScheme) { body() } else body()
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun ExpressiveMiniPlayerBody(
     song: SongItem,
     isPlaying: Boolean,
     isLoading: Boolean,

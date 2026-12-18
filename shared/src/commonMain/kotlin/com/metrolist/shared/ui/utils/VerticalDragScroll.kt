@@ -1,5 +1,17 @@
 package com.metrolist.shared.ui.utils
 
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.gestures.FlingBehavior
 import androidx.compose.foundation.gestures.ScrollableDefaults
@@ -57,7 +69,7 @@ fun DragScrollableColumn(
 ) {
     val flingBehavior = ScrollableDefaults.flingBehavior()
     LazyColumn(
-        modifier = modifier.verticalMouseDragScroll(state, userScrollEnabled, flingBehavior),
+        modifier = modifier.dismissKeyboardOnScroll().verticalMouseDragScroll(state, userScrollEnabled, flingBehavior),
         state = state,
         flingBehavior = flingBehavior,
         contentPadding = contentPadding,
@@ -83,7 +95,7 @@ fun DragScrollableGrid(
     val flingBehavior = ScrollableDefaults.flingBehavior()
     LazyVerticalGrid(
         columns = columns,
-        modifier = modifier.verticalMouseDragScroll(state, userScrollEnabled, flingBehavior),
+        modifier = modifier.dismissKeyboardOnScroll().verticalMouseDragScroll(state, userScrollEnabled, flingBehavior),
         state = state,
         flingBehavior = flingBehavior,
         contentPadding = contentPadding,
@@ -92,4 +104,42 @@ fun DragScrollableGrid(
         userScrollEnabled = userScrollEnabled,
         content = content,
     )
+}
+
+/**
+ * WAV0: a small drag on the list hides the keyboard and drops the text field's focus, so its
+ * cursor line goes away too. Does nothing while the keyboard is closed.
+ */
+@Composable
+fun Modifier.dismissKeyboardOnScroll(): Modifier {
+    val keyboard = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
+    val density = LocalDensity.current
+    val imeVisible = WindowInsets.ime.getBottom(density) > 0
+    val currentImeVisible by rememberUpdatedState(imeVisible)
+    val threshold = with(density) { 8.dp.toPx() }
+    val connection =
+        remember(keyboard, focusManager, threshold) {
+            object : NestedScrollConnection {
+                private var dragged = 0f
+
+                override fun onPreScroll(
+                    available: Offset,
+                    source: NestedScrollSource,
+                ): Offset {
+                    if (source != NestedScrollSource.UserInput || !currentImeVisible) {
+                        dragged = 0f
+                        return Offset.Zero
+                    }
+                    dragged += kotlin.math.abs(available.y)
+                    if (dragged >= threshold) {
+                        dragged = 0f
+                        keyboard?.hide()
+                        focusManager.clearFocus()
+                    }
+                    return Offset.Zero
+                }
+            }
+        }
+    return nestedScroll(connection)
 }

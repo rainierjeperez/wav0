@@ -891,11 +891,12 @@ private fun LibraryHeader(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                // WAV0: the same quiet sort button as playlists; the × returns to the library's own order.
+                // WAV0: the same sort button as playlists. The library's own order counts as nothing picked.
                 val ownOrder = LibrarySortType.RECENTLY_ADDED
+                val atOwnOrder = sortType == ownOrder && sorting.direction == ownOrder.defaultDirection
                 Wav0SortControl(
                     options = LibrarySortType.entries.filter { it.isAvailableFor(selectedFilter) },
-                    selected = sortType,
+                    selected = sortType.takeUnless { atOwnOrder },
                     direction = sorting.direction,
                     defaultDirection = { it.defaultDirection.takeUnless { _ -> it == LibrarySortType.MANUAL } },
                     label = { text.sortLabels.getValue(it) },
@@ -906,15 +907,15 @@ private fun LibraryHeader(
                         )
                     },
                     onClear =
-                        if (sortType != ownOrder || sorting.direction != ownOrder.defaultDirection) {
+                        if (atOwnOrder) {
+                            null
+                        } else {
                             {
                                 Settings.shared.setLibrarySorting(
                                     sortingFilter,
                                     LibrarySorting(LibraryContentSort.valueOf(ownOrder.name), ownOrder.defaultDirection),
                                 )
                             }
-                        } else {
-                            null
                         },
                     modifier = Modifier.weight(1f, fill = false),
                 )

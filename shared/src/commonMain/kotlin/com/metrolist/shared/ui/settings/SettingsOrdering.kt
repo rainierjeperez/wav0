@@ -56,6 +56,7 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                     listOf(
                         "themeMode",
                         "playerArtworkColors",
+                        "miniPlayerArtworkColors",
                         "fonts",
                         "appIcon",
                     )
@@ -122,7 +123,7 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                 }
 
                 SettingsPageId.LYRICS to "behavior" -> {
-                    listOf("showLyricsOnPlayer", "lyricsAutoScroll", "lyricsClickToSeek", "hideStatusBar")
+                    listOf("showLyricsOnPlayer", "lyricsAutoScroll", "lyricsClickToSeek")
                 }
 
                 SettingsPageId.LYRICS to "display" -> {

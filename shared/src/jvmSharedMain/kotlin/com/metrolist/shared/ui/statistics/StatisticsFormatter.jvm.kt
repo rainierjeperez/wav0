@@ -14,11 +14,13 @@ import java.util.Locale
 
 internal actual class StatisticsFormatter actual constructor(
     languageTag: String?,
+    actual val use24Hour: Boolean,
 ) {
     private val locale = languageTag?.let(Locale::forLanguageTag) ?: Locale.getDefault()
     private val numbers = NumberFormat.getIntegerInstance(locale)
     private val dates = DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale).withDecimalStyle(DecimalStyle.of(locale))
-    private val hours = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale).withDecimalStyle(DecimalStyle.of(locale))
+    private val hours =
+        DateTimeFormatter.ofPattern(if (use24Hour) "HH:mm" else "h:mm a", locale).withDecimalStyle(DecimalStyle.of(locale))
 
     actual fun number(value: Long): String = numbers.format(value)
 

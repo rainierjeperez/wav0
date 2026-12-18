@@ -101,6 +101,13 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 description = stringResource(Res.string.wav0_player_artwork_colors_description),
                 checked = settings.playerArtworkColors,
             ) { settings.playerArtworkColors = it }
+            switch(
+                id = "miniPlayerArtworkColors",
+                title = stringResource(Res.string.wav0_mini_player_artwork_colors),
+                description = stringResource(Res.string.wav0_mini_player_artwork_colors_description),
+                checked = settings.miniPlayerArtworkColors,
+                enabled = settings.playerArtworkColors,
+            ) { settings.miniPlayerArtworkColors = it }
             if (SettingsPageId.FONTS in host.availablePages) {
                 navigation(
                     id = "fonts",

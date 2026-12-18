@@ -82,7 +82,6 @@ actual fun IosAppearanceProvider(content: @Composable () -> Unit) {
 actual fun IosPlayerVisibilityEffect(
     expandedPlayerVisible: Boolean,
     lyricsVisible: Boolean,
-    lyricsFullscreenVisible: Boolean,
     isPlaying: Boolean,
 ) {
     val settings = Settings.shared
@@ -91,10 +90,8 @@ actual fun IosPlayerVisibilityEffect(
             keepScreenOnMode = settings.keepScreenOnMode,
             expandedPlayerVisible = expandedPlayerVisible,
             lyricsVisible = lyricsVisible,
-            lyricsFullscreenVisible = lyricsFullscreenVisible,
             isPlaying = isPlaying,
             immersivePlayer = settings.immersivePlayer,
-            hideStatusBarInLyricsFullscreen = settings.lyricsHideStatusBarInFullscreen,
         )
     IosKeepScreenOnEffect(deviceSettings.keepScreenAwake)
     val application = UIApplication.sharedApplication

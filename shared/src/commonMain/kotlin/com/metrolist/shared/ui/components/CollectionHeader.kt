@@ -47,6 +47,7 @@ internal fun CollectionHeader(
     mediumArtworkSize: Dp = 176.dp,
     artwork: @Composable (Modifier, Dp) -> Unit,
     actions: @Composable (() -> Unit)? = null,
+    footer: @Composable (ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val headerModifier =
@@ -80,6 +81,7 @@ internal fun CollectionHeader(
                 Spacer(Modifier.height(8.dp))
                 it()
             }
+            footer?.invoke(this)
         }
         return
     }
@@ -94,6 +96,7 @@ internal fun CollectionHeader(
             Spacer(Modifier.height(8.dp))
             it()
         }
+        footer?.invoke(this)
     }
 }
 

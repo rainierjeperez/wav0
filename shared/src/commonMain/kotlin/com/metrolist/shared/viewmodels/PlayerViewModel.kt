@@ -1144,6 +1144,12 @@ class PlayerViewModel(
         playerConnection.playNextQueueEntry(entryKey)
     }
 
+    /** WAV0: queues another copy of a queued song right after the current one; the original stays put. */
+    fun playNextCopyOfQueueEntry(entryKey: Long) {
+        val song = playerConnection.queueSong(entryKey) ?: return
+        playerConnection.addToQueue(song, playNext = true)
+    }
+
     fun blockCurrentArtist() {
         val song = playerConnection.currentSong.value ?: return
         val artist = song.artists.firstOrNull { it.id != null } ?: return

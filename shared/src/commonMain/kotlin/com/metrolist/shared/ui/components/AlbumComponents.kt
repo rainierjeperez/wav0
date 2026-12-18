@@ -60,6 +60,27 @@ fun AlbumHeader(
         mediumArtworkSize = mediumArtworkSize,
         artwork = { artworkModifier, cornerRadius -> AlbumHeaderArtwork(album, artworkModifier, cornerRadius) },
         actions = actions,
+        footer = {
+            AnimatedVisibility(
+                visible = !description.isNullOrBlank(),
+                enter =
+                    expandVertically(MaterialTheme.motionScheme.defaultSpatialSpec()) +
+                        fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()),
+                exit =
+                    shrinkVertically(MaterialTheme.motionScheme.defaultSpatialSpec()) +
+                        fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
+            ) {
+                Column {
+                    Spacer(Modifier.height(8.dp))
+                    ExpandableText(
+                        text = description.orEmpty(),
+                        collapsedMaxLines = Wav0PaneDescriptionLines,
+                        showMoreText = showMoreLabel,
+                        showLessText = showLessLabel,
+                    )
+                }
+            }
+        },
     ) {
         Text(
             text = album.title,
@@ -82,29 +103,10 @@ fun AlbumHeader(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        // WAV0: in the landscape side pane the actions come before the description, so they are always in view.
+        // WAV0: on every screen the actions come right after the details, and the description below them.
         LocalWav0PaneActions.current?.let { paneActions ->
             Spacer(Modifier.height(8.dp))
             paneActions()
-        }
-        AnimatedVisibility(
-            visible = !description.isNullOrBlank(),
-            enter =
-                expandVertically(MaterialTheme.motionScheme.defaultSpatialSpec()) +
-                    fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()),
-            exit =
-                shrinkVertically(MaterialTheme.motionScheme.defaultSpatialSpec()) +
-                    fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
-        ) {
-            Column {
-                Spacer(Modifier.height(8.dp))
-                ExpandableText(
-                    text = description.orEmpty(),
-                    collapsedMaxLines = Wav0PaneDescriptionLines,
-                    showMoreText = showMoreLabel,
-                    showLessText = showLessLabel,
-                )
-            }
         }
     }
 }

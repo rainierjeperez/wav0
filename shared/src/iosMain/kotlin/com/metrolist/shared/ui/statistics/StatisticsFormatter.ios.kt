@@ -19,6 +19,7 @@ import platform.Foundation.dateWithTimeIntervalSince1970
 @OptIn(ExperimentalForeignApi::class)
 internal actual class StatisticsFormatter actual constructor(
     languageTag: String?,
+    actual val use24Hour: Boolean,
 ) {
     private val selectedLocale = languageTag?.let { NSLocale(localeIdentifier = it) } ?: NSLocale.currentLocale
     private val numbers =
@@ -37,7 +38,7 @@ internal actual class StatisticsFormatter actual constructor(
     private val dates = formatter("yMMMMEEEEd")
     private val weekdays = formatter("EEE")
     private val months = formatter("LLL")
-    private val hours = formatter("jm")
+    private val hours = formatter(if (use24Hour) "Hm" else "hm")
 
     actual fun number(value: Long): String = requireNotNull(numbers.stringFromNumber(NSNumber(longLong = value)))
 
@@ -57,3 +58,7 @@ internal actual class StatisticsFormatter actual constructor(
 
 @OptIn(ExperimentalForeignApi::class)
 internal actual fun statisticsFirstDayOfWeek(): DayOfWeek = DayOfWeek.entries[(NSCalendar.currentCalendar.firstWeekday.toInt() + 5) % 7]
+
+@androidx.compose.runtime.Composable
+internal actual fun systemUses24HourClock(): Boolean =
+    NSDateFormatter.dateFormatFromTemplate("j", 0u, NSLocale.currentLocale)?.contains('a') != true

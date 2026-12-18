@@ -98,10 +98,16 @@ fun rememberMetrolistSettingsRegistry(
                         )
                     }
 
+                    SettingsPageId.NOTIFICATIONS -> {
+                        listOf(
+                            Res.string.updates_notifications,
+                            Res.string.updates_notification_settings,
+                        )
+                    }
+
                     SettingsPageId.UPDATES -> {
                         listOf(
                             Res.string.updates_auto_check,
-                            Res.string.updates_notifications,
                             Res.string.updates_check,
                         )
                     }
@@ -189,6 +195,13 @@ fun rememberMetrolistSettingsRegistry(
         SettingsTone.GOLD,
     )
     customPage(
+        SettingsPageId.NOTIFICATIONS,
+        stringResource(Res.string.wav0_notifications_title),
+        stringResource(Res.string.wav0_notifications_overview),
+        MetrolistIcons.Outlined.NotificationsNone,
+        SettingsTone.NEUTRAL,
+    )
+    customPage(
         SettingsPageId.UPDATES,
         stringResource(Res.string.settings_updates_title),
         settingsPageSubtitle(stringResource(Res.string.settings_updates_overview), host.updateSummary),
@@ -252,6 +265,7 @@ fun rememberMetrolistSettingsRegistry(
     builder.rootGroup(
         stringResource(Res.string.settings_application_about),
         *listOf(
+            SettingsPageId.NOTIFICATIONS,
             SettingsPageId.UPDATES,
             SettingsPageId.SUPPORTED_LINKS,
             SettingsPageId.ABOUT,

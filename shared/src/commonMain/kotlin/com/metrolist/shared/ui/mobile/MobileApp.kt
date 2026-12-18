@@ -2105,7 +2105,6 @@ fun MobileApp(
                     IosPlayerVisibilityEffect(
                         expandedPlayerVisible = expandedPlayerVisible,
                         lyricsVisible = playerUiState.isLyricsVisible,
-                        lyricsFullscreenVisible = playerUiState.isLyricsVisible && playerUiState.isLyricsExpanded,
                         isPlaying = playerUiState.isPlaying,
                     )
                     CompositionLocalProvider(

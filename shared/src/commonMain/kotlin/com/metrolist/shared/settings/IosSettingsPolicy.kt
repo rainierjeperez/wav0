@@ -48,16 +48,13 @@ internal fun mapIosDeviceSettings(
     keepScreenOnMode: KeepScreenOnMode,
     expandedPlayerVisible: Boolean,
     lyricsVisible: Boolean,
-    lyricsFullscreenVisible: Boolean,
     isPlaying: Boolean,
     immersivePlayer: Boolean,
-    hideStatusBarInLyricsFullscreen: Boolean,
 ): IosDeviceSettings =
     IosDeviceSettings(
         keepScreenAwake = expandedPlayerVisible && keepScreenOnMode.keepsAwake(isPlaying, lyricsVisible),
         hideStatusBar =
-            expandedPlayerVisible &&
-                (immersivePlayer || (hideStatusBarInLyricsFullscreen && lyricsFullscreenVisible)),
+            expandedPlayerVisible && immersivePlayer,
     )
 
 internal fun isValidFontImport(

@@ -294,16 +294,27 @@ private fun HeatmapCell(
     }
 }
 
+// WAV0: the app is black and white, so activity has its own warm scale: yellow, orange, then red.
+private val ActivityScale =
+    listOf(
+        Color(0xFFFFD54F),
+        Color(0xFFFFA726),
+        Color(0xFFFB8C00),
+        Color(0xFFF4511E),
+        Color(0xFFD32F2F),
+    )
+
 @Composable
 private fun activityColor(
     bucket: Int,
     lastBucket: Int,
-): Color =
-    if (bucket == 0) {
-        MaterialTheme.colorScheme.surfaceContainerHighest
-    } else {
-        lerp(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.primary, bucket.toFloat() / lastBucket)
-    }
+): Color {
+    if (bucket <= 0) return MaterialTheme.colorScheme.surfaceContainerHighest
+    val position = (bucket - 1).toFloat() / (lastBucket - 1).coerceAtLeast(1) * ActivityScale.lastIndex
+    val lower = position.toInt().coerceIn(0, ActivityScale.lastIndex)
+    val upper = (lower + 1).coerceAtMost(ActivityScale.lastIndex)
+    return lerp(ActivityScale[lower], ActivityScale[upper], position - lower)
+}
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -392,13 +403,13 @@ internal fun HourlyActivityChart(hourlyStats: Map<Int, Int>) {
                                         contentAlignment = Alignment.Center,
                                     ) {
                                         Text(
-                                            formatter.number(hour.toLong()),
+                                            formatter.axisHour(hour),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                                         )
                                     }
                                 } else if (hour % 3 == 0 || hour == 23) {
-                                    Text(formatter.number(hour.toLong()), style = MaterialTheme.typography.labelSmall)
+                                    Text(formatter.axisHour(hour), style = MaterialTheme.typography.labelSmall)
                                 }
                             }
                         }

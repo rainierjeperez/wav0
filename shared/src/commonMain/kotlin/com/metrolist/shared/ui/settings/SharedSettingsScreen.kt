@@ -11,6 +11,8 @@
 
 package com.metrolist.shared.ui.settings
 
+import com.metrolist.shared.generated.resources.Res
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -245,6 +247,7 @@ internal fun SharedSettingsRegistryScreen(
                 spacing = 0.dp,
                 firstPane = {
                     SettingsNavigationPane(
+                        banner = settingsUpdateBanner(host) { openPage(SettingsPageId.UPDATES) },
                         registry = registry,
                         selectedPageId = registry.pages.firstOrNull { it.id.name == pageStack.firstOrNull() }?.id ?: detailPageId,
                         bottomContentPadding = host.bottomContentPadding,
@@ -413,6 +416,7 @@ private fun CompactSettingsHome(
     ) { padding ->
         Box(Modifier) {
             SettingsHomeList(
+                banner = settingsUpdateBanner(host) { onPageSelected(SettingsPageId.UPDATES) },
                 registry = registry,
                 listState = listState,
                 customPageIcons = host.customPageIcons,
@@ -527,6 +531,7 @@ private fun CompactSettingsDetail(
 
 @Composable
 private fun SettingsNavigationPane(
+    banner: (@Composable () -> Unit)?,
     registry: SettingsUiRegistry,
     selectedPageId: SettingsPageId?,
     bottomContentPadding: Dp,
@@ -546,6 +551,7 @@ private fun SettingsNavigationPane(
                 contentPadding = PaddingValues(bottom = bottomContentPadding),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
+                banner?.let { item("updateBanner") { it() } }
                 registry.rootGroups.filter { it.pages.isNotEmpty() }.forEach { group ->
                     item(group.title) {
                         Text(
@@ -583,6 +589,7 @@ private fun SettingsNavigationPane(
 
 @Composable
 private fun SettingsHomeList(
+    banner: (@Composable () -> Unit)?,
     registry: SettingsUiRegistry,
     listState: LazyListState,
     customPageIcons: Map<SettingsPageId, @Composable (Color) -> Unit>,
@@ -599,6 +606,7 @@ private fun SettingsHomeList(
         contentPadding = contentPadding,
         verticalArrangement = Arrangement.spacedBy(if (query.isBlank()) 16.dp else 4.dp),
     ) {
+        banner?.let { item("updateBanner") { Box(Modifier.padding(horizontal = 16.dp)) { it() } } }
         if (showSearch) {
             item("search") {
                 SettingsSearchField(
@@ -1389,3 +1397,38 @@ private fun Modifier.settingsValueWidth() =
         val placeable = measurable.measure(constraints.copy(minWidth = 0, maxWidth = maxWidth))
         layout(placeable.width, placeable.height) { placeable.place(0, 0) }
     }
+
+/** WAV0: the alert at the very top of Settings while a new version is waiting; it opens Updates. */
+private fun settingsUpdateBanner(
+    host: SharedSettingsHost,
+    onClick: () -> Unit,
+): (@Composable () -> Unit)? {
+    if (!host.updateAvailable || SettingsPageId.UPDATES !in host.availablePages) return null
+    return {
+        Surface(
+            onClick = onClick,
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.errorContainer,
+            contentColor = MaterialTheme.colorScheme.onErrorContainer,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Row(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier.size(24.dp).background(MaterialTheme.colorScheme.error, CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("!", color = MaterialTheme.colorScheme.onError, fontWeight = FontWeight.Bold)
+                }
+                Spacer(Modifier.width(12.dp))
+                Text(
+                    text = stringResource(Res.string.settings_updates_available_description),
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+    }
+}

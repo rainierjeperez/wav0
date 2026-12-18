@@ -125,12 +125,6 @@ internal fun SettingsUiRegistryBuilder.registerLyricsSettings(host: SharedSettin
                 description = stringResource(Res.string.lyrics_show_on_player_desc),
                 checked = settings.showLyricsOnPlayer,
             ) { settings.showLyricsOnPlayer = it }
-            switch(
-                id = "hideStatusBar",
-                title = stringResource(Res.string.lyrics_hide_status_bar_fullscreen),
-                description = stringResource(Res.string.lyrics_hide_status_bar_fullscreen_desc),
-                checked = settings.lyricsHideStatusBarInFullscreen,
-            ) { settings.lyricsHideStatusBarInFullscreen = it }
         }
         group("display", stringResource(Res.string.lyrics_display)) {
             val colorChoices =
