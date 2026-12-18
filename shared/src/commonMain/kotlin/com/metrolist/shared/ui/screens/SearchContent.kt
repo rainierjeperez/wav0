@@ -7,6 +7,8 @@
 
 package com.metrolist.shared.ui.screens
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -61,11 +63,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -123,7 +123,6 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.model.displayThumbnailUrl
 import com.metrolist.shared.model.filterAvailableSearchFilters
-import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.model.isVideoShelf
 import com.metrolist.shared.model.speedDialItemId
 import com.metrolist.shared.model.thumbnailAspectRatio
@@ -1729,15 +1728,7 @@ private fun TopResultCard(
                                             style =
                                                 if (isWide) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleLarge,
                                             fontWeight = FontWeight.Bold,
-                                            maxLines =
-                                                if (mainItem is SongItem &&
-                                                    !mainItem.isPodcast &&
-                                                    Settings.shared.multilineSongTitles
-                                                ) {
-                                                    3
-                                                } else {
-                                                    1
-                                                },
+                                            maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
                                         )
                                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1993,12 +1984,7 @@ private fun TopResultItem(
                 text = item.displayTitle,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                maxLines =
-                    if (item is SongItem && !item.isPodcast && Settings.shared.multilineSongTitles) {
-                        3
-                    } else {
-                        1
-                    },
+                maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = if (isCurrentSong) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
             )

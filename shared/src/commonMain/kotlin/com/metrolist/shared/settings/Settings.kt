@@ -24,7 +24,6 @@ import com.metrolist.shared.constants.AndroidCustomFontFileKey
 import com.metrolist.shared.constants.AndroidCustomFontNameKey
 import com.metrolist.shared.constants.AndroidLastStorageAuditKey
 import com.metrolist.shared.constants.AndroidLastTrackedPlaylistSyncKey
-import com.metrolist.shared.constants.AndroidRefreshRateModeKey
 import com.metrolist.shared.constants.AndroidStorageAuditLocationKey
 import com.metrolist.shared.constants.AnimatedArtworkCacheSizeKey
 import com.metrolist.shared.constants.AnimatedCoverCacheJsonKey
@@ -63,7 +62,6 @@ import com.metrolist.shared.constants.DefaultOpenTabKey
 import com.metrolist.shared.constants.DelegatedSessionDataSyncIdKey
 import com.metrolist.shared.constants.DelegatedSessionIdKey
 import com.metrolist.shared.constants.DeletedPlaylistIdsJsonKey
-import com.metrolist.shared.constants.DensityScaleKey
 import com.metrolist.shared.constants.DesktopLyricsPaneWidthKey
 import com.metrolist.shared.constants.DesktopQueuePaneWidthKey
 import com.metrolist.shared.constants.DesktopRenderBackendKey
@@ -83,7 +81,6 @@ import com.metrolist.shared.constants.DownloadQueueJsonKey
 import com.metrolist.shared.constants.DownloadedCollectionSortDirectionKey
 import com.metrolist.shared.constants.DownloadedCollectionSortKey
 import com.metrolist.shared.constants.EnableHapticFeedbackKey
-import com.metrolist.shared.constants.EnableLandscapeScalingKey
 import com.metrolist.shared.constants.EqualizerActiveProfileIdKey
 import com.metrolist.shared.constants.EqualizerCurrentProfileJsonKey
 import com.metrolist.shared.constants.EqualizerEnabledKey
@@ -142,7 +139,6 @@ import com.metrolist.shared.constants.LyricsShowOriginalLyricsKey
 import com.metrolist.shared.constants.LyricsYoutubeCaptionsEnabledKey
 import com.metrolist.shared.constants.MetroEasterEggUnlockedKey
 import com.metrolist.shared.constants.MinimumSongDurationSecondsKey
-import com.metrolist.shared.constants.MultilineSongTitlesKey
 import com.metrolist.shared.constants.MusicVideoCacheJsonKey
 import com.metrolist.shared.constants.MusicVideoQualityKey
 import com.metrolist.shared.constants.PauseOnMuteKey
@@ -151,7 +147,6 @@ import com.metrolist.shared.constants.PendingRemoteLibraryRemovalKeysJsonKey
 import com.metrolist.shared.constants.PendingSongVotesJsonKey
 import com.metrolist.shared.constants.PersistentPlaybackPositionKey
 import com.metrolist.shared.constants.PinMiniplayerOnHyprlandKey
-import com.metrolist.shared.constants.PlayVideosInMiniPlayerKey
 import com.metrolist.shared.constants.PlaybackClientHealthJsonKey
 import com.metrolist.shared.constants.PlaybackClientStatsJsonKey
 import com.metrolist.shared.constants.PlaybackClientStatsLaunchesKey
@@ -372,7 +367,8 @@ class Settings(
     var appLayout by preference(AppLayout.EXPRESS)
     var showMiniplayer by preference(false)
     var videoViewerVisible by preference(VideoViewerVisibleKey, false)
-    var playVideosInMiniPlayer by preference(PlayVideosInMiniPlayerKey, false)
+    // WAV0: the song's progress as a ring around the mini player's cover.
+    var miniPlayerProgressRing by preference(true)
     var showMiniPlayerPlaylistButton by preference(ShowMiniPlayerPlaylistButtonKey, true)
     var showMiniPlayerLikeButton by preference(ShowMiniPlayerLikeButtonKey, true)
     var showMiniPlayerSubscribeButton by preference(ShowMiniPlayerSubscribeButtonKey, false)
@@ -422,10 +418,6 @@ class Settings(
     var useRoundedRectPlayButton by preference(false)
     var immersivePlayer by preference(false)
     var isExpanded by preference(false)
-    var densityScaleFactor by preference(DensityScaleKey, 1f)
-    var androidRefreshRateMode by preference(AndroidRefreshRateModeKey, AndroidRefreshRateMode.SYSTEM)
-    var enableLandscapeScaling by preference(EnableLandscapeScalingKey, false)
-    var multilineSongTitles by preference(MultilineSongTitlesKey, false)
     var forceBottomNavBar by preference(ForceBottomNavBarKey, false)
     var slimNavBar by preference(SlimNavBarKey, false)
     var floatingSearch by preference(false)
@@ -496,10 +488,6 @@ class Settings(
     var subtitleTextSize by preference(16f)
     var lyricsClickToSeek by preference(true)
     var showLyricsOnPlayer by preference(ShowLyricsOnPlayerKey, false)
-    // WAV0: the active lyrics line always sits above the artwork.
-    var activeLyricsAboveArtwork: Boolean
-        get() = true
-        set(@Suppress("UNUSED_PARAMETER") value) {}
     var lyricsActiveByRealTiming by preference(LyricsActiveByRealTimingKey, false)
     var lyricsProgressiveBlur by preference(LyricsProgressiveBlurKey, false)
 
@@ -736,7 +724,6 @@ class Settings(
         get() = classicRecommendations || !hasSupportedYouTubeAuthCookie(innerTubeCookie)
 
     var disableLoadMoreWhenRepeatAll by preference(false)
-    var preventDuplicateTracksInQueue by preference(false)
     var innerTubeCookie by preference("")
     var isQueueLocked by preference(true)
     var playerConfigRemoteJson by preference("")

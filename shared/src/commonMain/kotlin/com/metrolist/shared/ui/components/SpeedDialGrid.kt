@@ -1,5 +1,7 @@
 package com.metrolist.shared.ui.components
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.fadeIn
@@ -11,7 +13,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.focusGroup
-import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.gestures.snapping.SnapPosition
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.Arrangement
@@ -21,7 +22,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -49,14 +49,12 @@ import androidx.compose.material3.toPath
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
@@ -95,7 +93,6 @@ import androidx.graphics.shapes.RoundedPolygon
 import androidx.graphics.shapes.rectangle
 import com.metrolist.shared.constants.GridThumbnailHeight
 import com.metrolist.shared.constants.GridTileSpacing
-import com.metrolist.shared.constants.ThumbnailCornerRadius
 import com.metrolist.shared.constants.speedDialLayout
 import com.metrolist.shared.constants.thumbnailHeight
 import com.metrolist.shared.generated.resources.Res
@@ -105,14 +102,12 @@ import com.metrolist.shared.generated.resources.view_artist
 import com.metrolist.shared.generated.resources.view_podcast
 import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.ArtistItem
-import com.metrolist.shared.model.EpisodeItem
 import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.PodcastItem
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.model.canonicalHomeItemId
 import com.metrolist.shared.model.displayThumbnailUrl
-import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongMetadataState
@@ -464,8 +459,6 @@ fun SpeedDialGridItem(
 ) {
     if (item.isHiddenByAiLabel()) return
     val displayItem = if (item is PlaylistItem) localizedBuiltinPlaylist(item) else item
-    val multilineSongTitle = item is SongItem && !item.isPodcast && Settings.shared.multilineSongTitles
-    var captionHeightPx by remember { mutableIntStateOf(0) }
     val shape = RoundedCornerShape(12.dp)
     val artworkShape =
         when (item) {
@@ -523,12 +516,11 @@ fun SpeedDialGridItem(
                 Modifier
                     .fillMaxSize()
                     .drawWithCache {
-                        val gradientEnd = (size.height - if (multilineSongTitle) captionHeightPx else 0).coerceAtLeast(1f)
                         val scrim =
                             Brush.verticalGradient(
                                 colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.8f)),
-                                startY = if (multilineSongTitle) 0f else size.height / 2f,
-                                endY = gradientEnd,
+                                startY = size.height / 2f,
+                                endY = size.height,
                             )
                         onDrawBehind { drawRect(scrim) }
                     },
@@ -539,7 +531,6 @@ fun SpeedDialGridItem(
                 Modifier
                     .align(Alignment.BottomStart)
                     .fillMaxWidth()
-                    .then(if (multilineSongTitle) Modifier.onSizeChanged { captionHeightPx = it.height } else Modifier)
                     .padding(7.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -554,7 +545,7 @@ fun SpeedDialGridItem(
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Medium,
                 color = Color.White,
-                maxLines = if (multilineSongTitle) 3 else 1,
+                maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )

@@ -2,12 +2,13 @@
 
 package com.metrolist.shared.ui.screens
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import com.metrolist.shared.ui.components.WavStarGold
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -50,8 +51,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SplitButtonDefaults
-import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -65,13 +64,11 @@ import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
@@ -83,7 +80,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -154,7 +150,6 @@ import com.metrolist.shared.model.isVideoShelf
 import com.metrolist.shared.model.previewAspectRatio
 import com.metrolist.shared.model.previewThumbnailUrl
 import com.metrolist.shared.settings.BlockedContent
-import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.settings.displayTitle
 import com.metrolist.shared.state.SongMetadataState
@@ -171,13 +166,11 @@ import com.metrolist.shared.ui.components.VideoShelf
 import com.metrolist.shared.ui.components.YTGridItem
 import com.metrolist.shared.ui.components.YTListItem
 import com.metrolist.shared.ui.components.animateCurrentSongColors
-import com.metrolist.shared.ui.components.animatedCurrentSongArtworkShape
 import com.metrolist.shared.ui.components.carouselArtworkShape
 import com.metrolist.shared.ui.components.currentSongSemantics
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.components.isHiddenByAiLabel
 import com.metrolist.shared.ui.components.loadingShimmer
-import com.metrolist.shared.ui.components.rememberCurrentSongArtworkRotation
 import com.metrolist.shared.ui.components.squareArtworkSlot
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.icons.SongStatusIcons
@@ -1897,8 +1890,7 @@ private fun ArtistCompactSongColumn(
                 val isLiked = isSongLiked?.invoke(song.id) == true
                 val row: @Composable () -> Unit = {
                     val colors = animateCurrentSongColors(isCurrent)
-                    val artworkShape = animatedCurrentSongArtworkShape(isCurrent, RoundedCornerShape(6.dp))
-                    val artworkRotation by rememberCurrentSongArtworkRotation(isCurrent, isSongPlaying)
+                    val artworkShape = RoundedCornerShape(6.dp)
                     Row(
                         modifier =
                             Modifier
@@ -1914,16 +1906,14 @@ private fun ArtistCompactSongColumn(
                     ) {
                         Box(
                             Modifier
-                                .squareArtworkSlot(44.dp, if (isCurrent) 1f else song.previewAspectRatio)
-                                .graphicsLayer { rotationZ = artworkRotation }
+                                .squareArtworkSlot(44.dp, song.previewAspectRatio)
                                 .clip(artworkShape),
                             contentAlignment = Alignment.Center,
                         ) {
                             Box(
                                 modifier =
                                     Modifier
-                                        .fillMaxSize()
-                                        .graphicsLayer { rotationZ = -artworkRotation },
+                                        .fillMaxSize(),
                             ) {
                                 AsyncImage(
                                     url = song.previewThumbnailUrl,
@@ -2067,8 +2057,7 @@ private fun ArtistSongListItem(
     val colors = animateCurrentSongColors(isCurrent)
     val contentColor = colors.content
     val subtitleColor = colors.subtitle
-    val artworkShape = animatedCurrentSongArtworkShape(isCurrent, RoundedCornerShape(4.dp))
-    val artworkRotation by rememberCurrentSongArtworkRotation(isCurrent, isPlaying)
+    val artworkShape = RoundedCornerShape(4.dp)
     Row(
         modifier =
             Modifier
@@ -2084,16 +2073,14 @@ private fun ArtistSongListItem(
     ) {
         Box(
             Modifier
-                .squareArtworkSlot(40.dp, if (isCurrent) 1f else song.previewAspectRatio)
-                .graphicsLayer { rotationZ = artworkRotation }
+                .squareArtworkSlot(40.dp, song.previewAspectRatio)
                 .clip(artworkShape),
             contentAlignment = Alignment.Center,
         ) {
             Box(
                 modifier =
                     Modifier
-                        .fillMaxSize()
-                        .graphicsLayer { rotationZ = -artworkRotation },
+                        .fillMaxSize(),
             ) {
                 AsyncImage(url = song.previewThumbnailUrl, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
             }
@@ -2176,7 +2163,7 @@ private fun ArtistSongTitleRow(
             style = style,
             fontWeight = fontWeight,
             color = color,
-            maxLines = if (Settings.shared.multilineSongTitles) 3 else 1,
+            maxLines = 1,
         )
         if (SongMetadataState.isInLibraryAsState(song)) {
             Icon(

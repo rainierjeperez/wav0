@@ -2,6 +2,8 @@
 
 package com.metrolist.shared.ui.screens
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.expandVertically
@@ -20,10 +22,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyListDefaults
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.layout.LazyLayoutCacheWindow
@@ -49,11 +49,9 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -80,7 +78,6 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.metrolist.shared.constants.CarouselItemCornerRadius
 import com.metrolist.shared.constants.CarouselItemSize
 import com.metrolist.shared.constants.CarouselItemSpacing
-import com.metrolist.shared.constants.GridCaptionSafeSpace
 import com.metrolist.shared.constants.GridScreenPadding
 import com.metrolist.shared.constants.GridTileSpacing
 import com.metrolist.shared.constants.currentGridThumbnailHeight
@@ -98,10 +95,8 @@ import com.metrolist.shared.model.PodcastItem
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.model.canonicalHomeItemId
-import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.model.isVideoShelf
 import com.metrolist.shared.settings.LibraryFilterType
-import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.DesktopHorizontalScrollControls
@@ -1070,22 +1065,7 @@ private fun HomeGallery(
     content: @Composable (Int, YTItem) -> Unit,
 ) {
     val pageCount = (shelf.items.size + rows - 1) / rows
-    val effectiveRowHeight =
-        if (Settings.shared.multilineSongTitles &&
-            shelf.items.any { it is SongItem && !it.isPodcast }
-        ) {
-            val standardCaptionHeight = gridCaptionHeight(isWide)
-            val artworkHeight = (rowHeight - standardCaptionHeight).coerceAtLeast(0.dp)
-            val multilineCaptionHeight =
-                with(LocalDensity.current) {
-                    val titleStyle = if (isWide) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleSmall
-                    val subtitleLineHeight = if (isWide) 16.sp else 12.sp
-                    titleStyle.lineHeight.toDp() * 3 + subtitleLineHeight.toDp() + 4.dp + GridCaptionSafeSpace
-                }
-            rowHeight.coerceAtLeast(artworkHeight + multilineCaptionHeight)
-        } else {
-            rowHeight
-        }
+    val effectiveRowHeight = rowHeight
     val galleryModifier =
         Modifier.fillMaxWidth().height(effectiveRowHeight * rows + rowSpacing * (rows - 1)).clipToBounds()
     val contentPadding = PaddingValues(horizontal = if (isWide) 24.dp else GridScreenPadding)

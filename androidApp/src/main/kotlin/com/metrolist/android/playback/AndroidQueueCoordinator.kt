@@ -930,7 +930,7 @@ internal class AndroidQueueCoordinator(
                 MusicQueue().apply {
                     restore(current)
                     generatedIndices.asReversed().forEach(::removeQueueItem)
-                    enqueueSongs(this, additions, playNext = false, Settings.shared.preventDuplicateTracksInQueue)
+                    enqueueSongs(this, additions, playNext = false)
                 }
             if (!acceptCandidate(candidate.snapshot()) || !isCurrent() || player.queueSnapshots.value != current) return false
         }

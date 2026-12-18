@@ -12,15 +12,11 @@
 package com.metrolist.shared.ui.settings
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import com.metrolist.shared.generated.resources.*
-import com.metrolist.shared.settings.AndroidRefreshRateMode
 import com.metrolist.shared.settings.AnimatedCoverResolution
-import com.metrolist.shared.settings.DensityScale
 import com.metrolist.shared.settings.MusicVideoQuality
 import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.PlayerThumbnailStyle
@@ -30,7 +26,6 @@ import com.metrolist.shared.settings.normalizeDefaultOpenTab
 import com.metrolist.shared.settings.updateDefaultOpenTab
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
-import kotlin.math.roundToInt
 
 @Composable
 internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSettingsHost) {
@@ -115,77 +110,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 )
             }
         }
-        group("listAppearance", stringResource(Res.string.appearance_misc)) {
-            switch(
-                id = "multilineSongTitles",
-                title = stringResource(Res.string.multiline_song_titles),
-                description = stringResource(Res.string.multiline_song_titles_description),
-                checked = settings.multilineSongTitles,
-            ) { settings.multilineSongTitles = it }
-        }
-        if (host.platform == SettingsPlatform.ANDROID || host.platform == SettingsPlatform.IOS
-        ) {
-            val densityChoices =
-                DensityScale.entries.map { scale ->
-                    SettingsChoice(
-                        scale.name,
-                        stringResource(
-                            when (scale) {
-                                DensityScale.MASSIVE -> Res.string.density_massive
-                                DensityScale.HUGE -> Res.string.density_huge
-                                DensityScale.EXTRA_LARGE -> Res.string.density_extra_large
-                                DensityScale.LARGE -> Res.string.density_large
-                                DensityScale.SLIGHTLY_LARGE -> Res.string.density_slightly_large
-                                DensityScale.NATIVE -> Res.string.density_native
-                                DensityScale.SLIGHTLY_COMPACT -> Res.string.density_slightly_compact
-                                DensityScale.COMPACT -> Res.string.density_compact
-                                DensityScale.VERY_COMPACT -> Res.string.density_very_compact
-                                DensityScale.ULTRA_COMPACT -> Res.string.density_ultra_compact
-                            },
-                        ),
-                    )
-                }
-            val selectedDensity = DensityScale.fromValue(settings.densityScaleFactor)
-            group("displayDensity", stringResource(Res.string.display_settings)) {
-                if (host.platform == SettingsPlatform.ANDROID) {
-                    val refreshRateChoices =
-                        listOf(
-                            SettingsChoice(AndroidRefreshRateMode.SYSTEM.name, stringResource(Res.string.refresh_rate_system)),
-                            SettingsChoice(AndroidRefreshRateMode.MAXIMUM.name, stringResource(Res.string.refresh_rate_maximum)),
-                            SettingsChoice(AndroidRefreshRateMode.HZ_90.name, stringResource(Res.string.refresh_rate_90)),
-                            SettingsChoice(AndroidRefreshRateMode.HZ_120.name, stringResource(Res.string.refresh_rate_120)),
-                            SettingsChoice(AndroidRefreshRateMode.HZ_144.name, stringResource(Res.string.refresh_rate_144)),
-                            SettingsChoice(AndroidRefreshRateMode.HZ_165.name, stringResource(Res.string.refresh_rate_165)),
-                            SettingsChoice(AndroidRefreshRateMode.HZ_185.name, stringResource(Res.string.refresh_rate_185)),
-                        )
-                    val selectedRefreshRate = settings.androidRefreshRateMode
-                    choice(
-                        id = "androidRefreshRate",
-                        title = stringResource(Res.string.refresh_rate_title),
-                        valueLabel = refreshRateChoices.first { it.id == selectedRefreshRate.name }.label,
-                        choices = refreshRateChoices,
-                        selectedChoiceId = selectedRefreshRate.name,
-                        description = stringResource(Res.string.refresh_rate_description),
-                    ) { settings.androidRefreshRateMode = AndroidRefreshRateMode.valueOf(it) }
-                }
-                choice(
-                    id = "densityScaleFactor",
-                    title = stringResource(Res.string.display_density),
-                    valueLabel = densityChoices.first { it.id == selectedDensity.name }.label,
-                    choices = densityChoices,
-                    selectedChoiceId = selectedDensity.name,
-                    description = stringResource(Res.string.settings_interface_density_summary),
-                ) { settings.densityScaleFactor = DensityScale.valueOf(it).value }
-                if (host.platform == SettingsPlatform.ANDROID) {
-                    switch(
-                        id = "enableLandscapeScaling",
-                        title = stringResource(Res.string.enable_landscape_scaling),
-                        description = stringResource(Res.string.enable_landscape_scaling_desc),
-                        checked = settings.enableLandscapeScaling,
-                    ) { settings.enableLandscapeScaling = it }
-                }
-            }
-        }
         group("playerAppearance", stringResource(Res.string.appearance_player)) {
             if (SettingsPageId.PLAYER_STYLE in host.availablePages) {
                 navigation(
@@ -204,11 +128,11 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 )
             }
             switch(
-                id = "playVideosInMiniPlayer",
-                title = stringResource(Res.string.appearance_play_videos_in_mini_player),
-                description = stringResource(Res.string.appearance_play_videos_in_mini_player_desc),
-                checked = settings.playVideosInMiniPlayer,
-            ) { settings.playVideosInMiniPlayer = it }
+                id = "miniPlayerProgressRing",
+                title = stringResource(Res.string.mini_player_progress_overlay),
+                description = stringResource(Res.string.settings_mini_player_progress_summary),
+                checked = settings.miniPlayerProgressRing,
+            ) { settings.miniPlayerProgressRing = it }
         }
         group("tabs", stringResource(Res.string.appearance_navigation_tabs)) {
             switch(

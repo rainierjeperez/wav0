@@ -174,26 +174,6 @@ enum class MiniPlayerType {
     EXPRESSIVE,
 }
 
-enum class DensityScale(
-    val value: Float,
-) {
-    MASSIVE(2.00f),
-    HUGE(1.75f),
-    EXTRA_LARGE(1.50f),
-    LARGE(1.25f),
-    SLIGHTLY_LARGE(1.15f),
-    NATIVE(1f),
-    SLIGHTLY_COMPACT(0.85f),
-    COMPACT(0.75f),
-    VERY_COMPACT(0.65f),
-    ULTRA_COMPACT(0.55f),
-    ;
-
-    companion object {
-        fun fromValue(value: Float): DensityScale = entries.find { it.value == value } ?: NATIVE
-    }
-}
-
 enum class GridItemSize {
     BIG,
     SMALL,

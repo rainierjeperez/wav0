@@ -212,7 +212,6 @@ import java.io.File
 import java.io.IOException
 import java.net.InetAddress
 import java.net.URI
-import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeoutException
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
@@ -3280,7 +3279,6 @@ class MusicService :
         enqueueOrStartQueue(
             songs = songs,
             currentSong = player.currentSong.value,
-            preventDuplicates = Settings.shared.preventDuplicateTracksInQueue,
             startQueue = { additions, startPlaying ->
                 val prepared = additions.map(SongItem::asManuallyAddedQueueItem)
                 replaceQueueSession(prepared, 0, null, finite = true) {

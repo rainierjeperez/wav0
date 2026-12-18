@@ -281,12 +281,6 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                 checked = settings.persistentShuffleAcrossQueues,
             ) { settings.persistentShuffleAcrossQueues = it }
             switch(
-                id = "preventDuplicates",
-                title = stringResource(Res.string.prevent_duplicate_tracks_in_queue),
-                description = stringResource(Res.string.prevent_duplicate_tracks_in_queue_desc),
-                checked = settings.preventDuplicateTracksInQueue,
-            ) { settings.preventDuplicateTracksInQueue = it }
-            switch(
                 id = "autoLoadMore",
                 title = stringResource(Res.string.auto_load_more),
                 description = stringResource(Res.string.auto_load_more_desc),

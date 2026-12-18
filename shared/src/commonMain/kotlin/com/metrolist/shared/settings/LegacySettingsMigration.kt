@@ -6,10 +6,8 @@ import com.metrolist.shared.constants.AnimatedArtworkCacheSizeKey
 import com.metrolist.shared.constants.AnimatedCoverCacheSizeKey
 import com.metrolist.shared.constants.AnimatedCoverResolutionKey
 import com.metrolist.shared.constants.CanvasCacheSizeKey
-import com.metrolist.shared.constants.DensityScaleKey
 import com.metrolist.shared.constants.DownloadedCollectionSortDirectionKey
 import com.metrolist.shared.constants.DownloadedCollectionSortKey
-import com.metrolist.shared.constants.EnableLandscapeScalingKey
 import com.metrolist.shared.constants.ForceBottomNavBarKey
 import com.metrolist.shared.constants.LoudnessLevelKey
 import com.metrolist.shared.constants.ResumeOnOpenModeKey
@@ -172,7 +170,6 @@ private val enumTypes =
 
 private val booleanKeys =
     setOf(
-        EnableLandscapeScalingKey,
         ForceBottomNavBarKey,
         "hideExplicit",
         "explicitOnly",
@@ -255,7 +252,6 @@ private val booleanKeys =
         "swipeThumbnail",
         "autoLoadMore",
         "disableLoadMoreWhenRepeatAll",
-        "preventDuplicateTracksInQueue",
         "isQueueLocked",
         "enableAnimatedCovers",
         "libraryGridView",
@@ -285,7 +281,6 @@ private val longKeys =
 
 private val floatKeys =
     setOf(
-        DensityScaleKey,
         "sliderTrackThicknessDp",
         "playbackSpeed",
         "volume",
@@ -319,7 +314,7 @@ internal fun migrateLegacySettings(settings: MultiplatformSettings) {
         return
     }
     if (migrationVersion >= LEGACY_MIGRATION_VERSION) return
-    listOf(DensityScaleKey, EnableLandscapeScalingKey, ForceBottomNavBarKey).forEach { key ->
+    listOf(ForceBottomNavBarKey).forEach { key ->
         val raw = rawLegacyValue(settings, key) ?: return@forEach
         val converted = convertLegacyValue(key, raw)
         if (converted != null) {
@@ -507,10 +502,6 @@ internal fun convertLegacyValue(
 
         key in longKeys -> {
             value.toString().toLongOrNull()
-        }
-
-        key == DensityScaleKey -> {
-            value.toString().toFloatOrNull()?.takeIf { it.isFinite() && it > 0f }
         }
 
         key in floatKeys -> {

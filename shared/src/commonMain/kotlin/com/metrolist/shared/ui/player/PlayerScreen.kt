@@ -2141,11 +2141,7 @@ fun PlayerScreen(
                                                         Arrangement.Center
                                                     },
                                             ) {
-                                                // Only the artwork card has an above; canvas and fullscreen artwork fill this area.
-                                                val activeLyricsAboveArtwork =
-                                                    Settings.shared.activeLyricsAboveArtwork &&
-                                                        !usesCanvasThumbnail &&
-                                                        !usesFullscreenThumbnail
+                                                // WAV0: the active lyrics line always sits below the artwork, above the title.
                                                 val hasTimedLyrics =
                                                     remember(uiState.lyrics) { LyricsUtils.hasPlaybackTiming(uiState.lyrics) }
                                                 // Beside the artwork card, synced lyrics take all the height the artwork leaves.
@@ -2189,7 +2185,6 @@ fun PlayerScreen(
                                                         isCasting = castState.isConnected,
                                                         isBuffering = castState.isBuffering,
                                                         hasBackground = usesFullscreenThumbnail || canvasMinimalUi,
-                                                        aboveArtwork = activeLyricsAboveArtwork,
                                                         fillHeight = activeLyricsFillHeight,
                                                         onVisibleChange = { activeLyricsVisible = it },
                                                         onActiveHeightChanged = { activeLyricsHeight = it },
@@ -2211,8 +2206,6 @@ fun PlayerScreen(
                                                         activeLyricsLine(Modifier.fillMaxWidth())
                                                     }
                                                 }
-
-                                                if (activeLyricsAboveArtwork) placeActiveLyrics()
 
                                                 ArtworkSwipeBox(
                                                     enabled = artworkSwipeEnabled,
@@ -2252,9 +2245,8 @@ fun PlayerScreen(
                                                                 },
                                                             ).graphicsLayer {
                                                                 if (activeLyricsFillHeight) {
-                                                                    val direction = if (activeLyricsAboveArtwork) -1f else 1f
                                                                     val centeringOffset = activeLyricsBlockHeight / 2f
-                                                                    translationY = direction * (1f - activeLyricsSpace) * centeringOffset
+                                                                    translationY = (1f - activeLyricsSpace) * centeringOffset
                                                                 }
                                                             }.artworkSeekGestures(
                                                                 seekEnabled = !isListenTogetherGuest,
@@ -2351,7 +2343,7 @@ fun PlayerScreen(
                                                     }
                                                 }
 
-                                                if (!activeLyricsAboveArtwork) placeActiveLyrics()
+                                                placeActiveLyrics()
                                             }
                                         }
                                     }

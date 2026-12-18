@@ -9,7 +9,6 @@ import android.os.IBinder
 import android.widget.Toast
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.media3.common.Player
-import com.metrolist.android.R
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
 import com.metrolist.android.deviceconnect.toDeviceConnectRepeatMode
 import com.metrolist.android.listentogether.AndroidListenTogetherManager
@@ -1504,7 +1503,7 @@ class PlayerConnection(
             }
         val action = if (playNext) DcPlaybackAction.PLAY_NEXT else DcPlaybackAction.ADD
         if (AndroidDeviceConnect.intercept(
-                DcPlaybackCommand(action, songs = preparedSongs, preventDuplicates = Settings.shared.preventDuplicateTracksInQueue),
+                DcPlaybackCommand(action, songs = preparedSongs),
             )
         ) {
             return

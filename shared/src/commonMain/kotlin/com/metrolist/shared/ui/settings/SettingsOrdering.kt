@@ -100,7 +100,6 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                         "rememberShuffleRepeat",
                         "persistentShuffle",
                         "legacyShuffle",
-                        "preventDuplicates",
                     )
                 }
 
@@ -123,7 +122,7 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                 }
 
                 SettingsPageId.LYRICS to "behavior" -> {
-                    listOf("showLyricsOnPlayer", "activeLyricsAboveArtwork", "lyricsAutoScroll", "lyricsClickToSeek", "hideStatusBar")
+                    listOf("showLyricsOnPlayer", "lyricsAutoScroll", "lyricsClickToSeek", "hideStatusBar")
                 }
 
                 SettingsPageId.LYRICS to "display" -> {

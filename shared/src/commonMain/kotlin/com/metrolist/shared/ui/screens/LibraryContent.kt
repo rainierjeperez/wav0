@@ -6,7 +6,6 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.BoundsTransform
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -20,7 +19,6 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -33,7 +31,6 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroup
@@ -45,7 +42,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SplitButtonDefaults
-import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -55,19 +51,17 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -82,7 +76,6 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.round
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.metrolist.shared.constants.AlbumFilter
 import com.metrolist.shared.constants.GridRowSpacing
@@ -96,8 +89,6 @@ import com.metrolist.shared.generated.resources.filter_library
 import com.metrolist.shared.generated.resources.library_albums_liked_empty
 import com.metrolist.shared.generated.resources.library_load_failed
 import com.metrolist.shared.generated.resources.liked
-import com.metrolist.shared.generated.resources.playlist_direction_ascending
-import com.metrolist.shared.generated.resources.playlist_direction_descending
 import com.metrolist.shared.generated.resources.song_count
 import com.metrolist.shared.generated.resources.try_again
 import com.metrolist.shared.generated.resources.wav0_library_pinned
@@ -134,6 +125,7 @@ import com.metrolist.shared.settings.orderLibraryItems
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.ui.components.ChipShelf
+import com.metrolist.shared.ui.components.Wav0SortControl
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.ExpandableSearchBar
@@ -145,14 +137,11 @@ import com.metrolist.shared.ui.components.albumPlayOverlay
 import com.metrolist.shared.ui.components.isHiddenByAiLabel
 import com.metrolist.shared.ui.components.libraryArtwork
 import com.metrolist.shared.ui.components.libraryCover
-import com.metrolist.shared.ui.components.menuAnchorSemantics
 import com.metrolist.shared.ui.components.rememberItemPlayback
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.icons.SongStatusIcons
-import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
-import com.metrolist.shared.ui.menu.trackPressPosition
 import com.metrolist.shared.ui.navigation.AdaptiveWidthBreakpoint
 import com.metrolist.shared.ui.navigation.LocalRootContentActive
 import com.metrolist.shared.ui.navigation.blockInput
@@ -838,13 +827,10 @@ private fun LibraryHeader(
     onGridViewChange: (Boolean) -> Unit,
     headerAction: (@Composable () -> Unit)? = null,
 ) {
-    var sortExpanded by remember { mutableStateOf(false) }
-    var sortMenuOffset by remember { mutableStateOf(IntOffset.Zero) }
     var gridSizeExpanded by remember { mutableStateOf(false) }
     var gridSizeMenuOffset by remember { mutableStateOf(IntOffset.Zero) }
     val sortingFilter = selectedFilter?.let { LibraryFilterType.valueOf(it.name) } ?: LibraryFilterType.ALL
     val sorting = Settings.shared.librarySorting(sortingFilter)
-    val ascending = sorting.direction == SortDirection.ASCENDING
     val filterOptions =
         when {
             selectedFilter == LibraryFilter.ALBUMS -> {
@@ -905,81 +891,33 @@ private fun LibraryHeader(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(Modifier.weight(1f, fill = false).trackPressPosition { sortMenuOffset = it.round() }) {
-                    SplitButtonLayout(
-                        leadingButton = {
-                            SplitButtonDefaults.TonalLeadingButton(
-                                onClick = { sortExpanded = true },
-                                modifier =
-                                    Modifier.menuAnchorSemantics(sortExpanded),
-                            ) {
-                                Text(
-                                    text = text.sortLabels.getValue(sortType),
-                                    maxLines = 1,
-                                    softWrap = false,
-                                    overflow = TextOverflow.Ellipsis,
+                // WAV0: the same quiet sort button as playlists; the × returns to the library's own order.
+                val ownOrder = LibrarySortType.RECENTLY_ADDED
+                Wav0SortControl(
+                    options = LibrarySortType.entries.filter { it.isAvailableFor(selectedFilter) },
+                    selected = sortType,
+                    direction = sorting.direction,
+                    defaultDirection = { it.defaultDirection.takeUnless { _ -> it == LibrarySortType.MANUAL } },
+                    label = { text.sortLabels.getValue(it) },
+                    onSelect = { option, direction ->
+                        Settings.shared.setLibrarySorting(
+                            sortingFilter,
+                            LibrarySorting(LibraryContentSort.valueOf(option.name), direction),
+                        )
+                    },
+                    onClear =
+                        if (sortType != ownOrder || sorting.direction != ownOrder.defaultDirection) {
+                            {
+                                Settings.shared.setLibrarySorting(
+                                    sortingFilter,
+                                    LibrarySorting(LibraryContentSort.valueOf(ownOrder.name), ownOrder.defaultDirection),
                                 )
                             }
+                        } else {
+                            null
                         },
-                        trailingButton = {
-                            SplitButtonDefaults.TrailingButton(
-                                colors = ButtonDefaults.filledTonalButtonColors(),
-                                elevation = ButtonDefaults.filledTonalButtonElevation(),
-                                onClick = {
-                                    Settings.shared.setLibrarySorting(
-                                        sortingFilter,
-                                        sorting.copy(direction = if (ascending) SortDirection.DESCENDING else SortDirection.ASCENDING),
-                                    )
-                                },
-                                enabled = sortType != LibrarySortType.MANUAL,
-                                modifier =
-                                    Modifier.clip(
-                                            RoundedCornerShape(
-                                                topStart = 4.dp,
-                                                bottomStart = 4.dp,
-                                                topEnd = 24.dp,
-                                                bottomEnd = 24.dp,
-                                            ),
-                                        ),
-                                shapes = SplitButtonDefaults.trailingButtonShapesFor(SplitButtonDefaults.MediumContainerHeight),
-                            ) {
-                                val rotation by animateFloatAsState(
-                                    if (ascending) {
-                                        180f
-                                    } else {
-                                        0f
-                                    },
-                                )
-                                Icon(
-                                    MetrolistIcons.Outlined.KeyboardArrowDown,
-                                    contentDescription =
-                                        stringResource(
-                                            if (ascending) {
-                                                Res.string.playlist_direction_descending
-                                            } else {
-                                                Res.string.playlist_direction_ascending
-                                            },
-                                        ),
-                                    modifier = Modifier.size(SplitButtonDefaults.TrailingIconSize).graphicsLayer { rotationZ = rotation },
-                                )
-                            }
-                        },
-                    )
-                    ExpressiveSelectionMenu(
-                        expanded = sortExpanded,
-                        onDismissRequest = { sortExpanded = false },
-                        anchorOffset = sortMenuOffset,
-                        options = LibrarySortType.entries.filter { it.isAvailableFor(selectedFilter) },
-                        selectedOption = sortType,
-                        optionLabel = { text.sortLabels.getValue(it) },
-                        onOptionSelected = { option ->
-                            Settings.shared.setLibrarySorting(
-                                sortingFilter,
-                                LibrarySorting(LibraryContentSort.valueOf(option.name), option.defaultDirection),
-                            )
-                        },
-                    )
-                }
+                    modifier = Modifier.weight(1f, fill = false),
+                )
                 FilledTonalIconButton(
                     onClick = onSearchToggle,
                     modifier = Modifier.size(40.dp),

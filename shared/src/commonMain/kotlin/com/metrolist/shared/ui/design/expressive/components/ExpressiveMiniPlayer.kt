@@ -7,6 +7,8 @@
 
 package com.metrolist.shared.ui.design.expressive.components
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -24,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -34,12 +37,10 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
@@ -65,22 +66,18 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.metrolist.shared.generated.resources.Res
-import com.metrolist.shared.generated.resources.add_to_favorites
-import com.metrolist.shared.generated.resources.add_to_playlist
 import com.metrolist.shared.generated.resources.loading
-import com.metrolist.shared.generated.resources.mini_player_subscribe_artist
-import com.metrolist.shared.generated.resources.mini_player_unsubscribe_artist
 import com.metrolist.shared.generated.resources.next
 import com.metrolist.shared.generated.resources.pause
 import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.previous
-import com.metrolist.shared.generated.resources.remove_from_favorites
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.previewThumbnailUrl
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.ui.components.PlayerSheetSurface
-import com.metrolist.shared.ui.components.currentSongArtworkShape
 import com.metrolist.shared.ui.components.images.AsyncImage
+import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.components.WavyCircularProgressIndicator
 import com.metrolist.shared.ui.components.rememberArtworkShapeRotation
 import com.metrolist.shared.ui.components.rememberTrackMarquee
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -91,6 +88,9 @@ import org.jetbrains.compose.resources.stringResource
 val ExpressiveMiniPlayerHeight = 64.dp
 private val ExpressiveMiniPlayerCornerRadius = 32.dp
 
+
+private val ExpressiveMiniPlayerRingedArtworkSize = 38.dp
+private val ExpressiveMiniPlayerProgressRingSize = 54.dp
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ExpressiveMiniPlayer(
@@ -109,6 +109,8 @@ fun ExpressiveMiniPlayer(
     isVisible: Boolean,
     modifier: Modifier = Modifier,
     swipeEnabled: Boolean = true,
+    progress: () -> Float = { 0f },
+    progressAvailable: Boolean = false,
     onDpadExpand: () -> Unit = onExpand,
     playbackActionLabel: String? = null,
     playbackActionIcon: ImageVector? = null,
@@ -116,8 +118,9 @@ fun ExpressiveMiniPlayer(
     val scheme = MaterialTheme.colorScheme
     val containerColor = scheme.surfaceContainerHigh
     val onContainer = scheme.onSurface
-    // WAV0: the cookie-shaped cover always turns while playing; the mini player keeps previous, play and next.
-    val artworkShape = currentSongArtworkShape()
+    // WAV0: a round cover that turns while playing, ringed by the song's progress; previous, play and next only.
+    val showProgress = Settings.shared.miniPlayerProgressRing && progressAvailable
+    val artworkSize = if (showProgress) ExpressiveMiniPlayerRingedArtworkSize else 44.dp
     val marquee = rememberTrackMarquee(song.id, active, 3_000L)
     val layoutDirection = LocalLayoutDirection.current
     val scope = rememberCoroutineScope()
@@ -202,33 +205,30 @@ fun ExpressiveMiniPlayer(
                 ) {
                     Box(
                         contentAlignment = Alignment.Center,
-                        modifier =
-                            Modifier
-                                .size(44.dp)
-                                .graphicsLayer { rotationZ = artworkShapeRotation.value }
-                                .clip(artworkShape),
+                        modifier = Modifier.size(artworkSize).clip(CircleShape),
                     ) {
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier =
-                                Modifier
-                                    .fillMaxSize()
-                                    .graphicsLayer { rotationZ = -artworkShapeRotation.value },
-                        ) {
-                            AsyncImage(
-                                url = song.previewThumbnailUrl,
-                                contentDescription = null,
-                                modifier = Modifier.fillMaxSize(),
-                                contentScale = ContentScale.Crop,
+                        AsyncImage(
+                            url = song.previewThumbnailUrl,
+                            contentDescription = null,
+                            modifier = Modifier.fillMaxSize().graphicsLayer { rotationZ = artworkShapeRotation.value },
+                            contentScale = ContentScale.Crop,
+                        )
+                        if (isLoading && active) {
+                            val loadingText = stringResource(Res.string.loading)
+                            LoadingIndicator(
+                                modifier = Modifier.size(24.dp).semantics { contentDescription = loadingText },
+                                color = onContainer,
                             )
-                            if (isLoading && active) {
-                                val loadingText = stringResource(Res.string.loading)
-                                LoadingIndicator(
-                                    modifier = Modifier.size(24.dp).semantics { contentDescription = loadingText },
-                                    color = onContainer,
-                                )
-                            }
                         }
+                    }
+                    if (showProgress) {
+                        WavyCircularProgressIndicator(
+                            progress = progress,
+                            modifier = Modifier.requiredSize(ExpressiveMiniPlayerProgressRingSize),
+                            color = onContainer,
+                            trackColor = onContainer.copy(alpha = 0.25f),
+                            animate = active && isPlaying && !isLoading,
+                        )
                     }
                 }
                 Spacer(Modifier.width(12.dp))

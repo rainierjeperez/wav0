@@ -1,5 +1,7 @@
 package com.metrolist.shared.ui.components
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -14,10 +16,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -65,7 +65,8 @@ private val PlaylistSongSort.wav0Label: StringResource
             else -> Res.string.wav0_sort_added
         }
 
-private fun SavedPlaylistSongSorting.arrow(): String = if (direction == sort.wav0DefaultDirection) "↓" else "↑"
+private fun SortDirection.flipped(): SortDirection =
+    if (this == SortDirection.ASCENDING) SortDirection.DESCENDING else SortDirection.ASCENDING
 
 /**
  * WAV0: a quiet "Sort" text button with a small menu. Picking the active order again flips it,
@@ -77,9 +78,44 @@ fun Wav0PlaylistSortControl(
     onSortingChange: (SavedPlaylistSongSorting?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    Wav0SortControl(
+        options = Wav0PlaylistSorts,
+        selected = sorting?.sort,
+        direction = sorting?.direction,
+        defaultDirection = { it.wav0DefaultDirection },
+        label = { stringResource(it.wav0Label) },
+        onSelect = { option, direction -> onSortingChange(SavedPlaylistSongSorting(option, direction)) },
+        onClear = { onSortingChange(null) },
+        modifier = modifier,
+    )
+}
+
+/**
+ * WAV0: the sort control every list shares. [selected] null shows the plain "Sort" label;
+ * [onClear] null hides the ×. The arrow reads ↓ for an order's own direction and ↑ once flipped.
+ */
+@Composable
+fun <T> Wav0SortControl(
+    options: List<T>,
+    selected: T?,
+    direction: SortDirection?,
+    defaultDirection: (T) -> SortDirection?,
+    label: @Composable (T) -> String,
+    onSelect: (T, SortDirection) -> Unit,
+    onClear: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
     var expanded by remember { mutableStateOf(false) }
     val activeColor = MaterialTheme.colorScheme.onSurface
     val idleColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val arrow: (T) -> String = { option ->
+        val own = defaultDirection(option)
+        when {
+            own == null || direction == null -> ""
+            direction == own -> "↓"
+            else -> "↑"
+        }
+    }
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         Box {
             TextButton(
@@ -90,53 +126,49 @@ fun Wav0PlaylistSortControl(
                     MetrolistIcons.Outlined.Sort,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
-                    tint = if (sorting != null) activeColor else idleColor,
+                    tint = if (selected != null) activeColor else idleColor,
                 )
                 Spacer(Modifier.width(6.dp))
                 Text(
                     text =
-                        sorting?.let { "${stringResource(it.sort.wav0Label)} ${it.arrow()}" }
+                        selected?.let { "${label(it)} ${arrow(it)}".trimEnd() }
                             ?: stringResource(Res.string.wav0_sort),
                     style = MaterialTheme.typography.labelLarge,
-                    color = if (sorting != null) activeColor else idleColor,
+                    color = if (selected != null) activeColor else idleColor,
                     maxLines = 1,
                 )
             }
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                Wav0PlaylistSorts.forEach { option ->
-                    val active = sorting?.takeIf { it.sort == option }
-                    val selected = active != null
+                options.forEach { option ->
+                    val isSelected = option == selected
                     DropdownMenuItem(
                         text = {
                             Text(
-                                stringResource(option.wav0Label),
-                                fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
-                                color = if (selected) activeColor else idleColor,
+                                label(option),
+                                fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal,
+                                color = if (isSelected) activeColor else idleColor,
                             )
                         },
-                        trailingIcon = active?.let { { Text(it.arrow(), color = activeColor) } },
+                        trailingIcon =
+                            if (isSelected && arrow(option).isNotEmpty()) {
+                                { Text(arrow(option), color = activeColor) }
+                            } else {
+                                null
+                            },
                         onClick = {
                             expanded = false
-                            onSortingChange(
-                                if (active != null) {
-                                    val flipped =
-                                        if (active.direction == SortDirection.ASCENDING) {
-                                            SortDirection.DESCENDING
-                                        } else {
-                                            SortDirection.ASCENDING
-                                        }
-                                    active.copy(direction = flipped)
-                                } else {
-                                    SavedPlaylistSongSorting(option, option.wav0DefaultDirection)
-                                },
-                            )
+                            val own = defaultDirection(option) ?: SortDirection.ASCENDING
+                            when {
+                                !isSelected -> onSelect(option, own)
+                                defaultDirection(option) != null -> onSelect(option, (direction ?: own).flipped())
+                            }
                         },
                     )
                 }
             }
         }
-        if (sorting != null) {
-            IconButton(onClick = { onSortingChange(null) }, modifier = Modifier.size(32.dp)) {
+        if (onClear != null) {
+            IconButton(onClick = onClear, modifier = Modifier.size(32.dp)) {
                 Icon(
                     MetrolistIcons.Default.Close,
                     contentDescription = stringResource(Res.string.wav0_sort_clear),

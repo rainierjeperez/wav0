@@ -370,7 +370,7 @@ fun AlbumScreen(
                         headerDownload?.confirmationDialog?.invoke {}
                         AlbumContent(
                             download = headerDownload?.let { CollectionDownload(it.isDownloaded, it.invoke) },
-                            onSwipeAddToQueue = { playerConnection?.addToQueue(it) },
+                            onSwipeAddToQueue = { playerConnection?.playNext(it) },
                             album = info,
                             songs = songs,
                             text = albumContentText(),

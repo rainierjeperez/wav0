@@ -1039,7 +1039,6 @@ internal fun ActiveLyricsLine(
     isCasting: Boolean,
     isBuffering: Boolean = false,
     hasBackground: Boolean = false,
-    aboveArtwork: Boolean = false,
     // Fills the height it is given, adding context lines as they fit.
     fillHeight: Boolean = false,
     onVisibleChange: (Boolean) -> Unit = {},
@@ -1113,7 +1112,7 @@ internal fun ActiveLyricsLine(
         BoxWithConstraints(
             modifier =
                 Modifier
-                    .padding(top = if (aboveArtwork) 0.dp else 16.dp, bottom = if (aboveArtwork) 16.dp else 0.dp)
+                    .padding(top = 16.dp)
                     .fillMaxWidth(),
             contentAlignment = Alignment.Center,
         ) {

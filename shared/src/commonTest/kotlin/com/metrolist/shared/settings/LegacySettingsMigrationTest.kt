@@ -229,16 +229,11 @@ class LegacySettingsMigrationTest {
             val backing =
                 MapSettings(
                     "settingsMigrationVersion" to version,
-                    "density_scale_factor" to 0.85f,
-                    "enableLandscapeScaling" to true,
                     "forceBottomNavBar" to true,
                 )
             val settings = Settings(StrictTypedSettings(backing))
-            assertEquals(0.85f, settings.densityScaleFactor)
-            assertTrue(settings.enableLandscapeScaling)
             assertTrue(settings.forceBottomNavBar)
             migrateLegacySettings(backing)
-            assertEquals(0.85f, backing.getFloat("density_scale_factor", 1f))
             assertEquals(14, backing.getInt("settingsMigrationVersion", 0))
         }
     }
@@ -249,24 +244,11 @@ class LegacySettingsMigrationTest {
         settings.importBackupSettings(
             settings.portableSettingsFromLegacy(
                 mapOf(
-                    "density_scale_factor" to 1.25f,
-                    "enableLandscapeScaling" to true,
                     "forceBottomNavBar" to true,
                 ),
             ),
         )
-        assertEquals(1.25f, settings.densityScaleFactor)
-        assertTrue(settings.enableLandscapeScaling)
         assertTrue(settings.forceBottomNavBar)
-    }
-
-    @Test
-    fun invalidLegacyDensityDoesNotReachTheLayout() {
-        for (value in listOf(0f, -1f, Float.NaN, Float.POSITIVE_INFINITY)) {
-            val settings = Settings(MapSettings("density_scale_factor" to value))
-            assertEquals(1f, settings.densityScaleFactor)
-            assertTrue(settings.portableSettingsFromLegacy(mapOf("density_scale_factor" to value)).entries.isEmpty())
-        }
     }
 
     @Test

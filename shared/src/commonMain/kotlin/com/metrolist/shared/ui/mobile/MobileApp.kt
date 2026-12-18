@@ -4,12 +4,12 @@
 
 package com.metrolist.shared.ui.mobile
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
@@ -32,7 +32,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -71,7 +70,6 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -81,7 +79,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -142,7 +139,6 @@ import com.metrolist.shared.generated.resources.device_language
 import com.metrolist.shared.generated.resources.devtools_title
 import com.metrolist.shared.generated.resources.downloaded
 import com.metrolist.shared.generated.resources.error
-import com.metrolist.shared.generated.resources.error_occurred
 import com.metrolist.shared.generated.resources.error_unknown
 import com.metrolist.shared.generated.resources.export_logs
 import com.metrolist.shared.generated.resources.filter_library
@@ -170,7 +166,6 @@ import com.metrolist.shared.generated.resources.search_history_removal_failed
 import com.metrolist.shared.generated.resources.settings_diagnostic_logging_description
 import com.metrolist.shared.generated.resources.settings_storage_summary
 import com.metrolist.shared.generated.resources.shuffle
-import com.metrolist.shared.generated.resources.subscribed_to_artist
 import com.metrolist.shared.generated.resources.youtube_session_expired_message
 import com.metrolist.shared.generated.resources.youtube_session_expired_title
 import com.metrolist.shared.listentogether.ListenTogetherManager
@@ -194,12 +189,8 @@ import com.metrolist.shared.scrobble.ScrobbleSessions
 import com.metrolist.shared.settings.ResumeOnOpenMode
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.defaultOpenTabRoot
-import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.state.GlobalYouTubeRepository
-import com.metrolist.shared.state.SongLikeState
-import com.metrolist.shared.state.rememberArtistSubscription
-import com.metrolist.shared.state.toggleArtistSubscription
 import com.metrolist.shared.storage.isAvailableCachedAudio
 import com.metrolist.shared.storage.isAvailableDownload
 import com.metrolist.shared.ui.TokenLoginScreen
@@ -220,7 +211,6 @@ import com.metrolist.shared.ui.components.RefreshIndicator
 import com.metrolist.shared.ui.components.SwipeBackLayout
 import com.metrolist.shared.ui.components.UnavailableSongSnackbar
 import com.metrolist.shared.ui.components.images.AsyncImage
-import com.metrolist.shared.ui.components.isLikedAsState
 import com.metrolist.shared.ui.components.lyrics.LyricsTranslationSnackbar
 import com.metrolist.shared.ui.components.rememberBottomSheetState
 import com.metrolist.shared.ui.design.expressive.components.ExpressiveMiniPlayerHeight
@@ -2158,12 +2148,6 @@ fun MobileApp(
                                 val miniPlayerActive = !sheetState.isExpanded && lifecycleState == Lifecycle.State.RESUMED
                                 val positionMs = playerSession.currentPosition.collectWhilePlayerActive(miniPlayerActive)
                                 val song = playbackState.currentSong
-                                val isLiked = SongLikeState.isLikedAsState(song.id)
-                                val artist = song.artists.firstOrNull { !it.id.isNullOrBlank() }
-                                val artistId = artist?.id
-                                val isArtistSubscribed = rememberArtistSubscription(database, artistId)
-                                val subscribedMessage = stringResource(Res.string.subscribed_to_artist, artist?.displayName.orEmpty())
-                                val subscriptionError = stringResource(Res.string.error_occurred)
                                 Box(
                                     Modifier.absolutePadding(
                                         left = collapsedLeft,
@@ -2177,29 +2161,6 @@ fun MobileApp(
                                         isLoading = playbackState.isLoading,
                                         positionMs = { positionMs.value },
                                         durationMs = playbackState.durationMs,
-                                        isLiked = isLiked,
-                                        onLike = { SongLikeState.toggleLike(song) },
-                                        artistId = artistId,
-                                        isArtistSubscribed = isArtistSubscribed,
-                                        onSubscribeToggle =
-                                            if (artistId != null) {
-                                                {
-                                                    toggleArtistSubscription(
-                                                        scope,
-                                                        database,
-                                                        GlobalYouTubeRepository.instance,
-                                                        artistId,
-                                                        artist.displayName,
-                                                        onSubscriptionChanged = { subscribed ->
-                                                            if (subscribed) onSwipeFeedback(subscribedMessage)
-                                                        },
-                                                        onError = { onSwipeFeedback(subscriptionError) },
-                                                    )
-                                                }
-                                            } else {
-                                                null
-                                            },
-                                        onAddToPlaylist = { playlistWorkflow.select(song) },
                                         onTogglePlay = playbackController::togglePlayPause,
                                         onSkipNext = playbackController::skipToNext,
                                         onSkipPrevious = playbackController::skipToPrevious,

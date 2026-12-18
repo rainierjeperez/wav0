@@ -2234,9 +2234,9 @@ class MusicPlayer internal constructor(
         playNext: Boolean = false,
     ) {
         if (playNext) {
-            queue.playNext(song, Settings.shared.preventDuplicateTracksInQueue)
+            queue.playNext(song)
         } else {
-            queue.addToQueue(song, Settings.shared.preventDuplicateTracksInQueue)
+            queue.addToQueue(song)
         }
     }
 

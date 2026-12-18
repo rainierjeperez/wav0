@@ -703,7 +703,7 @@ fun AutoPlaylistScreen(
                 headerDownload?.confirmationDialog?.invoke {}
                 PlaylistContent(
                     download = headerDownload?.let { CollectionDownload(it.isDownloaded, it.invoke) },
-                    onSwipeAddToQueue = { playerConnection?.addToQueue(it) },
+                    onSwipeAddToQueue = { playerConnection?.playNext(it) },
                     selectionActive = selection.active,
                     onMoreOptions = { showCollectionMenu = true },
                     playlist =

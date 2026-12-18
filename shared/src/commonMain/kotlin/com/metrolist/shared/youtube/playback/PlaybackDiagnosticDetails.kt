@@ -49,7 +49,6 @@ fun Settings.toPlaybackLogDetails(): Map<String, String> =
         put("audioQuality", audioQuality)
         put("playbackSpeed", playbackSpeed.toString())
         put("musicVideoQuality", musicVideoQuality.name)
-        put("playVideosInMiniPlayer", playVideosInMiniPlayer.toString())
         put("videoViewerVisible", videoViewerVisible.toString())
         put("devtoolsPlaybackClient", devtoolsPlaybackClient)
         put("autoSkipNextOnError", autoSkipNextOnError.toString())

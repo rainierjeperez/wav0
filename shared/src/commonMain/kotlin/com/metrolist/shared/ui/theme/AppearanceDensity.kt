@@ -20,32 +20,17 @@ internal fun currentAppearanceLocals(): Array<ProvidedValue<*>> =
 
 fun appearanceDensity(
     systemDensity: Density,
-    smallestDimensionDp: Float,
-    enableLandscapeScaling: Boolean,
-    userDensityScale: Float,
-    availableWidthDp: Float = smallestDimensionDp,
+    availableWidthDp: Float,
 ): Density {
-    val landscapeScale =
-        if (enableLandscapeScaling) {
-            when {
-                smallestDimensionDp >= 840f -> 1.15f
-                smallestDimensionDp >= 720f -> 1.1f
-                smallestDimensionDp >= 600f -> 1.05f
-                else -> 1f
-            }
-        } else {
-            1f
-        }
     val smallScreenScale =
         if (availableWidthDp > 0f) {
             (availableWidthDp / COMPACT_BASELINE_DP).coerceIn(MIN_SMALL_SCREEN_SCALE, 1f)
         } else {
             1f
         }
-    val userScale = userDensityScale.takeIf { it.isFinite() && it > 0f } ?: 1f
     return AppearanceDensity(
         systemDensity = systemDensity,
-        density = systemDensity.density * landscapeScale * smallScreenScale * userScale,
+        density = systemDensity.density * smallScreenScale,
         smallScreenScale = smallScreenScale,
     )
 }

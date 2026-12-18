@@ -1,5 +1,7 @@
 package com.metrolist.android
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
@@ -28,12 +30,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -53,7 +52,6 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.lifecycleScope
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
-import com.metrolist.android.display.applyRefreshRatePreference
 import com.metrolist.android.listentogether.AndroidListenTogetherManager
 import com.metrolist.android.locale.AppLocale
 import com.metrolist.android.onboarding.OnboardingDestination
@@ -287,10 +285,6 @@ class MainActivity : ComponentActivity() {
             Settings.shared.libraryFilter = LibraryFilterType.DEFAULT
         }
         setContent {
-            val refreshRateMode = Settings.shared.androidRefreshRateMode
-            LaunchedEffect(refreshRateMode) {
-                this@MainActivity.applyRefreshRatePreference(refreshRateMode)
-            }
             val systemDensity = LocalDensity.current
             val windowSize = LocalWindowInfo.current.containerDpSize
             val safeInsets = WindowInsets.navigationBars.union(WindowInsets.displayCutout)
@@ -301,9 +295,6 @@ class MainActivity : ComponentActivity() {
             val density =
                 appearanceDensity(
                     systemDensity = systemDensity,
-                    smallestDimensionDp = minOf(windowSize.width, windowSize.height).value,
-                    enableLandscapeScaling = Settings.shared.enableLandscapeScaling,
-                    userDensityScale = Settings.shared.densityScaleFactor,
                     availableWidthDp = contentWidth,
                 )
             val systemViewConfiguration = LocalViewConfiguration.current

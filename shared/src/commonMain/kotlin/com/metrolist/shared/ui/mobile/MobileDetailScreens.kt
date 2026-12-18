@@ -198,7 +198,7 @@ internal fun MobileAlbumScreen(
             fun occurrenceKey(song: SongItem): String = occurrenceKeys[song.id]?.firstOrNull { it.first === song }?.second ?: song.id
 
             AlbumContent(
-                onSwipeAddToQueue = { playbackController.addToQueue(listOf(it)) },
+                onSwipeAddToQueue = { playbackController.playNext(listOf(it)) },
                 header =
                     if (loader.failed) {
                         {
@@ -870,7 +870,7 @@ internal fun MobilePlaylistScreen(
                     }
                 },
                 onMoreOptions = { onMoreOptions(playlist) },
-                onSwipeAddToQueue = { playbackController.addToQueue(listOf(it)) },
+                onSwipeAddToQueue = { playbackController.playNext(listOf(it)) },
                 // WAV0: editing lives in the pencil of the action row.
                 onEdit = null,
                 onTrackClick = { song, index ->

@@ -2,7 +2,6 @@ package com.metrolist.android.playback
 
 import android.app.AppOpsManager
 import android.content.Context
-import android.content.Intent
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.net.Uri
@@ -1530,7 +1529,6 @@ class ExoPlaybackPlayer(
     ) {
         queue.addToQueue(
             songs.map(SongItem::asManuallyAddedQueueItem),
-            preventDuplicates = Settings.shared.preventDuplicateTracksInQueue,
             insertIndex = index,
         )
         cancelNextIfQueueTargetChanged()
@@ -1546,7 +1544,7 @@ class ExoPlaybackPlayer(
         songs: List<SongItem>,
         playNext: Boolean,
     ) {
-        enqueueSongs(queue, songs, playNext, Settings.shared.preventDuplicateTracksInQueue)
+        enqueueSongs(queue, songs, playNext)
         cancelNextIfQueueTargetChanged()
         prepareEnqueuedCurrent(queue) { song, resume -> request(song, resumePlayback = resume) }
     }

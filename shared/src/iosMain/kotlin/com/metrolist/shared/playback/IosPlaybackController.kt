@@ -83,7 +83,6 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.FlowCollector
@@ -111,7 +110,6 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.yield
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -134,7 +132,6 @@ import platform.UIKit.UIDevice
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.time.Clock
-import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 
@@ -2315,28 +2312,24 @@ internal class IosPlaybackController(
     override fun playNext(songs: List<SongItem>) {
         if (guestLocked) return
         if (interceptDeviceCommand(
-                DcPlaybackCommand(
-                    DcPlaybackAction.PLAY_NEXT,
-                    songs = songs,
-                    preventDuplicates = Settings.shared.preventDuplicateTracksInQueue,
-                ),
+                DcPlaybackCommand(DcPlaybackAction.PLAY_NEXT, songs = songs),
             )
         ) {
             return
         }
-        editQueue { playNext(songs, Settings.shared.preventDuplicateTracksInQueue) }
+        editQueue { playNext(songs) }
         selectIdleQueue()
     }
 
     override fun addToQueue(songs: List<SongItem>) {
         if (guestLocked) return
         if (interceptDeviceCommand(
-                DcPlaybackCommand(DcPlaybackAction.ADD, songs = songs, preventDuplicates = Settings.shared.preventDuplicateTracksInQueue),
+                DcPlaybackCommand(DcPlaybackAction.ADD, songs = songs),
             )
         ) {
             return
         }
-        editQueue { addToQueue(songs, Settings.shared.preventDuplicateTracksInQueue) }
+        editQueue { addToQueue(songs) }
         selectIdleQueue()
     }
 

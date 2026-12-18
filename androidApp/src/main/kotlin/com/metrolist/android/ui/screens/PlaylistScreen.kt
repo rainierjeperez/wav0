@@ -5,6 +5,8 @@
 
 package com.metrolist.android.ui.screens
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import kotlin.coroutines.resume
 import kotlinx.coroutines.suspendCancellableCoroutine
 import com.metrolist.shared.model.SortDirection
@@ -32,7 +34,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
@@ -60,13 +61,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -830,7 +829,7 @@ fun PlaylistScreen(
                 headerDownload?.confirmationDialog?.invoke {}
                 PlaylistContent(
                     download = headerDownload?.let { CollectionDownload(it.isDownloaded, it.invoke) },
-                    onSwipeAddToQueue = { playerConnection?.addToQueue(it) },
+                    onSwipeAddToQueue = { playerConnection?.playNext(it) },
                     onPlaySearchResult = { results, index -> playerConnection?.playQueue(results, index, suggestionsTitle) },
                     selectionActive = selection.active,
                     playlist = playlistInfo ?: preview,
@@ -1388,7 +1387,7 @@ private fun AddSongResultRow(
             Column(Modifier.weight(1f)) {
                 Text(
                     song.title,
-                    maxLines = if (Settings.shared.multilineSongTitles) 3 else 1,
+                    maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     fontWeight = FontWeight.SemiBold,
                 )
