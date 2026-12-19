@@ -68,16 +68,15 @@ val LocalArtworkTinted = staticCompositionLocalOf { false }
  * WAV0: the mini player and the navigation bar take the playing song's cover colours when
  * "Cover colours" and its mini player switch are on. Without a song it keeps the app's colours.
  */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ArtworkColorsTheme(content: @Composable () -> Unit) {
     val enabled = Settings.shared.playerArtworkColors && Settings.shared.miniPlayerArtworkColors
     val scheme = if (enabled) rememberPlayerArtworkColorScheme(MaterialTheme.colorScheme.surface.luminance() < 0.5f) else null
-    if (scheme == null) {
-        content()
-    } else {
-        MaterialTheme(colorScheme = scheme) {
-            CompositionLocalProvider(LocalArtworkTinted provides true, content = content)
-        }
+    // WAV0: one wrapper always, so the content keeps its state, and colours blend from song to song.
+    val animated = animateColorScheme(scheme ?: MaterialTheme.colorScheme, MaterialTheme.motionScheme)
+    MaterialTheme(colorScheme = animated) {
+        CompositionLocalProvider(LocalArtworkTinted provides (scheme != null), content = content)
     }
 }
 

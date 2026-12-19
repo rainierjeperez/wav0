@@ -291,6 +291,7 @@ class PlayerViewModel(
                     rawLyricsProvider = if (isNewSong) null else _uiState.value.rawLyricsProvider,
                     lyricsUserSelected = !isNewSong && _uiState.value.lyricsUserSelected,
                     isLyricsLoading = if (isNewSong) false else _uiState.value.isLyricsLoading,
+                    lyricsUnavailable = !isNewSong && _uiState.value.lyricsUnavailable,
                     lyricsProvider = if (isNewSong) null else _uiState.value.lyricsProvider,
                     lyricsQueryTitle = if (isNewSong) null else _uiState.value.lyricsQueryTitle,
                     lyricsQueryArtist = if (isNewSong) null else _uiState.value.lyricsQueryArtist,
@@ -1380,7 +1381,10 @@ class PlayerViewModel(
                         }
                     }
                     if (parsedLyrics.isEmpty()) {
-                        if (!isCustomQuery && _uiState.value.lyrics.isEmpty()) lyricsSearchedSongId = songId
+                        if (!isCustomQuery && _uiState.value.lyrics.isEmpty()) {
+                            lyricsSearchedSongId = songId
+                            _uiState.value = _uiState.value.copy(lyricsUnavailable = true)
+                        }
                         return@launch
                     }
 
@@ -1893,6 +1897,8 @@ class PlayerViewModel(
         val previousCanvasSongId: String? = null,
         val preloadedCanvases: Map<String, SongUiModel> = emptyMap(),
         val currentSong: SongUiModel? = null,
+        /** WAV0: the lyrics search for this song finished without finding any. */
+        val lyricsUnavailable: Boolean = false,
         val isResourceLive: Boolean = false,
         val isPlaying: Boolean = false,
         val duration: Long = 0L,

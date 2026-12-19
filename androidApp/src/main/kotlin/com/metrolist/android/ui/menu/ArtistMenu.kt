@@ -1,5 +1,8 @@
 package com.metrolist.android.ui.menu
 
+import com.metrolist.shared.ui.components.PlayerMenuAction
+import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.generated.resources.statistics_listening_habits
 import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -30,7 +33,10 @@ fun ArtistMenu(
     onPlayNext: (() -> Unit)? = null,
     onAddToQueue: (() -> Unit)? = null,
     onHideFromLibrary: (() -> Unit)? = null,
+    /** WAV0: shows this artist's listening habits (from Statistics). */
+    onListeningHabits: (() -> Unit)? = null,
 ) {
+    val listeningHabitsLabel = stringResource(Res.string.statistics_listening_habits)
     val unblockText = stringResource(Res.string.unblock)
 
     val blockedArtistText = pluralStringResource(Res.plurals.blocked_artists_count, 1, 1)
@@ -90,6 +96,19 @@ fun ArtistMenu(
                 }
             },
             onHideFromLibrary = onHideFromLibrary,
+            additionalActions =
+                listOfNotNull(
+                    onListeningHabits?.let { show ->
+                        PlayerMenuAction(
+                            MetrolistIcons.Outlined.BarChart,
+                            listeningHabitsLabel,
+                            onClick = {
+                                onDismiss()
+                                show()
+                            },
+                        )
+                    },
+                ),
         )
     MediaMenuBottomSheet(model = model, onDismissRequest = onDismiss) {
         MediaMenuSheetContent(model)

@@ -502,6 +502,9 @@ class Settings(
     var subtitleTextSize by preference(16f)
     var lyricsClickToSeek by preference(true)
     var showLyricsOnPlayer by preference(ShowLyricsOnPlayerKey, true)
+
+    /** WAV0: the one-time removal of saved country credits has run. */
+    var placeCreditsCleaned by preference(false)
     var lyricsActiveByRealTiming by preference(LyricsActiveByRealTimingKey, true)
     var lyricsProgressiveBlur by preference(LyricsProgressiveBlurKey, true)
 

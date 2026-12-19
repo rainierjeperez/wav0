@@ -49,6 +49,8 @@ fun PlayerConnectedButtonGroup(
     onQueueClick: () -> Unit,
     onLyricsClick: (() -> Unit)?,
     isLyricsActive: Boolean = false,
+    /** WAV0: false dims the lyrics button when the song has no lyrics. */
+    isLyricsAvailable: Boolean = true,
     isQueueActive: Boolean = false,
     modifier: Modifier = Modifier,
     compact: Boolean = false,
@@ -99,6 +101,7 @@ fun PlayerConnectedButtonGroup(
                     contentDescription = stringResource(Res.string.lyrics),
                     onClick = it,
                     checked = isLyricsActive,
+                    enabled = isLyricsActive || isLyricsAvailable,
                 )
             },
             onRepeatClick?.let {

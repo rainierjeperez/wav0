@@ -9,6 +9,7 @@
 
 package com.metrolist.shared.ui.components.lyrics
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
@@ -293,6 +294,8 @@ fun LyricsView(
         }
     }
     val shouldFollowPlayback = isAutoScrollEnabled && isLrcSynced && !isSelectionMode
+    val pausedLyricsAlpha =
+        animateFloatAsState(if (isPlaying || isSelectionMode || !isLrcSynced) 1f else 0.6f, label = "pausedLyricsAlpha")
     val secondaryTextColor = remember(textColor) { textColor.copy(alpha = 0.7f) }
     val textMeasurer = rememberTextMeasurer(cacheSize = LYRICS_TEXT_MEASURER_CACHE_SIZE)
 
@@ -1298,6 +1301,8 @@ fun LyricsView(
                                 modifier =
                                     Modifier
                                         .fillMaxSize()
+                                        // WAV0: paused lyrics soften, so they read as paused rather than frozen.
+                                        .graphicsLayer { alpha = pausedLyricsAlpha.value }
                                         .trackFingerDown(isFingerDown)
                                         .nestedScroll(manualScrollConnection)
                                         .layout { measurable, constraints ->

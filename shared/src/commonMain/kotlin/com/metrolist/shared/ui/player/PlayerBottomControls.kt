@@ -84,6 +84,7 @@ internal fun PlayerBottomControls(
     onOpenQueue: () -> Unit,
     onShowPlayerMenu: () -> Unit,
     isLyricsVisible: Boolean,
+    isLyricsAvailable: Boolean = true,
     onIsLyricsVisibleChange: (Boolean) -> Unit,
     isVideoAvailable: Boolean = false,
     onFullscreenClick: (() -> Unit)? = null,
@@ -187,6 +188,7 @@ internal fun PlayerBottomControls(
                         onIsLyricsVisibleChange(!isLyricsVisible)
                     },
                     isLyricsActive = isLyricsVisible,
+                    isLyricsAvailable = isLyricsAvailable,
                     isQueueActive = false,
                     compact = false,
                     volume = volume,

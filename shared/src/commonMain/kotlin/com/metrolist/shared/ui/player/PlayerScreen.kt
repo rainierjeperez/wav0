@@ -2717,6 +2717,7 @@ fun PlayerScreen(
                                             onOpenQueue = ::openQueueSheet,
                                             onShowPlayerMenu = { showPlayerMenu = true },
                                             isLyricsVisible = uiState.isLyricsVisible,
+                                            isLyricsAvailable = !(uiState.lyricsUnavailable && uiState.lyrics.isEmpty()),
                                             onIsLyricsVisibleChange = { visible -> viewModel.setLyricsVisible(visible) },
                                             isVideoAvailable = uiState.isVideoAvailable,
                                             isListenTogetherGuest = isListenTogetherGuest,

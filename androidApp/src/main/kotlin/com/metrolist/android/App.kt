@@ -5,6 +5,7 @@
 
 package com.metrolist.android
 
+import com.metrolist.shared.db.cleanUpSavedPlaceCredits
 import android.app.Application
 import android.app.UiModeManager
 import android.appwidget.AppWidgetManager
@@ -424,6 +425,10 @@ class App :
     private fun startDatabaseDependentServices() {
         get<CoroutineScope>().launch(Dispatchers.IO) {
             SongLikeState.recoverDatabaseLikes(get<MusicDatabase>())
+        }
+        get<CoroutineScope>().launch(Dispatchers.IO) {
+            runCatching { cleanUpSavedPlaceCredits(get<MusicDatabase>()) }
+                .onFailure { Timber.tag(TAG).w(it, "Country credit cleanup failed") }
         }
         get<CoroutineScope>().launch(Dispatchers.IO) { SentryManager.reportPlaybackClientStats() }
         get<CoroutineScope>().launch {

@@ -321,6 +321,7 @@ internal fun LandscapePlayerContent(
                     onIsLyricsVisibleChange(!uiState.isLyricsVisible)
                 },
                 isLyricsActive = uiState.isLyricsVisible,
+                isLyricsAvailable = !(uiState.lyricsUnavailable && uiState.lyrics.isEmpty()),
                 isQueueActive = false,
                 modifier = modifier,
                 compact = compactHeight,
@@ -416,6 +417,7 @@ internal fun LandscapePlayerContent(
                     onOpenQueue = onOpenQueue,
                     onShowPlayerMenu = onShowPlayerMenu,
                     isLyricsVisible = uiState.isLyricsVisible,
+                    isLyricsAvailable = !(uiState.lyricsUnavailable && uiState.lyrics.isEmpty()),
                     onIsLyricsVisibleChange = onIsLyricsVisibleChange,
                     isListenTogetherGuest = isListenTogetherGuest,
                     swipeHintOnly = true,

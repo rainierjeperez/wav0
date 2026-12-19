@@ -7,6 +7,10 @@
 
 package com.metrolist.shared.ui.screens
 
+import androidx.compose.runtime.key
+import androidx.compose.material3.rememberSwipeToDismissBoxState
+import androidx.compose.material3.SwipeToDismissBoxValue
+import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.animation.AnimatedContent
@@ -543,44 +547,49 @@ private fun SearchEmptyState(
                             verticalArrangement = Arrangement.spacedBy(2.dp),
                         ) {
                             searchHistory.forEach { historyItem ->
-                                Row(
-                                    modifier =
-                                        Modifier
-                                            .fillMaxWidth()
-                                            .heightIn(min = 60.dp)
-                                            .clip(RoundedCornerShape(ComponentShapes.SearchItemCornerRadius))
-                                            .combinedClickable(
-                                                onClick = { onHistoryItemClick(historyItem) },
-                                                onLongClickLabel = text.removeRecentSearchAction,
-                                                onLongClick = { historyItemToRemove = historyItem },
-                                            ).padding(horizontal = 16.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                                ) {
-                                    Icon(
-                                        MetrolistIcons.Outlined.History,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(24.dp),
-                                    )
-                                    Text(
-                                        text = historyItem,
-                                        style = MaterialTheme.typography.titleMedium,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.weight(1f),
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                    )
-                                    IconButton(
-                                        onClick = { onHistoryItemInsert(historyItem) },
-                                        shapes = IconButtonDefaults.shapes(),
-                                    ) {
-                                        Icon(
-                                            imageVector = MetrolistIcons.AutoMirrored.Filled.ArrowBack,
-                                            contentDescription = text.useSearchText,
-                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            modifier = Modifier.size(22.dp).rotate(45f),
-                                        )
+                                // WAV0: swipe a past search to the left to remove it.
+                                key(historyItem) {
+                                    SearchHistorySwipeToRemove(onRemove = { onRemoveHistoryItem(historyItem) }) {
+                                        Row(
+                                            modifier =
+                                                Modifier
+                                                    .fillMaxWidth()
+                                                    .heightIn(min = 60.dp)
+                                                    .clip(RoundedCornerShape(ComponentShapes.SearchItemCornerRadius))
+                                                    .combinedClickable(
+                                                        onClick = { onHistoryItemClick(historyItem) },
+                                                        onLongClickLabel = text.removeRecentSearchAction,
+                                                        onLongClick = { historyItemToRemove = historyItem },
+                                                    ).padding(horizontal = 16.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(16.dp),
+                                        ) {
+                                            Icon(
+                                                MetrolistIcons.Outlined.History,
+                                                contentDescription = null,
+                                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                modifier = Modifier.size(24.dp),
+                                            )
+                                            Text(
+                                                text = historyItem,
+                                                style = MaterialTheme.typography.titleMedium,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                                modifier = Modifier.weight(1f),
+                                                color = MaterialTheme.colorScheme.onSurface,
+                                            )
+                                            IconButton(
+                                                onClick = { onHistoryItemInsert(historyItem) },
+                                                shapes = IconButtonDefaults.shapes(),
+                                            ) {
+                                                Icon(
+                                                    imageVector = MetrolistIcons.AutoMirrored.Filled.ArrowBack,
+                                                    contentDescription = text.useSearchText,
+                                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                    modifier = Modifier.size(22.dp).rotate(45f),
+                                                )
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -2424,5 +2433,34 @@ private fun NoResultsFound(
                 color = MaterialTheme.colorScheme.onSurface,
             )
         }
+    }
+}
+
+@Composable
+private fun SearchHistorySwipeToRemove(
+    onRemove: () -> Unit,
+    content: @Composable () -> Unit,
+) {
+    val state = rememberSwipeToDismissBoxState()
+    val currentOnRemove by rememberUpdatedState(onRemove)
+    SwipeToDismissBox(
+        state = state,
+        modifier = Modifier.clip(RoundedCornerShape(ComponentShapes.SearchItemCornerRadius)),
+        enableDismissFromStartToEnd = false,
+        backgroundContent = {
+            Box(
+                Modifier.fillMaxSize().background(MaterialTheme.colorScheme.errorContainer).padding(horizontal = 24.dp),
+                contentAlignment = Alignment.CenterEnd,
+            ) {
+                Icon(
+                    MetrolistIcons.Outlined.Delete,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onErrorContainer,
+                )
+            }
+        },
+        onDismiss = { value -> if (value == SwipeToDismissBoxValue.EndToStart) currentOnRemove() },
+    ) {
+        Box(Modifier.background(MaterialTheme.colorScheme.surface)) { content() }
     }
 }

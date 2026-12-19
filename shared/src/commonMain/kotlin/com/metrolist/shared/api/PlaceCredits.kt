@@ -7,6 +7,9 @@ import com.metrolist.shared.model.ArtistTiny
  * which YouTube links to an unrelated channel). A credit that is only a country name is dropped when
  * the song has other artists and it is not the main one.
  */
+/** WAV0: true when an artist credit is only a country name. */
+fun isPlaceCreditName(name: String): Boolean = name.foldedPlaceName() in PLACE_NAMES
+
 internal fun List<ArtistTiny>.withoutPlaceCredits(): List<ArtistTiny> {
     if (size < 2) return this
     return filterIndexed { index, artist -> index == 0 || artist.name.foldedPlaceName() !in PLACE_NAMES }

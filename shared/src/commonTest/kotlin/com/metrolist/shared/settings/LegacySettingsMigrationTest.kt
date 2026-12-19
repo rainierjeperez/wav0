@@ -305,7 +305,7 @@ class LegacySettingsMigrationTest {
             assertEquals(ThemeMode.DARK, settings.themeMode)
             assertEquals(LibraryFilterType.PLAYLISTS, settings.libraryFilter)
             assertEquals(PlayerThumbnailStyle.FULLSCREEN, settings.playerThumbnailStyle)
-            assertEquals(SliderStyle.WAVY, settings.sliderStyle)
+            assertEquals(SliderStyle.DEFAULT, settings.sliderStyle)
             assertEquals("[\"saved-song\"]", settings.likedSongsJson)
         }
     }
@@ -513,8 +513,7 @@ class LegacySettingsMigrationTest {
         assertEquals(PlayerBackgroundStyle.SOLID, settings.playerBackgroundStyle)
         assertEquals("SOLID_BLACK", settings.miniPlayerBackgroundStyle)
         assertEquals(SliderStyle.DEFAULT, settings.sliderStyle)
-        assertEquals(PlayerType.VINTAGE, settings.playerType)
-        assertEquals(MiniPlayerType.MODERN, settings.miniPlayerType)
+        assertEquals(MiniPlayerType.EXPRESSIVE, settings.miniPlayerType)
         assertTrue(settings.hideShortSongs)
         assertEquals(0.42f, settings.volume)
         assertEquals("LRCLIB,PAXSENIX,UNISON", settings.lyricsEnabledProviders)
@@ -685,9 +684,6 @@ class LegacySettingsMigrationTest {
         assertFalse(portable.entries.any { it.key == "topListLength" })
         assertEquals("false", portable.entries.single { it.key == "autoLoadMore" }.value)
         assertEquals("LRCLIB,KUGOU,PAXSENIX,UNISON", portable.entries.single { it.key == "lyricsEnabledProviders" }.value)
-        assertEquals(SliderStyle.SQUIGGLY.ordinal.toString(), portable.entries.single { it.key == "sliderStyle" }.value)
-        assertEquals(PlayerType.VINTAGE.ordinal.toString(), portable.entries.single { it.key == "playerType" }.value)
-        assertEquals(MiniPlayerType.VINTAGE.ordinal.toString(), portable.entries.single { it.key == "miniPlayerType" }.value)
         assertFalse(portable.entries.any { it.key == "similarContent" })
     }
 

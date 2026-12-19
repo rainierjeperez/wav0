@@ -433,7 +433,7 @@ class MusicQueue {
             prefix +
             if (isShuffled) {
                 val (recommendations, explicit) = upcoming.partition { it.song.queueSourceTitle.isRecommendationGeneratedQueueSource() }
-                spreadRepeats(explicit.shuffled(), prefix) + recommendations
+                spaceArtists(spreadRepeats(explicit.shuffled(), prefix), prefix.lastOrNull()) + recommendations
             } else {
                 upcoming
             }
@@ -453,6 +453,31 @@ class MusicQueue {
         val (firstTimes, repeats) = shuffled.partition { seen.add(it.song.id) }
         return if (repeats.isEmpty()) firstTimes else firstTimes + spreadRepeats(repeats.shuffled(), emptyList())
     }
+
+    /**
+     * WAV0: smart shuffle. When another choice is near, a song by the same main artist as the one
+     * before it moves later, so the same artist rarely plays twice in a row.
+     */
+    private fun spaceArtists(
+        entries: List<Entry>,
+        before: Entry?,
+    ): List<Entry> {
+        val result = entries.toMutableList()
+        var previous = before?.mainArtistKey()
+        for (index in result.indices) {
+            val key = result[index].mainArtistKey()
+            if (key != null && key == previous) {
+                val swap =
+                    (index + 1 until minOf(result.size, index + ARTIST_SPACING_LOOKAHEAD))
+                        .firstOrNull { result[it].mainArtistKey() != key }
+                if (swap != null) result.add(index, result.removeAt(swap))
+            }
+            previous = result[index].mainArtistKey()
+        }
+        return result
+    }
+
+    private fun Entry.mainArtistKey(): String? = song.artists.firstOrNull()?.let { it.id ?: it.name.lowercase() }
 
     private fun publishItems(index: Int = _currentIndex.value) {
         val entries = displayedEntries.map { it.publish() }
@@ -563,3 +588,6 @@ data class QueueRemoval(
     internal var undoIdentity: Any? = null
     internal var autoAdvancedEntryKey: Long? = null
 }
+
+/** WAV0: how far ahead smart shuffle looks for a song by another artist. */
+private const val ARTIST_SPACING_LOOKAHEAD = 24

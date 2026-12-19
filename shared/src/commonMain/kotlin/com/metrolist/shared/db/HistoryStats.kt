@@ -477,6 +477,34 @@ private suspend fun MusicDatabase.timeBuckets(
     }
 }
 
+/**
+ * WAV0: plays per hour of the day (0-23) for one artist's songs in a period, for the artist's
+ * listening habits in Statistics.
+ */
+suspend fun MusicDatabase.artistListeningHours(
+    artistId: String,
+    sinceMs: Long,
+    untilMs: Long,
+): Map<Int, Int> {
+    val songIds = dao().artistSongIds(artistId).take(ARTIST_HOURS_MAX_SONGS)
+    if (songIds.isEmpty()) return emptyMap()
+    return dao()
+        .historyStatBuckets(
+            historyStatsQuery(
+                "SELECT ${playedLocalTime("%H", null)} AS bucket, COUNT(*) AS playCount",
+                sinceMs,
+                untilMs,
+                catalogArtistIds = false,
+                suffix = "$PRECISE_TIME_FILTER GROUP BY bucket ORDER BY bucket",
+                songIds = songIds,
+            ),
+        ).mapNotNull { bucket -> bucket.bucket.toIntOrNull()?.let { it to bucket.playCount } }
+        .toMap()
+}
+
+/** SQLite allows a limited number of query arguments. */
+private const val ARTIST_HOURS_MAX_SONGS = 900
+
 /** Finds the session with the most measured listening time, splitting plays at pauses longer than [SESSION_GAP_MS]. */
 private suspend fun MusicDatabase.longestSession(
     sinceMs: Long,

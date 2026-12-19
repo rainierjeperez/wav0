@@ -1,5 +1,11 @@
 package com.metrolist.android.ui.screens.settings
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import kotlin.time.Clock
+import com.metrolist.shared.ui.statistics.epochRange
+import com.metrolist.shared.ui.statistics.ArtistListeningHoursDialog
+import com.metrolist.shared.db.artistListeningHours
 import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
@@ -322,6 +328,20 @@ private fun rememberStatisticsItemMenu(
     val context = LocalContext.current
     val loadFailedMessage = stringResource(Res.string.statistics_load_failed)
     var menuItem by remember { mutableStateOf<YTItem?>(null) }
+    // WAV0: an artist's own listening habits for the period on screen.
+    var habitsArtist by remember { mutableStateOf<ArtistItem?>(null) }
+    var habitsHours by remember { mutableStateOf<Map<Int, Int>?>(null) }
+    val database = koinInject<MusicDatabase>()
+    habitsArtist?.let { artist ->
+        LaunchedEffect(artist.id, state.period, state.dateRange, state.mode) {
+            habitsHours = null
+            val (sinceMs, untilMs) = state.period.epochRange(state.dateRange, Clock.System, mode = state.mode)
+            habitsHours =
+                runCatching { withContext(Dispatchers.IO) { database.artistListeningHours(artist.id, sinceMs, untilMs) } }
+                    .getOrDefault(emptyMap())
+        }
+        ArtistListeningHoursDialog(artist.title, habitsHours, onDismiss = { habitsArtist = null })
+    }
     val player = LocalPlayerConnection.current
     val playback = LocalPlaybackController.current
     val scope = rememberCoroutineScope()
@@ -359,9 +379,15 @@ private fun rememberStatisticsItemMenu(
             }
 
             is ArtistItem -> {
-                ArtistMenu(artist = item, onDismiss = {
-                    menuItem = null
-                }, onPlay = actions::play, onShuffle = actions::shuffle, onPlayNext = actions::playNext, onAddToQueue = actions::addToQueue)
+                ArtistMenu(
+                    artist = item,
+                    onDismiss = { menuItem = null },
+                    onPlay = actions::play,
+                    onShuffle = actions::shuffle,
+                    onPlayNext = actions::playNext,
+                    onAddToQueue = actions::addToQueue,
+                    onListeningHabits = { habitsArtist = item },
+                )
             }
 
             else -> {}

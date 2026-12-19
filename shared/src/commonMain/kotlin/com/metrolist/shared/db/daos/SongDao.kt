@@ -60,6 +60,13 @@ data class SongPlayTime(
     val totalPlayTime: Long,
 )
 
+/** WAV0: a secondary artist credit with its name, to find country credits saved before they were filtered. */
+data class SecondaryArtistCredit(
+    val songId: String,
+    val artistId: String,
+    val name: String,
+)
+
 data class CustomMetadataCandidate(
     val id: String,
     val title: String,
@@ -248,6 +255,21 @@ interface SongDao {
 
     @Query("DELETE FROM song_artist_map WHERE songId IN (:songIds)")
     suspend fun clearSongArtists(songIds: List<String>)
+
+    @Query(
+        "SELECT song_artist_map.songId AS songId, song_artist_map.artistId AS artistId, artist.name AS name " +
+            "FROM song_artist_map JOIN artist ON artist.id = song_artist_map.artistId WHERE song_artist_map.position > 0",
+    )
+    suspend fun secondaryArtistCredits(): List<SecondaryArtistCredit>
+
+    @Query("SELECT songId FROM song_artist_map WHERE artistId = :artistId")
+    suspend fun artistSongIds(artistId: String): List<String>
+
+    @Query("DELETE FROM song_artist_map WHERE songId = :songId AND artistId = :artistId")
+    suspend fun removeSongArtist(
+        songId: String,
+        artistId: String,
+    )
 
     @Transaction
     @Query(
