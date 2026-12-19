@@ -1769,8 +1769,13 @@ fun PlayerScreen(
                                 AnimatedContent(
                                     targetState = uiState.isLyricsVisible,
                                     transitionSpec = {
-                                        fadeIn(animationSpec = tween(400, delayMillis = 90))
-                                            .togetherWith(fadeOut(animationSpec = tween(400)))
+                                        if (targetState) {
+                                            fadeIn(animationSpec = tween(400, delayMillis = 90))
+                                                .togetherWith(fadeOut(animationSpec = tween(400)))
+                                        } else {
+                                            // WAV0: the lyrics leave at once, so they never show over the cover.
+                                            fadeIn(animationSpec = tween(250)).togetherWith(fadeOut(animationSpec = snap()))
+                                        }
                                     },
                                     label = "lyricsToggle",
                                     modifier = Modifier.weight(1f),

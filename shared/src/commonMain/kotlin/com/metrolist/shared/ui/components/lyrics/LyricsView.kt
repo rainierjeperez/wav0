@@ -9,6 +9,9 @@
 
 package com.metrolist.shared.ui.components.lyrics
 
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.foundation.gestures.stopScroll
+import androidx.compose.foundation.MutatePriority
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -279,6 +282,7 @@ fun LyricsView(
     val isSelectionMode = selection.isActive
     val onToggleSelection: (Int) -> Unit = selection::toggle
     val focusRequester = remember { FocusRequester() }
+    val recenterScope = rememberCoroutineScope()
     LaunchedEffect(isSelectionMode) { if (isSelectionMode) focusRequester.requestFocus() }
     NavigationBackHandler(enabled = isSelectionMode, onBack = selection::clear)
     val currentSongKey = songId?.toString()
@@ -1720,8 +1724,12 @@ fun LyricsView(
         ) {
             FilledTonalButton(
                 onClick = {
+                    // WAV0: go to the line at the player's current time now, also while paused. A first
+                    // placement jumps there without waiting for playback; any leftover fling is stopped.
                     pendingSeekLineIndex = null
+                    isFirstPass = true
                     isAutoScrollEnabled = true
+                    recenterScope.launch { lazyListState.stopScroll(MutatePriority.PreventUserInput) }
                 },
                 shapes = ButtonDefaults.shapes(shape = RoundedCornerShape(24.dp)),
             ) {

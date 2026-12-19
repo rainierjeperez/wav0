@@ -67,7 +67,7 @@ class LastFmArtistCache internal constructor(
             if (isRecent && cached.language == language) return@withLock
             val matched = LastFM.getMatchedArtist(client, artistName, catalogTitles, language) ?: return@withLock
             val audience = LastFM.parseArtistAudience(matched.info, matched.page)
-            val fallbackPhotos = listOfNotNull(LastFM.parseArtistImage(matched.info), matched.page?.avatarUrl)
+            val fallbackPhotos = listOfNotNull(LastFM.parseArtistImage(matched.info))
 
             fun toPhotos(vararg sources: List<String>) =
                 mergeLastFmArtistPhotos(*sources).map { ArtistPhoto(it, LastFM.photoPageUrl(artistName, it)) }

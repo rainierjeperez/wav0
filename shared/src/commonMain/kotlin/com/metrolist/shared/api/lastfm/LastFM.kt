@@ -653,9 +653,7 @@ object LastFM {
     ): List<String> =
         try {
             val html = fetchArtistHtml(httpClient, "${artistPageUrl(artist)}/+images", language, renderPage).orEmpty()
-            extractGalleryPhotos(html).ifEmpty {
-                extractGalleryPhotos(fetchArtistHtml(httpClient, artistPageUrl(artist), language, renderPage).orEmpty())
-            }
+            extractGalleryPhotos(html, artist)
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -744,22 +742,31 @@ object LastFM {
         return html
     }
 
-    internal fun extractGalleryPhotos(html: String): List<String> {
-        val gallery =
-            Regex(
-                """<li[^>]*class="[^"]*image-list-item[^"]*"[^>]*>.*?<img[^>]*src="([^"]+)"[^>]*>""",
-                RegexOption.DOT_MATCHES_ALL,
-            ).findAll(html)
-                .map { it.groupValues[1] }
-                .toList()
-        return gallery
-            .ifEmpty {
-                Regex("""https://lastfm(?:-img)?\.freetls\.fastly\.net/i/u/[a-zA-Z0-9]+/[a-zA-Z0-9]+\.(?:jpg|png|webp|jpeg)""")
-                    .findAll(html)
-                    .take(5)
-                    .map { it.value }
-                    .toList()
-            }.asSequence()
+    /**
+     * The photos in [artist]'s own gallery. WAV0: the page also shows other artists' pictures, so only
+     * gallery items count, and an item that links to another artist's gallery is left out.
+     */
+    internal fun extractGalleryPhotos(
+        html: String,
+        artist: String,
+    ): List<String> {
+        // Last.fm may redirect to another spelling of the name; the canonical link names the page's artist.
+        val canonicalArtist =
+            Regex("""<link\b[^>]*rel="canonical"[^>]*>""")
+                .find(html)
+                ?.value
+                ?.let { Regex("""/music/([^/"?#]+)""").find(it)?.groupValues?.get(1) }
+                ?.decodeURLQueryComponent(plusIsSpace = true)
+        val owners = listOfNotNull(artist, canonicalArtist).map(::normalizeCatalogTitle)
+        return Regex(
+            """<li[^>]*class="[^"]*image-list-item[^"]*"[^>]*>(.*?)</li>""",
+            RegexOption.DOT_MATCHES_ALL,
+        ).findAll(html)
+            .map { it.groupValues[1] }
+            .filter { item ->
+                val owner = Regex("""href="[^"]*/music/([^/"?#]+)""").find(item)?.groupValues?.get(1)
+                owner == null || normalizeCatalogTitle(owner.decodeURLQueryComponent(plusIsSpace = true)) in owners
+            }.mapNotNull { item -> Regex("""<img[^>]*src="([^"]+)"""").find(item)?.groupValues?.get(1) }
             .filter { url ->
                 Regex(
                     """https://lastfm(?:-img)?\.freetls\.fastly\.net/i/u/[a-zA-Z0-9]+/[a-zA-Z0-9]+(?:\.(?:jpg|png|webp|jpeg))?""",
@@ -776,7 +783,6 @@ object LastFM {
         val tags: List<String> = emptyList(),
         val listeners: String? = null,
         val scrobbles: String? = null,
-        val avatarUrl: String? = null,
         val topTitles: List<String> = emptyList(),
         val language: String? = null,
     )
@@ -885,13 +891,6 @@ object LastFM {
                     .take(MAX_SCRAPED_MATCHES)
                     .toList()
 
-            val avatar =
-                Regex("""<img[^>]*src="([^"]*avatar[^"]+)" """)
-                    .find(html)
-                    ?.groupValues
-                    ?.get(1)
-                    ?.replace(Regex("""\d+s/"""), "300x300/")
-
             ScrapedArtistPage(
                 language =
                     Regex("""<html\b[^>]*\blang=["']([a-zA-Z_-]+)""")
@@ -903,7 +902,6 @@ object LastFM {
                 tags = tags,
                 listeners = listeners,
                 scrobbles = scrobbles,
-                avatarUrl = avatar,
                 topTitles = extractCatalogTitles(html, artist),
             )
         } catch (e: CancellationException) {

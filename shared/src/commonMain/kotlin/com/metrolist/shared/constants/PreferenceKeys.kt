@@ -170,7 +170,8 @@ val CanvasCacheSizeKey = "canvasCacheSize"
 val AnimatedCoverCacheSizeKey = "animatedCoverCacheSize"
 val AnimatedArtworkCacheSizeKey = "animatedArtworkCacheSize"
 
-val LastFmArtistCacheJsonKey = "lastFmArtistCacheV2Json"
+// WAV0: V3 drops photos saved while other artists' pictures could slip in.
+val LastFmArtistCacheJsonKey = "lastFmArtistCacheV3Json"
 val LastFmPhotoCacheJsonKey = "lastFmPhotoCacheJson"
 val SeekDurationSecondsKey = "seekDurationSeconds"
 val PauseOnMuteKey = "pauseOnMute"

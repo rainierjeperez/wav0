@@ -270,6 +270,7 @@ class Settings(
             "listenTogetherAutoJoinPairedRoom",
             "deviceConnectRequireApproval",
             "deviceConnectLastUsedDeviceId",
+            "lastFmArtistCacheV2Json",
         )
         lockWav0LyricsSettings()
     }

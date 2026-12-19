@@ -7,6 +7,7 @@
 
 package com.metrolist.shared.ui.player
 
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -491,7 +492,8 @@ internal fun LandscapePlayerContent(
                             }
                         AnimatedContent(
                             targetState = uiState.isLyricsVisible,
-                            transitionSpec = { fadeIn() togetherWith fadeOut() },
+                            // WAV0: the lyrics leave at once, so they never show over the cover.
+                            transitionSpec = { fadeIn() togetherWith if (targetState) fadeOut() else fadeOut(snap()) },
                             label = "landscapeLyricsToggle",
                             modifier = Modifier.fillMaxSize(),
                             contentAlignment = Alignment.Center,
