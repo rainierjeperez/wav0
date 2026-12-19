@@ -1799,9 +1799,10 @@ fun PlayerScreen(
                                                         available: Offset,
                                                         source: NestedScrollSource,
                                                     ): Offset {
-                                                        if (source == NestedScrollSource.UserInput) {
+                                                        // Drags while expanded do not count, or the first touch after returning would hide the bars again.
+                                                        if (source == NestedScrollSource.UserInput && !viewModel.uiState.value.isLyricsExpanded) {
                                                             dragged += abs(consumed.y) + abs(available.y)
-                                                            if (dragged > 40f && !viewModel.uiState.value.isLyricsExpanded) {
+                                                            if (dragged > 40f) {
                                                                 dragged = 0f
                                                                 viewModel.setLyricsExpanded(true)
                                                             }

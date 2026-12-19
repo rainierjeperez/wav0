@@ -263,6 +263,7 @@ fun LyricsView(
     textSizeMultiplier: Float = 1.0f,
     textColor: Color = Color.White,
     onLyricsClosed: () -> Unit = {},
+    onReturnToCurrentLine: () -> Unit = {},
     songId: Any? = null,
     isCasting: Boolean = false,
     isBuffering: Boolean = false,
@@ -1730,6 +1731,7 @@ fun LyricsView(
                     isFirstPass = true
                     isAutoScrollEnabled = true
                     recenterScope.launch { lazyListState.stopScroll(MutatePriority.PreventUserInput) }
+                    onReturnToCurrentLine()
                 },
                 shapes = ButtonDefaults.shapes(shape = RoundedCornerShape(24.dp)),
             ) {

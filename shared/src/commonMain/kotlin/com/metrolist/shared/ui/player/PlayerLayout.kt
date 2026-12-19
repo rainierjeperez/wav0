@@ -72,6 +72,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
@@ -434,6 +435,8 @@ internal fun LandscapePlayerContent(
             }
         }
         val nextItem = uiState.nextQueueItem()
+        // WAV0: beside the open panel the controls rest at the bottom instead of floating in the middle.
+        val controlsBias by animateFloatAsState(if (panelOpen && !readingLyrics) 1f else 0f, label = "controlsPosition")
         val bottomBarAlpha by animateFloatAsState(if (panelOpen) 0f else 1f, label = "nextSongBar")
         val bottomControls: @Composable () -> Unit = {
             // WAV0: shows the next song and opens the panel. It keeps its space while the panel is open.
@@ -719,8 +722,7 @@ internal fun LandscapePlayerContent(
                                 .fillMaxWidth()
                                 .verticalScrollWithDrag(controlsScroll, enabled = controlsScrollable)
                                 .heightIn(min = contentHeight),
-                        verticalArrangement =
-                            Arrangement.Center,
+                        verticalArrangement = Arrangement.aligned(BiasAlignment.Vertical(controlsBias)),
                     ) {
                         Column(modifier = Modifier.fillMaxWidth()) {
                             if (buttonsBelow && showsSmallArtwork && !compactHeight) {
@@ -1082,6 +1084,8 @@ internal fun LyricsViewWithPosition(
         lyricsRetimed = uiState.mvLyricsRetimed,
         isPlaying = uiState.isPlaying,
         isVisible = LocalPlayerPositionActive.current,
+        // WAV0: going back to the current line also brings back the controls and the system bars.
+        onReturnToCurrentLine = { viewModel.setLyricsExpanded(false) },
         onSeek = onSeek,
         isLoading = isLoading,
         textColor = textColor,
