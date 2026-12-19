@@ -154,6 +154,7 @@ import coil3.request.crossfade
 import com.metrolist.android.App
 import com.metrolist.android.BuildConfig
 import com.metrolist.android.LocalListenTogetherManager
+import com.metrolist.android.LocalFloatingActionBottomInset
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.LocalPlayerExpanded
 import com.metrolist.android.LocalPlayerExpandedOrExpanding
@@ -860,6 +861,11 @@ fun MetrolistApp(
 
         NavigationContentProvider(
             miniPlayerContentInset,
+            {
+                // The mini player beside the round Home button takes no row of its own.
+                (miniPlayerContentInset() - (miniPlayerHeight + miniPlayerBottomSpacing) * miniPlayerBesideProgress.value)
+                    .coerceAtLeast(0.dp)
+            },
             LocalOverscrollFactory provides overscrollFactory,
             LocalNavigator provides navigator,
             LocalNavigationContainerState provides navigator.state.containers,
@@ -2768,11 +2774,13 @@ fun getEntryProvider(
 @Composable
 private fun NavigationContentProvider(
     miniPlayerInset: () -> Dp,
+    floatingActionInset: () -> Dp,
     vararg values: ProvidedValue<*>,
     content: @Composable () -> Unit,
 ) {
     CompositionLocalProvider(
         LocalMiniPlayerBottomInset provides miniPlayerInset(),
+        LocalFloatingActionBottomInset provides floatingActionInset(),
         *values,
     ) { NavSharedTransitionLayout(content = content) }
 }

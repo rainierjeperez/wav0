@@ -147,7 +147,7 @@
     <string name="pure_black">Negro puro</string>
     <string name="lyrics_provided_by">Letra proporcionada por %1$s</string>
     <string name="lyrics_written_by">Letra escrita por %1$s</string>
-    <string name="lyrics_auto_scroll_btn">Desplazamiento automático</string>
+    <string name="lyrics_auto_scroll_btn">Volver a la letra actual</string>
     <string name="action_logout">Cerrar sesión</string>
     <string name="action_login">Iniciar sesión</string>
     <string name="action_not_now">Ahora no</string>

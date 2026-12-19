@@ -10,6 +10,12 @@ import com.metrolist.shared.model.SongItem
 /** Includes the area below the mini player without adding Scaffold padding. */
 val LocalMiniPlayerBottomInset: ProvidableCompositionLocal<Dp> = compositionLocalOf { 0.dp }
 
+/**
+ * WAV0: where a floating button should sit: just above the bottom bar. Smaller than
+ * [LocalMiniPlayerBottomInset] when the mini player shares one row with the round Home button.
+ */
+val LocalFloatingActionBottomInset: ProvidableCompositionLocal<Dp> = compositionLocalOf { 0.dp }
+
 /** Excludes transient expansion progress caused by resizing. */
 val LocalPlayerExpanded: ProvidableCompositionLocal<Boolean> = compositionLocalOf { false }
 

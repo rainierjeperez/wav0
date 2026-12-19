@@ -14,6 +14,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import com.metrolist.android.LocalFloatingActionBottomInset
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.playback.LocalPlayerConnection
 import com.metrolist.android.ui.LocalImmersiveContent
@@ -111,6 +112,7 @@ fun StatsScreen(
         onItemMenu = openItemMenu,
         onNavigateBack = onNavigateBack,
         bottomContentPadding = LocalMiniPlayerBottomInset.current,
+        floatingActionBottomPadding = LocalFloatingActionBottomInset.current,
     )
 }
 

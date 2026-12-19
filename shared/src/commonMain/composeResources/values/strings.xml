@@ -481,7 +481,7 @@
     <!-- Translators: Label for written by in the lyrics. %1$s is the songwriter name. -->
     <string name="lyrics_written_by">Written by %1$s</string>
     <!-- Translators: Label for auto scroll btn in the lyrics. -->
-    <string name="lyrics_auto_scroll_btn">Auto scroll</string>
+    <string name="lyrics_auto_scroll_btn">Back to current lyric</string>
     <!-- Translators: Option or section label for squiggly in the settings. -->
 
     <!-- Translators: Imperative action label for logout in the account menu. -->

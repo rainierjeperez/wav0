@@ -261,16 +261,26 @@ fun songMediaMenuModel(
             },
         )
 
+    val playlistAndShare =
+        songPrimaryActions(
+            playbackEnabled = !song.isUnavailable,
+            onDismiss = onDismiss,
+            isGuest = isGuest,
+            onAddToPlaylist = onAddToPlaylist,
+            onShare = onShare,
+            onAltShare = onAltShare,
+        )
+    val playNextAndQueue =
+        if (isGuest) {
+            listOfNotNull(onSuggestToHost?.let { suggestToHostMenuAction(onDismiss, it) })
+        } else {
+            queueActions(onDismiss, onPlayNext, onAddToQueue)
+        }.map { it.copy(enabled = it.enabled && !song.isUnavailable) }
+    // WAV0: in a song's long-press menu, "Play next" and "Add to queue" take the two big buttons on top,
+    // and "Add to playlist" and "Share" move to the list. The player's own menu keeps the old order.
+    val queueOnTop = !isPlayerMenu && !isGuest && playNextAndQueue.isNotEmpty()
     val primaryActions =
-        leadingPrimaryActions +
-            songPrimaryActions(
-                playbackEnabled = !song.isUnavailable,
-                onDismiss = onDismiss,
-                isGuest = isGuest,
-                onAddToPlaylist = onAddToPlaylist,
-                onShare = onShare,
-                onAltShare = onAltShare,
-            ) + trailingPrimaryActions
+        leadingPrimaryActions + (if (queueOnTop) playNextAndQueue else playlistAndShare) + trailingPrimaryActions
 
     val detailsAction =
         onShowDetails?.let {
@@ -283,16 +293,7 @@ fun songMediaMenuModel(
     val actionGroups =
         songMenuActionGroups(
             isPlayerMenu = isPlayerMenu,
-            queue =
-                if (isGuest) {
-                    listOfNotNull(
-                        onSuggestToHost?.let {
-                            suggestToHostMenuAction(onDismiss, it)
-                        },
-                    )
-                } else {
-                    queueActions(onDismiss, onPlayNext, onAddToQueue)
-                }.map { it.copy(enabled = it.enabled && !song.isUnavailable) },
+            queue = if (queueOnTop) playlistAndShare else playNextAndQueue,
             removal =
                 listOfNotNull(
                     onMoveUp?.let {

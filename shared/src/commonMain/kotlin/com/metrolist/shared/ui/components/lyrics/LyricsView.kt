@@ -638,8 +638,10 @@ fun LyricsView(
                         abs(consumed.y) > 0.5f &&
                         (isDragged.value)
                     ) {
-                        // WAV0: a manual scroll no longer turns following off; it resumes on release.
+                        // WAV0: like Apple Music, scrolling by hand leaves the lyrics where they are and
+                        // shows the button that goes back to the current line.
                         pendingSeekLineIndex = null
+                        isAutoScrollEnabled = false
                     }
                     return Offset.Zero
                 }
@@ -746,6 +748,7 @@ fun LyricsView(
             lyrics,
             effectiveOffsetMs,
             isAutoScrollEnabled,
+            isPlaying,
             isSelectionMode,
             alwaysShowBackgroundLines,
             isVisible,
@@ -754,6 +757,9 @@ fun LyricsView(
             scrollTargetState,
         ) {
             if (!isVisible) return@LaunchedEffect
+
+            // WAV0: while paused the lyrics stay still (only the first placement still happens).
+            fun follows() = isAutoScrollEnabled && (isPlaying || isFirstPass)
             var lastTargetIndex = -1
             var lastSettledTarget: LyricsScrollTarget? = null
             var lastViewportH = -1
@@ -833,7 +839,7 @@ fun LyricsView(
 
             launch {
                 snapshotFlow {
-                    if (isSelectionMode || !isAutoScrollEnabled || isManualScrolling.value) return@snapshotFlow null
+                    if (isSelectionMode || !follows() || isManualScrolling.value) return@snapshotFlow null
                     val info = lazyListState.layoutInfo
                     ReflowSnapshot(
                         scrollTargetState.value,
@@ -894,7 +900,7 @@ fun LyricsView(
             }
 
             snapshotFlow {
-                if (isSelectionMode || !isAutoScrollEnabled || isManualScrolling.value) return@snapshotFlow null
+                if (isSelectionMode || !follows() || isManualScrolling.value) return@snapshotFlow null
                 val target = scrollTargetState.value
                 val firstVisible = lazyListState.firstVisibleItemIndex
                 val firstVisibleOffset = lazyListState.firstVisibleItemScrollOffset
@@ -912,7 +918,7 @@ fun LyricsView(
                     latestKeepAliveZonePx,
                 )
             }.collect { snapshot ->
-                if (isSelectionMode || snapshot == null || !isAutoScrollEnabled || isManualScrolling.value) return@collect
+                if (isSelectionMode || snapshot == null || !follows() || isManualScrolling.value) return@collect
                 var target = snapshot.target
                 var targetIndex = target.playbackListIndex
                 if (targetIndex < 0 || lyrics.isEmpty()) return@collect
@@ -1001,7 +1007,7 @@ fun LyricsView(
                                 if (abs(centerOffset) > 0) {
                                     lazyListState.scrollBy(centerOffset.toFloat())
                                 }
-                            } else if (isAutoScrollEnabled && !isDragged.value) {
+                            } else if (follows() && !isDragged.value) {
                                 val leadPx =
                                     (if (targetIndex >= snapshot.firstVisibleIndex) 1f else -1f) *
                                         (latestViewportHeightPx * 0.35f)
@@ -1017,7 +1023,7 @@ fun LyricsView(
                             items = lazyListState.layoutInfo.visibleItemsInfo
                         } else {
                             val scrollOffset = blockScrollOffset(items, target, targetIndex)
-                            if (isAutoScrollEnabled && !isDragged.value && scrollOffset != null) {
+                            if (follows() && !isDragged.value && scrollOffset != null) {
                                 val offsetPx = scrollOffset.toFloat()
                                 when {
                                     isFirstPass -> {

@@ -256,6 +256,8 @@ fun StatisticsScreen(
     onNavigateBack: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
     bottomContentPadding: Dp = 0.dp,
+    /** WAV0: the share button's gap above the bottom bar; follows [bottomContentPadding] when unset. */
+    floatingActionBottomPadding: Dp = bottomContentPadding,
     onArtistVisible: (suspend (StatisticsItem) -> Unit)? = null,
     artistLookupGeneration: Int = 0,
 ) {
@@ -471,7 +473,7 @@ fun StatisticsScreen(
                         val shareLabel = stringResource(Res.string.share)
                         AnimatedVisibility(
                             visible = state.canExportStatistics(),
-                            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = bottomContentPadding + 16.dp),
+                            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = floatingActionBottomPadding + 12.dp),
                         ) {
                             ExtendedFloatingActionButton(
                                 modifier =
