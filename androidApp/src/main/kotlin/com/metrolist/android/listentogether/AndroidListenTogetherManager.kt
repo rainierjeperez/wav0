@@ -103,7 +103,11 @@ object AndroidListenTogetherManager {
                 }.collect { (locked, required) ->
                     _isGuestPlaybackLocked.value = locked
                     _playbackRequired.value = required
-                    _foregroundRequired.value = required || manager.hasActiveOrPendingRoom
+                    val roomActive = required || manager.hasActiveOrPendingRoom
+                    _foregroundRequired.value = roomActive
+                    // A device acting as a remote has its audio output off, so it would play the room silently.
+                    val remote = AndroidDeviceConnect.manager.remote
+                    if (roomActive && remote.isActive) scope.launch { remote.stopAndAwait(pause = false, clearPeers = false) }
                 }
             }
     }

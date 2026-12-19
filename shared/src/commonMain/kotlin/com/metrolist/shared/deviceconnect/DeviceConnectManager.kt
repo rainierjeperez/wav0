@@ -1151,7 +1151,6 @@ class DeviceConnectManager
                         refreshAccountIdentity()
                         stateMutex.withLock { peerById.keys.toList() }.forEach(::autoConnect)
                         restartDiscoveryIfPairedDeviceMissing()
-                        remote.discoverPlayback()
                         val now =
                             kotlin.time.Clock.System
                                 .now()

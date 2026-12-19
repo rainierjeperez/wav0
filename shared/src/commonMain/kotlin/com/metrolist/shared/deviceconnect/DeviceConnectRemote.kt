@@ -64,7 +64,6 @@ class DeviceConnectRemote(
     private val wireQueueCache = DcWireQueueCache()
     private var lastClockBroadcastMs = 0L
     private val controllers = mutableSetOf<String>()
-    private val ignoredIdleStatePeers = mutableSetOf<String>()
     private val completedPullSessions = mutableMapOf<String, String>()
 
     @Volatile private var port: DeviceConnectPlaybackPort? = null
@@ -238,14 +237,6 @@ class DeviceConnectRemote(
         }
     }
 
-    fun discoverPlayback() {
-        enqueue {
-            if (isActive || peers.isEmpty() || transferBlocked()) return@enqueue
-            if (port?.snapshot()?.playing != false) return@enqueue
-            peers.toList().forEach { val _ = send(it, DcSyncMessage(DcSyncMessageType.ATTACH, auto = true)) }
-        }
-    }
-
     fun localStateChanged(trackChanged: Boolean = false) {
         if (applying) return
         val generation = applyGeneration
@@ -363,7 +354,6 @@ class DeviceConnectRemote(
                     peers = emptySet()
                     clockPeers.clear()
                     pitchPeers.clear()
-                    ignoredIdleStatePeers.clear()
                     completedPullSessions.clear()
                 }
             } finally {
@@ -510,7 +500,6 @@ class DeviceConnectRemote(
         snapshot: DcPlaybackSnapshot?,
     ) {
         if (!isFollowing) notifyPeersOfStop()
-        ignoredIdleStatePeers -= deviceId
         pullAfterConfirmation = false
         confirmedPullSessionId = null
         cancelApply()
@@ -579,12 +568,8 @@ class DeviceConnectRemote(
             return
         }
         if (completedPullSessions[peerId] == snapshot.sessionId) return
-        if (!isFollowing) {
-            if (isActive || peerId in ignoredIdleStatePeers || transferBlocked() || port?.snapshot()?.playing != false) return
-            if (snapshot.sessionId.isBlank()) return
-            beginControlling(peerId, snapshot.sessionId, null)
-        }
-        if (peerId != state.value.targetId) return
+        // A late state must not turn an idle device into a remote again.
+        if (!isFollowing || peerId != state.value.targetId) return
         if (pullAfterConfirmation && awaitingPull) return
         val current = canonical
         if (current != null && current.sessionId == snapshot.sessionId) {
@@ -671,11 +656,12 @@ class DeviceConnectRemote(
         peerId: String,
         auto: Boolean,
     ) {
-        if (isFollowing) return if (auto) Unit else sendError(peerId, DcSyncError.NOT_ALLOWED)
-        if (transferBlocked()) return if (auto) Unit else sendError(peerId, DcSyncError.NOT_ALLOWED)
+        // WAV0: a device only becomes a remote (and goes silent) when the user picks one, so requests
+        // that idle devices on older versions send by themselves are ignored.
+        if (auto) return
+        if (isFollowing || transferBlocked()) return sendError(peerId, DcSyncError.NOT_ALLOWED)
         val starting = canonical == null
         if (starting) {
-            if (auto && port?.snapshot()?.let { it.playing && it.queue.displayedItems.isNotEmpty() } != true) return
             if (!startTargetSessionFromLocal(peerId)) return
         }
         controllers += peerId
@@ -1438,9 +1424,6 @@ class DeviceConnectRemote(
         pause: Boolean,
         error: DcSyncError? = null,
     ) {
-        if (isFollowing && ((awaitingTarget != null && !awaitingPull) || pullAfterConfirmation)) {
-            state.value.targetId?.let { ignoredIdleStatePeers += it }
-        }
         cancelApplyAndWait()
         clearPending()
         pullAfterConfirmation = false
