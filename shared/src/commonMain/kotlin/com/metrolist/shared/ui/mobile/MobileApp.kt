@@ -148,7 +148,6 @@ import com.metrolist.shared.generated.resources.lastfm_session_expired_descripti
 import com.metrolist.shared.generated.resources.lastfm_session_expired_title
 import com.metrolist.shared.generated.resources.library
 import com.metrolist.shared.generated.resources.liked_songs
-import com.metrolist.shared.generated.resources.listen_together
 import com.metrolist.shared.generated.resources.logo
 import com.metrolist.shared.generated.resources.mysterious_fourth_tab
 import com.metrolist.shared.generated.resources.mysterious_fourth_tab_description
@@ -166,6 +165,7 @@ import com.metrolist.shared.generated.resources.search_history_removal_failed
 import com.metrolist.shared.generated.resources.settings_diagnostic_logging_description
 import com.metrolist.shared.generated.resources.settings_storage_summary
 import com.metrolist.shared.generated.resources.shuffle
+import com.metrolist.shared.generated.resources.statistics
 import com.metrolist.shared.generated.resources.youtube_session_expired_message
 import com.metrolist.shared.generated.resources.youtube_session_expired_title
 import com.metrolist.shared.listentogether.ListenTogetherManager
@@ -938,14 +938,12 @@ fun MobileApp(
                                             )
                                         }
                                     }
-                                    if (Settings.shared.listenTogetherEnabled) {
-                                        IconButton(onClick = { open(MobileRoute.ListenTogether()) }, shapes = IconButtonDefaults.shapes()) {
-                                            Icon(
-                                                MetrolistIcons.Outlined.Group,
-                                                contentDescription = stringResource(Res.string.listen_together),
-                                                modifier = Modifier.size(24.dp),
-                                            )
-                                        }
+                                    IconButton(onClick = { open(MobileRoute.Statistics) }, shapes = IconButtonDefaults.shapes()) {
+                                        Icon(
+                                            MetrolistIcons.Outlined.SsidChart,
+                                            contentDescription = stringResource(Res.string.statistics),
+                                            modifier = Modifier.size(24.dp),
+                                        )
                                     }
                                     Box {
                                         IconButton(
@@ -979,7 +977,7 @@ fun MobileApp(
                                                 onTokenLogin = { open(MobileRoute.TokenLogin) },
                                                 onSwitchChannel = { open(MobileRoute.Login(isSwitchingChannel = true)) },
                                                 onNavigateToHistory = { open(MobileRoute.History) },
-                                                onNavigateToStatistics = { open(MobileRoute.Statistics) },
+                                                onNavigateToListenTogether = { open(MobileRoute.ListenTogether()) },
                                                 onNavigateToIntegrations = { open(MobileRoute.Integrations) },
                                                 onNavigateToSettings = { open(MobileRoute.Settings()) },
                                                 onLogout = { complete ->
@@ -991,7 +989,7 @@ fun MobileApp(
                                                         complete()
                                                     }
                                                 },
-                                                showStatistics = true,
+                                                showListenTogether = Settings.shared.listenTogetherEnabled,
                                                 showIntegrations = true,
                                             )
                                         }

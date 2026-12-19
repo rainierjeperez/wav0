@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalContext
 import com.metrolist.shared.auth.AuthManager
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.AccountPopupDialog
 
 @Composable
@@ -17,7 +18,7 @@ fun AccountMenu(
     onNavigateToLogin: () -> Unit,
     onNavigateToTokenLogin: () -> Unit,
     onNavigateToSwitchChannel: () -> Unit,
-    onNavigateToStatistics: () -> Unit,
+    onNavigateToListenTogether: () -> Unit,
     onNavigateToIntegrations: () -> Unit,
     onNavigateToSettings: () -> Unit,
     onLogout: () -> Unit,
@@ -42,9 +43,10 @@ fun AccountMenu(
         onSignIn = onNavigateToLogin,
         onTokenLogin = onNavigateToTokenLogin,
         onSwitchChannel = onNavigateToSwitchChannel,
-        onNavigateToStatistics = onNavigateToStatistics,
+        onNavigateToListenTogether = onNavigateToListenTogether,
         onNavigateToIntegrations = onNavigateToIntegrations,
         onNavigateToSettings = onNavigateToSettings,
+        showListenTogether = Settings.shared.listenTogetherEnabled,
         onLogout = { onSuccess ->
             logoutAfterClose = true
             onSuccess()

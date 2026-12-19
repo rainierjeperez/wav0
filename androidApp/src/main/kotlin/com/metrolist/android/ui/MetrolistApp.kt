@@ -251,7 +251,6 @@ import com.metrolist.shared.generated.resources.filter_library
 import com.metrolist.shared.generated.resources.home
 import com.metrolist.shared.generated.resources.lastfm_session_expired_description
 import com.metrolist.shared.generated.resources.lastfm_session_expired_title
-import com.metrolist.shared.generated.resources.listen_together
 import com.metrolist.shared.generated.resources.listen_together_guest_choice_message
 import com.metrolist.shared.generated.resources.listen_together_guest_choice_title
 import com.metrolist.shared.generated.resources.listen_together_guest_queue
@@ -264,6 +263,7 @@ import com.metrolist.shared.generated.resources.offline_mode
 import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.profile
 import com.metrolist.shared.generated.resources.search
+import com.metrolist.shared.generated.resources.statistics
 import com.metrolist.shared.generated.resources.update_pending
 import com.metrolist.shared.generated.resources.updates_action
 import com.metrolist.shared.generated.resources.updates_available_message
@@ -912,7 +912,7 @@ fun MetrolistApp(
                             onNavigateToSwitchChannel = {
                                 navigator.navigate(Screen.SwitchChannel)
                             },
-                            onNavigateToStatistics = { navigator.navigate(Screen.Statistics) },
+                            onNavigateToListenTogether = { navigator.navigate(Screen.ListenTogether) },
                             onNavigateToIntegrations = { navigator.navigate(Screen.Integrations) },
                             onNavigateToSettings = { navigator.navigate(Screen.Settings) },
                             onLogout = {
@@ -1427,19 +1427,17 @@ fun MetrolistApp(
                                                             )
                                                         }
                                                     }
-                                                    if (Settings.shared.listenTogetherEnabled) {
-                                                        IconButton(
-                                                            shapes = IconButtonDefaults.shapes(),
-                                                            onClick = { navigator.navigate(Screen.ListenTogether) },
-                                                            modifier =
-                                                                Modifier,
-                                                        ) {
-                                                            Icon(
-                                                                MetrolistIcons.Outlined.Group,
-                                                                contentDescription = stringResource(Res.string.listen_together),
-                                                                modifier = Modifier.size(24.dp),
-                                                            )
-                                                        }
+                                                    IconButton(
+                                                        shapes = IconButtonDefaults.shapes(),
+                                                        onClick = { navigator.navigate(Screen.Statistics) },
+                                                        modifier =
+                                                            Modifier,
+                                                    ) {
+                                                        Icon(
+                                                            MetrolistIcons.Outlined.SsidChart,
+                                                            contentDescription = stringResource(Res.string.statistics),
+                                                            modifier = Modifier.size(24.dp),
+                                                        )
                                                     }
                                                     appAccountButton(Modifier)
                                                 }

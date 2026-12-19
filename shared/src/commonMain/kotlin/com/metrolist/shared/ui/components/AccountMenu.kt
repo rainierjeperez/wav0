@@ -81,7 +81,6 @@ import com.metrolist.shared.generated.resources.integrations
 import com.metrolist.shared.generated.resources.listen_together
 import com.metrolist.shared.generated.resources.menu_history
 import com.metrolist.shared.generated.resources.settings
-import com.metrolist.shared.generated.resources.statistics
 import com.metrolist.shared.generated.resources.switch_youtube_channel
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.images.AsyncImage
@@ -107,13 +106,13 @@ fun AccountMenu(
     onSignIn: () -> Unit,
     onTokenLogin: () -> Unit,
     onSwitchChannel: () -> Unit,
-    onNavigateToStatistics: (() -> Unit)? = null,
+    onNavigateToListenTogether: (() -> Unit)? = null,
     onNavigateToIntegrations: () -> Unit,
     onNavigateToSettings: () -> Unit,
     onLogout: (onSuccess: () -> Unit) -> Unit,
     onNavigateToHistory: (() -> Unit)? = null,
     isLoggingOut: Boolean = false,
-    showStatistics: Boolean = true,
+    showListenTogether: Boolean = true,
     showIntegrations: Boolean = true,
     alignToAnchorEnd: Boolean = false,
     menuMaxWidth: Dp = 360.dp,
@@ -185,13 +184,13 @@ fun AccountMenu(
                 onSignIn = onSignIn,
                 onTokenLogin = onTokenLogin,
                 onSwitchChannel = onSwitchChannel,
-                onNavigateToStatistics = onNavigateToStatistics,
+                onNavigateToListenTogether = onNavigateToListenTogether,
                 onNavigateToIntegrations = onNavigateToIntegrations,
                 onNavigateToSettings = onNavigateToSettings,
                 onNavigateToHistory = onNavigateToHistory,
                 onLogout = { onLogout(animateDismiss) },
                 isLoggingOut = isLoggingOut,
-                showStatistics = showStatistics,
+                showListenTogether = showListenTogether,
                 showIntegrations = showIntegrations,
                 modifier = Modifier.padding(14.dp),
                 initialFocusRequester = initialFocusRequester,
@@ -223,13 +222,13 @@ internal fun AccountMenuContent(
     onSignIn: () -> Unit,
     onTokenLogin: () -> Unit,
     onSwitchChannel: () -> Unit,
-    onNavigateToStatistics: (() -> Unit)? = null,
+    onNavigateToListenTogether: (() -> Unit)? = null,
     onNavigateToIntegrations: () -> Unit,
     onNavigateToSettings: () -> Unit,
     onLogout: () -> Unit,
     onNavigateToHistory: (() -> Unit)? = null,
     isLoggingOut: Boolean = false,
-    showStatistics: Boolean = true,
+    showListenTogether: Boolean = true,
     showIntegrations: Boolean = true,
     modifier: Modifier = Modifier,
     initialFocusRequester: FocusRequester? = null,
@@ -239,7 +238,7 @@ internal fun AccountMenuContent(
     val colorScheme = MaterialTheme.colorScheme
     var showLogoutDialog by remember { mutableStateOf(false) }
     val showHistory = onNavigateToHistory != null
-    val statisticsVisible = showStatistics && onNavigateToStatistics != null
+    val listenTogetherVisible = showListenTogether && onNavigateToListenTogether != null
     val copyDiagnostics = rememberCopyAppDiagnostics(isSignedIn = isSignedIn)
 
     Column(
@@ -296,7 +295,7 @@ internal fun AccountMenuContent(
             }
         }
 
-        if (showHistory || statisticsVisible) {
+        if (showHistory || listenTogetherVisible) {
             AccountMenuGroup(Modifier.expressiveEntrance(2)) {
                 if (showHistory) {
                     SettingsNavigationRow(
@@ -306,24 +305,24 @@ internal fun AccountMenuContent(
                         iconTint = colorScheme.primary,
                         trailingContent = null,
                         first = true,
-                        last = !statisticsVisible,
+                        last = !listenTogetherVisible,
                         onClick = {
                             onDismiss(onNavigateToHistory)
                         },
                         focusModifier = focusModifier,
                     )
                 }
-                if (statisticsVisible) {
+                if (listenTogetherVisible) {
                     SettingsNavigationRow(
-                        title = stringResource(Res.string.statistics),
-                        icon = MetrolistIcons.Filled.SsidChart,
+                        title = stringResource(Res.string.listen_together),
+                        icon = MetrolistIcons.Outlined.Group,
                         iconSize = 28.dp,
                         iconTint = colorScheme.primary,
                         trailingContent = null,
                         first = !showHistory,
                         last = true,
                         onClick = {
-                            onDismiss(onNavigateToStatistics)
+                            onDismiss(onNavigateToListenTogether)
                         },
                         focusModifier = focusModifier,
                     )
