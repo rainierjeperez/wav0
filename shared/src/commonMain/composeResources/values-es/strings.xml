@@ -2799,4 +2799,6 @@
     <string name="wav0_mini_player_artwork_colors">Colores de la portada en el mini reproductor</string>
     <string name="wav0_mini_player_artwork_colors_description">El mini reproductor también toma los colores de la canción.</string>
     <string name="wav0_player_artwork_colors_description">Colorea el reproductor completo con la portada de la canción. El resto de la app sigue en blanco y negro.</string>
+    <string name="player_action_shuffle">Aleatorio</string>
+    <string name="player_action_playlist">A una lista</string>
 </resources>

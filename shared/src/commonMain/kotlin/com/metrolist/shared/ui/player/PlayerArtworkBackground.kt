@@ -577,7 +577,8 @@ private fun LandscapeFullscreenThumbnailBackground(
         val layoutDirection = LocalLayoutDirection.current
         val cutoutStart = WindowInsets.displayCutout.asPaddingValues().calculateStartPadding(layoutDirection)
 
-        val artWidth = maxOf(maxHeight * 1.25f, maxWidth * 0.62f).coerceAtMost(maxWidth * 0.70f)
+        // WAV0: the cover ends where the controls begin, so the title never sits on top of it.
+        val artWidth = maxWidth * LANDSCAPE_ARTWORK_WIDTH_FRACTION
 
         PlayerBackgroundArtwork(thumbnailUrl, artworkCrossfade) { currentUrl ->
             val artworkBitmap = rememberFullscreenArtworkBitmap(currentUrl, artworkSize)
@@ -765,7 +766,27 @@ private fun LandscapeFullscreenThumbnailBackground(
                 }
             }
         }
-        Box(Modifier.fillMaxSize().landscapeControlsScrim(backdropScrim, { artworkScrimAlpha }, LANDSCAPE_CONTROLS_SCRIM_ALPHA))
+        // WAV0: with the panel open the controls move over the cover, so the dark half starts earlier. Narrow
+        // windows give them the whole width beside the panel, and there the cover darkens evenly.
+        val evenScrim = maxWidth < EVEN_SCRIM_MAX_WIDTH
+        Box(
+            Modifier.fillMaxSize().drawBehind {
+                val open = artworkScrimAlpha / LANDSCAPE_CONTROLS_SCRIM_ALPHA
+                val artwork = backdropScrim.copy(alpha = if (evenScrim) artworkScrimAlpha else artworkScrimAlpha * 0.35f)
+                val controls = backdropScrim.copy(alpha = LANDSCAPE_CONTROLS_SCRIM_ALPHA + 0.15f * open)
+                val rtl = layoutDirection == LayoutDirection.Rtl
+                drawRect(
+                    Brush.horizontalGradient(
+                        0f to artwork,
+                        0.44f - 0.28f * open to artwork,
+                        0.56f - 0.20f * open to controls,
+                        1f to controls,
+                        startX = if (rtl) size.width else 0f,
+                        endX = if (rtl) 0f else size.width,
+                    ),
+                )
+            },
+        )
     }
 }
 
@@ -956,6 +977,8 @@ internal val LandscapePlayerHorizontalPadding = 28.dp
 internal val LandscapePlayerVerticalPadding = 20.dp
 internal val LandscapePlayerArtworkSize = 392.dp
 private const val LANDSCAPE_CONTROLS_SCRIM_ALPHA = 0.6f
+private const val LANDSCAPE_ARTWORK_WIDTH_FRACTION = 0.56f
+private val EVEN_SCRIM_MAX_WIDTH = 1080.dp
 internal val PlayerArtworkCornerRadius = 12.dp
 val PlayerArtworkShape = RoundedCornerShape(PlayerArtworkCornerRadius)
 

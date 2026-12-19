@@ -2,8 +2,10 @@ package com.metrolist.shared.ui.player
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -11,6 +13,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -22,6 +26,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -29,6 +34,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.swipe_for_more
+import com.metrolist.shared.generated.resources.up_next
+import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 
@@ -60,6 +67,115 @@ internal fun WavPlayerActionGrid(
                 repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
+    }
+}
+
+/** The same actions in a single row for the landscape panel; it scrolls sideways when they do not all fit. */
+@Composable
+internal fun WavPlayerActionStrip(
+    actions: List<WavPlayerAction>,
+    compact: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    BoxWithConstraints(modifier = modifier.fillMaxWidth().padding(bottom = if (compact) 4.dp else 12.dp)) {
+        val fits = maxWidth - 24.dp >= ActionStripTileWidth * actions.size
+        val tileSize = if (compact) 44.dp else 52.dp
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .then(if (fits) Modifier else Modifier.horizontalScroll(rememberScrollState()))
+                    .padding(horizontal = 12.dp),
+        ) {
+            actions.forEach { action ->
+                WavPlayerActionTile(
+                    action = action,
+                    modifier = if (fits) Modifier.weight(1f) else Modifier.width(ActionStripTileWidth + 8.dp),
+                    tileSize = tileSize,
+                )
+            }
+        }
+    }
+}
+
+private val ActionStripTileWidth = 60.dp
+
+/** The landscape bar that shows the next song; tapping it or dragging up opens the panel. */
+@Composable
+internal fun WavNextSongBar(
+    title: String,
+    artists: String,
+    thumbnailUrl: String?,
+    compact: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val content = MaterialTheme.colorScheme.onSurface
+    Row(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(if (compact) 14.dp else 20.dp))
+                .background(if (dark) Color(0xFF1A1A1A) else Color(0xFFEDEDED))
+                .padding(horizontal = if (compact) 8.dp else 14.dp, vertical = if (compact) 4.dp else 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        AsyncImage(
+            url = thumbnailUrl,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.size(if (compact) 32.dp else 48.dp).clip(RoundedCornerShape(8.dp)),
+        )
+        Spacer(Modifier.width(12.dp))
+        if (compact) {
+            Text(
+                text = stringResource(Res.string.up_next),
+                style = MaterialTheme.typography.labelMedium,
+                color = content.copy(alpha = 0.7f),
+                maxLines = 1,
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelLarge,
+                color = content,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+        } else {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(Res.string.up_next),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = content.copy(alpha = 0.7f),
+                    maxLines = 1,
+                )
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = content,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (artists.isNotBlank()) {
+                    Text(
+                        text = artists,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = content.copy(alpha = 0.7f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+        Spacer(Modifier.width(8.dp))
+        Icon(
+            imageVector = MetrolistIcons.Outlined.KeyboardArrowUp,
+            contentDescription = stringResource(Res.string.swipe_for_more),
+            tint = content.copy(alpha = 0.7f),
+            modifier = Modifier.size(24.dp),
+        )
     }
 }
 

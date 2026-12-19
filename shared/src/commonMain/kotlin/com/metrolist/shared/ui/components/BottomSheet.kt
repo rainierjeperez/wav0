@@ -16,6 +16,7 @@ import androidx.compose.foundation.gestures.DraggableState
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
+import androidx.compose.foundation.gestures.awaitVerticalTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.verticalDrag
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -744,6 +745,39 @@ class BottomSheetState(
             }
         }
 }
+
+/** WAV0: an upward drag anywhere on this element pulls the collapsed [state] open; other drags pass through. */
+internal fun Modifier.swipeUpToExpand(state: BottomSheetState): Modifier =
+    pointerInput(state) {
+        val velocityTracker = VelocityTracker()
+        awaitEachGesture {
+            val down = awaitFirstDown(requireUnconsumed = false)
+            if (!state.isCollapsed) return@awaitEachGesture
+            velocityTracker.resetTracking()
+            val drag =
+                awaitVerticalTouchSlopOrCancellation(down.id) { change, overSlop ->
+                    if (overSlop < 0f) {
+                        velocityTracker.addPointerInputChange(change)
+                        change.consume()
+                        state.dispatchRawDelta(overSlop)
+                    }
+                } ?: return@awaitEachGesture
+            state.isDragging = true
+            var completed = false
+            try {
+                completed =
+                    verticalDrag(drag.id) { change ->
+                        velocityTracker.addPointerInputChange(change)
+                        state.dispatchRawDelta(change.positionChange().y)
+                        change.consume()
+                    }
+            } finally {
+                state.isDragging = false
+                if (!completed) state.resumeAnimation()
+            }
+            if (completed) state.performFling(-velocityTracker.calculateVelocity().y, null)
+        }
+    }
 
 internal fun bottomSheetAcceptsInput(
     targetAnchor: Int,

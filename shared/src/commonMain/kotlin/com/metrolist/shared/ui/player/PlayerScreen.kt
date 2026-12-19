@@ -193,6 +193,8 @@ import com.metrolist.shared.generated.resources.shuffle
 import com.metrolist.shared.generated.resources.more
 import com.metrolist.shared.generated.resources.action_download
 import com.metrolist.shared.generated.resources.downloaded
+import com.metrolist.shared.generated.resources.player_action_playlist
+import com.metrolist.shared.generated.resources.player_action_shuffle
 import com.metrolist.shared.generated.resources.share
 import com.metrolist.shared.generated.resources.small_album_art
 import com.metrolist.shared.generated.resources.song
@@ -237,6 +239,7 @@ import com.metrolist.shared.ui.components.previousArtworkUrl
 import com.metrolist.shared.ui.components.rememberBottomSheetState
 import com.metrolist.shared.ui.components.rememberTrackMarquee
 import com.metrolist.shared.ui.components.sheetBackContent
+import com.metrolist.shared.ui.components.swipeUpToExpand
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -1312,7 +1315,7 @@ fun PlayerScreen(
             }
             // Phone landscape has no room above the controls, so cast and the audio/video switch move into the player menu.
             val landscapeMenuActions =
-                if (useLandscapeLayout && !landscapeQueueVisible) {
+                if (useLandscapeLayout) {
                     buildList {
                         if (showVideoButton) {
                             add(
@@ -1735,6 +1738,8 @@ fun PlayerScreen(
                                 usesFullscreenThumbnail = showFullscreenThumbnailBackground,
                                 usesCanvasThumbnail = usesCanvasThumbnail,
                                 onClose = onClose.takeIf { useTwoPanesOnLargePortrait && screenWidth <= maxHeight },
+                                panelOpen = landscapeQueueVisible,
+                                openPanelGesture = Modifier.swipeUpToExpand(queueSheetState),
                             )
                         } else {
                             // Split-screen windows can be shorter than the controls; scroll instead of overlapping them.
@@ -2678,6 +2683,98 @@ fun PlayerScreen(
                         }
                     }
 
+                    // WAV0: the panel's actions, shared by the portrait sheet and the landscape side panel.
+                    val wavPanelActions: @Composable () -> List<WavPlayerAction> = {
+                        val wavDownloadedIds = platform.downloadedSongIds()
+                        val wavDownloadSongs = platform.rememberSongDownloader()
+                        val wavAddToPlaylist = platform.rememberPlaylistAdder()
+                        val wavSong = uiState.currentSong
+                        val wavIsDownloaded = wavSong?.id?.let { it in wavDownloadedIds } == true
+                        buildList {
+                            add(
+                                WavPlayerAction(
+                                    icon = MetrolistIcons.Outlined.Lyrics,
+                                    label = stringResource(Res.string.lyrics),
+                                    active = uiState.isLyricsVisible,
+                                    onClick = {
+                                        hapticManager.toggle(!uiState.isLyricsVisible)
+                                        viewModel.setLyricsVisible(!uiState.isLyricsVisible)
+                                        // The landscape panel sits beside the lyrics instead of covering them.
+                                        if (!useLandscapeLayout) queueSheetState.collapseSoft()
+                                    },
+                                ),
+                            )
+                            add(
+                                WavPlayerAction(
+                                    icon = MetrolistIcons.Rounded.Shuffle,
+                                    label = stringResource(if (useLandscapeLayout) Res.string.player_action_shuffle else Res.string.shuffle),
+                                    active = isShuffleOn,
+                                    enabled = !isListenTogetherGuest,
+                                    onClick = {
+                                        hapticManager.toggle(!isShuffleOn)
+                                        viewModel.toggleShuffle()
+                                    },
+                                ),
+                            )
+                            add(
+                                WavPlayerAction(
+                                    icon = if (repeatMode == 1) MetrolistIcons.Rounded.RepeatOne else MetrolistIcons.Rounded.Repeat,
+                                    label = stringResource(Res.string.repeat),
+                                    active = repeatMode != 0,
+                                    enabled = !isListenTogetherGuest,
+                                    onClick = {
+                                        hapticManager.perform(HapticEvent.PRESS)
+                                        viewModel.toggleRepeat()
+                                    },
+                                ),
+                            )
+                            add(
+                                WavPlayerAction(
+                                    icon = MetrolistIcons.Outlined.Share,
+                                    label = stringResource(Res.string.share),
+                                    onClick = { shareDisplayedSong() },
+                                ),
+                            )
+                            if (wavSong != null && !wavSong.isLocal) {
+                                add(
+                                    WavPlayerAction(
+                                        icon = if (wavIsDownloaded) MetrolistIcons.Outlined.OfflinePin else MetrolistIcons.Outlined.Download,
+                                        label = stringResource(if (wavIsDownloaded) Res.string.downloaded else Res.string.action_download),
+                                        active = wavIsDownloaded,
+                                        onClick = {
+                                            hapticManager.perform(HapticEvent.PRESS)
+                                            // Removing a download stays in the full menu so it is never one stray tap away.
+                                            if (wavIsDownloaded) showPlayerMenu = true else wavDownloadSongs(listOf(wavSong.toSongItem()))
+                                        },
+                                    ),
+                                )
+                            }
+                            // WAV0: video and cast live in the player itself; this slot adds the song to a playlist.
+                            if (wavSong != null) {
+                                add(
+                                    WavPlayerAction(
+                                        icon = MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd,
+                                        label = stringResource(if (useLandscapeLayout) Res.string.player_action_playlist else Res.string.add_to_playlist),
+                                        onClick = {
+                                            hapticManager.perform(HapticEvent.PRESS)
+                                            wavAddToPlaylist(listOf(wavSong.toSongItem()))
+                                        },
+                                    ),
+                                )
+                            }
+                            add(
+                                WavPlayerAction(
+                                    icon = MetrolistIcons.Filled.MoreHoriz,
+                                    label = stringResource(Res.string.more),
+                                    onClick = {
+                                        hapticManager.perform(HapticEvent.PRESS)
+                                        showPlayerMenu = true
+                                    },
+                                ),
+                            )
+                        }
+                    }
+
                     if (!useLandscapeLayout) {
                         playerControlsTransition.AnimatedVisibility(
                             visible = { (expanded, minimalUi) -> !minimalUi && !(uiState.isLyricsVisible && expanded) },
@@ -2757,95 +2854,7 @@ fun PlayerScreen(
                                                                 alpha = ((queueSheetState.progress - 0.4f) * 2.5f).coerceIn(0f, 1f)
                                                             },
                                                 )
-                                                val wavDownloadedIds = platform.downloadedSongIds()
-                                                val wavDownloadSongs = platform.rememberSongDownloader()
-                                                val wavAddToPlaylist = platform.rememberPlaylistAdder()
-                                                val wavSong = uiState.currentSong
-                                                val wavIsDownloaded = wavSong?.id?.let { it in wavDownloadedIds } == true
-                                                val wavActions =
-                                                    buildList {
-                                                        add(
-                                                            WavPlayerAction(
-                                                                icon = MetrolistIcons.Outlined.Lyrics,
-                                                                label = stringResource(Res.string.lyrics),
-                                                                active = uiState.isLyricsVisible,
-                                                                onClick = {
-                                                                    hapticManager.toggle(!uiState.isLyricsVisible)
-                                                                    viewModel.setLyricsVisible(!uiState.isLyricsVisible)
-                                                                    queueSheetState.collapseSoft()
-                                                                },
-                                                            ),
-                                                        )
-                                                        add(
-                                                            WavPlayerAction(
-                                                                icon = MetrolistIcons.Rounded.Shuffle,
-                                                                label = stringResource(Res.string.shuffle),
-                                                                active = isShuffleOn,
-                                                                enabled = !isListenTogetherGuest,
-                                                                onClick = {
-                                                                    hapticManager.toggle(!isShuffleOn)
-                                                                    viewModel.toggleShuffle()
-                                                                },
-                                                            ),
-                                                        )
-                                                        add(
-                                                            WavPlayerAction(
-                                                                icon = if (repeatMode == 1) MetrolistIcons.Rounded.RepeatOne else MetrolistIcons.Rounded.Repeat,
-                                                                label = stringResource(Res.string.repeat),
-                                                                active = repeatMode != 0,
-                                                                enabled = !isListenTogetherGuest,
-                                                                onClick = {
-                                                                    hapticManager.perform(HapticEvent.PRESS)
-                                                                    viewModel.toggleRepeat()
-                                                                },
-                                                            ),
-                                                        )
-                                                        add(
-                                                            WavPlayerAction(
-                                                                icon = MetrolistIcons.Outlined.Share,
-                                                                label = stringResource(Res.string.share),
-                                                                onClick = { shareDisplayedSong() },
-                                                            ),
-                                                        )
-                                                        if (wavSong != null && !wavSong.isLocal) {
-                                                            add(
-                                                                WavPlayerAction(
-                                                                    icon = if (wavIsDownloaded) MetrolistIcons.Outlined.OfflinePin else MetrolistIcons.Outlined.Download,
-                                                                    label = stringResource(if (wavIsDownloaded) Res.string.downloaded else Res.string.action_download),
-                                                                    active = wavIsDownloaded,
-                                                                    onClick = {
-                                                                        hapticManager.perform(HapticEvent.PRESS)
-                                                                        // Removing a download stays in the full menu so it is never one stray tap away.
-                                                                        if (wavIsDownloaded) showPlayerMenu = true else wavDownloadSongs(listOf(wavSong.toSongItem()))
-                                                                    },
-                                                                ),
-                                                            )
-                                                        }
-                                                        // WAV0: video and cast live in the player itself; this slot adds the song to a playlist.
-                                                        if (wavSong != null) {
-                                                            add(
-                                                                WavPlayerAction(
-                                                                    icon = MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd,
-                                                                    label = stringResource(Res.string.add_to_playlist),
-                                                                    onClick = {
-                                                                        hapticManager.perform(HapticEvent.PRESS)
-                                                                        wavAddToPlaylist(listOf(wavSong.toSongItem()))
-                                                                    },
-                                                                ),
-                                                            )
-                                                        }
-                                                        add(
-                                                            WavPlayerAction(
-                                                                icon = MetrolistIcons.Filled.MoreHoriz,
-                                                                label = stringResource(Res.string.more),
-                                                                onClick = {
-                                                                    hapticManager.perform(HapticEvent.PRESS)
-                                                                    showPlayerMenu = true
-                                                                },
-                                                            ),
-                                                        )
-                                                    }
-                                                WavPlayerActionGrid(actions = wavActions)
+                                                WavPlayerActionGrid(actions = wavPanelActions())
                                                 if (playerContentState.isVisible) {
                                                     CompositionLocalProvider(
                                                         LocalPlayerContentActive provides playerContentState.isActive,
@@ -2943,6 +2952,7 @@ fun PlayerScreen(
                                         ) {
                                             Column(Modifier.fillMaxSize().sheetBackContent()) {
                                                 QueueSheetDragHandle(Modifier.align(Alignment.CenterHorizontally))
+                                                WavPlayerActionStrip(actions = wavPanelActions(), compact = maxHeight < 520.dp)
                                                 QueueScreen(
                                                     session = queueSession,
                                                     viewModel = viewModel,

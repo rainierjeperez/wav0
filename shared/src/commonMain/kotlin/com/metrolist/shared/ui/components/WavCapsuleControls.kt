@@ -55,7 +55,11 @@ fun WavCapsuleControls(
     onSkipNext: () -> Unit,
     modifier: Modifier = Modifier,
     playPauseFocusRequester: FocusRequester? = null,
+    maxWidth: Dp = 300.dp,
+    height: Dp = 76.dp,
 ) {
+    // Every button keeps its proportion to the capsule.
+    val scale = height / 76.dp
     val darkSurface = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val capsuleColor = if (darkSurface) Color(0xFF1A1A1A) else Color(0xFFEDEDED)
     val sideColor = if (darkSurface) Color.White else Color.Black
@@ -66,10 +70,10 @@ fun WavCapsuleControls(
         Row(
             modifier =
                 Modifier
-                    .widthIn(max = 300.dp)
+                    .widthIn(max = maxWidth)
                     .fillMaxWidth()
-                    .height(76.dp)
-                    .clip(RoundedCornerShape(38.dp))
+                    .height(height)
+                    .clip(RoundedCornerShape(height / 2))
                     .background(capsuleColor)
                     .padding(horizontal = 14.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -79,8 +83,8 @@ fun WavCapsuleControls(
                 icon = MetrolistIcons.Rounded.SkipPrevious,
                 description = previousText,
                 tint = sideColor,
-                size = 56.dp,
-                iconSize = 34.dp,
+                size = 56.dp * scale,
+                iconSize = 34.dp * scale,
                 onClick = onSkipPrevious,
             )
             val playInteraction = remember { MutableInteractionSource() }
@@ -94,7 +98,7 @@ fun WavCapsuleControls(
                 contentAlignment = Alignment.Center,
                 modifier =
                     Modifier
-                        .size(60.dp)
+                        .size(60.dp * scale)
                         .scale(playScale)
                         .clip(CircleShape)
                         .background(centerColor)
@@ -113,7 +117,7 @@ fun WavCapsuleControls(
                         imageVector = if (isPlaying) MetrolistIcons.Rounded.Pause else MetrolistIcons.Rounded.PlayArrow,
                         contentDescription = if (isPlaying) pauseText else playText,
                         tint = centerContent,
-                        modifier = Modifier.size(34.dp),
+                        modifier = Modifier.size(34.dp * scale),
                     )
                 }
             }
@@ -121,8 +125,8 @@ fun WavCapsuleControls(
                 icon = MetrolistIcons.Rounded.SkipNext,
                 description = nextText,
                 tint = sideColor,
-                size = 56.dp,
-                iconSize = 34.dp,
+                size = 56.dp * scale,
+                iconSize = 34.dp * scale,
                 onClick = onSkipNext,
             )
         }

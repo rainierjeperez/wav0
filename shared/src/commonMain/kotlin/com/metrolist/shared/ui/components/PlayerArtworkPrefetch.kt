@@ -11,6 +11,7 @@ import androidx.lifecycle.compose.currentStateAsState
 import coil3.SingletonImageLoader
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
+import com.metrolist.shared.viewmodels.PlayerViewModel
 import com.metrolist.shared.viewmodels.PlayerViewModel.PlayerUiState
 import kotlinx.coroutines.launch
 
@@ -36,6 +37,9 @@ private fun PlayerUiState.previousQueueIndex(): Int? {
 internal fun PlayerUiState.hasPreviousTrack(): Boolean = currentQueueIndex in 0 until playbackQueueSize
 
 // Preview URLs are best-effort; URL deduplication for prefetching lives in artworkPrefetchRequests.
+/** WAV0: the song that plays next, when the queue already knows it. */
+internal fun PlayerUiState.nextQueueItem(): PlayerViewModel.QueueItemUiModel? = nextQueueIndex()?.let { queueItems[it] }
+
 internal fun PlayerUiState.nextArtworkUrl(): String? = nextQueueIndex()?.let { queueItems[it].thumbnail?.takeIf(String::isNotBlank) }
 
 internal fun PlayerUiState.previousArtworkUrl(): String? =

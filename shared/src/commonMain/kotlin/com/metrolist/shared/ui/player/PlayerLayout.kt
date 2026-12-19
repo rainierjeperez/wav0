@@ -10,6 +10,7 @@ package com.metrolist.shared.ui.player
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.expandVertically
@@ -77,6 +78,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
@@ -151,6 +153,7 @@ import com.metrolist.shared.ui.components.rememberTrackMarquee
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.components.WavCapsuleControls
+import com.metrolist.shared.ui.components.nextQueueItem
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.theme.ComponentShapes
@@ -245,6 +248,9 @@ internal fun LandscapePlayerContent(
     usesFullscreenThumbnail: Boolean = false,
     usesCanvasThumbnail: Boolean = false,
     onClose: (() -> Unit)? = null,
+    // WAV0: the side panel is open, or being dragged, beside this content.
+    panelOpen: Boolean = false,
+    openPanelGesture: Modifier = Modifier,
 ) {
     val repeatMode = uiState.repeatMode
     val isShuffleOn = uiState.isShuffleOn
@@ -262,11 +268,23 @@ internal fun LandscapePlayerContent(
         modifier =
             Modifier
                 .fillMaxSize()
-                .landscapePlayerInsets(),
+                .landscapePlayerInsets()
+                .then(openPanelGesture),
     ) {
         val compactHeight = maxHeight < 520.dp
         val readingLyrics = LocalCompactPlayerLyrics.current
-        val controlWidth = if (readingLyrics) (maxWidth * 0.4f).coerceAtLeast(268.dp).coerceAtMost(maxWidth / 2) else maxWidth / 2
+        // WAV0: a narrow window has no room for both halves beside the panel, so the controls take all of it.
+        val controlsOnly =
+            panelOpen && maxWidth < 560.dp && !uiState.isLyricsVisible && !showVideoSurface && !prepareVideoSurface
+        // WAV0: in a half-width column the buttons go under the transport, so the title keeps the whole line.
+        val buttonsBelow = panelOpen && !controlsOnly && !readingLyrics
+        val controlWidth =
+            when {
+                readingLyrics -> (maxWidth * 0.4f).coerceAtLeast(268.dp).coerceAtMost(maxWidth / 2)
+                controlsOnly -> maxWidth
+                panelOpen -> maxWidth / 2
+                else -> maxWidth * 0.45f
+            }
         // Include the pane gaps and Vintage row padding when sizing the controls.
         val compactControlPane = adaptControlsToWidth && controlWidth < if (readingLyrics) 400.dp else 456.dp
         val paneStartGap = if (compactControlPane) 12.dp else LandscapeRightPaneStartGap
@@ -288,6 +306,10 @@ internal fun LandscapePlayerContent(
         val controlsTopPadding =
             0.dp
         val rightPaneWidth = controlWidth - paneStartGap - paneEndGap
+        val roomyControls = !compactHeight && !panelOpen && !readingLyrics && rightPaneWidth >= 400.dp
+        val showsSmallArtwork =
+            currentSong?.displayThumbnail != null &&
+                (uiState.isLyricsVisible || (controlsOnly && !usesFullscreenThumbnail && !usesCanvasThumbnail))
 
         val overflowButton: @Composable () -> Unit = {
             FilledIconButton(
@@ -406,24 +428,59 @@ internal fun LandscapePlayerContent(
                 }
             }
         }
+        val nextItem = uiState.nextQueueItem()
+        val bottomBarAlpha by animateFloatAsState(if (panelOpen) 0f else 1f, label = "nextSongBar")
         val bottomControls: @Composable () -> Unit = {
-            Box(Modifier.fillMaxWidth()) {
-                // WAV0: like portrait, only the swipe hint; tapping it opens the queue panel.
-                PlayerBottomControls(
-                    isShuffleOn = isShuffleOn,
-                    onToggleShuffle = viewModel::toggleShuffle,
-                    repeatMode = repeatMode,
-                    onToggleRepeat = viewModel::toggleRepeat,
-                    navigationBarBottomPadding = 0.dp,
-                    onOpenQueue = onOpenQueue,
-                    onShowPlayerMenu = onShowPlayerMenu,
-                    isLyricsVisible = uiState.isLyricsVisible,
-                    isLyricsAvailable = !(uiState.lyricsUnavailable && uiState.lyrics.isEmpty()),
-                    onIsLyricsVisibleChange = onIsLyricsVisibleChange,
-                    isListenTogetherGuest = isListenTogetherGuest,
-                    swipeHintOnly = true,
-                )
+            // WAV0: shows the next song and opens the panel. It keeps its space while the panel is open.
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .graphicsLayer { alpha = bottomBarAlpha }
+                    .clickable(
+                        enabled = !panelOpen,
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = {
+                            hapticManager.perform(HapticEvent.PRESS)
+                            onOpenQueue()
+                        },
+                    ),
+            ) {
+                if (nextItem != null) {
+                    WavNextSongBar(
+                        title = nextItem.title,
+                        artists = nextItem.artists,
+                        thumbnailUrl = nextItem.thumbnail,
+                        compact = compactHeight || readingLyrics,
+                    )
+                } else {
+                    WavSwipeHint()
+                }
             }
+        }
+        val actionButtons: @Composable () -> Unit = {
+            // WAV0: same buttons as portrait: lyrics and star, no share.
+            PlayerActionRow(
+                isLyricsVisible = uiState.isLyricsVisible,
+                isLyricsExpanded = uiState.isLyricsExpanded,
+                onToggleLyricsExpanded = {
+                    hapticManager.perform(HapticEvent.PRESS)
+                    viewModel.setLyricsExpanded(!uiState.isLyricsExpanded)
+                },
+                onShowLyricsMenu = onShowLyricsMenu,
+                isLiked = isLiked,
+                onLikeClick = {
+                    hapticManager.toggle(!isLiked)
+                    onToggleLike()
+                },
+                onShareClick = {
+                    hapticManager.toggle(!uiState.isLyricsVisible)
+                    onIsLyricsVisibleChange(!uiState.isLyricsVisible)
+                },
+                shareIcon = MetrolistIcons.Outlined.Lyrics,
+                shareLabel = stringResource(Res.string.lyrics),
+                shareDimmed = !uiState.isLyricsLoading && uiState.lyrics.isEmpty(),
+            )
         }
 
         onClose?.let { close ->
@@ -449,7 +506,7 @@ internal fun LandscapePlayerContent(
                     .focusGroup(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            BoxWithConstraints(
+            if (!controlsOnly) BoxWithConstraints(
                 modifier =
                     Modifier
                         .weight(1f)
@@ -628,19 +685,38 @@ internal fun LandscapePlayerContent(
             ) {
                 BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
                     val contentHeight = maxHeight
+                    val controlsScroll = rememberScrollState()
+                    // WAV0: with nothing to scroll, vertical drags are left to the panel and the player.
+                    val controlsScrollable by remember(controlsScroll) { derivedStateOf { controlsScroll.maxValue > 0 } }
                     Column(
-                        modifier = Modifier.fillMaxWidth().verticalScrollWithDrag(rememberScrollState()).heightIn(min = contentHeight),
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .verticalScrollWithDrag(controlsScroll, enabled = controlsScrollable)
+                                .heightIn(min = contentHeight),
                         verticalArrangement =
                             Arrangement.Center,
                     ) {
                         Column(modifier = Modifier.fillMaxWidth()) {
+                            if (buttonsBelow && showsSmallArtwork && !compactHeight) {
+                                CrossfadeArtwork(
+                                    animate = LocalPlayerContentActive.current,
+                                    currentUrl = currentSong?.displayThumbnail,
+                                    nextUrl = crossfadeNextArtworkUrl,
+                                    progress = artworkCrossfadeProgress,
+                                    contentDescription = stringResource(Res.string.small_album_art),
+                                    modifier = Modifier.size(72.dp).clip(ComponentShapes.SmallThumbnailShape),
+                                    contentScale = ContentScale.Crop,
+                                )
+                                Spacer(Modifier.height(16.dp))
+                            }
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 AnimatedVisibility(
-                                    visible = uiState.isLyricsVisible && currentSong?.displayThumbnail != null,
+                                    visible = showsSmallArtwork && !buttonsBelow,
                                     enter = expandHorizontally(clip = false) + fadeIn(),
                                     exit = shrinkHorizontally(clip = false) + fadeOut(),
                                 ) {
@@ -671,6 +747,8 @@ internal fun LandscapePlayerContent(
                                             style =
                                                 if (compactHeight) {
                                                     MaterialTheme.typography.titleLarge
+                                                } else if (roomyControls && !uiState.isLyricsVisible) {
+                                                    MaterialTheme.typography.headlineSmall.copy(fontSize = 32.sp, lineHeight = 40.sp)
                                                 } else {
                                                     MaterialTheme.typography.headlineSmall
                                                 },
@@ -715,34 +793,15 @@ internal fun LandscapePlayerContent(
                                     )
                                 }
 
-                                Spacer(modifier = Modifier.width(12.dp))
-                                // WAV0: same buttons as portrait: lyrics and star beside the title, no share.
-                                PlayerActionRow(
-                                    isLyricsVisible = uiState.isLyricsVisible,
-                                    isLyricsExpanded = uiState.isLyricsExpanded,
-                                    onToggleLyricsExpanded = {
-                                        hapticManager.perform(HapticEvent.PRESS)
-                                        viewModel.setLyricsExpanded(!uiState.isLyricsExpanded)
-                                    },
-                                    onShowLyricsMenu = onShowLyricsMenu,
-                                    isLiked = isLiked,
-                                    onLikeClick = {
-                                        hapticManager.toggle(!isLiked)
-                                        onToggleLike()
-                                    },
-                                    onShareClick = {
-                                        hapticManager.toggle(!uiState.isLyricsVisible)
-                                        onIsLyricsVisibleChange(!uiState.isLyricsVisible)
-                                    },
-                                    shareIcon = MetrolistIcons.Outlined.Lyrics,
-                                    shareLabel = stringResource(Res.string.lyrics),
-                                    shareDimmed = !uiState.isLyricsLoading && uiState.lyrics.isEmpty(),
-                                )
+                                if (!buttonsBelow) {
+                                    Spacer(modifier = Modifier.width(12.dp))
+                                    actionButtons()
+                                }
                             }
                         }
 
                         val progressAndControls: @Composable ColumnScope.() -> Unit = {
-                            Spacer(modifier = Modifier.height(if (compactHeight) 8.dp else 16.dp))
+                            Spacer(modifier = Modifier.height(if (compactHeight) 8.dp else if (roomyControls) 28.dp else 16.dp))
 
                             PlayerProgressSlider(
                                 viewModel = viewModel,
@@ -756,7 +815,7 @@ internal fun LandscapePlayerContent(
                                 isLive = uiState.isLive,
                             )
 
-                            Spacer(Modifier.height(if (compactHeight) 12.dp else 24.dp))
+                            Spacer(Modifier.height(if (compactHeight) 12.dp else if (roomyControls) 32.dp else 24.dp))
 
                             Box(Modifier.fillMaxWidth()) {
                                 if (!isListenTogetherGuest) {
@@ -781,6 +840,14 @@ internal fun LandscapePlayerContent(
                                                 },
                                                 playPauseFocusRequester = playPauseFocusRequester,
                                                 modifier = Modifier.fillMaxWidth(),
+                                                maxWidth = if (readingLyrics) 300.dp else 560.dp,
+                                                height =
+                                                    when {
+                                                        compactHeight && buttonsBelow -> 56.dp
+                                                        compactHeight -> 64.dp
+                                                        roomyControls -> 92.dp
+                                                        else -> 76.dp
+                                                    },
                                             )
                                         }
                                     }
@@ -788,6 +855,10 @@ internal fun LandscapePlayerContent(
                             }
                         }
                         progressAndControls()
+                        if (buttonsBelow) {
+                            Spacer(Modifier.height(if (compactHeight) 8.dp else 20.dp))
+                            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { actionButtons() }
+                        }
                         if (readingLyrics) {
                             Spacer(Modifier.height(12.dp))
                             bottomControls()
@@ -1119,7 +1190,8 @@ internal fun ActiveLyricsLine(
                             positionProvider = { lyricsPositionState.value },
                             lineEndTimeMs = displayedLineEndTime,
                             isPlaying = isPlaying,
-                            textColor = if (hasBackground) Color.White else resolveLyricsTextColor(textColor),
+                            // WAV0: the line over the cover takes the cover's colour too, like the full lyrics.
+                            textColor = resolveLyricsTextColor(textColor),
                             useFixedTone = false,
                             lyricStyle = style,
                             textMeasurer = rememberTextMeasurer(),
@@ -1146,7 +1218,7 @@ internal fun ActiveLyricsLine(
                         Text(
                             text = contextLyricsText(line),
                             style = style.copy(fontWeight = FontWeight.Medium),
-                            color = (if (hasBackground) Color.White else resolveLyricsTextColor(textColor)).copy(alpha = alpha),
+                            color = resolveLyricsTextColor(textColor).copy(alpha = alpha),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.fillMaxWidth(),
