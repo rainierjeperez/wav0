@@ -95,7 +95,7 @@ Paired devices of one account share pins and plays while they are connected (`De
 | Data | Where it lives |
 | --- | --- |
 | Likes, follows, saved albums, YouTube playlists | YouTube account, on every device |
-| YouTube Music history | YouTube account; copied into each device's statistics by day |
+| YouTube Music history | YouTube account; each device's copy for statistics is merged between paired devices |
 | Pins, measured plays and listening time | Each device; merged between paired devices |
 | Queue, playback and appearance settings, recent searches, local playlists, downloads | Each device only |
 | Chart and Search start-page caches | Each device; valid for one app version, account, market and content language |
@@ -103,6 +103,8 @@ Paired devices of one account share pins and plays while they are connected (`De
 
 - Pins merge by item ID. The latest change wins and a removal wins a tie. `device_sync_state` stores the change times, including removals. The latest reorder decides the order. Local playlists and files are never sent.
 - A play is identified by its song ID and recorded millisecond. Receivers store that key in `history_provenance`, so repeated pages, other devices and locally deleted plays add nothing. Deleting a play affects only the device where it was deleted. Devices send only plays they recorded themselves.
+- YouTube history only has date groups ("last week"), so devices that read it at different times store different rows. For each song and calendar month, the device with more rows wins, then the one with more precise dates. The rows are never added together, because that would count a play twice. Rows deleted on a device do not return to it. This needs `librarySyncVersion` 2 on both sides.
+- Plays of local files stay on the device that has the file.
 - Play pages carry a cursor with the last play's key. If that row no longer matches, for example after a restore, sending starts over.
 - `device_sync_state` binds existing pins and plays to the first account that syncs. After an account change only later changes are shared.
 

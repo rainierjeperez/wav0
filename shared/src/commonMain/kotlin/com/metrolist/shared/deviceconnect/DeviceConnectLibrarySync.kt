@@ -4,8 +4,10 @@ import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.applySyncedPins
 import com.metrolist.shared.db.deviceSyncStart
 import com.metrolist.shared.db.importDevicePlays
+import com.metrolist.shared.db.mergeRemotePlays
 import com.metrolist.shared.db.playCursor
 import com.metrolist.shared.db.playsAfter
+import com.metrolist.shared.db.remotePlayPages
 import com.metrolist.shared.db.syncedPins
 import com.metrolist.shared.utils.Logger
 import kotlinx.coroutines.CancellationException
@@ -36,6 +38,7 @@ enum class DeviceConnectSyncStatus { SYNCING, SYNCED, FAILED }
 internal class DeviceConnectLibrarySync(
     private val scope: CoroutineScope,
     private val database: () -> MusicDatabase?,
+    private val youTubeAccountKey: () -> String?,
     private val send: suspend (deviceId: String, message: DcLibraryMessage) -> Boolean,
 ) {
     private class Peer(
@@ -53,6 +56,7 @@ internal class DeviceConnectLibrarySync(
         deviceId: String,
         connectionId: String,
         account: String,
+        sharesRemotePlays: Boolean,
     ) {
         mutex.withLock {
             if (peers[deviceId]?.connectionId == connectionId) return
@@ -63,7 +67,7 @@ internal class DeviceConnectLibrarySync(
             val job =
                 scope.launch {
                     try {
-                        PeerSync(deviceId, musicDatabase, musicDatabase.deviceSyncStart(account), incoming).run()
+                        PeerSync(deviceId, musicDatabase, musicDatabase.deviceSyncStart(account), sharesRemotePlays, incoming).run()
                     } catch (cancelled: CancellationException) {
                         throw cancelled
                     } catch (error: Exception) {
@@ -101,6 +105,7 @@ internal class DeviceConnectLibrarySync(
         private val deviceId: String,
         private val database: MusicDatabase,
         private val sinceMs: Long,
+        private val sharesRemotePlays: Boolean,
         private val incoming: Channel<DcLibraryMessage>,
     ) {
         private val pinsMutex = Mutex()
@@ -128,6 +133,18 @@ internal class DeviceConnectLibrarySync(
                         .drop(1)
                         .debounce(PLAY_DEBOUNCE_MS.milliseconds)
                         .collect { send(deviceId, DcLibraryMessage.PlaysChanged) }
+                }
+                if (sharesRemotePlays) {
+                    launch {
+                        database
+                            .dao()
+                            .remotePlayChanges()
+                            .distinctUntilChanged()
+                            .debounce(PLAY_DEBOUNCE_MS.milliseconds)
+                            .collect {
+                                database.remotePlayPages(sinceMs, youTubeAccountKey()).forEach { send(deviceId, it) }
+                            }
+                    }
                 }
                 requestPlays()
                 receiveMessages()
@@ -173,6 +190,10 @@ internal class DeviceConnectLibrarySync(
                     } else {
                         _status.update { it + (deviceId to DeviceConnectSyncStatus.SYNCED) }
                     }
+                }
+
+                is DcLibraryMessage.RemotePlays -> {
+                    database.mergeRemotePlays(message, sinceMs, youTubeAccountKey())
                 }
 
                 is DcLibraryMessage.PlaysChanged -> {

@@ -214,7 +214,7 @@ interface HistoryDao {
 
     /** Plays recorded on this device. Plays that came from another device stay out, so they are never sent back. */
     @Query(
-        "SELECT e.* FROM event e WHERE e.id > :afterId AND e.source = 'LOCAL' AND e.timestamp >= :sinceMs " +
+        "SELECT e.* FROM event e WHERE e.id > :afterId AND e.source != 'YOUTUBE' AND e.timestamp >= :sinceMs " +
             "AND substr(e.songId, 1, 6) != 'local_' " +
             "AND NOT EXISTS (SELECT 1 FROM history_provenance p WHERE p.eventId = e.id AND p.source = :syncSource) " +
             "ORDER BY e.id LIMIT :limit",
@@ -235,8 +235,22 @@ interface HistoryDao {
         playedAt: Long,
     ): Boolean
 
-    @Query("SELECT COALESCE(MAX(id), 0) FROM event WHERE source = 'LOCAL'")
+    @Query("SELECT COALESCE(MAX(id), 0) FROM event WHERE source != 'YOUTUBE'")
     fun lastDevicePlayId(): Flow<Long>
+
+    /** The account's YouTube history rows. Rows without an account key predate account keys. */
+    @Query(
+        "SELECT * FROM event WHERE source = 'YOUTUBE' AND timestamp >= :sinceMs " +
+            "AND (remoteAccountKey IS NULL OR remoteAccountKey = :accountKey)",
+    )
+    suspend fun remotePlays(
+        sinceMs: Long,
+        accountKey: String?,
+    ): List<Event>
+
+    /** A value that differs after YouTube history rows are added, moved or removed. */
+    @Query("SELECT COUNT(*) || ':' || COALESCE(SUM(timestamp / 1000), 0) FROM event WHERE source = 'YOUTUBE'")
+    fun remotePlayChanges(): Flow<String>
 
     @Query("SELECT * FROM history_snapshot WHERE eventId IN (:ids)")
     suspend fun historySnapshots(ids: List<Long>): List<HistorySnapshot>

@@ -7,6 +7,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 internal const val DEVICE_CONNECT_PLAYS_PER_PAGE = 100
+internal const val DEVICE_CONNECT_REMOTE_PLAYS_PER_PAGE = 500
 internal const val DEVICE_CONNECT_MAX_SYNCED_PINS = 500
 
 /** Pins and plays shared between two paired devices of one account. */
@@ -38,6 +39,13 @@ internal sealed interface DcLibraryMessage {
     @Serializable
     @SerialName("plays_changed")
     data object PlaysChanged : DcLibraryMessage
+
+    /** The account's YouTube history rows as this device has them. Needs library sync version 2. */
+    @Serializable
+    @SerialName("remote_plays")
+    data class RemotePlays(
+        val groups: List<SyncedRemotePlays>,
+    ) : DcLibraryMessage
 }
 
 @Serializable
@@ -49,6 +57,40 @@ internal data class SyncedPlay(
     val playlistId: String? = null,
     val snapshot: SyncedPlaySnapshot? = null,
 )
+
+/** One song's YouTube history rows in one calendar month (UTC). */
+@Serializable
+internal data class SyncedRemotePlays(
+    val song: SongItem,
+    val plays: List<SyncedRemotePlay>,
+)
+
+@Serializable
+internal data class SyncedRemotePlay(
+    val startMs: Long,
+    val dateLabel: String? = null,
+    val order: Int = 0,
+    val token: String? = null,
+    val snapshot: SyncedPlaySnapshot? = null,
+)
+
+/**
+ * Whether [other] replaces [current] as a song's rows for one month. YouTube only gives date groups, so two devices can
+ * hold the same play at different times and adding both up would count it twice. The side with more rows wins, then the
+ * one with the more precise dates. Both devices reach the same answer.
+ */
+internal fun replacesRemotePlays(
+    current: List<SyncedRemotePlay>,
+    other: List<SyncedRemotePlay>,
+): Boolean {
+    if (current.size != other.size) return other.size > current.size
+    val order = compareByDescending<SyncedRemotePlay> { it.startMs }.thenByDescending { it.snapshot?.duration ?: 0L }
+    return current
+        .sortedWith(order)
+        .zip(other.sortedWith(order))
+        .firstNotNullOfOrNull { (mine, theirs) -> order.compare(theirs, mine).takeIf { it != 0 } }
+        ?.let { it < 0 } ?: false
+}
 
 /** The names a play was recorded with, when the device stored them apart from the song. */
 @Serializable

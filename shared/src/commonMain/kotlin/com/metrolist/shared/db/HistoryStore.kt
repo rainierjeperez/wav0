@@ -4,6 +4,7 @@ import androidx.room3.RoomRawQuery
 import com.metrolist.shared.api.YouTubeHistoryEntry
 import com.metrolist.shared.api.YouTubeRepository
 import com.metrolist.shared.db.daos.HistoryRow
+import com.metrolist.shared.db.entities.DeviceSyncState
 import com.metrolist.shared.db.entities.Event
 import com.metrolist.shared.db.entities.HistoryProvenance
 import com.metrolist.shared.db.entities.HistorySnapshot
@@ -564,6 +565,12 @@ suspend fun MusicDatabase.deleteHistoryEntries(
         removeRemote(tokens)
     }
     withDatabaseTransaction {
+        // A paired device can still have these rows; remember them so it does not bring them back.
+        chunks.flatMap { dao().historyTokens(it) }.filter(String::isNotBlank).forEach { token ->
+            speedDialDao().putSyncState(
+                DeviceSyncState(DeviceSyncState.KIND_REMOVED_REMOTE_PLAY, token, Clock.System.now().toEpochMilliseconds(), removed = true),
+            )
+        }
         chunks.forEach { dao().deleteHistoryIds(it) }
     }
 }

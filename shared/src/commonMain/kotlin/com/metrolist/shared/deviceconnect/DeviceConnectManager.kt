@@ -14,6 +14,7 @@ package com.metrolist.shared.deviceconnect
 import androidx.compose.runtime.snapshotFlow
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.utils.Logger
 import com.metrolist.shared.youtube.playback.PlaybackEventKind
 import com.metrolist.shared.youtube.playback.PlaybackEventLog
@@ -62,6 +63,9 @@ import kotlin.time.TimeSource
 
 internal const val DEVICE_CONNECT_MAX_FRAME_BYTES = 64L * 1024
 
+// Version 2 adds YouTube history rows, which version 1 cannot decode.
+private const val DEVICE_CONNECT_LIBRARY_SYNC_VERSION = 2
+
 // Too frequent for the debug log.
 private val QUIET_MESSAGE_TYPES =
     setOf(DcMessageTypes.PLAYBACK, DcMessageTypes.LIBRARY, DcMessageTypes.PING, DcMessageTypes.PONG)
@@ -91,6 +95,7 @@ class DeviceConnectManager
         private val pairingTimeSource: TimeSource = TimeSource.Monotonic,
         dispatcher: CoroutineDispatcher = Dispatchers.Default,
         libraryDatabase: () -> MusicDatabase? = { KoinPlatform.getKoinOrNull()?.getOrNull<MusicDatabase>() },
+        youTubeAccountKey: () -> String? = { GlobalYouTubeRepository.instance.playbackReportingAccountKey() },
     ) {
         constructor(
             serverPort: Int = 0,
@@ -230,7 +235,7 @@ class DeviceConnectManager
                 },
             )
 
-        private val librarySync = DeviceConnectLibrarySync(scope, libraryDatabase, ::sendLibrary)
+        private val librarySync = DeviceConnectLibrarySync(scope, libraryDatabase, youTubeAccountKey, ::sendLibrary)
 
         /** Whether pins and statistics are up to date with each connected paired device. */
         val librarySyncStatus: StateFlow<Map<String, DeviceConnectSyncStatus>> = librarySync.status
@@ -1323,6 +1328,8 @@ class DeviceConnectManager
                     advertisedPlaybackVersion == DEVICE_CONNECT_PLAYBACK_VERSION && playbackVersion == DEVICE_CONNECT_PLAYBACK_VERSION
 
             @Volatile private var peerSupportsLibrarySync = false
+
+            @Volatile private var peerLibrarySyncVersion = 1
             private val libraryAssembler = DeviceConnectPlaybackAssembler()
 
             // Sessions only open between devices of the same account; signed-out devices have no account to share.
@@ -1330,7 +1337,13 @@ class DeviceConnectManager
                 !closing && device.state == PeerState.CONNECTED && !identity.anonymous && peerSupportsLibrarySync
 
             private suspend fun startLibrarySync() {
-                if (supportsLibrarySync()) librarySync.onPeerConnected(device.id, connectionId, identity.fingerprint)
+                if (!supportsLibrarySync()) return
+                librarySync.onPeerConnected(
+                    device.id,
+                    connectionId,
+                    identity.fingerprint,
+                    sharesRemotePlays = peerLibrarySyncVersion >= DEVICE_CONNECT_LIBRARY_SYNC_VERSION,
+                )
             }
 
             private suspend fun onLibraryChunk(payload: PlaybackChunkPayload) {
@@ -2284,6 +2297,7 @@ class DeviceConnectManager
                         remote.onPeerDisconnected(device.id, intentional = true)
                     }
                 }
+                peerLibrarySyncVersion = payload.librarySyncVersion
                 peerSupportsLibrarySync = payload.supportsLibrarySync
                 startLibrarySync()
             }
@@ -2381,6 +2395,7 @@ class DeviceConnectManager
                         supportsPlaybackClock = supportsPlaybackClock,
                         supportsPlaybackPitch = supportsPlaybackPitch,
                         supportsLibrarySync = !identity.anonymous,
+                        librarySyncVersion = DEVICE_CONNECT_LIBRARY_SYNC_VERSION,
                     ),
                 )
             }

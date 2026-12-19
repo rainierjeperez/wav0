@@ -129,6 +129,7 @@ data class DeviceInfoPayload(
     val supportsPlaybackPitch: Boolean = false,
     val deviceType: String = DeviceConnectDeviceType.UNKNOWN.wireName,
     val supportsLibrarySync: Boolean = false,
+    val librarySyncVersion: Int = 1,
 )
 
 @Serializable

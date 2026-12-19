@@ -9,6 +9,7 @@ import com.metrolist.shared.deviceconnect.DeviceConnectLibrarySync
 import com.metrolist.shared.deviceconnect.DeviceConnectSyncStatus
 import com.metrolist.shared.model.ArtistTiny
 import com.metrolist.shared.model.SongItem
+import com.metrolist.shared.youtube.playback.AndroidContextProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -24,6 +25,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
 
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, sdk = [34])
@@ -59,10 +61,10 @@ class DeviceLibrarySyncTest {
 
         // Every message crosses the wire format.
         fun copy(message: DcLibraryMessage) = DcJson.decodeFromString<DcLibraryMessage>(DcJson.encodeToString(message))
-        phoneSync = DeviceConnectLibrarySync(scope, { phone }) { _, message -> tabletSync.onMessage("phone", copy(message)) }
-        tabletSync = DeviceConnectLibrarySync(scope, { tablet }) { _, message -> phoneSync.onMessage("tablet", copy(message)) }
-        phoneSync.onPeerConnected("tablet", connectionId, "account")
-        tabletSync.onPeerConnected("phone", connectionId, "account")
+        phoneSync = DeviceConnectLibrarySync(scope, { phone }, { ACCOUNT_KEY }) { _, message -> tabletSync.onMessage("phone", copy(message)) }
+        tabletSync = DeviceConnectLibrarySync(scope, { tablet }, { ACCOUNT_KEY }) { _, message -> phoneSync.onMessage("tablet", copy(message)) }
+        phoneSync.onPeerConnected("tablet", connectionId, "account", sharesRemotePlays = true)
+        tabletSync.onPeerConnected("phone", connectionId, "account", sharesRemotePlays = true)
         return phoneSync to tabletSync
     }
 
@@ -103,6 +105,62 @@ class DeviceLibrarySyncTest {
                 tablet.playCount() == 152 && "a" !in phone.pinIds() && phone.pinIds().filter { it.length == 1 } == tablet.pinIds()
             }
         }
+
+    private suspend fun MusicDatabase.recordYouTube(
+        id: String,
+        day: Int,
+        token: String?,
+    ) = recordHistoryPlay(
+        song(id).copy(duration = 200),
+        DAY_MS * day,
+        source = "YOUTUBE",
+        token = token,
+        remoteSynced = true,
+        remoteDateLabel = "label",
+        remoteAccountKey = ACCOUNT_KEY,
+    )
+
+    private suspend fun MusicDatabase.statistics() =
+        historyStatisticsSnapshot(0L, Long.MAX_VALUE).let { stats ->
+            Triple(stats.totals, stats.songs.map { Triple(it.songId, it.playCount, it.playTimeMs) }.toSet(), stats.daily)
+        }
+
+    @Test
+    fun youTubeHistoryReadAtDifferentTimesGivesTheSameStatistics() =
+        runBlocking<Unit> {
+            AndroidContextProvider.applicationContext = RuntimeEnvironment.getApplication()
+            // The same play under a precise date on one device and a week or an earlier month on the other.
+            phone.recordYouTube("same", 45, "t1")
+            tablet.recordYouTube("same", 40, "t1")
+            phone.recordYouTube("month", 60, "t2")
+            tablet.recordYouTube("month", 58, "t2")
+            phone.recordYouTube("phone", 46, null)
+            repeat(3) { tablet.recordYouTube("tablet", 41 + it, "t3$it") }
+            phone.recordYouTube("tablet", 41, "t30")
+            phone.recordHistoryPlay(song("same"), DAY_MS * 45 + 1_000, playTimeMs = 30_000)
+            assertNotEquals(phone.statistics(), tablet.statistics())
+
+            connect("first")
+            waitUntil { phone.statistics() == tablet.statistics() }
+            delay(3_000)
+            assertEquals(phone.statistics(), tablet.statistics())
+            assertEquals(
+                mapOf("same" to 1, "month" to 1, "phone" to 1, "tablet" to 3),
+                phone.statistics().second.associate { it.first to it.second },
+            )
+
+            // A later refresh on one device reaches the other, and a deleted row does not come back.
+            phone.recordYouTube("new", 62, "t4")
+            waitUntil { tablet.statistics().second.any { it.first == "new" } }
+            phone.deleteHistoryEntries(setOf(phone.history().first { it.songId == "new" }.id))
+            tablet.remotePlayPages(0L, ACCOUNT_KEY).forEach { phone.mergeRemotePlays(it, 0L, ACCOUNT_KEY) }
+            assertEquals(0, phone.history().count { it.songId == "new" })
+        }
+
+    private companion object {
+        const val ACCOUNT_KEY = "datasync:test:0"
+        const val DAY_MS = 86_400_000L
+    }
 
     @Test
     fun deletedPlaysDoNotComeBackAndAnotherAccountDoesNotMix() =

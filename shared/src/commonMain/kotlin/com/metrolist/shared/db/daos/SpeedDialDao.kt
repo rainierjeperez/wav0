@@ -58,6 +58,9 @@ interface SpeedDialDao {
         itemId: String,
     ): DeviceSyncState?
 
+    @Query("SELECT itemId FROM device_sync_state WHERE kind = :kind")
+    suspend fun syncStateItems(kind: String): List<String>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun putSyncState(state: DeviceSyncState)
 
