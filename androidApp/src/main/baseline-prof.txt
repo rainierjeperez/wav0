@@ -18,6 +18,10 @@ HPLcom/metrolist/shared/ui/components/BottomSheetKt**->**(**)**
 HPLcom/metrolist/shared/ui/components/BottomSheetState**->**(**)**
 # The expanded player, queue, progress sliders and lyrics redraw every frame while visible.
 HPLcom/metrolist/shared/ui/player/**->**(**)**
+HPLcom/metrolist/shared/ui/menu/ContextMediaMenuKt**->**(**)**
+HPLcom/metrolist/shared/ui/components/CurrentSongRowKt**->**(**)**
+HPLcom/metrolist/shared/ui/components/images/**->**(**)**
+HPLsh/calvin/reorderable/**->**(**)**
 HPLcom/metrolist/android/ui/player/**->**(**)**
 HPLcom/metrolist/shared/ui/components/sliders/**->**(**)**
 HPLcom/metrolist/shared/ui/components/lyrics/**->**(**)**

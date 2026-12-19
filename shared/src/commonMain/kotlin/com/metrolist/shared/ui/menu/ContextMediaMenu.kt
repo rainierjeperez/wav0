@@ -69,7 +69,8 @@ import androidx.compose.ui.input.pointer.changedToDown
 import androidx.compose.ui.input.pointer.isSecondaryPressed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.node.PointerInputModifierNode
 import androidx.compose.ui.platform.InspectorInfo
@@ -147,20 +148,24 @@ fun rememberCursorContextMenuState(): CursorContextMenuState = remember { Cursor
 
 val LocalContextMenuAnchor = staticCompositionLocalOf { CursorContextMenuState() }
 
+/** Not snapshot state: list rows move every frame while scrolling, and nothing needs to recompose for that. */
+private class ContextMenuAnchorPosition {
+    var coordinates: LayoutCoordinates? = null
+}
+
 fun Modifier.contextMenuAnchor(state: CursorContextMenuState): Modifier =
     composed {
         val density = LocalDensity.current
-        var origin by remember { mutableStateOf(Offset.Zero) }
-        onGloballyPositioned { origin = it.localToWindow(Offset.Zero) }
-            .onPreviewKeyEvent { event ->
-                false
-            }.pointerInput(state, density, origin) {
+        val anchor = remember { ContextMenuAnchorPosition() }
+        onPlaced { anchor.coordinates = it }
+            .pointerInput(state, density) {
                 awaitPointerEventScope {
                     while (true) {
                         val event = awaitPointerEvent(PointerEventPass.Initial)
                         if (event.type == PointerEventType.Press) {
                             event.changes.firstOrNull()?.let {
-                                state.updateCursor(origin + it.position, density, it.type, event.buttons.isSecondaryPressed)
+                                val position = anchor.coordinates?.takeIf(LayoutCoordinates::isAttached)?.localToWindow(it.position) ?: it.position
+                                state.updateCursor(position, density, it.type, event.buttons.isSecondaryPressed)
                             }
                         }
                     }

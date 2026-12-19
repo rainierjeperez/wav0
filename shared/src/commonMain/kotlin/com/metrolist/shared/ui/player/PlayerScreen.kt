@@ -1313,9 +1313,9 @@ fun PlayerScreen(
             val queueHandlesBack by remember(queueSheetState, useLandscapeLayout) {
                 derivedStateOf { !useLandscapeLayout && queueSheetState.progress > 0.2f }
             }
-            // Phone landscape has no room above the controls, so cast and the audio/video switch move into the player menu.
+            // Cast and the audio/video switch sit above the landscape controls; fullscreen lyrics hide those, so the menu has them.
             val landscapeMenuActions =
-                if (useLandscapeLayout) {
+                if (useLandscapeLayout && landscapeLyricsExpanded) {
                     buildList {
                         if (showVideoButton) {
                             add(
@@ -1738,6 +1738,7 @@ fun PlayerScreen(
                                 usesFullscreenThumbnail = showFullscreenThumbnailBackground,
                                 usesCanvasThumbnail = usesCanvasThumbnail,
                                 onClose = onClose.takeIf { useTwoPanesOnLargePortrait && screenWidth <= maxHeight },
+                                onOpenCast = openCastDialog,
                                 panelOpen = landscapeQueueVisible,
                                 openPanelGesture = Modifier.swipeUpToExpand(queueSheetState),
                             )

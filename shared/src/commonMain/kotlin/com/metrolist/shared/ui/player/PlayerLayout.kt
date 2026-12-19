@@ -56,9 +56,11 @@ import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalToggleButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -145,9 +147,11 @@ import com.metrolist.shared.ui.components.lyrics.contextLyricsText
 import com.metrolist.shared.ui.components.lyrics.rememberCaptionLyricsPositionState
 import com.metrolist.shared.ui.components.lyrics.resolveLyricsTextColor
 import com.metrolist.shared.ui.components.nextArtworkUrl
+import com.metrolist.shared.ui.components.playerAccentContainerColor
 import com.metrolist.shared.ui.components.playerControlBlend
 import com.metrolist.shared.ui.components.playerControlContentColor
 import com.metrolist.shared.ui.components.playerInactiveControlContainerColor
+import com.metrolist.shared.ui.components.playerOnAccentContentColor
 import com.metrolist.shared.ui.components.previousArtworkUrl
 import com.metrolist.shared.ui.components.rememberTrackMarquee
 import com.metrolist.shared.ui.haptics.HapticEvent
@@ -248,6 +252,7 @@ internal fun LandscapePlayerContent(
     usesFullscreenThumbnail: Boolean = false,
     usesCanvasThumbnail: Boolean = false,
     onClose: (() -> Unit)? = null,
+    onOpenCast: () -> Unit = {},
     // WAV0: the side panel is open, or being dragged, beside this content.
     panelOpen: Boolean = false,
     openPanelGesture: Modifier = Modifier,
@@ -683,6 +688,26 @@ internal fun LandscapePlayerContent(
                             top = controlsTopPadding,
                         ).focusGroup(),
             ) {
+                val showCast = !isListenTogetherGuest && platform.supportsCasting && Settings.shared.isPlayerCastButtonVisible
+                if (showVideoButton || showCast) {
+                    LandscapeTopActions(
+                        showVideoSwitch = showVideoButton,
+                        isVideoModeActive = isVideoModeActive,
+                        isVideoModeResolving = isVideoModeResolving,
+                        onVideoModeChange = { video ->
+                            hapticManager.perform(HapticEvent.PRESS)
+                            playerConnection?.setVideoMode(video)
+                        },
+                        showCast = showCast,
+                        isCasting = castState.isConnected,
+                        onOpenCast = {
+                            hapticManager.perform(HapticEvent.PRESS)
+                            onOpenCast()
+                        },
+                        buttonSize = topButtonSize,
+                        modifier = Modifier.fillMaxWidth().padding(bottom = if (compactHeight) 4.dp else 12.dp),
+                    )
+                }
                 BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
                     val contentHeight = maxHeight
                     val controlsScroll = rememberScrollState()
@@ -1295,3 +1320,85 @@ internal fun Modifier.leaveVerticalSpace(space: Dp): Modifier =
         layout(placeable.width, placeable.height) { placeable.place(0, 0) }
     }
 
+/** WAV0: the song/video switch and the cast button above the landscape controls, as in portrait. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun LandscapeTopActions(
+    showVideoSwitch: Boolean,
+    isVideoModeActive: Boolean,
+    isVideoModeResolving: Boolean,
+    onVideoModeChange: (Boolean) -> Unit,
+    showCast: Boolean,
+    isCasting: Boolean,
+    onOpenCast: () -> Unit,
+    buttonSize: Dp,
+    modifier: Modifier = Modifier,
+) {
+    val containerColor = playerInactiveControlContainerColor().copy(alpha = 0.8f)
+    val contentColor = playerControlContentColor()
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (showVideoSwitch) {
+            Row(horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
+                listOf(false, true).forEach { video ->
+                    val selected = video == isVideoModeActive
+                    ToggleButton(
+                        checked = selected,
+                        enabled = !isVideoModeResolving,
+                        onCheckedChange = { onVideoModeChange(video) },
+                        shapes = if (video) staticConnectedTrailingButtonShapes() else staticConnectedLeadingButtonShapes(),
+                        contentPadding = PaddingValues(0.dp),
+                        colors =
+                            ToggleButtonDefaults.colors(
+                                containerColor = containerColor,
+                                contentColor = contentColor,
+                                checkedContainerColor = MaterialTheme.colorScheme.primary,
+                                checkedContentColor = MaterialTheme.colorScheme.onPrimary,
+                                disabledContainerColor = containerColor,
+                                disabledContentColor = contentColor,
+                            ),
+                        modifier = Modifier.size(width = buttonSize + 6.dp, height = buttonSize).playerControlBlend(),
+                    ) {
+                        // While switching, the mode being loaded shows the progress.
+                        if (isVideoModeResolving && !selected && LocalPlayerContentActive.current) {
+                            LoadingIndicator(modifier = Modifier.size(18.dp), color = MaterialTheme.colorScheme.primary)
+                        } else {
+                            Icon(
+                                imageVector =
+                                    when {
+                                        video && selected -> MetrolistIcons.Filled.SmartDisplay
+                                        video -> MetrolistIcons.Outlined.SmartDisplay
+                                        selected -> MetrolistIcons.Filled.Headphones
+                                        else -> MetrolistIcons.Outlined.Headphones
+                                    },
+                                contentDescription = stringResource(if (video) Res.string.video else Res.string.song),
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        if (showCast) {
+            FilledIconButton(
+                onClick = onOpenCast,
+                shapes = IconButtonDefaults.shapes(shape = CircleShape),
+                colors =
+                    IconButtonDefaults.filledIconButtonColors(
+                        containerColor = if (isCasting) playerAccentContainerColor().copy(alpha = containerColor.alpha) else containerColor,
+                        contentColor = if (isCasting) playerOnAccentContentColor() else contentColor,
+                    ),
+                modifier = Modifier.size(buttonSize).playerControlBlend(),
+            ) {
+                Icon(
+                    imageVector = if (isCasting) MetrolistIcons.Filled.Cast else MetrolistIcons.Outlined.Cast,
+                    contentDescription = stringResource(Res.string.cast),
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+        }
+    }
+}
