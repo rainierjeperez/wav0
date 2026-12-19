@@ -212,6 +212,35 @@ interface HistoryDao {
     @Query("SELECT eventId FROM history_snapshot WHERE remoteFeedbackToken = :token LIMIT 1")
     suspend fun snapshotEventIdForToken(token: String): Long?
 
+    /** Plays recorded on this device. Plays that came from another device stay out, so they are never sent back. */
+    @Query(
+        "SELECT e.* FROM event e WHERE e.id > :afterId AND e.source = 'LOCAL' AND e.timestamp >= :sinceMs " +
+            "AND substr(e.songId, 1, 6) != 'local_' " +
+            "AND NOT EXISTS (SELECT 1 FROM history_provenance p WHERE p.eventId = e.id AND p.source = :syncSource) " +
+            "ORDER BY e.id LIMIT :limit",
+    )
+    suspend fun ownPlaysAfter(
+        afterId: Long,
+        sinceMs: Long,
+        syncSource: String,
+        limit: Int,
+    ): List<Event>
+
+    @Query("SELECT songId || '|' || timestamp FROM event WHERE id = :id")
+    suspend fun playKey(id: Long): String?
+
+    @Query("SELECT EXISTS(SELECT 1 FROM event WHERE songId = :songId AND timestamp = :playedAt AND source != 'YOUTUBE')")
+    suspend fun hasDevicePlay(
+        songId: String,
+        playedAt: Long,
+    ): Boolean
+
+    @Query("SELECT COALESCE(MAX(id), 0) FROM event WHERE source = 'LOCAL'")
+    fun lastDevicePlayId(): Flow<Long>
+
+    @Query("SELECT * FROM history_snapshot WHERE eventId IN (:ids)")
+    suspend fun historySnapshots(ids: List<Long>): List<HistorySnapshot>
+
     @Query("SELECT enabled FROM history_import_policy WHERE id = 1")
     suspend fun historyImportEnabled(): Boolean?
 

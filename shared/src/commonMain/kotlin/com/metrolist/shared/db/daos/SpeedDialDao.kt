@@ -10,9 +10,11 @@ import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
 import androidx.room3.Transaction
+import com.metrolist.shared.db.entities.DeviceSyncState
 import com.metrolist.shared.db.entities.SpeedDialItem
 import com.metrolist.shared.model.speedDialItemId
 import kotlinx.coroutines.flow.Flow
+import kotlin.time.Clock
 
 @Dao
 interface SpeedDialDao {
@@ -43,6 +45,34 @@ interface SpeedDialDao {
         thumbnail: String,
     )
 
+    @Query("SELECT * FROM device_sync_state WHERE kind IN ('pin', 'pin-order')")
+    suspend fun pinSyncStates(): List<DeviceSyncState>
+
+    /** A value that differs after every pin, unpin, reorder or merge. */
+    @Query("SELECT COALESCE(SUM(updatedAt), 0) FROM device_sync_state WHERE kind IN ('pin', 'pin-order')")
+    fun pinChanges(): Flow<Long>
+
+    @Query("SELECT * FROM device_sync_state WHERE kind = :kind AND itemId = :itemId")
+    suspend fun syncState(
+        kind: String,
+        itemId: String,
+    ): DeviceSyncState?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun putSyncState(state: DeviceSyncState)
+
+    /** Later than the change it replaces even if the clock went back, so paired devices always accept it. */
+    private suspend fun recordPinChange(
+        kind: String,
+        itemId: String,
+        removed: Boolean = false,
+    ) {
+        val previous = syncState(kind, itemId)?.updatedAt ?: 0L
+        putSyncState(
+            DeviceSyncState(kind, itemId, maxOf(Clock.System.now().toEpochMilliseconds(), previous + 1), removed),
+        )
+    }
+
     @Transaction
     suspend fun pin(item: SpeedDialItem) {
         val current = getAllOnce()
@@ -61,6 +91,7 @@ interface SpeedDialDao {
                 }
             }
         writeOrder(updated)
+        recordPinChange(DeviceSyncState.KIND_PIN, speedDialItemId(item.id))
     }
 
     @Transaction
@@ -70,6 +101,7 @@ interface SpeedDialDao {
         val updated = current - removed.toSet()
         removed.forEach { delete(it.id) }
         writeOrder(updated)
+        if (removed.isNotEmpty()) recordPinChange(DeviceSyncState.KIND_PIN, speedDialItemId(id), removed = true)
     }
 
     @Transaction
@@ -96,6 +128,7 @@ interface SpeedDialDao {
                 add(toIndex, removeAt(fromIndex))
             }
         writeOrder(updated)
+        recordPinChange(DeviceSyncState.KIND_PIN_ORDER, DeviceSyncState.SINGLE_ITEM)
     }
 
     private suspend fun writeOrder(items: List<SpeedDialItem>) {

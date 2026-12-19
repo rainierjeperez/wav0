@@ -16,9 +16,11 @@ import com.metrolist.shared.model.PodcastItem
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.model.artworkExplicitness
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlin.time.Clock
 
+@Serializable
 @Entity(tableName = "speed_dial")
 data class SpeedDialItem(
     @PrimaryKey val id: String,

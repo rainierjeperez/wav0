@@ -18,6 +18,7 @@ import com.metrolist.shared.db.entities.AlbumArtistMap
 import com.metrolist.shared.db.entities.AlbumEntity
 import com.metrolist.shared.db.entities.ArtistEntity
 import com.metrolist.shared.db.entities.CachedAudioEntity
+import com.metrolist.shared.db.entities.DeviceSyncState
 import com.metrolist.shared.db.entities.Event
 import com.metrolist.shared.db.entities.FormatEntity
 import com.metrolist.shared.db.entities.HistoryImportPolicy
@@ -43,7 +44,12 @@ import com.metrolist.shared.db.entities.SortedSongArtistMap
 import com.metrolist.shared.db.entities.SpeedDialItem
 import com.metrolist.shared.scrobble.PendingScrobble
 
-const val DATABASE_VERSION = 72
+const val DATABASE_VERSION = 73
+
+internal val MIGRATION_72_73_SQL =
+    listOf(
+        "CREATE TABLE IF NOT EXISTS `device_sync_state` (`kind` TEXT NOT NULL, `itemId` TEXT NOT NULL, `updatedAt` INTEGER NOT NULL, `removed` INTEGER NOT NULL, `value` TEXT, PRIMARY KEY(`kind`, `itemId`))",
+    )
 
 internal val MIGRATION_71_72_SQL =
     listOf("ALTER TABLE event ADD COLUMN playlistId TEXT")
@@ -284,6 +290,7 @@ internal val MIGRATION_53_54_SQL =
         PodcastEntity::class,
         CachedAudioEntity::class,
         PendingScrobble::class,
+        DeviceSyncState::class,
     ],
     views = [
         SortedSongArtistMap::class,

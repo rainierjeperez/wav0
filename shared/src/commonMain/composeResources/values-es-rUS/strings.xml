@@ -2794,4 +2794,10 @@
     <string name="linux_audio_legacy_fallback">WAV0 utiliza PipeWire para el audio en Linux. PipeWire no está disponible, por lo que la reproducción se realiza a través de la salida de audio tradicional. Los usuarios de PulseAudio pueden seguir escuchando o cambiar a PipeWire.</string>
     <string name="swipe_for_more">Desliza para más</string>
     <string name="wav0_about_description">WAV0 es un proyecto público llevado por una sola persona y por IA, basado en Metrolist. WAV0 existe únicamente por los gustos propios del creador.</string>
+    <string name="wav0_device_sync_title">Sincronización entre dispositivos</string>
+    <string name="wav0_device_sync_info_title">Fijados y estadísticas</string>
+    <string name="wav0_device_sync_info">Se comparten entre tus dispositivos vinculados mientras están conectados con la misma cuenta. Los me gusta, los artistas que sigues y las listas de YouTube se sincronizan con tu cuenta de YouTube. La cola, los ajustes de reproducción y las listas locales se quedan en cada dispositivo.</string>
+    <string name="wav0_device_sync_running">Sincronizando fijados y estadísticas…</string>
+    <string name="wav0_device_sync_done">Fijados y estadísticas al día</string>
+    <string name="wav0_device_sync_failed">No se pudieron sincronizar los fijados y las estadísticas</string>
 </resources>

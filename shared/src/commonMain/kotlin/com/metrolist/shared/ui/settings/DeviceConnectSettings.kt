@@ -20,6 +20,7 @@ import com.metrolist.shared.deviceconnect.DcSyncState
 import com.metrolist.shared.deviceconnect.DeviceConnectDirectConnection
 import com.metrolist.shared.deviceconnect.DeviceConnectManager
 import com.metrolist.shared.deviceconnect.DeviceConnectPlaybackStatus
+import com.metrolist.shared.deviceconnect.DeviceConnectSyncStatus
 import com.metrolist.shared.deviceconnect.deviceConnectDeviceMetadata
 import com.metrolist.shared.deviceconnect.deviceConnectPeerStatus
 import com.metrolist.shared.generated.resources.*
@@ -31,6 +32,7 @@ import org.jetbrains.compose.resources.stringResource
 data class DeviceConnectSettingsHost(
     val state: StateFlow<DeviceConnectManager.State>,
     val playbackState: StateFlow<DcSyncState>,
+    val librarySyncStatus: StateFlow<Map<String, DeviceConnectSyncStatus>>,
     val permissionRequired: Boolean = false,
     val onEnabledChange: (Boolean) -> Unit,
     val onRequestPermission: () -> Unit = {},
@@ -56,6 +58,7 @@ internal fun SettingsUiRegistryBuilder.deviceConnectPage(host: DeviceConnectSett
     // State changes must rebuild the registry that owns these rows.
     val state by host.state.collectAsState()
     val playbackState by host.playbackState.collectAsState()
+    val librarySyncStatus by host.librarySyncStatus.collectAsState()
     val enabled = Settings.shared.deviceConnectEnabled
     val pairedIds = state.pairedDevices.mapTo(mutableSetOf()) { it.deviceId }
     val visiblePeerIds = state.peers.mapTo(mutableSetOf()) { it.id }
@@ -157,6 +160,16 @@ internal fun SettingsUiRegistryBuilder.deviceConnectPage(host: DeviceConnectSett
                         showAvailable =
                             peer.state != DeviceConnectManager.PeerState.DISCONNECTED,
                     )
+                val syncStatus =
+                    librarySyncStatus[peer.id]?.let { sync ->
+                        stringResource(
+                            when (sync) {
+                                DeviceConnectSyncStatus.SYNCING -> Res.string.wav0_device_sync_running
+                                DeviceConnectSyncStatus.SYNCED -> Res.string.wav0_device_sync_done
+                                DeviceConnectSyncStatus.FAILED -> Res.string.wav0_device_sync_failed
+                            },
+                        )
+                    }
                 action(
                     id = "deviceConnectPeer:${peer.id}",
                     title = peer.name.ifBlank { peer.id },
@@ -164,7 +177,7 @@ internal fun SettingsUiRegistryBuilder.deviceConnectPage(host: DeviceConnectSett
                         stringResource(
                             Res.string.device_connect_peer_details,
                             deviceConnectDeviceMetadata(peer.deviceType, peer.model),
-                            status,
+                            listOfNotNull(status, syncStatus).joinToString("\n"),
                         ),
                     valueLabel = stringResource(if (paired) Res.string.device_connect_forget else Res.string.device_connect_pair),
                     enabled =
@@ -201,6 +214,14 @@ internal fun SettingsUiRegistryBuilder.deviceConnectPage(host: DeviceConnectSett
                     confirmationMessage = stringResource(Res.string.device_connect_forget_message),
                 ) { host.onForget(device.deviceId) }
             }
+        }
+        group("deviceConnectSync", stringResource(Res.string.wav0_device_sync_title), enabled = enabled) {
+            action(
+                id = "deviceConnectSyncInfo",
+                title = stringResource(Res.string.wav0_device_sync_info_title),
+                description = stringResource(Res.string.wav0_device_sync_info),
+                enabled = false,
+            ) {}
         }
         group("deviceConnectAdvanced", stringResource(Res.string.advanced), enabled = enabled) {
             custom("deviceConnectDirect", stringResource(Res.string.device_connect_direct_title), enabled = state.serverRunning) {

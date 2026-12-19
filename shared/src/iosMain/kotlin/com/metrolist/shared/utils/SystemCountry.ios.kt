@@ -5,3 +5,5 @@ import platform.Foundation.countryCode
 import platform.Foundation.currentLocale
 
 internal actual fun systemCountryCode(): String = NSLocale.currentLocale.countryCode.orEmpty()
+
+internal actual fun timeZoneCountryCode(): String = ""

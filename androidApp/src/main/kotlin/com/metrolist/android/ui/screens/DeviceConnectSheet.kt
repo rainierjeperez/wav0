@@ -123,6 +123,7 @@ fun rememberDeviceConnectSettingsHost(): DeviceConnectSettingsHost {
     return DeviceConnectSettingsHost(
         state = manager.state,
         playbackState = manager.remote.state,
+        librarySyncStatus = manager.librarySyncStatus,
         permissionRequired = !permissionGranted && requiredPermission != null,
         onEnabledChange = { enabled ->
             if (!enabled) {

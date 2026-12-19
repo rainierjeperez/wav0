@@ -88,6 +88,24 @@ Login retains a valid identity extracted from the WebView. If it is missing, acc
 
 Unresolved account IDs cannot pair. Exchange the `resolved` flag without an account proof so peers can show identity recovery instead of a false account mismatch. Obtain fresh account identity by signing in and selecting the same channel. Never guess a channel or allow unresolved identities. Genuine mismatches stay blocked.
 
+## Pins and statistics
+
+Paired devices of one account share pins and plays while they are connected (`DeviceConnectLibrarySync`, `DeviceLibrarySync`). Both sides must advertise `supportsLibrarySync`; older versions ignore it. Signed-out devices do not share.
+
+| Data | Where it lives |
+| --- | --- |
+| Likes, follows, saved albums, YouTube playlists | YouTube account, on every device |
+| YouTube Music history | YouTube account; copied into each device's statistics by day |
+| Pins, measured plays and listening time | Each device; merged between paired devices |
+| Queue, playback and appearance settings, recent searches, local playlists, downloads | Each device only |
+| Chart and Search start-page caches | Each device; valid for one app version, account, market and content language |
+| Image and metadata caches | Each device; keyed by URL or item ID |
+
+- Pins merge by item ID. The latest change wins and a removal wins a tie. `device_sync_state` stores the change times, including removals. The latest reorder decides the order. Local playlists and files are never sent.
+- A play is identified by its song ID and recorded millisecond. Receivers store that key in `history_provenance`, so repeated pages, other devices and locally deleted plays add nothing. Deleting a play affects only the device where it was deleted. Devices send only plays they recorded themselves.
+- Play pages carry a cursor with the last play's key. If that row no longer matches, for example after a restore, sending starts over.
+- `device_sync_state` binds existing pins and plays to the first account that syncs. After an account change only later changes are shared.
+
 ## Verification
 
 Run affected [platform checks](checks.md#platform-checks), including Device Connect protocol, crypto, admission, outbox, chunk and controller tests. Native checks need two clients for mutual approval, reconnect, direct IP, transfer, pull-back, clock correction and queue reordering with duplicate songs. On iOS, also check local-network permission denial, permission changes in system Settings, background suspension and foreground reconnect. iOS may suspend an idle controller in the background; the app restores discovery and authenticated links when it returns. A target that keeps playing uses the existing background audio session.

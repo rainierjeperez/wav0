@@ -26,6 +26,12 @@ import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.youtube.logging.YtLogger
 import io.ktor.client.request.get
+import io.ktor.client.request.header
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
+import io.ktor.http.content.TextContent
 import io.ktor.http.isSuccess
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
@@ -35,10 +41,16 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.add
+import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
+import kotlinx.serialization.json.putJsonObject
 
 internal class YouTubeBrowseOperations(
     private val innerTube: InnerTube,
@@ -47,6 +59,7 @@ internal class YouTubeBrowseOperations(
     private companion object {
         const val TAG = "YouTubeRepository"
         const val SHELF_CONCURRENCY = 3
+        const val CHARTS_BROWSE_ID = "FEmusic_charts"
     }
 
     suspend fun getHomePageData(
@@ -74,75 +87,113 @@ internal class YouTubeBrowseOperations(
                     allowVisitorBootstrap = true,
                     onAuthenticationRejected = onAuthenticationRejected,
                 )
-            val sectionList = response.sectionListRenderer()
+            response.toHomePageData(browseId).also { page ->
+                YtLogger.w(
+                    TAG,
+                    "Home browse status=${httpResponse.status.value} loginRequested=${setLogin || session.useLoginForBrowse} " +
+                        "hasCookieAuth=${innerTube.hasSapCookieAuth(session)} regionOverride=${session.regionOverrideActive} " +
+                        "hasVisitorData=${!session.visitorData.isNullOrBlank()} sections=${page.sections.size} chips=${page.chips.size}",
+                )
+            }
+        }
 
-            val chips = mutableListOf<Chip>()
-            sectionList
-                ?.get("header")
-                ?.jsonObject
-                ?.get("chipCloudRenderer")
-                ?.jsonObject
-                ?.get("chips")
-                ?.jsonArray
-                ?.forEach { chipElement ->
-                    val chipRenderer = chipElement.jsonObject["chipCloudChipRenderer"]?.jsonObject
-                    val text =
-                        chipRenderer
-                            ?.get(
-                                "text",
-                            )?.jsonObject
-                            ?.get("runs")
-                            ?.jsonArray
-                            ?.getOrNull(0)
-                            ?.jsonObject
-                            ?.get("text")
-                            ?.jsonPrimitive
-                            ?.contentOrNull
-                    val endpoint =
-                        chipRenderer
-                            ?.get("navigationEndpoint")
-                            ?.jsonObject
-                            ?.get("browseEndpoint")
-                            ?.jsonObject
-                    val p =
-                        endpoint
-                            ?.get("params")
-                            ?.jsonPrimitive
-                            ?.contentOrNull
-                    val chipBrowseId = endpoint?.get("browseId")?.jsonPrimitive?.contentOrNull
-                    if (text != null) {
-                        chips.add(Chip(text, p, chipBrowseId))
+    /**
+     * The charts page ignores gl and follows the network address or account, so the country is sent the way the page's
+     * own country menu does. The request is signed out, so every device gets the same page.
+     */
+    suspend fun getChartsPageData(countryCode: String): HomePageData =
+        withContext(responseDecodeDispatcher) {
+            val client = YouTubeClient.WEB_REMIX
+            val locale = innerTube.locale
+            val body =
+                buildJsonObject {
+                    putJsonObject("context") {
+                        putJsonObject("client") {
+                            put("clientName", client.clientName)
+                            put("clientVersion", client.clientVersion)
+                            put("hl", locale.hl)
+                            put("gl", countryCode)
+                        }
                     }
+                    put("browseId", CHARTS_BROWSE_ID)
+                    putJsonObject("formData") { putJsonArray("selectedValues") { add(countryCode) } }
                 }
+            val httpResponse =
+                innerTube.httpClient.post("${YouTubeClient.ORIGIN_YOUTUBE_MUSIC}/youtubei/v1/browse?prettyPrint=false") {
+                    header(HttpHeaders.Origin, YouTubeClient.ORIGIN_YOUTUBE_MUSIC)
+                    header(HttpHeaders.UserAgent, client.userAgent)
+                    setBody(TextContent(body.toString(), ContentType.Application.Json))
+                }
+            check(httpResponse.status.isSuccess()) { "Charts browse failed with HTTP ${httpResponse.status.value}" }
+            repositoryJson
+                .decodeFromJsonElement<BrowseResponse>(httpResponse.bodyLimited<JsonObject>(FEED_RESPONSE_LIMIT))
+                .toHomePageData(CHARTS_BROWSE_ID)
+        }
 
-            val sections = mutableListOf<HomeSection>()
-            sectionList?.get("contents")?.jsonArray?.forEach { sectionElement ->
-                val shelfObj = sectionElement.jsonObject
-                processShelfToSections(shelfObj, sections, isPersonal = browseId == "FEmusic_home")
+    private fun BrowseResponse.toHomePageData(browseId: String): HomePageData {
+        val sectionList = sectionListRenderer()
+
+        val chips = mutableListOf<Chip>()
+        sectionList
+            ?.get("header")
+            ?.jsonObject
+            ?.get("chipCloudRenderer")
+            ?.jsonObject
+            ?.get("chips")
+            ?.jsonArray
+            ?.forEach { chipElement ->
+                val chipRenderer = chipElement.jsonObject["chipCloudChipRenderer"]?.jsonObject
+                val text =
+                    chipRenderer
+                        ?.get(
+                            "text",
+                        )?.jsonObject
+                        ?.get("runs")
+                        ?.jsonArray
+                        ?.getOrNull(0)
+                        ?.jsonObject
+                        ?.get("text")
+                        ?.jsonPrimitive
+                        ?.contentOrNull
+                val endpoint =
+                    chipRenderer
+                        ?.get("navigationEndpoint")
+                        ?.jsonObject
+                        ?.get("browseEndpoint")
+                        ?.jsonObject
+                val p =
+                    endpoint
+                        ?.get("params")
+                        ?.jsonPrimitive
+                        ?.contentOrNull
+                val chipBrowseId = endpoint?.get("browseId")?.jsonPrimitive?.contentOrNull
+                if (text != null) {
+                    chips.add(Chip(text, p, chipBrowseId))
+                }
             }
 
-            val continuationToken = sectionList?.continuationToken()
-
-            val categoryChips =
-                sections
-                    .filter { it.isCategoryComponent }
-                    .flatMap { it.items }
-                    .filterIsInstance<BrowseItem>()
-                    .mapNotNull { item ->
-                        if (item.params == null && item.id.isBlank()) null else Chip(item.title, item.params, item.id)
-                    }
-            YtLogger.w(
-                TAG,
-                "Home browse status=${httpResponse.status.value} loginRequested=${setLogin || session.useLoginForBrowse} " +
-                    "hasCookieAuth=${innerTube.hasSapCookieAuth(session)} regionOverride=${session.regionOverrideActive} " +
-                    "hasVisitorData=${!session.visitorData.isNullOrBlank()} sections=${sections.size} chips=${chips.size}",
-            )
-            return@withContext HomePageData(
-                chips = (chips + categoryChips).distinctBy { it.title to it.params },
-                sections = BlockedContent.filterSections(sections.filterNot { it.isCategoryComponent }),
-                continuation = continuationToken,
-            )
+        val sections = mutableListOf<HomeSection>()
+        sectionList?.get("contents")?.jsonArray?.forEach { sectionElement ->
+            val shelfObj = sectionElement.jsonObject
+            processShelfToSections(shelfObj, sections, isPersonal = browseId == "FEmusic_home")
         }
+
+        val continuationToken = sectionList?.continuationToken()
+
+        val categoryChips =
+            sections
+                .filter { it.isCategoryComponent }
+                .flatMap { it.items }
+                .filterIsInstance<BrowseItem>()
+                .mapNotNull { item ->
+                    if (item.params == null && item.id.isBlank()) null else Chip(item.title, item.params, item.id)
+                }
+        return HomePageData(
+            chips = (chips + categoryChips).distinctBy { it.title to it.params },
+            sections = BlockedContent.filterSections(sections.filterNot { it.isCategoryComponent }),
+            continuation = continuationToken,
+        )
+    }
 
     suspend fun getBrowsePageData(
         browseId: String,

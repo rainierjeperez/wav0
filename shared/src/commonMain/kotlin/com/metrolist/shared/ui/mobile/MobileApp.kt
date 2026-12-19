@@ -355,6 +355,7 @@ fun MobileApp(
             DeviceConnectSettingsHost(
                 state = manager.state,
                 playbackState = manager.remote.state,
+                librarySyncStatus = manager.librarySyncStatus,
                 onEnabledChange = { enabled ->
                     if (enabled) scope.launch { manager.enable(Unit) } else manager.disable()
                 },

@@ -20,6 +20,7 @@ import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.model.filterAvailableSearchFilters
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.state.ChartMarket
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -106,7 +107,8 @@ class SearchViewModel(
     }
 
     private var browseJob: Job? = null
-    private var browseCountry: String? = null
+    private var loadedBrowseKey: String? = null
+    private var requestedBrowseKey: String? = null
     private var chartPollJob: Job? = null
 
     // Items have a "type" property, so the polymorphic tag needs another name.
@@ -116,27 +118,31 @@ class SearchViewModel(
             classDiscriminator = "wav0Kind"
         }
 
-    // The charts of the content country, saved so Search shows them at once next time.
-    private var countryChartSections: List<HomeSection> =
+    // The charts of the market country, saved so Search shows them at once next time.
+    private var countryCharts: PersistedBrowseSections =
         Settings.shared.searchBrowseCacheJson
             .takeIf { it.isNotBlank() }
-            ?.let { runCatching { browseCacheJson.decodeFromString<List<HomeSection>>(it) }.getOrNull() }
-            .orEmpty()
+            ?.let { runCatching { browseCacheJson.decodeFromString<PersistedBrowseSections>(it) }.getOrNull() }
+            ?: PersistedBrowseSections()
 
     /**
      * Loads the YouTube Music playlists shown on the search start page: the global top, the top of
-     * every country, the charts for the content country and new releases. What was saved last time
-     * shows at once, and each part replaces it as soon as it arrives.
+     * every country, the charts for [ChartMarket] and new releases. What was saved last time for the
+     * same version, account, market and language shows at once, and each part replaces it as it arrives.
      */
     fun loadBrowseSections() {
         if (chartPollJob == null) {
             chartPollJob = scope.launch { ChartPlaylists.state.collect { publishBrowseSections() } }
         }
-        scope.launch { publishBrowseSections() }
+        val browseKey = ChartMarket.cacheKey()
+        if (countryCharts.cacheKey != browseKey) countryCharts = PersistedBrowseSections(browseKey)
         ChartPlaylists.refresh(repository)
-        val country = Settings.shared.contentCountry
-        if (browseJob?.isActive == true) return
-        if (browseCountry == country) return
+        scope.launch { publishBrowseSections() }
+        if (browseJob?.isActive == true && requestedBrowseKey == browseKey) return
+        if (loadedBrowseKey == browseKey) return
+        browseJob?.cancel()
+        requestedBrowseKey = browseKey
+        val market = ChartMarket.countryCode()
         browseJob =
             scope.launch {
                 val sections =
@@ -144,7 +150,11 @@ class SearchViewModel(
                         .map { browseId ->
                             async {
                                 try {
-                                    repository.getHomePageData(browseId = browseId).sections.searchBrowseSections()
+                                    if (browseId == CHARTS_PAGE && market.isNotEmpty()) {
+                                        repository.getChartsPageData(market).sections.searchBrowseSections()
+                                    } else {
+                                        repository.getHomePageData(browseId = browseId).sections.searchBrowseSections()
+                                    }
                                 } catch (cancelled: CancellationException) {
                                     throw cancelled
                                 } catch (_: Exception) {
@@ -154,11 +164,11 @@ class SearchViewModel(
                         }.awaitAll()
                         .flatten()
                         .take(MAX_BROWSE_SECTIONS)
-                if (sections.isNotEmpty()) {
-                    browseCountry = country
-                    countryChartSections = sections
+                if (sections.isNotEmpty() && ChartMarket.cacheKey() == browseKey) {
+                    loadedBrowseKey = browseKey
+                    countryCharts = PersistedBrowseSections(browseKey, sections)
                     // A failed save only costs the instant start next time; it must never crash Search.
-                    runCatching { browseCacheJson.encodeToString(sections) }.getOrNull()?.let {
+                    runCatching { browseCacheJson.encodeToString(countryCharts) }.getOrNull()?.let {
                         Settings.shared.searchBrowseCacheJson = it
                     }
                     publishBrowseSections()
@@ -176,7 +186,7 @@ class SearchViewModel(
                 charts.countries.takeIf { it.isNotEmpty() }?.let {
                     HomeSection(title = getString(Res.string.wav0_search_top_countries), items = it, browseId = COUNTRY_CHARTS_SECTION_ID)
                 },
-            ) + countryChartSections.map { it.copy(items = BlockedContent.filterItems(it.items)) }
+            ) + countryCharts.sections.map { it.copy(items = BlockedContent.filterItems(it.items)) }
         _uiState.update { it.copy(browseSections = sections) }
     }
 
@@ -706,6 +716,12 @@ class SearchViewModel(
         val items: List<YTItem>,
     )
 
+    @Serializable
+    private data class PersistedBrowseSections(
+        val cacheKey: String = "",
+        val sections: List<HomeSection> = emptyList(),
+    )
+
     fun resetSearch() {
         suggestionsJob?.cancel()
         searchJob?.cancel()
@@ -752,7 +768,8 @@ class SearchViewModel(
     }
 
     private companion object {
-        val BROWSE_PAGES = listOf("FEmusic_charts", "FEmusic_explore")
+        const val CHARTS_PAGE = "FEmusic_charts"
+        val BROWSE_PAGES = listOf(CHARTS_PAGE, "FEmusic_explore")
         const val MAX_BROWSE_SECTIONS = 5
     }
 

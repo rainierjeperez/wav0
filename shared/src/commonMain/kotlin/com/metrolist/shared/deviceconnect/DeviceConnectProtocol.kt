@@ -30,6 +30,7 @@ object DcMessageTypes {
     const val AUTH_RESULT = "auth_result"
     const val DEVICE_INFO = "device_info"
     const val PLAYBACK = "playback"
+    const val LIBRARY = "library"
     const val PING = "ping"
     const val PONG = "pong"
     const val BYE = "bye"
@@ -44,6 +45,7 @@ object DcMessageTypes {
             AUTH_RESULT,
             DEVICE_INFO,
             PLAYBACK,
+            LIBRARY,
             PING,
             PONG,
             BYE,
@@ -126,6 +128,7 @@ data class DeviceInfoPayload(
     val supportsPlaybackClock: Boolean = false,
     val supportsPlaybackPitch: Boolean = false,
     val deviceType: String = DeviceConnectDeviceType.UNKNOWN.wireName,
+    val supportsLibrarySync: Boolean = false,
 )
 
 @Serializable
@@ -135,6 +138,11 @@ internal data class PlaybackChunkPayload(
     val count: Int,
     val totalBytes: Int,
     val data: String,
+)
+
+@Serializable
+internal data class LibraryChunkPayload(
+    val chunk: PlaybackChunkPayload,
 )
 
 @Serializable
@@ -172,6 +180,7 @@ fun decodePayload(
         DcMessageTypes.AUTH_RESULT -> DcJson.decodeFromString<AuthResultPayload>(json)
         DcMessageTypes.DEVICE_INFO -> DcJson.decodeFromString<DeviceInfoPayload>(json)
         DcMessageTypes.PLAYBACK -> DcJson.decodeFromString<PlaybackChunkPayload>(json)
+        DcMessageTypes.LIBRARY -> DcJson.decodeFromString<LibraryChunkPayload>(json)
         DcMessageTypes.PING -> DcJson.decodeFromString<PingPayload>(json)
         DcMessageTypes.PONG -> DcJson.decodeFromString<PongPayload>(json)
         DcMessageTypes.BYE -> DcJson.decodeFromString<ByePayload>(json)

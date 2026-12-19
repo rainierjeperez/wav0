@@ -555,6 +555,9 @@ class YouTubeRepository(
         setLogin: Boolean = innerTube.useLoginForBrowse,
     ): HomePageData = browseOperations.getHomePageData(params, browseId, setLogin)
 
+    /** The YouTube Music charts page of [countryCode], whatever the account, network or language is. */
+    suspend fun getChartsPageData(countryCode: String): HomePageData = browseOperations.getChartsPageData(countryCode)
+
     internal fun browseUsesLogin(browseId: String?): Boolean =
         innerTube.useLoginForBrowse || browseId?.startsWith("FEmusic_library") == true ||
             browseId?.startsWith("FEmusic_moods_and_genres") == true || browseId == "VLSE" || browseId == "VLRDPN"

@@ -12,6 +12,7 @@
 package com.metrolist.shared.deviceconnect
 
 import androidx.compose.runtime.snapshotFlow
+import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.utils.Logger
 import com.metrolist.shared.youtube.playback.PlaybackEventKind
@@ -53,12 +54,17 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import org.koin.mp.KoinPlatform
 import kotlin.concurrent.Volatile
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 
 internal const val DEVICE_CONNECT_MAX_FRAME_BYTES = 64L * 1024
+
+// Too frequent for the debug log.
+private val QUIET_MESSAGE_TYPES =
+    setOf(DcMessageTypes.PLAYBACK, DcMessageTypes.LIBRARY, DcMessageTypes.PING, DcMessageTypes.PONG)
 
 enum class LogLevel { DEBUG, INFO, WARN, ERROR }
 
@@ -84,6 +90,7 @@ class DeviceConnectManager
         private val localAddressProvider: () -> Set<String> = { getLocalIpV4Addresses().toSet() },
         private val pairingTimeSource: TimeSource = TimeSource.Monotonic,
         dispatcher: CoroutineDispatcher = Dispatchers.Default,
+        libraryDatabase: () -> MusicDatabase? = { KoinPlatform.getKoinOrNull()?.getOrNull<MusicDatabase>() },
     ) {
         constructor(
             serverPort: Int = 0,
@@ -222,6 +229,11 @@ class DeviceConnectManager
                     }
                 },
             )
+
+        private val librarySync = DeviceConnectLibrarySync(scope, libraryDatabase, ::sendLibrary)
+
+        /** Whether pins and statistics are up to date with each connected paired device. */
+        val librarySyncStatus: StateFlow<Map<String, DeviceConnectSyncStatus>> = librarySync.status
 
         init {
             scope.launch {
@@ -500,6 +512,17 @@ class DeviceConnectManager
                     connections.values.firstOrNull { it.device.id == deviceId && it.supportsPlayback() }
                 } ?: return false
             return session.queuePlayback(message)
+        }
+
+        private suspend fun sendLibrary(
+            deviceId: String,
+            message: DcLibraryMessage,
+        ): Boolean {
+            val session =
+                stateMutex.withLock {
+                    connections.values.firstOrNull { it.device.id == deviceId && it.supportsLibrarySync() }
+                } ?: return false
+            return session.sendLibrary(DcJson.encodeToString(message).encodeToByteArray())
         }
 
         fun approvePairing(requestId: String) {
@@ -1299,6 +1322,39 @@ class DeviceConnectManager
                 !closing && device.state == PeerState.CONNECTED &&
                     advertisedPlaybackVersion == DEVICE_CONNECT_PLAYBACK_VERSION && playbackVersion == DEVICE_CONNECT_PLAYBACK_VERSION
 
+            @Volatile private var peerSupportsLibrarySync = false
+            private val libraryAssembler = DeviceConnectPlaybackAssembler()
+
+            // Sessions only open between devices of the same account; signed-out devices have no account to share.
+            fun supportsLibrarySync(): Boolean =
+                !closing && device.state == PeerState.CONNECTED && !identity.anonymous && peerSupportsLibrarySync
+
+            private suspend fun startLibrarySync() {
+                if (supportsLibrarySync()) librarySync.onPeerConnected(device.id, connectionId, identity.fingerprint)
+            }
+
+            private suspend fun onLibraryChunk(payload: PlaybackChunkPayload) {
+                if (!supportsLibrarySync()) {
+                    protocolViolation("library data before capability negotiation")
+                    return
+                }
+                val message =
+                    try {
+                        libraryAssembler
+                            .accept(payload, nowMs())
+                            ?.let { DcJson.decodeFromString<DcLibraryMessage>(it.decodeToString(throwOnInvalidSequence = true)) }
+                    } catch (_: Exception) {
+                        protocolViolation("invalid library data")
+                        return
+                    } ?: return
+                if (!librarySync.onMessage(device.id, message)) protocolViolation("too much library data")
+            }
+
+            suspend fun sendLibrary(bytes: ByteArray): Boolean =
+                sendChunks(bytes, ::supportsLibrarySync) { chunk ->
+                    sendEncryptedLocked(DcMessageTypes.LIBRARY, DcJson.encodeToString(LibraryChunkPayload(chunk)))
+                }
+
             private val logTag: String
                 get() = "[$connectionId]"
 
@@ -1423,7 +1479,7 @@ class DeviceConnectManager
                     }
                 lastInSeq = wire.seq
                 lastReceivedAt = nowMs()
-                if (wire.type != DcMessageTypes.PLAYBACK && wire.type != DcMessageTypes.PING && wire.type != DcMessageTypes.PONG) {
+                if (wire.type !in QUIET_MESSAGE_TYPES) {
                     logDebug("$logTag ← $safeType (enc, seq=${wire.seq})")
                 }
                 val payload =
@@ -1487,6 +1543,10 @@ class DeviceConnectManager
 
                     is PlaybackChunkPayload -> {
                         onPlaybackChunk(payload)
+                    }
+
+                    is LibraryChunkPayload -> {
+                        onLibraryChunk(payload.chunk)
                     }
 
                     is PingPayload -> {
@@ -2224,6 +2284,8 @@ class DeviceConnectManager
                         remote.onPeerDisconnected(device.id, intentional = true)
                     }
                 }
+                peerSupportsLibrarySync = payload.supportsLibrarySync
+                startLibrarySync()
             }
 
             private suspend fun onPlaybackChunk(payload: PlaybackChunkPayload) {
@@ -2264,13 +2326,23 @@ class DeviceConnectManager
                 }
             }
 
-            suspend fun sendPlayback(bytes: ByteArray): Boolean {
-                if (!supportsPlayback() || !ensureSessionIdentityCurrent()) return false
+            suspend fun sendPlayback(bytes: ByteArray): Boolean =
+                sendChunks(bytes, ::supportsPlayback) { chunk ->
+                    sendEncryptedLocked(DcMessageTypes.PLAYBACK, DcJson.encodeToString(chunk))
+                }
+
+            /** Calls [sendChunk] with sendMutex held, so a chunk batch cannot interleave with any other frame. */
+            private suspend fun sendChunks(
+                bytes: ByteArray,
+                isSupported: () -> Boolean,
+                sendChunk: suspend (PlaybackChunkPayload) -> Unit,
+            ): Boolean {
+                if (!isSupported() || !ensureSessionIdentityCurrent()) return false
                 return try {
                     sendMutex.withLock {
                         for (chunk in chunkDeviceConnectPlayback(bytes)) {
-                            if (!supportsPlayback() || !ensureSessionIdentityCurrent()) return false
-                            sendEncryptedLocked(DcMessageTypes.PLAYBACK, DcJson.encodeToString(chunk))
+                            if (!isSupported() || !ensureSessionIdentityCurrent()) return false
+                            sendChunk(chunk)
                         }
                     }
                     true
@@ -2308,6 +2380,7 @@ class DeviceConnectManager
                         playbackVersion = advertisedPlaybackVersion,
                         supportsPlaybackClock = supportsPlaybackClock,
                         supportsPlaybackPitch = supportsPlaybackPitch,
+                        supportsLibrarySync = !identity.anonymous,
                     ),
                 )
             }
@@ -2352,7 +2425,7 @@ class DeviceConnectManager
                 val text = DcJson.encodeToString(wire)
                 check(text.encodeToByteArray().size <= DEVICE_CONNECT_MAX_FRAME_BYTES) { "oversized outbound frame" }
                 channel.send(text)
-                if (type != DcMessageTypes.PLAYBACK && type != DcMessageTypes.PING && type != DcMessageTypes.PONG) {
+                if (type !in QUIET_MESSAGE_TYPES) {
                     logDebug("$logTag → $type (enc, seq=$sentSeq)")
                 }
             }
@@ -2462,6 +2535,10 @@ class DeviceConnectManager
                     }
                     rebuildPeers()
                 }
+                librarySync.onPeerDisconnected(id, connectionId)
+                stateMutex
+                    .withLock { connections.values.firstOrNull { it.device.id == id && it.supportsLibrarySync() } }
+                    ?.startLibrarySync()
                 if (!done.isCompleted) done.complete(Unit)
             }
 

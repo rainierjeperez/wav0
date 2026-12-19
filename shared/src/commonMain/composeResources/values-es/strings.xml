@@ -2801,4 +2801,10 @@
     <string name="wav0_player_artwork_colors_description">Colorea el reproductor completo con la portada de la canción. El resto de la app sigue en blanco y negro.</string>
     <string name="player_action_shuffle">Aleatorio</string>
     <string name="player_action_playlist">A una lista</string>
+    <string name="wav0_device_sync_title">Sincronización entre dispositivos</string>
+    <string name="wav0_device_sync_info_title">Fijados y estadísticas</string>
+    <string name="wav0_device_sync_info">Se comparten entre tus dispositivos vinculados mientras están conectados con la misma cuenta. Los me gusta, los artistas que sigues y las listas de YouTube se sincronizan con tu cuenta de YouTube. La cola, los ajustes de reproducción y las listas locales se quedan en cada dispositivo.</string>
+    <string name="wav0_device_sync_running">Sincronizando fijados y estadísticas…</string>
+    <string name="wav0_device_sync_done">Fijados y estadísticas al día</string>
+    <string name="wav0_device_sync_failed">No se pudieron sincronizar los fijados y las estadísticas</string>
 </resources>

@@ -5,8 +5,7 @@ import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.SearchFilter
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.state.GlobalYouTube
-import com.metrolist.shared.utils.systemCountryCode
+import com.metrolist.shared.state.ChartMarket
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -33,6 +32,8 @@ data class ChartPlaylistsSnapshot(
     val global: List<PlaylistItem> = emptyList(),
     val countries: List<PlaylistItem> = emptyList(),
     val savedAt: Long = 0L,
+    /** The [ChartMarket.cacheKey] these lists were loaded for. */
+    val cacheKey: String = "",
 )
 
 data class ChartCountry(
@@ -43,8 +44,8 @@ data class ChartCountry(
 
 /**
  * WAV0: the YouTube Charts lists for the world and for every country, shared by Search and the countries screen.
- * The browse call can only ask for the content country, so the lists are found by their YouTube Charts titles
- * and only lists published by YouTube are kept. The last result is saved so Search shows it at once.
+ * The lists are found by their YouTube Charts titles and only lists published by YouTube are kept. The last result
+ * is saved for the current app version, account, market and language, so Search shows it at once.
  */
 object ChartPlaylists {
     private val json = Json { ignoreUnknownKeys = true }
@@ -62,61 +63,81 @@ object ChartPlaylists {
         repository: YouTubeRepository,
         force: Boolean = false,
     ) {
-        if (job?.isActive == true) return
+        val cacheKey = ChartMarket.cacheKey()
+        val replaced = _state.value.cacheKey != cacheKey
+        if (job?.isActive == true && !replaced) return
+        val previousJob = job
+        if (replaced) {
+            previousJob?.cancel()
+            _state.value = ChartPlaylistsSnapshot(cacheKey = cacheKey)
+        }
         val snapshot = _state.value
         val fresh = Clock.System.now().toEpochMilliseconds() - snapshot.savedAt < REFRESH_AFTER_MS
         if (!force && fresh && snapshot.countries.isNotEmpty() && snapshot.global.isNotEmpty()) return
         job =
             scope.launch {
+                previousJob?.join()
                 _loading.value = true
                 try {
-                    load(repository)
+                    load(repository, cacheKey)
                 } finally {
                     _loading.value = false
                 }
             }
     }
 
-    private suspend fun load(repository: YouTubeRepository) =
-        coroutineScope {
-            val cachedCountries = _state.value.countries
-            val own = ownCountryCode()
-            val ordered = CHART_COUNTRIES.sortedBy { if (it.code.equals(own, ignoreCase = true)) 0 else 1 }
-            val found = arrayOfNulls<PlaylistItem>(ordered.size)
-            val gate = Semaphore(MAX_PARALLEL_SEARCHES)
-            launch {
-                val global =
-                    GLOBAL_CHART_QUERIES
-                        .map { query -> async { gate.withPermit { find(repository, query, GLOBAL_NAMES).take(2) } } }
-                        .awaitAll()
-                        .flatten()
-                        .distinctBy { it.id }
-                if (global.isNotEmpty()) _state.update { it.copy(global = global) }
-            }
-            ordered
-                .mapIndexed { index, country ->
-                    launch {
-                        val playlist =
-                            gate.withPermit {
-                                find(repository, "Top 100 Songs ${country.names.first()}", country.names).firstOrNull()
-                            } ?: return@launch
-                        publishMutex.withLock {
-                            found[index] = playlist.copy(title = countryTitle(playlist.title, country.names))
-                            val fresh = found.filterNotNull()
-                            val freshIds = fresh.mapTo(mutableSetOf()) { it.id }
-                            _state.update { it.copy(countries = fresh + cachedCountries.filterNot { old -> old.id in freshIds }) }
+    private suspend fun load(
+        repository: YouTubeRepository,
+        cacheKey: String,
+    ) = coroutineScope {
+        val cachedCountries = _state.value.countries
+        val own = ChartMarket.countryCode()
+        val ordered = CHART_COUNTRIES.sortedBy { if (it.code.equals(own, ignoreCase = true)) 0 else 1 }
+        val found = arrayOfNulls<PlaylistItem>(ordered.size)
+        val gate = Semaphore(MAX_PARALLEL_SEARCHES)
+        launch {
+            val global =
+                GLOBAL_CHART_QUERIES
+                    .map { query -> async { gate.withPermit { find(repository, query, GLOBAL_NAMES).take(2) } } }
+                    .awaitAll()
+                    .flatten()
+                    .distinctBy { it.id }
+            if (global.isNotEmpty()) update(cacheKey) { it.copy(global = global) }
+        }
+        ordered
+            .mapIndexed { index, country ->
+                launch {
+                    val playlist =
+                        gate.withPermit {
+                            find(repository, "Top 100 Songs ${country.names.first()}", country.names).firstOrNull()
+                        } ?: return@launch
+                    publishMutex.withLock {
+                        found[index] = playlist.copy(title = countryTitle(playlist.title, country.names))
+                        val fresh = found.filterNotNull()
+                        // A country can move to another list; its title keeps it from showing twice.
+                        val freshKeys = fresh.flatMapTo(mutableSetOf()) { listOf(it.id, it.title) }
+                        update(cacheKey) { current ->
+                            current.copy(countries = fresh + cachedCountries.filterNot { it.id in freshKeys || it.title in freshKeys })
                         }
                     }
-                }.forEach { it.join() }
-        }.also {
-            val snapshot = _state.value.copy(savedAt = Clock.System.now().toEpochMilliseconds())
-            _state.value = snapshot
-            if (snapshot.countries.isNotEmpty() || snapshot.global.isNotEmpty()) {
-                runCatching { json.encodeToString(ChartPlaylistsSnapshot.serializer(), snapshot) }.getOrNull()?.let {
-                    Settings.shared.chartPlaylistsCacheJson = it
                 }
+            }.forEach { it.join() }
+    }.also {
+        update(cacheKey) { it.copy(savedAt = Clock.System.now().toEpochMilliseconds()) }
+        val snapshot = _state.value
+        if (snapshot.cacheKey != cacheKey) return@also
+        if (snapshot.countries.isNotEmpty() || snapshot.global.isNotEmpty()) {
+            runCatching { json.encodeToString(ChartPlaylistsSnapshot.serializer(), snapshot) }.getOrNull()?.let {
+                Settings.shared.chartPlaylistsCacheJson = it
             }
         }
+    }
+
+    /** Drops results that arrive after the version, account, market or language changed. */
+    private inline fun update(
+        cacheKey: String,
+        change: (ChartPlaylistsSnapshot) -> ChartPlaylistsSnapshot,
+    ) = _state.update { if (it.cacheKey == cacheKey) change(it) else it }
 
     private suspend fun find(
         repository: YouTubeRepository,
@@ -157,8 +178,6 @@ object ChartPlaylists {
             .takeIf { it.isNotBlank() }
             ?.let { runCatching { json.decodeFromString(ChartPlaylistsSnapshot.serializer(), it) }.getOrNull() }
             ?: ChartPlaylistsSnapshot()
-
-    private fun ownCountryCode(): String = Settings.shared.contentCountry.takeUnless { it == GlobalYouTube.SYSTEM } ?: systemCountryCode()
 
     private const val REFRESH_AFTER_MS = 6 * 60 * 60 * 1000L
     private const val MAX_PARALLEL_SEARCHES = 6
