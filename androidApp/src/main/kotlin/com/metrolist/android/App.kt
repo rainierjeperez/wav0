@@ -64,6 +64,8 @@ import com.metrolist.android.widget.WidgetThemeConfig
 import com.metrolist.shared.api.lastfm.LastFM
 import com.metrolist.shared.api.lastfm.LastFmGalleryBrowser
 import com.metrolist.shared.auth.AuthManager
+import com.metrolist.shared.auth.YouTubeSessionRecovery
+import com.metrolist.shared.auth.YouTubeWebSession
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.checkAndroidDatabaseVersion
 import com.metrolist.shared.discord.DiscordRpcManager
@@ -276,6 +278,7 @@ class App :
     }
 
     private fun initializeApp(appStart: Long) {
+        YouTubeSessionRecovery.refreshWebCookies = YouTubeWebSession::refreshCookies
         checkAndroidDatabaseVersion(this)
         LastFM.initialize(SharedBuildConfig.LASTFM_API_KEY, SharedBuildConfig.LASTFM_SECRET)
         LastFM.renderedPageLoader = LastFmGalleryBrowser::load

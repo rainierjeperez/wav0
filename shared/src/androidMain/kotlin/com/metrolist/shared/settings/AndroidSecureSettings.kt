@@ -168,22 +168,33 @@ internal class AndroidSecureSettings(
     private fun decrypt(
         name: String,
         value: String,
-    ): String? =
-        runCatching {
-            val payload = Base64.decode(value, Base64.NO_WRAP)
-            require(payload.size > GCM_NONCE_BYTES)
-            withKey { secretKey ->
-                val cipher = Cipher.getInstance(TRANSFORMATION)
-                cipher.init(Cipher.DECRYPT_MODE, secretKey, GCMParameterSpec(GCM_TAG_BITS, payload, 0, GCM_NONCE_BYTES))
-                cipher.updateAAD(name.encodeToByteArray())
-                cipher.doFinal(payload, GCM_NONCE_BYTES, payload.size - GCM_NONCE_BYTES).decodeToString()
-            }
-        }.getOrElse { error ->
+    ): String? {
+        // A busy Keystore can fail right after boot or a cold start; giving up at once would look like a sign-out.
+        repeat(KEYSTORE_READ_RETRIES) { attempt ->
+            val result = runCatching { decryptOnce(name, value) }
+            val error = result.exceptionOrNull() ?: return result.getOrNull()
             if (error is IllegalArgumentException || error is BadPaddingException || error is IllegalBlockSizeException) {
                 preferences.edit().remove(name).commit()
+                return null
             }
-            null
+            if (attempt < KEYSTORE_READ_RETRIES - 1) Thread.sleep(KEYSTORE_RETRY_DELAY_MS)
         }
+        return null
+    }
+
+    private fun decryptOnce(
+        name: String,
+        value: String,
+    ): String {
+        val payload = Base64.decode(value, Base64.NO_WRAP)
+        require(payload.size > GCM_NONCE_BYTES)
+        return withKey { secretKey ->
+            val cipher = Cipher.getInstance(TRANSFORMATION)
+            cipher.init(Cipher.DECRYPT_MODE, secretKey, GCMParameterSpec(GCM_TAG_BITS, payload, 0, GCM_NONCE_BYTES))
+            cipher.updateAAD(name.encodeToByteArray())
+            cipher.doFinal(payload, GCM_NONCE_BYTES, payload.size - GCM_NONCE_BYTES).decodeToString()
+        }
+    }
 
     @Synchronized
     private fun <T> withKey(block: (SecretKey) -> T): T {
@@ -230,5 +241,7 @@ internal class AndroidSecureSettings(
         const val TRANSFORMATION = "AES/GCM/NoPadding"
         const val GCM_NONCE_BYTES = 12
         const val GCM_TAG_BITS = 128
+        const val KEYSTORE_READ_RETRIES = 3
+        const val KEYSTORE_RETRY_DELAY_MS = 60L
     }
 }

@@ -270,6 +270,8 @@ fun LoginScreen(
                 return
             }
             SongLikeState.refreshLikesFromRemoteAsync()
+            // The saved web sign-in renews the session later, so it must outlive this process.
+            CookieManager.getInstance().flush()
 
             delay(300.milliseconds)
 

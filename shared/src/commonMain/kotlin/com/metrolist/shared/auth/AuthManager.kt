@@ -558,6 +558,45 @@ class AuthManager {
         }
     }
 
+    /** Replaces a rejected cookie with one YouTube accepts for the same Google sign-in. */
+    internal suspend fun renewSession(
+        rejectedCookie: String,
+        refreshWebCookies: suspend () -> String?,
+    ): Boolean {
+        val visitorData = Settings.shared.visitorData
+        val dataSyncId = Settings.shared.dataSyncId
+        val authUser = Settings.shared.innerTubeAuthUser
+        val credential = supportedYouTubeAuthCredential(rejectedCookie) ?: return false
+        val webCookie =
+            refreshWebCookies()
+                ?.let(::sanitizeCookieString)
+                ?.takeIf { supportedYouTubeAuthCredential(it) == credential }
+        // The rejected cookie is tried last in case YouTube only refused it momentarily.
+        val accepted =
+            listOfNotNull(webCookie, rejectedCookie).distinct().firstOrNull { cookie ->
+                candidateRepository(cookie, visitorData, dataSyncId, authUser).getAccountInfo(publishExpiredSessionNotice = false) != null
+            } ?: return false
+        return withContext(Dispatchers.IO) {
+            delegatedSessionLock.withLock {
+                if (Settings.shared.credentialsPending ||
+                    Settings.shared.innerTubeCookie != rejectedCookie ||
+                    Settings.shared.innerTubeAuthUser != authUser
+                ) {
+                    return@withLock false
+                }
+                Settings.shared.innerTubeCookie = accepted
+                restorePersistedSession()
+                true
+            }
+        }
+    }
+
+    internal suspend fun refreshAccountAfterRenewal() {
+        fetchAndSaveAccountInfo()
+        requestDelegatedSessionResolution()
+        SongLikeState.refreshLikesFromRemoteAsync()
+    }
+
     private fun candidateRepository(
         cookie: String,
         visitorData: String,

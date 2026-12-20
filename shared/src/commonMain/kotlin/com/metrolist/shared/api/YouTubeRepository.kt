@@ -37,6 +37,7 @@ import com.metrolist.shared.api.YouTubeResponseParser.uploadShelfObjects
 import com.metrolist.shared.api.musicvideo.MusicVideoCounterpart
 import com.metrolist.shared.api.musicvideo.parseAllMusicVideoCounterparts
 import com.metrolist.shared.api.musicvideo.parseMusicVideoCounterpart
+import com.metrolist.shared.auth.YouTubeSessionRecovery
 import com.metrolist.shared.auth.YouTubeSessionState
 import com.metrolist.shared.auth.YouTubeSyncState
 import com.metrolist.shared.auth.invalidateYouTubeSession
@@ -474,6 +475,18 @@ class YouTubeRepository(
     private fun invalidateExpiredSession(
         expectedSession: InnerTube.SessionSnapshot? = null,
         publishExpiredSessionNotice: Boolean = true,
+    ) {
+        if (expectedSession != null &&
+            YouTubeSessionRecovery.recover(innerTube, expectedSession, publishExpiredSessionNotice, ::clearExpiredSession)
+        ) {
+            return
+        }
+        clearExpiredSession(expectedSession, publishExpiredSessionNotice)
+    }
+
+    private fun clearExpiredSession(
+        expectedSession: InnerTube.SessionSnapshot?,
+        publishExpiredSessionNotice: Boolean,
     ) {
         YtLogger.w(TAG, "YouTube session appears expired (401/403 received). Invalidating...")
         val invalidated =
