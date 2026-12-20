@@ -212,12 +212,35 @@ class App :
                             AuthManager().restorePersistedSession()
                         }
                         if (onboardingManager.isComplete) startDatabaseDependentServices()
+                        recoverLostYouTubeSignIn()
                     },
                 )
                 restoringBackup = false
                 if (hasPendingRestore) refreshWidgetsAfterRestore()
             } catch (error: Throwable) {
                 recovery.capture(error)
+            }
+        }
+    }
+
+    private fun recoverLostYouTubeSignIn() {
+        val preferences = getSharedPreferences("wav0_account", MODE_PRIVATE)
+        get<CoroutineScope>().launch {
+            if (AuthManager().isLoggedIn) {
+                preferences.edit { putBoolean("youtube_signed_in", true) }
+            } else if (preferences.getBoolean("youtube_signed_in", false)) {
+                // Logging out also removes the web sign-in, so finding one means the saved credentials were lost.
+                if (YouTubeWebSession.storedCookie() == null) {
+                    preferences.edit { putBoolean("youtube_signed_in", false) }
+                } else {
+                    try {
+                        AuthManager().recoverLostCredentials(YouTubeWebSession)
+                    } catch (error: CancellationException) {
+                        throw error
+                    } catch (error: Exception) {
+                        Timber.tag(TAG).w(error, "Could not recover the YouTube sign-in")
+                    }
+                }
             }
         }
     }
@@ -278,7 +301,7 @@ class App :
     }
 
     private fun initializeApp(appStart: Long) {
-        YouTubeSessionRecovery.refreshWebCookies = YouTubeWebSession::refreshCookies
+        YouTubeSessionRecovery.source = YouTubeWebSession
         checkAndroidDatabaseVersion(this)
         LastFM.initialize(SharedBuildConfig.LASTFM_API_KEY, SharedBuildConfig.LASTFM_SECRET)
         LastFM.renderedPageLoader = LastFmGalleryBrowser::load

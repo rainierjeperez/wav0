@@ -229,6 +229,7 @@ import com.metrolist.android.viewmodels.PlaybackViewModel
 import com.metrolist.android.widget.PlaylistWidgetReceiver
 import com.metrolist.innertubex.utils.YouTubeUrlParser
 import com.metrolist.shared.auth.AuthManager
+import com.metrolist.shared.auth.YouTubeSessionRecovery
 import com.metrolist.shared.auth.YouTubeSessionState
 import com.metrolist.shared.constants.ModernMiniPlayerBottomSpacing
 import com.metrolist.shared.constants.ModernMiniPlayerHorizontalPadding
@@ -489,7 +490,11 @@ fun MetrolistApp(
             AlertDialog(
                 onDismissRequest = YouTubeSessionState::dismissExpiredSessionNotice,
                 title = { Text(stringResource(Res.string.youtube_session_expired_title)) },
-                text = { Text(stringResource(Res.string.youtube_session_expired_message)) },
+                text = {
+                    val reason = YouTubeSessionRecovery.failureReason
+                    val message = stringResource(Res.string.youtube_session_expired_message)
+                    Text(if (reason == null) message else "$message\n\n[$reason]")
+                },
                 confirmButton = {
                     TextButton(
                         onClick = {

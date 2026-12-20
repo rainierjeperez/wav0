@@ -558,37 +558,97 @@ class AuthManager {
         }
     }
 
-    /** Replaces a rejected cookie with one YouTube accepts for the same Google sign-in. */
+    /** Replaces a rejected session with one YouTube accepts for the same account; returns why it could not, or null. */
     internal suspend fun renewSession(
         rejectedCookie: String,
-        refreshWebCookies: suspend () -> String?,
-    ): Boolean {
+        source: YouTubeWebSignInSource,
+        skipStoredCookie: Boolean,
+        onPageOpened: () -> Unit,
+    ): String? {
         val visitorData = Settings.shared.visitorData
         val dataSyncId = Settings.shared.dataSyncId
         val authUser = Settings.shared.innerTubeAuthUser
-        val credential = supportedYouTubeAuthCredential(rejectedCookie) ?: return false
-        val webCookie =
-            refreshWebCookies()
-                ?.let(::sanitizeCookieString)
-                ?.takeIf { supportedYouTubeAuthCredential(it) == credential }
-        // The rejected cookie is tried last in case YouTube only refused it momentarily.
-        val accepted =
-            listOfNotNull(webCookie, rejectedCookie).distinct().firstOrNull { cookie ->
-                candidateRepository(cookie, visitorData, dataSyncId, authUser).getAccountInfo(publishExpiredSessionNotice = false) != null
-            } ?: return false
-        return withContext(Dispatchers.IO) {
-            delegatedSessionLock.withLock {
-                if (Settings.shared.credentialsPending ||
-                    Settings.shared.innerTubeCookie != rejectedCookie ||
-                    Settings.shared.innerTubeAuthUser != authUser
-                ) {
-                    return@withLock false
+        val credential = supportedYouTubeAuthCredential(rejectedCookie) ?: return "no-credential"
+
+        suspend fun install(
+            cookie: String,
+            newVisitorData: String,
+            newAuthUser: String,
+        ): Boolean {
+            if (candidateRepository(cookie, newVisitorData, dataSyncId, newAuthUser)
+                    .getAccountInfo(publishExpiredSessionNotice = false) == null
+            ) {
+                return false
+            }
+            return withContext(Dispatchers.IO) {
+                delegatedSessionLock.withLock {
+                    if (Settings.shared.credentialsPending ||
+                        Settings.shared.innerTubeCookie != rejectedCookie ||
+                        Settings.shared.innerTubeAuthUser != authUser
+                    ) {
+                        return@withLock false
+                    }
+                    Settings.shared.applyStringBatch(
+                        mapOf("innerTubeCookie" to cookie, "visitorData" to newVisitorData, "innerTubeAuthUser" to newAuthUser),
+                    )
+                    restorePersistedSession()
+                    true
                 }
-                Settings.shared.innerTubeCookie = accepted
-                restorePersistedSession()
-                true
             }
         }
+
+        // The login page may have rotated the cookies after the app copied them.
+        val stored = source.storedCookie()?.let(::sanitizeCookieString)
+        if (!skipStoredCookie && stored != null && stored != rejectedCookie && supportedYouTubeAuthCredential(stored) == credential &&
+            install(stored, visitorData, authUser)
+        ) {
+            return null
+        }
+        onPageOpened()
+
+        // YouTube can refuse a valid cookie momentarily.
+        suspend fun retryOr(reason: String): String? = if (install(rejectedCookie, visitorData, authUser)) null else reason
+
+        if (stored == null) return retryOr("no-web-sign-in")
+        val signIn =
+            when (val result = source.signIn()) {
+                is YouTubeWebSignInResult.Failed -> return retryOr(result.reason)
+                is YouTubeWebSignInResult.SignedIn -> result
+            }
+        val cookie = sanitizeCookieString(signIn.cookie)
+        val sameIdentity = dataSyncId.isNotBlank() && sanitizeDataSyncId(signIn.dataSyncId) == sanitizeDataSyncId(dataSyncId)
+        // Google can issue a new credential when it renews a sign-in, so the account id also proves it is the same account.
+        if (!sameIdentity && supportedYouTubeAuthCredential(cookie) != credential) return "other-account"
+        val renewed =
+            install(
+                cookie = cookie,
+                newVisitorData = signIn.visitorData.ifBlank { visitorData },
+                newAuthUser = if (sameIdentity) sanitizeAuthUser(signIn.authUser) else authUser,
+            )
+        return if (renewed) null else "rejected"
+    }
+
+    /** Signs in again from the web sign-in when the app's own credentials were lost; logging out clears both. */
+    suspend fun recoverLostCredentials(source: YouTubeWebSignInSource): Boolean {
+        if (Settings.shared.credentialsPending || isLoggedIn || source.storedCookie() == null) return false
+        val signIn =
+            when (val result = source.signIn()) {
+                is YouTubeWebSignInResult.Failed -> {
+                    YtLogger.w("YouTubeAuth", "Lost credentials not recovered reason=${result.reason}")
+                    return false
+                }
+
+                is YouTubeWebSignInResult.SignedIn -> {
+                    result
+                }
+            }
+        if (isLoggedIn) return false
+        return validateAndSaveCredentials(
+            cookie = signIn.cookie,
+            visitorData = signIn.visitorData,
+            dataSyncId = sanitizeDataSyncId(signIn.dataSyncId),
+            authUser = signIn.authUser,
+        ).also { YtLogger.w("YouTubeAuth", "Lost credentials recovered=$it") }
     }
 
     internal suspend fun refreshAccountAfterRenewal() {
