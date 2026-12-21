@@ -3,6 +3,7 @@ package com.metrolist.android.onboarding
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 class LegacyInstallMigrationTest {
     @Test
@@ -24,5 +25,18 @@ class LegacyInstallMigrationTest {
             "aaf3870d956fad2ee273a66334655711",
         ).forEach { assertTrue(LegacyInstallMigration.isSupportedDatabaseIdentityHash(it)) }
         assertFalse(LegacyInstallMigration.isSupportedDatabaseIdentityHash("legacy-v13"))
+    }
+
+    @Test
+    fun recognizesEveryExportedSchemaOfThisApp() {
+        // A schema missing from the list makes every start look like an old Metrolist install,
+        // which reopens the setup and asks to sign in again.
+        val schemas = File("../shared/schemas/com.metrolist.shared.db.MusicDatabase").listFiles().orEmpty()
+        assertTrue(schemas.isNotEmpty())
+        val hashPattern = Regex(""""identityHash"\s*:\s*"([0-9a-f]+)"""")
+        schemas.filter { it.extension == "json" }.forEach { schema ->
+            val hash = hashPattern.find(schema.readText())?.groupValues?.get(1)
+            assertTrue("${schema.name} ($hash)", LegacyInstallMigration.isSupportedDatabaseIdentityHash(hash))
+        }
     }
 }

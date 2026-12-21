@@ -184,6 +184,11 @@ fun MetrolistNavigationScaffold(
                 suppressSearchClick = false
             } else {
                 hapticManager.perform(HapticEvent.PRESS)
+                // WAV0: tapping Search again while already searching goes back to Home, no need to clear the query first.
+                if (screen == Screen.Search && navigationState.topLevelRoute == Screen.Search) {
+                    navigator.navigate(Screen.Home)
+                    return@AdaptiveNavigationScaffold
+                }
                 val shouldScrollToTop =
                     navigationState.topLevelRoute == screen &&
                         (screen == Screen.Home || screen == Screen.Library)
