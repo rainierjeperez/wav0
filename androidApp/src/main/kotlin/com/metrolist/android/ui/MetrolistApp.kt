@@ -360,7 +360,9 @@ import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -477,12 +479,15 @@ fun MetrolistApp(
             }
 
         var scrollToTopSequence by rememberSaveable { mutableLongStateOf(0L) }
+        // WAV0: tapping Search while already on it returns to the empty search page.
+        val searchResetEvents = remember { MutableStateFlow(0L) }
 
         fun requestScrollToTop(screen: Screen) {
             scrollToTopSequence += 1
             when (screen) {
                 Screen.Home -> homeScrollToTopEvents.tryEmit(scrollToTopSequence)
                 Screen.Library -> libraryScrollToTopEvents.tryEmit(scrollToTopSequence)
+                Screen.Search -> searchResetEvents.value = scrollToTopSequence
                 else -> Unit
             }
         }
@@ -1524,6 +1529,7 @@ fun MetrolistApp(
                                                             floatingActionsBottomInset,
                                                             homeScrollToTopEvents,
                                                             libraryScrollToTopEvents,
+                                                            searchResetEvents,
                                                             libraryViewModel,
                                                         ) {
                                                             getEntryProvider(
@@ -1539,6 +1545,7 @@ fun MetrolistApp(
                                                                 floatingActionsBottomInset,
                                                                 homeScrollToTopEvents,
                                                                 libraryScrollToTopEvents,
+                                                                searchResetEvents,
                                                                 libraryViewModel,
                                                                 onSearchResultsVisible = { searchResultsVisible = it },
                                                             )
@@ -2342,6 +2349,7 @@ fun getEntryProvider(
     floatingActionsBottomInset: State<Dp>,
     homeScrollToTopEvents: SharedFlow<Long>,
     libraryScrollToTopEvents: SharedFlow<Long>,
+    searchResetEvents: StateFlow<Long>,
     libraryViewModel: LibraryViewModel,
     onSearchResultsVisible: (Boolean) -> Unit = {},
 ): (NavKey) -> NavEntry<NavKey> =
@@ -2435,6 +2443,7 @@ fun getEntryProvider(
                 initialQuery = pendingSearchQuery(),
                 onInitialQueryConsumed = onSearchQueryConsumed,
                 onSearchResultsVisible = onSearchResultsVisible,
+                resetEvents = searchResetEvents,
             )
         }
 

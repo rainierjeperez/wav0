@@ -137,6 +137,8 @@ import com.metrolist.shared.utils.parseYouTubeStartPositionMs
 import com.metrolist.shared.utils.parseYouTubeUrl
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.StateFlow
+import androidx.compose.runtime.mutableLongStateOf
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
@@ -151,6 +153,7 @@ fun SearchScreen(
     initialQuery: String? = null,
     onInitialQueryConsumed: () -> Unit = {},
     onSearchResultsVisible: (Boolean) -> Unit = {},
+    resetEvents: StateFlow<Long>? = null,
     searchViewModel: SearchViewModel = koinViewModel(),
 ) {
     val voiceSearchPromptText = stringResource(Res.string.voice_search_prompt)
@@ -272,6 +275,17 @@ fun SearchScreen(
         searchViewModel.hasRequestedInitialFocus = false
         selectedFilterState?.let { searchViewModel.shared.clearFilter() }
         searchViewModel.shared.resetSearch()
+    }
+
+    // Tapping the Search tab again: leave results or typed text and show the empty search page.
+    var handledResetEvent by rememberSaveable { mutableLongStateOf(resetEvents?.value ?: 0L) }
+    LaunchedEffect(resetEvents) {
+        resetEvents?.collect { event ->
+            if (event != handledResetEvent) {
+                handledResetEvent = event
+                returnToMainSearch()
+            }
+        }
     }
 
     LaunchedEffect(Unit) {
