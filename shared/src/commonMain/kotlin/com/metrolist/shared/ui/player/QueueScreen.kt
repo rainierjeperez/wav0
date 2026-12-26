@@ -1009,6 +1009,23 @@ private fun QueueTrackSwipeToDismissBox(
             )
         }
 
+    val currentOnDismiss by rememberUpdatedState(onDismiss)
+    val currentOnPlayNext by rememberUpdatedState(onPlayNext)
+    // SwipeToDismissBox repeats onDismiss for every new lambda until the row settles, so keep one per row.
+    val handleDismiss =
+        remember(dismissState, swipeScope) {
+            { value: SwipeToDismissBoxValue ->
+                if (value == SwipeToDismissBoxValue.StartToEnd) {
+                    // Play next keeps the row: move it after the current song and spring back.
+                    currentOnPlayNext()
+                    swipeScope.launch { dismissState.reset() }
+                } else {
+                    currentOnDismiss()
+                }
+                Unit
+            }
+        }
+
     val isThresholdReached = dismissState.targetValue != SwipeToDismissBoxValue.Settled
     LaunchedEffect(isThresholdReached) {
         if (isThresholdReached) {
@@ -1027,15 +1044,7 @@ private fun QueueTrackSwipeToDismissBox(
         enableDismissFromStartToEnd = enableStartToEnd,
         enableDismissFromEndToStart = enableEndToStart,
         gesturesEnabled = enableStartToEnd || enableEndToStart,
-        onDismiss = { value ->
-            if (value == SwipeToDismissBoxValue.StartToEnd) {
-                // Play next keeps the row: move it after the current song and spring back.
-                onPlayNext()
-                swipeScope.launch { dismissState.reset() }
-            } else {
-                onDismiss()
-            }
-        },
+        onDismiss = handleDismiss,
         content = content,
     )
 }

@@ -13,8 +13,10 @@ import androidx.compose.material3.SwipeToDismissBoxState
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -65,6 +67,22 @@ fun SongSwipeActions(
     LaunchedEffect(thresholdReached) {
         if (thresholdReached) haptics.perform(HapticEvent.DRAG_SNAP)
     }
+    val currentSong by rememberUpdatedState(song)
+    val currentOnAddToQueue by rememberUpdatedState(onAddToQueue)
+    // SwipeToDismissBox calls onDismiss again for every new lambda it receives before the row springs back,
+    // so a recomposition would add the song several times.
+    val onDismiss =
+        remember(state, scope) {
+            { value: SwipeToDismissBoxValue ->
+                when (value) {
+                    SwipeToDismissBoxValue.StartToEnd -> currentOnAddToQueue?.invoke(currentSong)
+                    SwipeToDismissBoxValue.EndToStart -> SongLikeState.toggleLike(currentSong)
+                    SwipeToDismissBoxValue.Settled -> Unit
+                }
+                scope.launch { state.reset() }
+                Unit
+            }
+        }
     val isLiked = SongLikeState.isLiked(song.id)
     SwipeToDismissBox(
         state = state,
@@ -104,14 +122,7 @@ fun SongSwipeActions(
         },
         enableDismissFromStartToEnd = canQueue,
         enableDismissFromEndToStart = canLike,
-        onDismiss = { value ->
-            when (value) {
-                SwipeToDismissBoxValue.StartToEnd -> onAddToQueue?.invoke(song)
-                SwipeToDismissBoxValue.EndToStart -> SongLikeState.toggleLike(song)
-                SwipeToDismissBoxValue.Settled -> Unit
-            }
-            scope.launch { state.reset() }
-        },
+        onDismiss = onDismiss,
     ) {
         Box(Modifier.background(MaterialTheme.colorScheme.surface)) { content() }
     }

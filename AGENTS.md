@@ -4,7 +4,7 @@ WAV0 (a fork of Metrolist) is a YouTube Music client for Android and iOS. The de
 
 ## Owner workflow
 
-When the repository owner (rainierjeperez) asks for a change, commit it directly to `main`, bump `appVersion` in `gradle.properties` to the next patch version (for example 1.4.7 to 1.4.8) and push. Do not open a PR or leave the change on another branch unless the owner asks. This overrides the PR and version rules below for the owner's own requests. Releases are still built and published from the owner's PC with `scripts/wav0_release.ps1`.
+When the repository owner (rainierjeperez) asks for a change, commit it directly to `main`, bump `appVersion` in `gradle.properties` to the next whole version (for example 3.0.0 to 4.0.0; no minor or patch versions) and push. Do not open a PR or leave the change on another branch unless the owner asks. This overrides the PR and version rules below for the owner's own requests. Releases are still built and published from the owner's PC with `scripts/wav0_release.ps1`.
 
 ## One task per PR
 
