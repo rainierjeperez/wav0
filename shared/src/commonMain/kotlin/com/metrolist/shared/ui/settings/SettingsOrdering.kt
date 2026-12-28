@@ -8,6 +8,7 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
             SettingsPageId.APPEARANCE -> {
                 listOf(
                     "theme",
+                    "homeAppearance",
                     "playerAppearance",
                     "tabs",
                     "desktopLayouts",

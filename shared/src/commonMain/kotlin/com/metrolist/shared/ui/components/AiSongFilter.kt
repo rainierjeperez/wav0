@@ -24,6 +24,16 @@ fun SearchSuggestions.visibleRecommendations(): List<YTItem> {
     }
 }
 
+/** Drops the songs already known to be hidden, for layouts where an empty slot would show. */
+@Composable
+internal fun List<YTItem>.withoutAiHiddenSongs(): List<YTItem> {
+    val hidden = AiSongLabels.hiddenIds
+    val filtering = Settings.shared.blockAiSlopArtists && hidden.isNotEmpty()
+    return remember(this, hidden, filtering) {
+        if (filtering) filterNot { it is SongItem && it.canCheckAiLabel && it.id in hidden } else this
+    }
+}
+
 private val SongItem.canCheckAiLabel get() = !isLocal && !isUploaded && !isUnavailable && !isPodcast
 
 @Composable

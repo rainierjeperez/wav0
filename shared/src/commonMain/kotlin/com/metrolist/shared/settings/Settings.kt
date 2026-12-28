@@ -185,6 +185,7 @@ import com.metrolist.shared.constants.SonosphereTokenKey
 import com.metrolist.shared.constants.SonosphereUseNowPlayingKey
 import com.metrolist.shared.constants.SonosphereUsernameKey
 import com.metrolist.shared.constants.SpeedDialArtworkRefreshTimesKey
+import com.metrolist.shared.constants.SpeedDialStyleKey
 import com.metrolist.shared.constants.SpeedDialSurprisePinnedKey
 import com.metrolist.shared.constants.SponsorBlockEnabledKey
 import com.metrolist.shared.constants.SupportPromptDismissedKey
@@ -856,6 +857,7 @@ class Settings(
     }
 
     var gridItemSize by preference(GridItemSizeKey, GridItemSize.BIG)
+    var speedDialStyle by preference(SpeedDialStyleKey, SpeedDialStyle.GRID)
 
     /** The year whose Wrapped Home card was dismissed or finished; the card returns next December. */
     var wrappedCardDismissedYear by preference(WrappedCardDismissedYearKey, 0)

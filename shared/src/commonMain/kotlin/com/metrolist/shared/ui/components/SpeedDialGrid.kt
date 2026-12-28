@@ -1,7 +1,5 @@
 package com.metrolist.shared.ui.components
 
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.fadeIn
@@ -49,12 +47,14 @@ import androidx.compose.material3.toPath
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
@@ -109,6 +109,7 @@ import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.model.canonicalHomeItemId
 import com.metrolist.shared.model.displayThumbnailUrl
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.settings.SpeedDialStyle
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.ui.components.images.AsyncImage
@@ -212,30 +213,38 @@ fun SpeedDialGrid(
     }
 
     @Composable
+    fun SurpriseDice(
+        diceModifier: Modifier,
+        showPin: Boolean = true,
+    ) {
+        Dice(
+            isPinned = surprisePinned && showPin,
+            onShowMenu = onShowSurpriseMenu,
+            onShowSecondaryMenu = onShowSurpriseSecondaryMenu,
+            modifier = diceModifier,
+            face = diceFace,
+            rollFrame = motion.frame(rollProgress.value),
+            isRolling = pendingRoll != null,
+            motion = motion,
+            onRoll = {
+                if (currentRootActive && pendingRoll == null) {
+                    enabledItems.randomOrNull()?.let { item ->
+                        haptics.perform(HapticEvent.DICE_ROLL)
+                        pendingRoll = SpeedDialRollSelection(item)
+                    }
+                }
+            },
+        )
+    }
+
+    @Composable
     fun Cell(
         contentIndex: Int,
         surpriseIndex: Int,
         itemModifier: Modifier,
     ) {
         if (showSurprise && contentIndex == surpriseIndex) {
-            Dice(
-                isPinned = surprisePinned,
-                onShowMenu = onShowSurpriseMenu,
-                onShowSecondaryMenu = onShowSurpriseSecondaryMenu,
-                modifier = itemModifier,
-                face = diceFace,
-                rollFrame = motion.frame(rollProgress.value),
-                isRolling = pendingRoll != null,
-                motion = motion,
-                onRoll = {
-                    if (currentRootActive && pendingRoll == null) {
-                        enabledItems.randomOrNull()?.let { item ->
-                            haptics.perform(HapticEvent.DICE_ROLL)
-                            pendingRoll = SpeedDialRollSelection(item)
-                        }
-                    }
-                },
-            )
+            SurpriseDice(itemModifier)
         } else {
             val itemIndex = if (!showSurprise || contentIndex < surpriseIndex) contentIndex else contentIndex - 1
             val item = items[itemIndex]
@@ -260,7 +269,37 @@ fun SpeedDialGrid(
         }
     }
 
-    if (isLandscape) {
+    if (Settings.shared.speedDialStyle == SpeedDialStyle.CRATE) {
+        SpeedDialCrate(
+            items = items.withoutAiHiddenSongs(),
+            rollTargetKey = pendingRoll?.itemKey,
+            isLandscape = isLandscape,
+            currentSongId = currentSongId,
+            isPlaying = isPlaying,
+            isItemEnabled = isItemEnabled,
+            onShowMenu = onShowSpeedDialMenu,
+            // The pin badge would cover the small dice.
+            dice = if (showSurprise) ({ diceModifier -> SurpriseDice(diceModifier, showPin = false) }) else null,
+            modifier = modifier.fillMaxWidth().padding(contentPadding),
+        ) { item, isFront, onBringToFront, coverModifier ->
+            val enabled = isItemEnabled(item)
+            SpeedDialGridItem(
+                item = item,
+                isPinned = isFront && item.id in pinnedIdSet,
+                modifier = coverModifier,
+                onClick = {
+                    pendingRoll = null
+                    if (isFront) onItemClick(item) else onBringToFront()
+                },
+                onShowMenu = onShowSpeedDialMenu?.takeIf { enabled }?.let { menu -> { menu(item) } },
+                onShowSecondaryMenu =
+                    onShowSpeedDialSecondaryMenu?.takeIf { enabled }?.let { menu -> { menu(item) } },
+                enabled = enabled,
+                rollHighlight = if (canonicalHomeItemId(item) == highlightedItemKey) resultHighlight.value else 0f,
+                coverOnly = true,
+            )
+        }
+    } else if (isLandscape) {
         val rows = 3
         val landscapeItemSize = landscapeMaxItemSize * (gridItemSize.thumbnailHeight / GridThumbnailHeight)
         val flingBehavior = rememberSnapFlingBehavior(gridState, SnapPosition.Start)
@@ -456,14 +495,16 @@ fun SpeedDialGridItem(
     isPlaying: Boolean = false,
     enabled: Boolean = true,
     rollHighlight: Float = 0f,
+    coverOnly: Boolean = false,
 ) {
     if (item.isHiddenByAiLabel()) return
     val displayItem = if (item is PlaylistItem) localizedBuiltinPlaylist(item) else item
     val shape = RoundedCornerShape(12.dp)
     val artworkShape =
-        when (item) {
-            is ArtistItem -> artistArtworkShape(item.id)
-            is PodcastItem -> CircleShape
+        when {
+            coverOnly -> shape
+            item is ArtistItem -> artistArtworkShape(item.id)
+            item is PodcastItem -> CircleShape
             else -> shape
         }
     val profileContentDescription =
@@ -511,51 +552,53 @@ fun SpeedDialGridItem(
             )
         }
 
-        Box(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .drawWithCache {
-                        val scrim =
-                            Brush.verticalGradient(
-                                colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.8f)),
-                                startY = size.height / 2f,
-                                endY = size.height,
-                            )
-                        onDrawBehind { drawRect(scrim) }
-                    },
-        )
-
-        Row(
-            modifier =
-                Modifier
-                    .align(Alignment.BottomStart)
-                    .fillMaxWidth()
-                    .padding(7.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            if (item is SongItem) {
-                SongStatusBadges(item)
-            } else if (item is AlbumItem && item.isExplicit) {
-                ExplicitBadge()
-            }
-            Text(
-                text = (item as? SongItem)?.let { SongMetadataState.displayed(it) }?.title ?: displayItem.title,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Medium,
-                color = Color.White,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
+        if (!coverOnly) {
+            Box(
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .drawWithCache {
+                            val scrim =
+                                Brush.verticalGradient(
+                                    colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.8f)),
+                                    startY = size.height / 2f,
+                                    endY = size.height,
+                                )
+                            onDrawBehind { drawRect(scrim) }
+                        },
             )
-            profileContentDescription?.let {
-                Icon(
-                    MetrolistIcons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = stringResource(it),
-                    tint = Color.White,
-                    modifier = Modifier.size(16.dp),
+
+            Row(
+                modifier =
+                    Modifier
+                        .align(Alignment.BottomStart)
+                        .fillMaxWidth()
+                        .padding(7.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                if (item is SongItem) {
+                    SongStatusBadges(item)
+                } else if (item is AlbumItem && item.isExplicit) {
+                    ExplicitBadge()
+                }
+                Text(
+                    text = (item as? SongItem)?.let { SongMetadataState.displayed(it) }?.title ?: displayItem.title,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Medium,
+                    color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
                 )
+                profileContentDescription?.let {
+                    Icon(
+                        MetrolistIcons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = stringResource(it),
+                        tint = Color.White,
+                        modifier = Modifier.size(16.dp),
+                    )
+                }
             }
         }
 

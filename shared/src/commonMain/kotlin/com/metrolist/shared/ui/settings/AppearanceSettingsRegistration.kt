@@ -21,6 +21,7 @@ import com.metrolist.shared.settings.MusicVideoQuality
 import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.PlayerThumbnailStyle
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.settings.SpeedDialStyle
 import com.metrolist.shared.settings.ThemeMode
 import com.metrolist.shared.settings.normalizeDefaultOpenTab
 import com.metrolist.shared.settings.updateDefaultOpenTab
@@ -116,6 +117,21 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     description = stringResource(Res.string.settings_fonts_overview),
                 )
             }
+        }
+        group("homeAppearance", stringResource(Res.string.home)) {
+            val speedDialChoices =
+                listOf(
+                    SettingsChoice(SpeedDialStyle.GRID.name, stringResource(Res.string.grid_view)),
+                    SettingsChoice(SpeedDialStyle.CRATE.name, stringResource(Res.string.wav0_speed_dial_crate)),
+                )
+            choice(
+                id = "speedDialStyle",
+                title = stringResource(Res.string.speed_dial),
+                description = stringResource(Res.string.wav0_speed_dial_style_description),
+                valueLabel = speedDialChoices.first { it.id == settings.speedDialStyle.name }.label,
+                choices = speedDialChoices,
+                selectedChoiceId = settings.speedDialStyle.name,
+            ) { settings.speedDialStyle = SpeedDialStyle.valueOf(it) }
         }
         group("playerAppearance", stringResource(Res.string.appearance_player)) {
             if (SettingsPageId.PLAYER_STYLE in host.availablePages) {

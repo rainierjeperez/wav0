@@ -179,4 +179,10 @@ enum class GridItemSize {
     SMALL,
 }
 
+/** WAV0: how Home shows Speed Dial. */
+enum class SpeedDialStyle {
+    GRID,
+    CRATE,
+}
+
 enum class SongShareLink { YOUTUBE_MUSIC, SONG_LINK }

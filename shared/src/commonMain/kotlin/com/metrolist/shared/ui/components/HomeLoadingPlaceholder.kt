@@ -43,6 +43,7 @@ import com.metrolist.shared.constants.thumbnailHeight
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.loading
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.settings.SpeedDialStyle
 import com.metrolist.shared.ui.navigation.AdaptiveWidthBreakpoint
 import com.metrolist.shared.ui.navigation.ContentMaxWidth
 import com.metrolist.shared.ui.navigation.prefersHorizontalShelves
@@ -101,7 +102,17 @@ fun HomeLoadingPlaceholder(
 
             Column(Modifier.padding(horizontal = horizontalPadding).padding(bottom = if (isWide) 24.dp else 16.dp).clipToBounds()) {
                 ShelfTitlePlaceholder(isWide)
-                repeat(speedDialRows) { row ->
+                val isCrate = Settings.shared.speedDialStyle == SpeedDialStyle.CRATE
+                if (isCrate) {
+                    SkeletonBlock(
+                        Modifier
+                            .padding(top = SpeedDialCratePeekHeight, bottom = if (isLandscape) 0.dp else 184.dp)
+                            .size(speedDialCrateCoverSize(availableWidth, isLandscape))
+                            .align(if (isLandscape) Alignment.Start else Alignment.CenterHorizontally),
+                        tileShape,
+                    )
+                }
+                repeat(if (isCrate) 0 else speedDialRows) { row ->
                     Row(
                         modifier =
                             Modifier
@@ -118,7 +129,7 @@ fun HomeLoadingPlaceholder(
                         }
                     }
                 }
-                if (!isLandscape) Spacer(Modifier.height(30.dp))
+                if (!isLandscape && !isCrate) Spacer(Modifier.height(30.dp))
             }
 
             repeat(3) {
