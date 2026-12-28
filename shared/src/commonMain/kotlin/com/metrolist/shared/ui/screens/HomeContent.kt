@@ -96,7 +96,9 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.model.canonicalHomeItemId
 import com.metrolist.shared.model.isVideoShelf
+import com.metrolist.shared.settings.HomeStyle
 import com.metrolist.shared.settings.LibraryFilterType
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.DesktopHorizontalScrollControls
@@ -224,7 +226,10 @@ fun HomeContent(
             derivedStateOf<String?> { null }
         }
     val localShelfCache = remember { HomeShelfCache() }
-    val scrollConnection = rememberHomePagination(uiState, listState, onLoadMore)
+    val showsRecordShelves = Settings.shared.homeStyle == HomeStyle.SHELVES
+    // Record shelves end here; the rest of the feed continues in Search.
+    val feedLoadMore = onLoadMore.takeUnless { showsRecordShelves }
+    val scrollConnection = rememberHomePagination(uiState, listState, feedLoadMore)
     val motionScheme = MaterialTheme.motionScheme
     val itemFadeInSpec = remember(motionScheme) { motionScheme.defaultEffectsSpec<Float>() }
     val itemPlacementSpec = remember(motionScheme) { motionScheme.defaultSpatialSpec<IntOffset>() }
@@ -246,37 +251,54 @@ fun HomeContent(
         ) {
             header?.invoke(this, horizontalShelves)
 
-            renderHomeShelves(
-                shelves = effectiveShelves,
-                shuffleLabel = text.shuffle,
-                onItemClick = onItemClick,
-                onVideoItemClick = onVideoItemClick,
-                onSpeedDialItemClick = onSpeedDialItemClick,
-                onItemLongClick = onItemLongClick,
-                onShuffleSongs = onShuffleSongs,
-                onPlaySongs = onPlaySongs,
-                onLibraryClick = onLibraryClick,
-                onLocalShelfClick = onLocalShelfClick,
-                onSpeedDialItemLongClick = onSpeedDialItemLongClick,
-                onSpeedDialItemSecondaryClick = onSpeedDialItemSecondaryClick,
-                onArtistClick = onArtistClick,
-                onAlbumClick = onAlbumClick,
-                onPlayAlbum = onPlayAlbum,
-                currentSongId = activeSongId,
-                isPlaying = isPlaying,
-                isItemEnabled = isItemEnabled,
-                onShowSurpriseMenu = onShowSurpriseMenu,
-                onShowSurpriseSecondaryMenu = onShowSurpriseSecondaryMenu,
-                isLandscape = horizontalShelves,
-                speedDialSurpriseAtEndOfFirstPage = speedDialSurpriseAtEndOfFirstPage,
-                isWide = isWide,
-                contentWidth = contentWidth,
-                itemFadeInSpec = itemFadeInSpec,
-                itemPlacementSpec = itemPlacementSpec,
-                itemFadeOutSpec = itemFadeOutSpec,
-            )
+            val recordShelves = if (showsRecordShelves) effectiveShelves.recordShelves() else emptyList()
+            // Someone with no music of their own yet gets the first page of the feed instead of a blank Home.
+            if (showsRecordShelves && (recordShelves.isNotEmpty() || uiState.isLoading || uiState.isContentLoading)) {
+                renderRecordShelves(
+                    shelves = recordShelves,
+                    contentWidth = contentWidth,
+                    onItemClick = onItemClick,
+                    onSpeedDialItemClick = onSpeedDialItemClick ?: onItemClick,
+                    onItemLongClick = onItemLongClick,
+                    onSpeedDialItemLongClick = onSpeedDialItemLongClick,
+                    onShowSurpriseMenu = onShowSurpriseMenu,
+                    currentSongId = currentSongId,
+                    isPlaying = isPlaying,
+                    isItemEnabled = isItemEnabled,
+                )
+            } else {
+                renderHomeShelves(
+                    shelves = effectiveShelves,
+                    shuffleLabel = text.shuffle,
+                    onItemClick = onItemClick,
+                    onVideoItemClick = onVideoItemClick,
+                    onSpeedDialItemClick = onSpeedDialItemClick,
+                    onItemLongClick = onItemLongClick,
+                    onShuffleSongs = onShuffleSongs,
+                    onPlaySongs = onPlaySongs,
+                    onLibraryClick = onLibraryClick,
+                    onLocalShelfClick = onLocalShelfClick,
+                    onSpeedDialItemLongClick = onSpeedDialItemLongClick,
+                    onSpeedDialItemSecondaryClick = onSpeedDialItemSecondaryClick,
+                    onArtistClick = onArtistClick,
+                    onAlbumClick = onAlbumClick,
+                    onPlayAlbum = onPlayAlbum,
+                    currentSongId = activeSongId,
+                    isPlaying = isPlaying,
+                    isItemEnabled = isItemEnabled,
+                    onShowSurpriseMenu = onShowSurpriseMenu,
+                    onShowSurpriseSecondaryMenu = onShowSurpriseSecondaryMenu,
+                    isLandscape = horizontalShelves,
+                    speedDialSurpriseAtEndOfFirstPage = speedDialSurpriseAtEndOfFirstPage,
+                    isWide = isWide,
+                    contentWidth = contentWidth,
+                    itemFadeInSpec = itemFadeInSpec,
+                    itemPlacementSpec = itemPlacementSpec,
+                    itemFadeOutSpec = itemFadeOutSpec,
+                )
+            }
 
-            if (uiState.isContentLoading || uiState.isLoadingMore) {
+            if (uiState.isContentLoading || (uiState.isLoadingMore && !showsRecordShelves)) {
                 item(key = "home_content_loading") {
                     Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
                         ContainedLoadingIndicator(Modifier.semantics { contentDescription = text.loading })
@@ -284,10 +306,10 @@ fun HomeContent(
                 }
             }
 
-            if (!uiState.isLoading && uiState.error == null && uiState.loadMoreError && onLoadMore != null) {
+            if (!uiState.isLoading && uiState.error == null && uiState.loadMoreError && feedLoadMore != null) {
                 item(key = "home_load_more_retry") {
                     Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
-                        TextButton(onClick = onLoadMore, shapes = ButtonDefaults.shapes()) { Text(text.tryAgain) }
+                        TextButton(onClick = feedLoadMore, shapes = ButtonDefaults.shapes()) { Text(text.tryAgain) }
                     }
                 }
             }
@@ -1041,7 +1063,7 @@ private fun HomeSpeedDialShelf(
 }
 
 @Composable
-private fun HomeMoodsShelf(
+internal fun HomeMoodsShelf(
     shelf: HomeShelf,
     onItemClick: (YTItem) -> Unit,
     isItemEnabled: (YTItem) -> Boolean,

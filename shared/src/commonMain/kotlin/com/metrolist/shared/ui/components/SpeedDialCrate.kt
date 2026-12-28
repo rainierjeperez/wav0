@@ -396,7 +396,6 @@ private fun CrateShelf(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun CrateSpine(
     item: YTItem,
@@ -405,17 +404,32 @@ private fun CrateSpine(
     onClick: () -> Unit,
     onShowMenu: (() -> Unit)?,
 ) {
+    val height by animateDpAsState(if (isFront) SpineHeight + SpineRaise else SpineHeight - (item.id.length % 3 * 4).dp)
+    RecordSpine(item, isFront, enabled, onClick, onShowMenu, Modifier.size(recordSpineWidth(item), height))
+}
+
+@Composable
+internal fun recordSpineWidth(item: YTItem): Dp =
+    (32 + abs(item.id.hashCode() % 3) * 4).dp * LocalDensity.current.fontScale.coerceIn(1f, 1.5f)
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+internal fun RecordSpine(
+    item: YTItem,
+    isFront: Boolean,
+    enabled: Boolean,
+    onClick: () -> Unit,
+    onShowMenu: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
     val title = displayedCrateItem(item).title
     val isLiked = BuiltinPlaylist.fromId(item.id) == BuiltinPlaylist.LIKED
     val seedColor = rememberArtworkSeedColor(if (isLiked) null else item.spineArtworkUrl())
     val color by animateColorAsState(
         if (isLiked) WavStarGoldBright else seedColor ?: MaterialTheme.colorScheme.surfaceContainerHighest,
     )
-    val height by animateDpAsState(if (isFront) SpineHeight + SpineRaise else SpineHeight - (item.id.length % 3 * 4).dp)
-    val width = (32 + abs(item.id.hashCode() % 3) * 4).dp * LocalDensity.current.fontScale.coerceIn(1f, 1.5f)
     Box(
-        Modifier
-            .size(width, height)
+        modifier
             .graphicsLayer { alpha = if (enabled) 1f else 0.38f }
             .clip(SpineShape)
             .background(color)
@@ -451,14 +465,14 @@ private fun Modifier.readDownwards(): Modifier =
     }
 
 @Composable
-private fun displayedCrateItem(item: YTItem): YTItem =
+internal fun displayedCrateItem(item: YTItem): YTItem =
     when (item) {
         is SongItem -> SongMetadataState.displayed(item)
         is PlaylistItem -> localizedBuiltinPlaylist(item)
         else -> item
     }
 
-private fun YTItem.crateSubtitle(): String? =
+internal fun YTItem.crateSubtitle(): String? =
     when (this) {
         is SongItem -> artists.joinToString { it.name }
         is AlbumItem -> artists.joinToString { it.name }

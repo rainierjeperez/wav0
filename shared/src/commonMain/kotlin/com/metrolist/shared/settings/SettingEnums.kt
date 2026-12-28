@@ -179,6 +179,12 @@ enum class GridItemSize {
     SMALL,
 }
 
+/** SHELVES keeps Home to the listener's own record shelves; CLASSIC is the endless YouTube Music feed. */
+enum class HomeStyle {
+    SHELVES,
+    CLASSIC,
+}
+
 /** WAV0: how Home shows Speed Dial. */
 enum class SpeedDialStyle {
     GRID,

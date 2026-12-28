@@ -5,10 +5,13 @@ import com.metrolist.shared.api.YouTubeRepository
 import com.metrolist.shared.auth.isDelegationInstallationOf
 import com.metrolist.shared.auth.isVisitorPublicationOf
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.new_releases
+import com.metrolist.shared.generated.resources.wav0_search_new_music_playlists
 import com.metrolist.shared.generated.resources.wav0_search_top_countries
 import com.metrolist.shared.generated.resources.wav0_search_top_global
 import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.ArtistItem
+import com.metrolist.shared.model.BrowseItem
 import com.metrolist.shared.model.HomeSection
 import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.SearchFilter
@@ -17,6 +20,7 @@ import com.metrolist.shared.model.SearchSuggestions
 import com.metrolist.shared.model.SearchSummaryPage
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
+import com.metrolist.shared.model.canonicalHomeItemId
 import com.metrolist.shared.model.filterAvailableSearchFilters
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.settings.Settings
@@ -27,6 +31,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -127,7 +132,7 @@ class SearchViewModel(
 
     /**
      * Loads the YouTube Music playlists shown on the search start page: the global top, the top of
-     * every country, the charts for [ChartMarket] and new releases. What was saved last time for the
+     * every country, the charts for [ChartMarket], new music and what Explore has. What was saved last time for the
      * same version, account, market and language shows at once, and each part replaces it as it arrives.
      */
     fun loadBrowseSections() {
@@ -145,15 +150,16 @@ class SearchViewModel(
         val market = ChartMarket.countryCode()
         browseJob =
             scope.launch {
-                val sections =
+                val newMusic = async { newMusicPlaylists() }
+                val pages =
                     BROWSE_PAGES
                         .map { browseId ->
                             async {
                                 try {
                                     if (browseId == CHARTS_PAGE && market.isNotEmpty()) {
-                                        repository.getChartsPageData(market).sections.searchBrowseSections()
+                                        repository.getChartsPageData(market).sections.searchBrowseSections(browseId)
                                     } else {
-                                        repository.getHomePageData(browseId = browseId).sections.searchBrowseSections()
+                                        repository.getHomePageData(browseId = browseId).sections.searchBrowseSections(browseId)
                                     }
                                 } catch (cancelled: CancellationException) {
                                     throw cancelled
@@ -163,7 +169,8 @@ class SearchViewModel(
                             }
                         }.awaitAll()
                         .flatten()
-                        .take(MAX_BROWSE_SECTIONS)
+                // Explore repeats part of the new releases page.
+                val sections = (listOfNotNull(newMusic.await()) + pages).distinctBy { it.title.trim().lowercase() }.take(MAX_BROWSE_SECTIONS)
                 if (sections.isNotEmpty() && ChartMarket.cacheKey() == browseKey) {
                     loadedBrowseKey = browseKey
                     countryCharts = PersistedBrowseSections(browseKey, sections)
@@ -176,28 +183,61 @@ class SearchViewModel(
             }
     }
 
+    /** The playlists of new music that YouTube Music itself keeps up to date. */
+    private suspend fun newMusicPlaylists(): HomeSection? {
+        val queries = (listOf(getString(Res.string.new_releases)) + NEW_MUSIC_QUERIES).distinct()
+        val playlists =
+            coroutineScope {
+                queries.map { query ->
+                    async {
+                        try {
+                            repository.searchFiltered(query, SearchFilter.FEATURED_PLAYLIST).items.filterIsInstance<PlaylistItem>()
+                        } catch (cancelled: CancellationException) {
+                            throw cancelled
+                        } catch (_: Exception) {
+                            emptyList()
+                        }
+                    }
+                }.awaitAll()
+            }.flatten()
+                .filter { it.author?.contains("YouTube", ignoreCase = true) == true }
+                .distinctBy { it.id }
+                .take(MAX_NEW_MUSIC_PLAYLISTS)
+        if (playlists.size < 2) return null
+        return HomeSection(title = getString(Res.string.wav0_search_new_music_playlists), items = playlists, browseId = NEW_MUSIC_SECTION_ID)
+    }
+
     private suspend fun publishBrowseSections() {
         val charts = ChartPlaylists.state.value
+        val (newMusic, otherSections) =
+            countryCharts.sections
+                .map { it.copy(items = BlockedContent.filterItems(it.items)) }
+                .partition { it.browseId == NEW_MUSIC_SECTION_ID || it.browseId?.startsWith(NEW_RELEASES_PAGE) == true }
         val sections =
-            listOfNotNull(
+            newMusic + listOfNotNull(
                 charts.global.takeIf { it.isNotEmpty() }?.let {
                     HomeSection(title = getString(Res.string.wav0_search_top_global), items = it, browseId = GLOBAL_CHARTS_SECTION_ID)
                 },
                 charts.countries.takeIf { it.isNotEmpty() }?.let {
                     HomeSection(title = getString(Res.string.wav0_search_top_countries), items = it, browseId = COUNTRY_CHARTS_SECTION_ID)
                 },
-            ) + countryCharts.sections.map { it.copy(items = BlockedContent.filterItems(it.items)) }
+            ) + otherSections
         _uiState.update { it.copy(browseSections = sections) }
     }
 
-    private fun List<HomeSection>.searchBrowseSections(): List<HomeSection> =
+    private suspend fun List<HomeSection>.searchBrowseSections(page: String): List<HomeSection> =
         filter { section -> !section.isCategoryComponent && section.hasTitle }
             .map { section ->
                 section.copy(
+                    title = if (page == NEW_RELEASES_PAGE) getString(Res.string.new_releases) else section.title,
+                    browseId = if (page == NEW_RELEASES_PAGE) page else section.browseId,
                     items =
                         BlockedContent.filterItems(
-                            section.items.filter { it is PlaylistItem || it is AlbumItem || it is ArtistItem },
-                        ),
+                            section.items.filter {
+                                it is PlaylistItem || it is AlbumItem || it is ArtistItem ||
+                                    (page == EXPLORE_PAGE && (it is SongItem || (it is BrowseItem && section.isMoodAndGenresSection())))
+                            },
+                        ).distinctBy(::canonicalHomeItemId),
                 )
             }.filter { it.items.size >= 2 }
 
@@ -769,8 +809,12 @@ class SearchViewModel(
 
     private companion object {
         const val CHARTS_PAGE = "FEmusic_charts"
-        val BROWSE_PAGES = listOf(CHARTS_PAGE, "FEmusic_explore")
-        const val MAX_BROWSE_SECTIONS = 5
+        const val NEW_MUSIC_SECTION_ID = "wav0:new_music"
+        const val EXPLORE_PAGE = "FEmusic_explore"
+        val BROWSE_PAGES = listOf(NEW_RELEASES_PAGE, CHARTS_PAGE, EXPLORE_PAGE)
+        val NEW_MUSIC_QUERIES = listOf("New releases", "New music")
+        const val MAX_BROWSE_SECTIONS = 10
+        const val MAX_NEW_MUSIC_PLAYLISTS = 20
     }
 
     data class SearchUiState(
@@ -904,3 +948,4 @@ internal fun shouldAddSearchHistory(
 
 const val GLOBAL_CHARTS_SECTION_ID = "wav0:charts_global"
 const val COUNTRY_CHARTS_SECTION_ID = "wav0:charts_countries"
+internal const val NEW_RELEASES_PAGE = "FEmusic_new_releases"

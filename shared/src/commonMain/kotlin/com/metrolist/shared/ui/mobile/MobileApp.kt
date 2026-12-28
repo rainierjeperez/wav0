@@ -246,7 +246,9 @@ import com.metrolist.shared.ui.screens.AboutScreen
 import com.metrolist.shared.ui.screens.HomeContent
 import com.metrolist.shared.ui.screens.SearchScreen
 import com.metrolist.shared.ui.screens.homeContentText
+import com.metrolist.shared.ui.screens.homeScreenTitle
 import com.metrolist.shared.ui.screens.pageKey
+import com.metrolist.shared.ui.screens.rememberSearchDiscovery
 import com.metrolist.shared.ui.screens.searchScreenText
 import com.metrolist.shared.ui.screens.toHomeSection
 import com.metrolist.shared.ui.settings.DeviceConnectSettingsHost
@@ -903,7 +905,7 @@ fun MobileApp(
                                         text =
                                             when (selectedTab) {
                                                 MobileRoute.Home -> {
-                                                    stringResource(Res.string.home)
+                                                    homeScreenTitle()
                                                 }
 
                                                 MobileRoute.Library -> {
@@ -1218,7 +1220,10 @@ fun MobileApp(
 
                             MobileRoute.Search -> {
                                 val searchFocusRequester = remember { FocusRequester() }
-                                LaunchedEffect(searchViewModel) { searchViewModel.refreshSearchHistory() }
+                                LaunchedEffect(searchViewModel) {
+                                    searchViewModel.refreshSearchHistory()
+                                    searchViewModel.loadBrowseSections()
+                                }
                                 SearchScreen(
                                     focusRequester = searchFocusRequester,
                                     itemContainer = { item, content ->
@@ -1270,6 +1275,10 @@ fun MobileApp(
                                         if (item is SongItem) searchViewModel.addPlayedSearchSong(item)
                                         openItem(item)
                                     },
+                                    discovery =
+                                        rememberSearchDiscovery(homeViewModel) { shelf ->
+                                            open(MobileRoute.LocalShelf(shelf.pageKey, shelf.toHomeSection()))
+                                        },
                                     onItemLongClick = { menuItem = MobileMenuSelection(it) },
                                     onSongSave = { playlistWorkflow.select(it) },
                                     onHistoryItemClick = { query ->

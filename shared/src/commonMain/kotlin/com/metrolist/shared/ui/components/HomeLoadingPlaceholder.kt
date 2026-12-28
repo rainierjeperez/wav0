@@ -42,6 +42,7 @@ import com.metrolist.shared.constants.speedDialLayout
 import com.metrolist.shared.constants.thumbnailHeight
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.loading
+import com.metrolist.shared.settings.HomeStyle
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.SpeedDialStyle
 import com.metrolist.shared.ui.navigation.AdaptiveWidthBreakpoint
@@ -66,6 +67,10 @@ fun HomeLoadingPlaceholder(
             },
         contentAlignment = Alignment.TopCenter,
     ) {
+        if (Settings.shared.homeStyle == HomeStyle.SHELVES) {
+            RecordShelvesPlaceholder(recordShelfCoverSize(maxWidth.coerceAtMost(ContentMaxWidth)))
+            return@BoxWithConstraints
+        }
         val isWide = maxWidth.widthBreakpoint >= AdaptiveWidthBreakpoint.EXPANDED
         // Inside Home's list the height is unbounded, so Home passes its own choice.
         val isLandscape = horizontalShelves ?: prefersHorizontalShelves(maxWidth, maxHeight)
@@ -142,6 +147,44 @@ fun HomeLoadingPlaceholder(
                         repeat(carouselCount) { CarouselItemPlaceholder(tile, tileShape) }
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RecordShelvesPlaceholder(coverSize: Dp) {
+    val shape = RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp)
+    Column(
+        modifier =
+            Modifier
+                .widthIn(max = ContentMaxWidth)
+                .fillMaxWidth()
+                .padding(top = 8.dp)
+                .loadingShimmer(),
+        verticalArrangement = Arrangement.spacedBy(RecordShelfSpacing + 8.dp),
+    ) {
+        repeat(3) { shelf ->
+            Column {
+                Row(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .height(coverSize)
+                            .clipToBounds()
+                            .wrapContentWidth(Alignment.Start, unbounded = true)
+                            .padding(start = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(3.dp),
+                    verticalAlignment = Alignment.Bottom,
+                ) {
+                    repeat(12) { record ->
+                        SkeletonBlock(
+                            if (record == shelf) Modifier.size(coverSize) else Modifier.width(36.dp).height(coverSize * 0.88f),
+                            shape,
+                        )
+                    }
+                }
+                Spacer(Modifier.fillMaxWidth().height(RecordShelfBoardHeight).background(MaterialTheme.colorScheme.surfaceContainerHigh))
             }
         }
     }

@@ -116,6 +116,7 @@ import com.metrolist.shared.generated.resources.youtube_request_failed
 import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.ArtistItem
 import com.metrolist.shared.model.ArtistTiny
+import com.metrolist.shared.model.BrowseItem
 import com.metrolist.shared.model.EpisodeItem
 import com.metrolist.shared.model.HomeSection
 import com.metrolist.shared.model.PlaylistItem
@@ -179,9 +180,14 @@ import com.metrolist.shared.utils.formatDuration
 import com.metrolist.shared.utils.monthlyAudienceText
 import com.metrolist.shared.utils.withoutPlaybackCountLabel
 import com.metrolist.shared.viewmodels.COUNTRY_CHARTS_SECTION_ID
+import com.metrolist.shared.viewmodels.HomePaginationKey
+import com.metrolist.shared.viewmodels.NEW_RELEASES_PAGE
 import com.metrolist.shared.viewmodels.SearchPresentation
 import com.metrolist.shared.viewmodels.SearchViewModel.SearchUiState
+import com.metrolist.shared.viewmodels.homePaginationKey
+import com.metrolist.shared.viewmodels.isMoodAndGenresSection
 import com.metrolist.shared.viewmodels.searchPresentation
+import com.metrolist.shared.viewmodels.shouldLoadMoreHomeContent
 import com.valentinilk.shimmer.shimmer
 import kotlinx.coroutines.flow.distinctUntilChanged
 import org.jetbrains.compose.resources.stringResource
@@ -270,6 +276,7 @@ fun SearchContent(
     isSearchFieldFocused: Boolean = true,
     pinnedIds: List<String> = emptyList(),
     onOpenChartCountries: (() -> Unit)? = null,
+    discovery: SearchDiscovery? = null,
 ) {
     val query = uiState.query
     val isQuerySubmitted = uiState.isQuerySubmitted
@@ -309,7 +316,10 @@ fun SearchContent(
                         // Before typing, Search shows music to play; the search field shows only past searches.
                         val showStartPage =
                             !isSearchFieldFocused &&
-                                (uiState.browseSections.isNotEmpty() || recentItems.isNotEmpty())
+                                (
+                                    uiState.browseSections.isNotEmpty() || recentItems.isNotEmpty() ||
+                                        discovery?.shelves?.isNotEmpty() == true
+                                )
                         Crossfade(targetState = showStartPage, label = "Search start page") { startPage ->
                             if (startPage) {
                                 SearchStartPage(
@@ -317,6 +327,7 @@ fun SearchContent(
                                     browseSections = uiState.browseSections,
                                     pinnedIds = pinnedIds,
                                     onOpenChartCountries = onOpenChartCountries,
+                                    discovery = discovery,
                                     onItemClick = onItemClick,
                                     onVideoItemClick = onVideoItemClick,
                                     onItemLongClick = onItemLongClick,
@@ -623,6 +634,7 @@ private fun SearchStartPage(
     browseSections: List<HomeSection>,
     pinnedIds: List<String>,
     onOpenChartCountries: (() -> Unit)?,
+    discovery: SearchDiscovery?,
     onItemClick: (YTItem) -> Unit,
     onVideoItemClick: (YTItem) -> Unit,
     onItemLongClick: (YTItem) -> Unit,
@@ -633,6 +645,9 @@ private fun SearchStartPage(
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
+    val (genreSections, musicSections) = remember(browseSections) { browseSections.partition { it.isMoodAndGenresSection() } }
+    val discoveryShelves = remember(discovery?.shelves, browseSections) { discovery?.shelves?.discoveryShelves(browseSections).orEmpty() }
+    var requestedPage by remember { mutableStateOf<HomePaginationKey?>(null) }
     // What is pinned to Quick access comes first in its row, in the Quick access order.
     val pinnedOrder = remember(pinnedIds) { pinnedIds.withIndex().associate { (index, id) -> speedDialItemId(id) to index } }
     val pinnedFirst: (List<YTItem>) -> List<YTItem> = { items ->
@@ -657,12 +672,17 @@ private fun SearchStartPage(
                 )
             }
         }
-        browseSections.forEachIndexed { index, section ->
+        musicSections.forEachIndexed { index, section ->
             item(key = "browse_${index}_${section.browseId ?: section.title}") {
                 SearchStartRow(
                     title = section.title,
                     items = pinnedFirst(section.items),
-                    onSeeAll = onOpenChartCountries.takeIf { section.browseId == COUNTRY_CHARTS_SECTION_ID },
+                    onSeeAll =
+                        when (val browseId = section.browseId) {
+                            COUNTRY_CHARTS_SECTION_ID -> onOpenChartCountries
+                            NEW_RELEASES_PAGE -> ({ onItemClick(BrowseItem(browseId, section.title)) })
+                            else -> null
+                        },
                     onItemClick = onItemClick,
                     onItemLongClick = onItemLongClick,
                     longClickLabel = text.moreOptions,
@@ -671,7 +691,82 @@ private fun SearchStartPage(
                 )
             }
         }
+        genreSections.firstOrNull()?.let { section ->
+            item(key = "genres") {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                    Column(Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth()) {
+                        SearchStartTitle(section.title)
+                        Spacer(Modifier.height(12.dp))
+                        HomeMoodsShelf(
+                            shelf =
+                                HomeShelf(
+                                    key = "genres",
+                                    title = section.title,
+                                    items = section.items,
+                                    style = HomeShelfStyle.MOOD_AND_GENRES,
+                                ),
+                            onItemClick = onItemClick,
+                            isItemEnabled = { true },
+                            isWide = isWide,
+                        )
+                    }
+                }
+            }
+        }
+        if (discovery != null) {
+            discoveryShelves.forEach { shelf ->
+                item(key = "discover_${shelf.key}") {
+                    SearchStartRow(
+                        title = shelf.title,
+                        items = shelf.items,
+                        onSeeAll = { discovery.onOpenShelf(shelf) },
+                        onItemClick = if (shelf.items.isVideoShelf()) onVideoItemClick else onItemClick,
+                        onItemLongClick = onItemLongClick,
+                        longClickLabel = text.moreOptions,
+                        text = text,
+                        isWide = isWide,
+                    )
+                }
+            }
+            val page = discovery.state.homePaginationKey
+            if (discovery.state.loadMoreError) {
+                item(key = "discover_retry") {
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        TextButton(onClick = discovery.onLoadMore) { Text(stringResource(Res.string.retry)) }
+                    }
+                }
+            } else if (page != null && (page != requestedPage || discovery.state.isLoadingMore)) {
+                item(key = "discover_more") {
+                    val ready = shouldLoadMoreHomeContent(discovery.state) && !discovery.state.isLoadingMore
+                    LaunchedEffect(page, ready) {
+                        if (ready && page != requestedPage) {
+                            requestedPage = page
+                            discovery.onLoadMore()
+                        }
+                    }
+                    Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
+                        ContainedLoadingIndicator()
+                    }
+                }
+            }
+        }
     }
+}
+
+@Composable
+private fun SearchStartTitle(
+    title: String,
+    modifier: Modifier = Modifier.padding(horizontal = 16.dp),
+) {
+    Text(
+        text = title,
+        style = MaterialTheme.typography.titleLarge,
+        fontWeight = FontWeight.SemiBold,
+        color = MaterialTheme.colorScheme.onSurface,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = modifier,
+    )
 }
 
 @Composable
@@ -691,15 +786,7 @@ private fun SearchStartRow(
                 modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f),
-                )
+                SearchStartTitle(title, Modifier.weight(1f))
                 if (onSeeAll != null) {
                     TextButton(onClick = onSeeAll) { Text(stringResource(Res.string.see_all)) }
                 }

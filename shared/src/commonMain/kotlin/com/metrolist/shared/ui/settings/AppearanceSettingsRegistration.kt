@@ -17,6 +17,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.AnimatedCoverResolution
+import com.metrolist.shared.settings.HomeStyle
 import com.metrolist.shared.settings.MusicVideoQuality
 import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.PlayerThumbnailStyle
@@ -119,19 +120,35 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
             }
         }
         group("homeAppearance", stringResource(Res.string.home)) {
-            val speedDialChoices =
+            val homeStyleChoices =
                 listOf(
-                    SettingsChoice(SpeedDialStyle.GRID.name, stringResource(Res.string.grid_view)),
-                    SettingsChoice(SpeedDialStyle.CRATE.name, stringResource(Res.string.wav0_speed_dial_crate)),
+                    SettingsChoice(HomeStyle.SHELVES.name, stringResource(Res.string.wav0_home_style_shelves)),
+                    SettingsChoice(HomeStyle.CLASSIC.name, stringResource(Res.string.wav0_home_style_classic)),
                 )
             choice(
-                id = "speedDialStyle",
-                title = stringResource(Res.string.speed_dial),
-                description = stringResource(Res.string.wav0_speed_dial_style_description),
-                valueLabel = speedDialChoices.first { it.id == settings.speedDialStyle.name }.label,
-                choices = speedDialChoices,
-                selectedChoiceId = settings.speedDialStyle.name,
-            ) { settings.speedDialStyle = SpeedDialStyle.valueOf(it) }
+                id = "homeStyle",
+                title = stringResource(Res.string.wav0_home_style),
+                description = stringResource(Res.string.wav0_home_style_description),
+                valueLabel = homeStyleChoices.first { it.id == settings.homeStyle.name }.label,
+                choices = homeStyleChoices,
+                selectedChoiceId = settings.homeStyle.name,
+            ) { settings.homeStyle = HomeStyle.valueOf(it) }
+            // The record shelves replace Speed Dial's own styles.
+            if (settings.homeStyle == HomeStyle.CLASSIC) {
+                val speedDialChoices =
+                    listOf(
+                        SettingsChoice(SpeedDialStyle.GRID.name, stringResource(Res.string.grid_view)),
+                        SettingsChoice(SpeedDialStyle.CRATE.name, stringResource(Res.string.wav0_speed_dial_crate)),
+                    )
+                choice(
+                    id = "speedDialStyle",
+                    title = stringResource(Res.string.speed_dial),
+                    description = stringResource(Res.string.wav0_speed_dial_style_description),
+                    valueLabel = speedDialChoices.first { it.id == settings.speedDialStyle.name }.label,
+                    choices = speedDialChoices,
+                    selectedChoiceId = settings.speedDialStyle.name,
+                ) { settings.speedDialStyle = SpeedDialStyle.valueOf(it) }
+            }
         }
         group("playerAppearance", stringResource(Res.string.appearance_player)) {
             if (SettingsPageId.PLAYER_STYLE in host.availablePages) {

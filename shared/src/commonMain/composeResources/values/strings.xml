@@ -5844,4 +5844,12 @@
     <string name="wav0_device_sync_failed">Could not sync pins and statistics</string>
     <string name="wav0_speed_dial_crate">Record crate</string>
     <string name="wav0_speed_dial_style_description">The crate shows the covers one behind the other: swipe sideways to flip through them, or tap a spine on the shelf.</string>
+    <string name="wav0_home_style">Home layout</string>
+    <string name="wav0_home_style_shelves">Record shelves</string>
+    <string name="wav0_home_style_classic">Classic</string>
+    <string name="wav0_home_style_description">Record shelves show only your own music, and new music moves to Search. Classic is the endless Home.</string>
+    <string name="wav0_shelf_recent">Recent</string>
+    <string name="wav0_shelf_forgotten">Forgotten</string>
+    <string name="wav0_shelf_for_you">For you</string>
+    <string name="wav0_search_new_music_playlists">New music playlists</string>
 </resources>

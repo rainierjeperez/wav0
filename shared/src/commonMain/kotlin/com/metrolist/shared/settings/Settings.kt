@@ -99,6 +99,7 @@ import com.metrolist.shared.constants.HidePlaylistRecommendationsKey
 import com.metrolist.shared.constants.HideRecentSearchesKey
 import com.metrolist.shared.constants.HideShortSongsKey
 import com.metrolist.shared.constants.HistoryPlaylistsEnabledKey
+import com.metrolist.shared.constants.HomeStyleKey
 import com.metrolist.shared.constants.IosCustomFontFileKey
 import com.metrolist.shared.constants.IosCustomFontNameKey
 import com.metrolist.shared.constants.IosCustomFontRevisionKey
@@ -858,6 +859,7 @@ class Settings(
 
     var gridItemSize by preference(GridItemSizeKey, GridItemSize.BIG)
     var speedDialStyle by preference(SpeedDialStyleKey, SpeedDialStyle.GRID)
+    var homeStyle by preference(HomeStyleKey, HomeStyle.SHELVES)
 
     /** The year whose Wrapped Home card was dismissed or finished; the card returns next December. */
     var wrappedCardDismissedYear by preference(WrappedCardDismissedYearKey, 0)

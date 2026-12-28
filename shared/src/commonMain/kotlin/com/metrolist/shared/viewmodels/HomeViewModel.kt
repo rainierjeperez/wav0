@@ -49,6 +49,7 @@ import com.metrolist.shared.settings.AiSlopBlocklist
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.settings.HiddenHomeItems
 import com.metrolist.shared.settings.HomeContentFilter
+import com.metrolist.shared.settings.HomeStyle
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.state.GlobalYouTubeRepository
@@ -1114,7 +1115,8 @@ class HomeViewModel(
                                 _uiState.update { it.copy(isLoadingMore = false) }
                             }
                         }
-                        if (!isFiltered) preloadMoreSections()
+                        // Record shelves need nothing past the first page; Search asks for the rest.
+                        if (!isFiltered && Settings.shared.homeStyle == HomeStyle.CLASSIC) preloadMoreSections()
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: HomeLibraryRevisionChangedException) {

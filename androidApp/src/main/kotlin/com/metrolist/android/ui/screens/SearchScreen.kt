@@ -11,6 +11,8 @@ import android.app.Activity
 import android.content.Intent
 import android.speech.RecognizerIntent
 import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -86,6 +88,7 @@ import com.metrolist.android.ui.menu.rememberSpeedDialToggle
 import com.metrolist.android.ui.utils.playSong
 import com.metrolist.android.utils.copyToClipboard
 import com.metrolist.android.utils.startActivitySafely
+import com.metrolist.android.viewmodels.HomeViewModel
 import com.metrolist.android.viewmodels.SearchViewModel
 import com.metrolist.innertubex.utils.YouTubeUrlParser
 import com.metrolist.shared.db.MusicDatabase
@@ -109,6 +112,7 @@ import com.metrolist.shared.generated.resources.youtube_music
 import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.ArtistItem
 import com.metrolist.shared.model.ArtistTiny
+import com.metrolist.shared.model.BrowseItem
 import com.metrolist.shared.model.EpisodeItem
 import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.PodcastItem
@@ -131,7 +135,10 @@ import com.metrolist.shared.ui.navigation.Navigator
 import com.metrolist.shared.ui.navigation.PredictiveNavigationContent
 import com.metrolist.shared.ui.navigation.Screen
 import com.metrolist.shared.ui.screens.SearchScreen
+import com.metrolist.shared.ui.screens.pageKey
+import com.metrolist.shared.ui.screens.rememberSearchDiscovery
 import com.metrolist.shared.ui.screens.searchScreenText
+import com.metrolist.shared.ui.screens.toHomeSection
 import com.metrolist.shared.utils.ShareUrls
 import com.metrolist.shared.utils.parseYouTubeStartPositionMs
 import com.metrolist.shared.utils.parseYouTubeUrl
@@ -155,6 +162,7 @@ fun SearchScreen(
     onSearchResultsVisible: (Boolean) -> Unit = {},
     resetEvents: StateFlow<Long>? = null,
     searchViewModel: SearchViewModel = koinViewModel(),
+    homeViewModel: HomeViewModel = koinViewModel(viewModelStoreOwner = checkNotNull(LocalActivity.current as? ComponentActivity)),
 ) {
     val voiceSearchPromptText = stringResource(Res.string.voice_search_prompt)
     val voiceSearchUnavailableText = stringResource(Res.string.voice_search_unavailable)
@@ -499,6 +507,10 @@ fun SearchScreen(
                                     playSong(item.toSongItem(), playerConnection, scope)
                                 }
 
+                                is BrowseItem -> {
+                                    navigator.navigate(Screen.Browse(item.id, item.params, item.title))
+                                }
+
                                 else -> {}
                             }
                         },
@@ -529,6 +541,10 @@ fun SearchScreen(
                         onClearRecentItems = searchViewModel.shared::clearRecentPlayedSearchSongs,
                         pinnedIds = pinnedIds,
                         onOpenChartCountries = { navigator.navigate(Screen.ChartCountries) },
+                        discovery =
+                            rememberSearchDiscovery(homeViewModel.shared) { shelf ->
+                                navigator.navigate(Screen.HomeSection(shelf.pageKey, shelf.title, shelf.toHomeSection()))
+                            },
                         onFilterSelected = { filter ->
                             if (filter == null) searchViewModel.shared.clearFilter() else searchViewModel.shared.searchFiltered(filter)
                         },

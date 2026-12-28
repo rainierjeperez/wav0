@@ -239,6 +239,7 @@ val AlbumFilterKey = "albumFilter"
 val LibrarySortDirectionKey = "library_sort_direction"
 val GridItemSizeKey = "grid_item_size"
 val SpeedDialStyleKey = "speedDialStyle"
+val HomeStyleKey = "homeStyle"
 
 val PersistentPlaybackPositionKey = "persistentPlaybackPosition"
 

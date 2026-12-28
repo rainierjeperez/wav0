@@ -148,6 +148,9 @@ fun SpeedDialGrid(
     isPlaying: State<Boolean>,
     isItemEnabled: (YTItem) -> Boolean = { true },
     availableWidth: Dp? = null,
+    /** Shows Speed Dial as one of Home's record shelves, whatever [Settings.speedDialStyle] says. */
+    recordShelfTitle: String? = null,
+    recordCoverSize: Dp = 0.dp,
 ) {
     val haptics = rememberMetrolistHaptics()
     val enabledItems = remember(items, isItemEnabled) { items.filter(isItemEnabled) }
@@ -269,7 +272,36 @@ fun SpeedDialGrid(
         }
     }
 
-    if (Settings.shared.speedDialStyle == SpeedDialStyle.CRATE) {
+    if (recordShelfTitle != null) {
+        RecordShelf(
+            title = recordShelfTitle,
+            items = items.withoutAiHiddenSongs().take(RECORD_SHELF_MAX_ITEMS),
+            coverSize = recordCoverSize,
+            initialIndex = 0,
+            currentSongId = currentSongId,
+            isPlaying = isPlaying,
+            isItemEnabled = isItemEnabled,
+            onShowMenu = onShowSpeedDialMenu,
+            rollTargetKey = pendingRoll?.itemKey,
+            dice = if (showSurprise) ({ diceModifier -> SurpriseDice(diceModifier, showPin = false) }) else null,
+            modifier = modifier,
+        ) { item, isOpen, onOpen, coverModifier ->
+            val enabled = isItemEnabled(item)
+            SpeedDialGridItem(
+                item = item,
+                isPinned = isOpen && item.id in pinnedIdSet,
+                modifier = coverModifier,
+                onClick = {
+                    pendingRoll = null
+                    if (isOpen) onItemClick(item) else onOpen()
+                },
+                onShowMenu = onShowSpeedDialMenu?.takeIf { enabled }?.let { menu -> { menu(item) } },
+                enabled = enabled,
+                rollHighlight = if (canonicalHomeItemId(item) == highlightedItemKey) resultHighlight.value else 0f,
+                coverOnly = true,
+            )
+        }
+    } else if (Settings.shared.speedDialStyle == SpeedDialStyle.CRATE) {
         SpeedDialCrate(
             items = items.withoutAiHiddenSongs(),
             rollTargetKey = pendingRoll?.itemKey,
