@@ -440,6 +440,7 @@ fun MobileApp(
             )
         }
     val homeState by homeViewModel.uiState.collectAsState()
+    val libraryShelves by homeViewModel.libraryShelves.collectAsState()
     LyricsTranslationSnackbar(snackbarHostState, playerViewModel.lyricsTranslationFailures)
     val searchState by searchViewModel.uiState.collectAsState()
     val historyRemovalFailed = stringResource(Res.string.search_history_removal_failed)
@@ -1145,6 +1146,7 @@ fun MobileApp(
                                             HomeContent(
                                                 uiState = homeState,
                                                 shelfCache = homeViewModel.shelfCache,
+                                                libraryShelves = libraryShelves,
                                                 text = text,
                                                 onItemClick = ::openItem,
                                                 onLocalShelfClick = { shelf ->

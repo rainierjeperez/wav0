@@ -120,6 +120,7 @@ import com.metrolist.shared.ui.utils.desktopArrowScroll
 import com.metrolist.shared.ui.utils.rememberGalleryFlingBehavior
 import com.metrolist.shared.utils.formatDuration
 import com.metrolist.shared.viewmodels.HomePaginationTrigger
+import com.metrolist.shared.viewmodels.HomeLibraryShelves
 import com.metrolist.shared.viewmodels.HomeViewModel.HomeUiState
 import org.jetbrains.compose.resources.stringResource
 
@@ -219,6 +220,7 @@ fun HomeContent(
     header: (LazyListScope.(horizontalShelves: Boolean) -> Unit)? = null,
     shelfCache: HomeShelfCache? = null,
     onPlaySongs: ((List<SongItem>) -> Unit)? = null,
+    libraryShelves: HomeLibraryShelves = HomeLibraryShelves(),
 ) {
     val activeSongId =
         remember(currentSongId) {
@@ -251,7 +253,7 @@ fun HomeContent(
         ) {
             header?.invoke(this, horizontalShelves)
 
-            val recordShelves = if (showsRecordShelves) effectiveShelves.recordShelves() else emptyList()
+            val recordShelves = if (showsRecordShelves) effectiveShelves.recordShelves(uiState, libraryShelves) else emptyList()
             // Someone with no music of their own yet gets the first page of the feed instead of a blank Home.
             if (showsRecordShelves && (recordShelves.isNotEmpty() || uiState.isLoading || uiState.isContentLoading)) {
                 renderRecordShelves(

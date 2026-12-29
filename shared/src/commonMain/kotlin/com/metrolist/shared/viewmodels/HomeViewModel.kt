@@ -79,6 +79,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -255,6 +256,10 @@ class HomeViewModel(
     var likedSongsName: String,
 ) {
     val shelfCache = HomeShelfCache()
+    val libraryShelves: StateFlow<HomeLibraryShelves> =
+        homeLibraryShelves(database)
+            .flowOn(Dispatchers.Default)
+            .stateIn(scope, SharingStarted.WhileSubscribed(5_000), HomeLibraryShelves())
 
     private val _uiState =
         MutableStateFlow(
@@ -1115,8 +1120,7 @@ class HomeViewModel(
                                 _uiState.update { it.copy(isLoadingMore = false) }
                             }
                         }
-                        // Record shelves need nothing past the first page; Search asks for the rest.
-                        if (!isFiltered && Settings.shared.homeStyle == HomeStyle.CLASSIC) preloadMoreSections()
+                        if (!isFiltered) preloadMoreSections()
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: HomeLibraryRevisionChangedException) {
@@ -1363,7 +1367,8 @@ class HomeViewModel(
             .withoutRegionalCharts(AuthManager().isLoggedIn)
             .withoutNonMusicalVideos()
 
-    private fun preloadMoreSections() {
+    /** YouTube Music often leaves "for you" songs and mixes for later pages, and record shelves never scroll to them. */
+    private fun preloadMoreSections(page: Int = 1) {
         val selectedChip = _uiState.value.selectedChip
         if (isFilteredHome(selectedChip?.params, selectedChip?.browseId ?: "FEmusic_home")) return
         if (!paginationInProgress.compareAndSet(false, true)) return
@@ -1377,6 +1382,7 @@ class HomeViewModel(
         _uiState.update { it.copy(isLoadingMore = true) }
         paginationJob =
             scope.launch(Dispatchers.Default) {
+                var loaded = false
                 try {
                     val (newSections, nextContinuation) =
                         GlobalYouTubeRepository.instance.getHomeSectionsContinuation(continuation)
@@ -1396,6 +1402,7 @@ class HomeViewModel(
                         _uiState.value = merged.withoutBlockedContent().copy(isLoadingMore = true)
                     }
                     appendMissingMainFeedMoods(generation)
+                    loaded = true
                 } catch (error: CancellationException) {
                     throw error
                 } catch (_: Exception) {
@@ -1404,6 +1411,12 @@ class HomeViewModel(
                         paginationInProgress.value = false
                         _uiState.update { it.copy(isLoadingMore = false) }
                     }
+                }
+                val lacksShelves = _uiState.value.let { it.quickPicks.isEmpty() || it.homeMixes().size < MIN_HOME_MIXES }
+                if (loaded && generation == contentLoadGeneration && page < MAX_PRELOADED_HOME_PAGES &&
+                    lacksShelves && Settings.shared.homeStyle == HomeStyle.SHELVES
+                ) {
+                    preloadMoreSections(page + 1)
                 }
             }
     }
@@ -2796,6 +2809,18 @@ internal fun HomeViewModel.HomeUiState.withoutHiddenHomeItems(filter: HomeConten
  * Classic (13.x) Quick picks: songs related to what you played recently plus a few forgotten
  * favourites, all from the local listening history, shuffled.
  */
+private const val MIN_HOME_MIXES = 3
+private const val MAX_PRELOADED_HOME_PAGES = 3
+
+/** Playlists YouTube Music generates: the listener's own mixes first, then its curated ones. */
+internal fun HomeViewModel.HomeUiState.homeMixes(): List<PlaylistItem> =
+    (data.orEmpty() + sections)
+        .flatMap(HomeSection::items)
+        .filterIsInstance<PlaylistItem>()
+        .filter { canonicalHomeItemId(it).startsWith("RD") }
+        .distinctBy(::canonicalHomeItemId)
+        .sortedByDescending { canonicalHomeItemId(it).startsWith("RDTMAK") }
+
 internal fun classicQuickPicks(
     localQuickPicks: List<SongItem>,
     localForgottenFavorites: List<SongItem>,

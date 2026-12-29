@@ -47,12 +47,13 @@ import com.metrolist.shared.model.canonicalHomeItemId
 
 /** Records a shelf holds at most; the rest is only a scroll away in the Library or Search. */
 internal const val RECORD_SHELF_MAX_ITEMS = 30
-internal val RecordShelfBoardHeight = 44.dp
-internal val RecordShelfSpacing = 16.dp
+internal val RecordShelfBoardHeight = 36.dp
+internal val RecordShelfSpacing = 4.dp
 private const val SHELF_FOLLOW_NANOS = 700_000_000L
-private val ShelfRecordShape = RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp)
+internal val ShelfRecordShape = RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp)
 
-internal fun recordShelfCoverSize(width: Dp): Dp = (width * 0.36f).coerceIn(120.dp, 170.dp)
+/** Low enough for four shelves to fit above the mini player on a phone. */
+internal fun recordShelfCoverSize(width: Dp): Dp = (width * 0.265f).coerceIn(92.dp, 150.dp)
 
 /** A Home shelf of records seen by their spines, with one of them facing out. Tapping a spine turns that record around. */
 @Composable
@@ -128,8 +129,8 @@ internal fun RecordShelf(
                             Box(
                                 Modifier
                                     .align(Alignment.BottomEnd)
-                                    .padding(8.dp)
-                                    .size(32.dp)
+                                    .padding(6.dp)
+                                    .size(28.dp)
                                     .background(MaterialTheme.colorScheme.surface, CircleShape),
                                 contentAlignment = Alignment.Center,
                             ) { NowPlayingBars(playback.isPlaying, MaterialTheme.colorScheme.onSurface) }
@@ -138,35 +139,49 @@ internal fun RecordShelf(
                 }
             }
         }
-        Row(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .height(RecordShelfBoardHeight)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                    .padding(start = 16.dp, end = if (dice != null) 4.dp else 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                modifier = Modifier.semantics { heading() },
-            )
-            val record = displayedCrateItem(items[openIndex])
-            Text(
-                text = listOfNotNull(record.title, record.crateSubtitle()?.takeIf(String::isNotBlank)).joinToString(" · "),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                textAlign = TextAlign.End,
-                modifier = Modifier.weight(1f),
-            )
-            dice?.invoke(Modifier.size(40.dp))
-        }
+        val record = displayedCrateItem(items[openIndex])
+        RecordShelfBoard(
+            title = title,
+            detail = listOfNotNull(record.title, record.crateSubtitle()?.takeIf(String::isNotBlank)).joinToString(" · "),
+            dice = dice,
+        )
+    }
+}
+
+/** The front of a shelf: its name, and on the right what is facing out. */
+@Composable
+internal fun RecordShelfBoard(
+    title: String,
+    detail: String,
+    dice: (@Composable (Modifier) -> Unit)? = null,
+) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .height(RecordShelfBoardHeight)
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                .padding(start = 16.dp, end = if (dice != null) 4.dp else 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            modifier = Modifier.semantics { heading() },
+        )
+        Text(
+            text = detail,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.End,
+            modifier = Modifier.weight(1f),
+        )
+        dice?.invoke(Modifier.size(34.dp))
     }
 }

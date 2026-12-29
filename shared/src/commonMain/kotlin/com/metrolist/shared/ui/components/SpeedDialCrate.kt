@@ -482,7 +482,7 @@ internal fun YTItem.crateSubtitle(): String? =
         else -> null
     }
 
-private fun YTItem.spineArtworkUrl(): String? {
+internal fun YTItem.spineArtworkUrl(): String? {
     val url = if (this is PlaylistItem) libraryArtwork(id, thumbnail, customThumbnail) else displayThumbnailUrl
     return url?.takeUnless { it.isBlank() || it.isAutoPlaylistIcon() }
 }

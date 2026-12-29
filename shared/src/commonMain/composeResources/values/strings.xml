@@ -5852,4 +5852,7 @@
     <string name="wav0_shelf_forgotten">Forgotten</string>
     <string name="wav0_shelf_for_you">For you</string>
     <string name="wav0_search_new_music_playlists">New music playlists</string>
+    <string name="wav0_shelf_playlists">Your playlists</string>
+    <string name="wav0_shelf_mixes">Mixes for you</string>
+    <string name="wav0_shelf_most_played">Most played</string>
 </resources>

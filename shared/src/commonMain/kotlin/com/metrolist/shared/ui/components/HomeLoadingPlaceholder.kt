@@ -164,7 +164,7 @@ private fun RecordShelvesPlaceholder(coverSize: Dp) {
                 .loadingShimmer(),
         verticalArrangement = Arrangement.spacedBy(RecordShelfSpacing + 8.dp),
     ) {
-        repeat(3) { shelf ->
+        repeat(4) { shelf ->
             Column {
                 Row(
                     modifier =

@@ -15,19 +15,26 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.albums
 import com.metrolist.shared.generated.resources.app_name
+import com.metrolist.shared.generated.resources.downloaded
 import com.metrolist.shared.generated.resources.home
 import com.metrolist.shared.generated.resources.wav0_library_pinned
 import com.metrolist.shared.generated.resources.wav0_shelf_for_you
 import com.metrolist.shared.generated.resources.wav0_shelf_forgotten
+import com.metrolist.shared.generated.resources.wav0_shelf_mixes
+import com.metrolist.shared.generated.resources.wav0_shelf_most_played
+import com.metrolist.shared.generated.resources.wav0_shelf_playlists
 import com.metrolist.shared.generated.resources.wav0_shelf_recent
 import com.metrolist.shared.model.BrowseItem
 import com.metrolist.shared.model.HomeSection
+import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.model.canonicalHomeItemId
 import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.settings.HomeStyle
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.components.PlaylistBoxShelf
 import com.metrolist.shared.ui.components.RECORD_SHELF_MAX_ITEMS
 import com.metrolist.shared.ui.components.RecordShelf
 import com.metrolist.shared.ui.components.RecordShelfSpacing
@@ -36,19 +43,31 @@ import com.metrolist.shared.ui.components.SpeedDialGridItem
 import com.metrolist.shared.ui.components.recordShelfCoverSize
 import com.metrolist.shared.ui.components.withoutAiHiddenSongs
 import com.metrolist.shared.ui.navigation.ContentMaxWidth
+import com.metrolist.shared.viewmodels.HomeLibraryShelves
 import com.metrolist.shared.viewmodels.HomeViewModel
 import com.metrolist.shared.viewmodels.HomeViewModel.HomeUiState
+import com.metrolist.shared.viewmodels.homeMixes
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 private const val SPEED_DIAL_KEY = "speed_dial"
+private const val PLAYLISTS_KEY = "own_playlists"
+
+/** With fewer shelves than this Home would end halfway down the screen. */
+private const val MIN_RECORD_SHELVES = 4
+private const val MIN_FILLER_ITEMS = 3
 
 private val RecordShelfTitles: Map<String, StringResource> =
     linkedMapOf(
         SPEED_DIAL_KEY to Res.string.wav0_library_pinned,
         "keep_listening" to Res.string.wav0_shelf_recent,
-        "forgotten_favorites" to Res.string.wav0_shelf_forgotten,
+        PLAYLISTS_KEY to Res.string.wav0_shelf_playlists,
+        "mixes" to Res.string.wav0_shelf_mixes,
         "quick_picks" to Res.string.wav0_shelf_for_you,
+        "forgotten_favorites" to Res.string.wav0_shelf_forgotten,
+        "downloads" to Res.string.downloaded,
+        "albums" to Res.string.albums,
+        "most_played" to Res.string.wav0_shelf_most_played,
     )
 
 private val RecordShelfFeeds =
@@ -65,8 +84,40 @@ private val RecordShelfFeeds =
 fun homeScreenTitle(): String =
     stringResource(if (Settings.shared.homeStyle == HomeStyle.SHELVES) Res.string.app_name else Res.string.home)
 
-/** The shelves Home keeps when it is shown as record shelves, in shelf order. */
-internal fun List<HomeShelf>.recordShelves(): List<HomeShelf> = RecordShelfTitles.keys.mapNotNull { key -> firstOrNull { it.key == key } }
+/**
+ * The shelves of record-shelf Home, in shelf order: what the feed has for the listener, their playlists and their mixes.
+ * Once loading ends with too few of them, downloads, albums and most played songs take the empty places.
+ */
+internal fun List<HomeShelf>.recordShelves(
+    state: HomeUiState,
+    library: HomeLibraryShelves,
+): List<HomeShelf> {
+    val shelves =
+        listOfNotNull(
+            firstOrNull { it.key == SPEED_DIAL_KEY },
+            firstOrNull { it.key == "keep_listening" },
+            libraryShelf(PLAYLISTS_KEY, library.playlists),
+            libraryShelf("mixes", state.homeMixes()),
+            firstOrNull { it.key == "quick_picks" },
+            firstOrNull { it.key == "forgotten_favorites" },
+        )
+    if (state.isLoading || state.isContentLoading || state.isLoadingMore) return shelves
+    val shown = shelves.flatMapTo(mutableSetOf()) { shelf -> shelf.items.map(::canonicalHomeItemId) }
+    val fillers =
+        listOf("downloads" to library.downloads, "albums" to library.albums, "most_played" to library.mostPlayed)
+            .mapNotNull { (key, items) ->
+                items
+                    .filter { shown.add(canonicalHomeItemId(it)) }
+                    .takeIf { it.size >= MIN_FILLER_ITEMS }
+                    ?.let { libraryShelf(key, it) }
+            }
+    return shelves + fillers.take((MIN_RECORD_SHELVES - shelves.size).coerceAtLeast(0))
+}
+
+private fun libraryShelf(
+    key: String,
+    items: List<YTItem>,
+): HomeShelf? = items.takeIf { it.isNotEmpty() }?.let { HomeShelf(key = key, title = key, items = it, style = HomeShelfStyle.CAROUSEL) }
 
 /** What record-shelf Home leaves out, shown on the Search start page instead: everything but podcasts, genres and the listener's own music. */
 fun List<HomeShelf>.discoveryShelves(alreadyShown: List<HomeSection>): List<HomeShelf> {
@@ -135,6 +186,15 @@ internal fun LazyListScope.renderRecordShelves(
                             isItemEnabled = isItemEnabled,
                             recordShelfTitle = title,
                             recordCoverSize = coverSize,
+                        )
+                    } else if (shelf.key == PLAYLISTS_KEY) {
+                        PlaylistBoxShelf(
+                            title = title,
+                            playlists = shelf.items.filterIsInstance<PlaylistItem>(),
+                            height = coverSize,
+                            isItemEnabled = isItemEnabled,
+                            onOpen = onItemClick,
+                            onShowMenu = onItemLongClick,
                         )
                     } else {
                         SongRecordShelf(

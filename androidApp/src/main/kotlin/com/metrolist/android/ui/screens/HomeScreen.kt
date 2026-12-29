@@ -142,6 +142,7 @@ fun HomeScreen(
     val rootActive = LocalRootContentActive.current
     val context = LocalContext.current
     val uiState by viewModel.shared.uiState.collectAsStateWithLifecycle()
+    val libraryShelves by viewModel.shared.libraryShelves.collectAsStateWithLifecycle()
     val startupPresentation = LocalStartupPresentation.current
     SideEffect { startupPresentation?.homeCacheReady = !uiState.isRestoringCache }
     val playerConnection = LocalPlayerConnection.current
@@ -299,6 +300,7 @@ fun HomeScreen(
         HomeContent(
             uiState = uiState,
             shelfCache = viewModel.shared.shelfCache,
+            libraryShelves = libraryShelves,
             onLoadMore = viewModel.shared::loadMoreSections,
             text = sharedText,
             onVideoItemClick = onVideoItemClick,
