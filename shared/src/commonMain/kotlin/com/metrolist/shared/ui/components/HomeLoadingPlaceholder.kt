@@ -164,7 +164,7 @@ private fun RecordShelvesPlaceholder(coverSize: Dp) {
                 .loadingShimmer(),
         verticalArrangement = Arrangement.spacedBy(RecordShelfSpacing + 8.dp),
     ) {
-        repeat(4) { shelf ->
+        repeat(4) {
             Column {
                 Row(
                     modifier =
@@ -172,17 +172,16 @@ private fun RecordShelvesPlaceholder(coverSize: Dp) {
                             .fillMaxWidth()
                             .height(coverSize)
                             .clipToBounds()
-                            .wrapContentWidth(Alignment.Start, unbounded = true)
-                            .padding(start = 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(3.dp),
+                            .wrapContentWidth(Alignment.CenterHorizontally, unbounded = true),
+                    horizontalArrangement = Arrangement.spacedBy(RecordShelfGap),
                     verticalAlignment = Alignment.Bottom,
                 ) {
-                    repeat(12) { record ->
-                        SkeletonBlock(
-                            if (record == shelf) Modifier.size(coverSize) else Modifier.width(36.dp).height(coverSize * 0.88f),
-                            shape,
-                        )
-                    }
+                    val sideSize = coverSize * RECORD_SIDE_SCALE
+                    SkeletonBlock(Modifier.width(34.dp).height(sideSize * 0.95f), shape)
+                    SkeletonBlock(Modifier.size(sideSize), shape)
+                    SkeletonBlock(Modifier.size(coverSize), shape)
+                    SkeletonBlock(Modifier.size(sideSize), shape)
+                    SkeletonBlock(Modifier.width(34.dp).height(sideSize * 0.95f), shape)
                 }
                 Spacer(Modifier.fillMaxWidth().height(RecordShelfBoardHeight).background(MaterialTheme.colorScheme.surfaceContainerHigh))
             }

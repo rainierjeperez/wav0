@@ -2817,7 +2817,7 @@
     <string name="wav0_shelf_forgotten">Olvidados</string>
     <string name="wav0_shelf_for_you">Para ti</string>
     <string name="wav0_search_new_music_playlists">Listas de novedades</string>
-    <string name="wav0_shelf_playlists">Tus playlists</string>
+    <string name="wav0_shelf_artists">Tus artistas</string>
     <string name="wav0_shelf_mixes">Mixes para ti</string>
     <string name="wav0_shelf_most_played">Más escuchadas</string>
 </resources>

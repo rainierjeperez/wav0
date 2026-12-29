@@ -277,7 +277,6 @@ fun SpeedDialGrid(
             title = recordShelfTitle,
             items = items.withoutAiHiddenSongs().take(RECORD_SHELF_MAX_ITEMS),
             coverSize = recordCoverSize,
-            initialIndex = 0,
             currentSongId = currentSongId,
             isPlaying = isPlaying,
             isItemEnabled = isItemEnabled,

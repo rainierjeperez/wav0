@@ -24,17 +24,15 @@ import com.metrolist.shared.generated.resources.wav0_shelf_for_you
 import com.metrolist.shared.generated.resources.wav0_shelf_forgotten
 import com.metrolist.shared.generated.resources.wav0_shelf_mixes
 import com.metrolist.shared.generated.resources.wav0_shelf_most_played
-import com.metrolist.shared.generated.resources.wav0_shelf_playlists
+import com.metrolist.shared.generated.resources.wav0_shelf_artists
 import com.metrolist.shared.generated.resources.wav0_shelf_recent
 import com.metrolist.shared.model.BrowseItem
 import com.metrolist.shared.model.HomeSection
-import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.model.canonicalHomeItemId
 import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.settings.HomeStyle
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.ui.components.PlaylistBoxShelf
 import com.metrolist.shared.ui.components.RECORD_SHELF_MAX_ITEMS
 import com.metrolist.shared.ui.components.RecordShelf
 import com.metrolist.shared.ui.components.RecordShelfSpacing
@@ -51,22 +49,22 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 private const val SPEED_DIAL_KEY = "speed_dial"
-private const val PLAYLISTS_KEY = "own_playlists"
 
-/** With fewer shelves than this Home would end halfway down the screen. */
-private const val MIN_RECORD_SHELVES = 4
-private const val MIN_FILLER_ITEMS = 3
+/** With fewer shelves than this Home feels empty. */
+private const val MIN_RECORD_SHELVES = 7
+private const val MIN_SHELF_ITEMS = 3
+private const val MAX_SIMILAR_SHELVES = 3
 
 private val RecordShelfTitles: Map<String, StringResource> =
     linkedMapOf(
         SPEED_DIAL_KEY to Res.string.wav0_library_pinned,
         "keep_listening" to Res.string.wav0_shelf_recent,
-        PLAYLISTS_KEY to Res.string.wav0_shelf_playlists,
         "mixes" to Res.string.wav0_shelf_mixes,
         "quick_picks" to Res.string.wav0_shelf_for_you,
         "forgotten_favorites" to Res.string.wav0_shelf_forgotten,
         "downloads" to Res.string.downloaded,
         "albums" to Res.string.albums,
+        "artists" to Res.string.wav0_shelf_artists,
         "most_played" to Res.string.wav0_shelf_most_played,
     )
 
@@ -85,45 +83,62 @@ fun homeScreenTitle(): String =
     stringResource(if (Settings.shared.homeStyle == HomeStyle.SHELVES) Res.string.app_name else Res.string.home)
 
 /**
- * The shelves of record-shelf Home, in shelf order: what the feed has for the listener, their playlists and their mixes.
- * Once loading ends with too few of them, downloads, albums and most played songs take the empty places.
+ * The shelves of record-shelf Home, in shelf order: what the feed has for the listener, their mixes, what they play most
+ * and music close to their artists. Downloads and saved albums only step in when loading ends with too few shelves.
  */
 internal fun List<HomeShelf>.recordShelves(
     state: HomeUiState,
     library: HomeLibraryShelves,
 ): List<HomeShelf> {
+    val similar = similarShelves()
+    val recent = firstOrNull { it.key == "keep_listening" }
+    val recentIds = recent?.items.orEmpty().mapTo(mutableSetOf(), ::canonicalHomeItemId)
     val shelves =
         listOfNotNull(
             firstOrNull { it.key == SPEED_DIAL_KEY },
-            firstOrNull { it.key == "keep_listening" },
-            libraryShelf(PLAYLISTS_KEY, library.playlists),
+            recent,
             libraryShelf("mixes", state.homeMixes()),
             firstOrNull { it.key == "quick_picks" },
+            similar.getOrNull(0),
+            libraryShelf("artists", library.artists, MIN_SHELF_ITEMS),
+            similar.getOrNull(1),
+            libraryShelf("most_played", library.mostPlayed.filterNot { canonicalHomeItemId(it) in recentIds }, MIN_SHELF_ITEMS),
             firstOrNull { it.key == "forgotten_favorites" },
+            similar.getOrNull(2),
         )
     if (state.isLoading || state.isContentLoading || state.isLoadingMore) return shelves
-    val shown = shelves.flatMapTo(mutableSetOf()) { shelf -> shelf.items.map(::canonicalHomeItemId) }
     val fillers =
-        listOf("downloads" to library.downloads, "albums" to library.albums, "most_played" to library.mostPlayed)
-            .mapNotNull { (key, items) ->
-                items
-                    .filter { shown.add(canonicalHomeItemId(it)) }
-                    .takeIf { it.size >= MIN_FILLER_ITEMS }
-                    ?.let { libraryShelf(key, it) }
-            }
+        listOfNotNull(
+            libraryShelf("downloads", library.downloads, MIN_SHELF_ITEMS),
+            libraryShelf("albums", library.albums, MIN_SHELF_ITEMS),
+        )
     return shelves + fillers.take((MIN_RECORD_SHELVES - shelves.size).coerceAtLeast(0))
 }
+
+private fun List<HomeShelf>.similarShelves(): List<HomeShelf> =
+    filter { it.style == HomeShelfStyle.SIMILAR_TO && it.items.size >= MIN_SHELF_ITEMS }.take(MAX_SIMILAR_SHELVES)
+
+@Composable
+private fun HomeShelf.recordShelfTitle(): String =
+    RecordShelfTitles[key]?.let { stringResource(it) }
+        ?: headerTitle?.let { artist -> listOfNotNull(label, artist).joinToString(" ") }
+        ?: title
 
 private fun libraryShelf(
     key: String,
     items: List<YTItem>,
-): HomeShelf? = items.takeIf { it.isNotEmpty() }?.let { HomeShelf(key = key, title = key, items = it, style = HomeShelfStyle.CAROUSEL) }
+    minItems: Int = 1,
+): HomeShelf? =
+    items
+        .takeIf { it.size >= minItems }
+        ?.let { HomeShelf(key = key, title = key, items = it, style = HomeShelfStyle.CAROUSEL) }
 
 /** What record-shelf Home leaves out, shown on the Search start page instead: everything but podcasts, genres and the listener's own music. */
 fun List<HomeShelf>.discoveryShelves(alreadyShown: List<HomeSection>): List<HomeShelf> {
     val shownTitles = alreadyShown.mapTo(mutableSetOf()) { it.title.trim().lowercase() }
+    val onHome = similarShelves().mapTo(mutableSetOf()) { it.key }
     return filter { shelf ->
-        shelf.key !in RecordShelfTitles && shelf.style != HomeShelfStyle.MOOD_AND_GENRES &&
+        shelf.key !in RecordShelfTitles && shelf.key !in onHome && shelf.style != HomeShelfStyle.MOOD_AND_GENRES &&
             shelf.headerAction != HomeShelfHeaderAction.LIBRARY && !shelf.isPersonal &&
             RecordShelfFeeds.none { shelf.browseId?.startsWith(it) == true } &&
             shelf.title.trim().lowercase() !in shownTitles
@@ -166,7 +181,7 @@ internal fun LazyListScope.renderRecordShelves(
     val coverSize = recordShelfCoverSize(contentWidth)
     shelves.forEachIndexed { index, shelf ->
         item(key = "record_shelf_${shelf.key}", contentType = "record_shelf") {
-            val title = stringResource(RecordShelfTitles.getValue(shelf.key))
+            val title = shelf.recordShelfTitle()
             Box(
                 Modifier.fillMaxWidth().animateItem().padding(top = if (index == 0) 8.dp else 0.dp, bottom = RecordShelfSpacing),
                 contentAlignment = Alignment.TopCenter,
@@ -187,21 +202,11 @@ internal fun LazyListScope.renderRecordShelves(
                             recordShelfTitle = title,
                             recordCoverSize = coverSize,
                         )
-                    } else if (shelf.key == PLAYLISTS_KEY) {
-                        PlaylistBoxShelf(
-                            title = title,
-                            playlists = shelf.items.filterIsInstance<PlaylistItem>(),
-                            height = coverSize,
-                            isItemEnabled = isItemEnabled,
-                            onOpen = onItemClick,
-                            onShowMenu = onItemLongClick,
-                        )
                     } else {
                         SongRecordShelf(
                             title,
                             shelf.items,
                             coverSize,
-                            index,
                             onItemClick,
                             onItemLongClick,
                             currentSongId,
@@ -220,7 +225,6 @@ private fun SongRecordShelf(
     title: String,
     items: List<YTItem>,
     coverSize: Dp,
-    initialIndex: Int,
     onItemClick: (YTItem) -> Unit,
     onItemLongClick: ((YTItem) -> Unit)?,
     currentSongId: State<String?>,
@@ -231,7 +235,6 @@ private fun SongRecordShelf(
         title = title,
         items = items.withoutAiHiddenSongs().take(RECORD_SHELF_MAX_ITEMS),
         coverSize = coverSize,
-        initialIndex = initialIndex,
         currentSongId = currentSongId,
         isPlaying = isPlaying,
         isItemEnabled = isItemEnabled,
