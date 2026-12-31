@@ -313,7 +313,7 @@ fun songMediaMenuModel(
                 ),
             library =
                 listOfNotNull(
-                    // WAV0: song lists keep a short menu; dislike, block and details stay in the player's menu.
+                    // WAV0: song lists keep a short menu; dislike and block stay in the player's menu.
                     download.takeIf { isPlayerMenu },
                     pinAction(isPinned, onDismiss, onTogglePin).takeIf { isPlayerMenu },
                     libraryAction,
@@ -338,7 +338,7 @@ fun songMediaMenuModel(
                         onGoToAlbum.takeIf { navigation.albumId != null },
                         isPodcast = song.podcastId != null,
                     )?.let(::add)
-                    if (isPlayerMenu) detailsAction?.let(::add)
+                    detailsAction?.let(::add)
                 },
             additional = additionalActions,
         )
