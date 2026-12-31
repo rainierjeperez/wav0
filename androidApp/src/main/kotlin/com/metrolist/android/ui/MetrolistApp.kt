@@ -298,10 +298,12 @@ import com.metrolist.shared.ui.components.DISMISSED_ANCHOR
 import com.metrolist.shared.ui.components.DynamicNotificationPill
 import com.metrolist.shared.ui.components.EXPANDED_ANCHOR
 import com.metrolist.shared.ui.components.LocalDownloadedSongIds
+import com.metrolist.shared.ui.components.LocalTurntableLink
 import com.metrolist.shared.ui.components.PlaylistSaveFeedback
 import com.metrolist.shared.ui.components.PlaylistSnackbarHost
 import com.metrolist.shared.ui.components.PopupContent
 import com.metrolist.shared.ui.components.PopupVisibility
+import com.metrolist.shared.ui.components.TurntableLink
 import com.metrolist.shared.ui.components.UnavailableSongSnackbar
 import com.metrolist.shared.ui.components.lyrics.LyricsTranslationSnackbar
 import com.metrolist.shared.ui.components.rememberBottomSheetState
@@ -747,6 +749,15 @@ fun MetrolistApp(
         val shouldShowMiniPlayer = hasMedia
         val immersiveContent = remember { mutableStateOf(false) }
         val shouldRenderMiniPlayer = shouldShowMiniPlayer && !shouldHideMiniPlayerForIme
+        // WAV0: Home's turntable shows the same song, so the mini player waits until it scrolls away.
+        val turntableLink = remember { TurntableLink() }
+        val turntableReplacesMiniPlayer = turntableLink.isShown && currentRoute == Screen.Home
+        val miniPlayerPresence =
+            animateFloatAsState(
+                targetValue = if (turntableReplacesMiniPlayer) 0f else 1f,
+                animationSpec = spring(dampingRatio = 1f, stiffness = 700f),
+                label = "miniPlayerPresence",
+            )
 
         val topLevelScreens = remember { setOf(Screen.Home, Screen.Library, Screen.EasterEgg) }
         val shouldShowTopBar =
@@ -881,6 +892,7 @@ fun MetrolistApp(
             LocalNavigator provides navigator,
             LocalNavigationContainerState provides navigator.state.containers,
             LocalPlaybackController provides playbackController,
+            LocalTurntableLink provides turntableLink,
             LocalDownloadedSongIds provides downloadedSongIds,
             LocalPlayerConnection provides playerConnection,
             LocalPlayerSession provides playerConnection,
@@ -1003,6 +1015,16 @@ fun MetrolistApp(
                         derivedStateOf {
                             playerBottomSheetState.isExpanded || playerBottomSheetState.progress > 0f
                         }
+                    }
+
+                    SideEffect {
+                        turntableLink.openPlayer = {
+                            focusManager.clearFocus(force = true)
+                            playerBottomSheetState.expandSoft()
+                        }
+                    }
+                    val miniPlayerAbsent by remember(playerBottomSheetState) {
+                        derivedStateOf { miniPlayerPresence.value <= 0f && playerBottomSheetState.progress <= 0f }
                     }
 
                     val contentObscured by remember(playerBottomSheetState) {
@@ -1285,7 +1307,7 @@ fun MetrolistApp(
                                 },
                                 selectedItemFocusRequester = selectedRailFocusRequester,
                                 bottomExitFocusRequester =
-                                    if (shouldRenderMiniPlayer) {
+                                    if (shouldRenderMiniPlayer && !turntableReplacesMiniPlayer) {
                                         miniPlayerFocusRequester
                                     } else {
                                         FocusRequester.Cancel
@@ -1679,12 +1701,17 @@ fun MetrolistApp(
                                     }.then(
                                         Modifier,
                                     ).zIndex(
-                                        if (playerBottomSheetState.isDismissed || !shouldShowMiniPlayer || immersiveContent.value) {
+                                        if (playerBottomSheetState.isDismissed || !shouldShowMiniPlayer || immersiveContent.value ||
+                                            miniPlayerAbsent
+                                        ) {
                                             -1f
                                         } else {
                                             1f
                                         },
-                                    ),
+                                    ).graphicsLayer {
+                                        // Opening the player from the turntable must show the sheet even while its bar is away.
+                                        alpha = maxOf(miniPlayerPresence.value, (playerBottomSheetState.progress * 8f).coerceIn(0f, 1f))
+                                    },
                             collapsedHeaderHeight = miniPlayerHeight,
                             background = {
                                 if (hasMedia && !playerBottomSheetState.isCollapsed) {
@@ -1716,7 +1743,7 @@ fun MetrolistApp(
                             collapsedContent = {
                                 if (shouldRenderMiniPlayer) {
                                     MiniPlayer(
-                                        isVisible = !immersiveContent.value && !playerBottomSheetState.isDismissed,
+                                        isVisible = !immersiveContent.value && !playerBottomSheetState.isDismissed && !miniPlayerAbsent,
                                         onExpand = {
                                             focusManager.clearFocus(force = true)
                                             keyboardController?.hide()

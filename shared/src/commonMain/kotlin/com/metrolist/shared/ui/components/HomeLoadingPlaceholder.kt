@@ -7,10 +7,12 @@ package com.metrolist.shared.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -68,7 +70,7 @@ fun HomeLoadingPlaceholder(
         contentAlignment = Alignment.TopCenter,
     ) {
         if (Settings.shared.homeStyle == HomeStyle.SHELVES) {
-            RecordShelvesPlaceholder(recordShelfCoverSize(maxWidth.coerceAtMost(ContentMaxWidth)))
+            RecordHomePlaceholder(maxWidth.coerceAtMost(ContentMaxWidth))
             return@BoxWithConstraints
         }
         val isWide = maxWidth.widthBreakpoint >= AdaptiveWidthBreakpoint.EXPANDED
@@ -152,40 +154,28 @@ fun HomeLoadingPlaceholder(
     }
 }
 
+/** The turntable and the crate, the two sections that fill the first screen of record Home. */
 @Composable
-private fun RecordShelvesPlaceholder(coverSize: Dp) {
-    val shape = RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp)
+private fun RecordHomePlaceholder(width: Dp) {
+    val lineShape = RoundedCornerShape(8.dp)
     Column(
-        modifier =
-            Modifier
-                .widthIn(max = ContentMaxWidth)
-                .fillMaxWidth()
-                .padding(top = 8.dp)
-                .loadingShimmer(),
-        verticalArrangement = Arrangement.spacedBy(RecordShelfSpacing + 8.dp),
+        Modifier
+            .widthIn(max = ContentMaxWidth)
+            .fillMaxWidth()
+            .padding(top = 4.dp)
+            .loadingShimmer(),
     ) {
-        repeat(4) {
-            Column {
-                Row(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .height(coverSize)
-                            .clipToBounds()
-                            .wrapContentWidth(Alignment.CenterHorizontally, unbounded = true),
-                    horizontalArrangement = Arrangement.spacedBy(RecordShelfGap),
-                    verticalAlignment = Alignment.Bottom,
-                ) {
-                    val sideSize = coverSize * RECORD_SIDE_SCALE
-                    SkeletonBlock(Modifier.width(34.dp).height(sideSize * 0.95f), shape)
-                    SkeletonBlock(Modifier.size(sideSize), shape)
-                    SkeletonBlock(Modifier.size(coverSize), shape)
-                    SkeletonBlock(Modifier.size(sideSize), shape)
-                    SkeletonBlock(Modifier.width(34.dp).height(sideSize * 0.95f), shape)
-                }
-                Spacer(Modifier.fillMaxWidth().height(RecordShelfBoardHeight).background(MaterialTheme.colorScheme.surfaceContainerHigh))
-            }
+        Box(Modifier.fillMaxWidth().clipToBounds()) {
+            SkeletonBlock(Modifier.absoluteOffset(x = turntableDiscLeft(width)).size(turntableDiscSize(width)), CircleShape)
         }
+        Column(Modifier.padding(horizontal = RecordScreenPadding, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            SkeletonBlock(Modifier.width(210.dp).height(30.dp), lineShape)
+            SkeletonBlock(Modifier.width(130.dp).height(14.dp), lineShape)
+        }
+        SkeletonBlock(
+            Modifier.padding(top = 48.dp).align(Alignment.CenterHorizontally).size(width * 0.68f),
+            RoundedCornerShape(12.dp),
+        )
     }
 }
 

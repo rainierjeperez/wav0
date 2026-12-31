@@ -5845,14 +5845,18 @@
     <string name="wav0_speed_dial_crate">Record crate</string>
     <string name="wav0_speed_dial_style_description">The crate shows the covers one behind the other: swipe sideways to flip through them, or tap a spine on the shelf.</string>
     <string name="wav0_home_style">Home layout</string>
-    <string name="wav0_home_style_shelves">Record shelves</string>
+    <string name="wav0_home_style_shelves">Records</string>
     <string name="wav0_home_style_classic">Classic</string>
-    <string name="wav0_home_style_description">Record shelves show only your own music, and new music moves to Search. Classic is the endless Home.</string>
-    <string name="wav0_shelf_recent">Recent</string>
-    <string name="wav0_shelf_forgotten">Forgotten</string>
-    <string name="wav0_shelf_for_you">For you</string>
+    <string name="wav0_home_style_description">Records shows only your own music, each section as a different object, and new music moves to Search. Classic is the endless Home.</string>
     <string name="wav0_search_new_music_playlists">New music playlists</string>
-    <string name="wav0_shelf_artists">Your artists</string>
-    <string name="wav0_shelf_mixes">Mixes for you</string>
-    <string name="wav0_shelf_most_played">Most played</string>
+    <string name="wav0_turntable_left_off">%1$s, you left off at %2$s</string>
+    <string name="wav0_turntable_progress">%1$s, %2$s of %3$s</string>
+    <string name="wav0_crate_title">Your crate</string>
+    <string name="wav0_crate_position">%1$d of %2$d</string>
+    <string name="wav0_repeats_title">On repeat</string>
+    <string name="wav0_repeats_month">Bigger means more plays this month</string>
+    <string name="wav0_repeats_all">Bigger means more plays</string>
+    <string name="wav0_mixtapes_title">Mixtapes for you</string>
+    <string name="wav0_similar_title">If you like %1$s</string>
+    <string name="wav0_forgotten_title">Not played in months</string>
 </resources>

@@ -148,9 +148,8 @@ fun SpeedDialGrid(
     isPlaying: State<Boolean>,
     isItemEnabled: (YTItem) -> Boolean = { true },
     availableWidth: Dp? = null,
-    /** Shows Speed Dial as one of Home's record shelves, whatever [Settings.speedDialStyle] says. */
-    recordShelfTitle: String? = null,
-    recordCoverSize: Dp = 0.dp,
+    /** Shows Speed Dial as the milk crate of record Home, whatever [Settings.speedDialStyle] says. */
+    milkCrateTitle: String? = null,
 ) {
     val haptics = rememberMetrolistHaptics()
     val enabledItems = remember(items, isItemEnabled) { items.filter(isItemEnabled) }
@@ -272,27 +271,25 @@ fun SpeedDialGrid(
         }
     }
 
-    if (recordShelfTitle != null) {
-        RecordShelf(
-            title = recordShelfTitle,
-            items = items.withoutAiHiddenSongs().take(RECORD_SHELF_MAX_ITEMS),
-            coverSize = recordCoverSize,
+    if (milkCrateTitle != null) {
+        RecordMilkCrate(
+            title = milkCrateTitle,
+            items = items.withoutAiHiddenSongs().take(RECORD_SECTION_MAX_ITEMS),
+            rollTargetKey = pendingRoll?.itemKey,
             currentSongId = currentSongId,
             isPlaying = isPlaying,
-            isItemEnabled = isItemEnabled,
-            onShowMenu = onShowSpeedDialMenu,
-            rollTargetKey = pendingRoll?.itemKey,
+            // The pin badge would cover the small dice.
             dice = if (showSurprise) ({ diceModifier -> SurpriseDice(diceModifier, showPin = false) }) else null,
             modifier = modifier,
-        ) { item, isOpen, onOpen, coverModifier ->
+        ) { item, isFront, onBringToFront, coverModifier ->
             val enabled = isItemEnabled(item)
             SpeedDialGridItem(
                 item = item,
-                isPinned = isOpen && item.id in pinnedIdSet,
+                isPinned = isFront && item.id in pinnedIdSet,
                 modifier = coverModifier,
                 onClick = {
                     pendingRoll = null
-                    if (isOpen) onItemClick(item) else onOpen()
+                    if (isFront) onItemClick(item) else onBringToFront()
                 },
                 onShowMenu = onShowSpeedDialMenu?.takeIf { enabled }?.let { menu -> { menu(item) } },
                 enabled = enabled,

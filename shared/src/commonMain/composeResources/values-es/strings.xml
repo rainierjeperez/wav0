@@ -2810,14 +2810,18 @@
     <string name="wav0_speed_dial_crate">Cajón de discos</string>
     <string name="wav0_speed_dial_style_description">El cajón muestra las portadas una detrás de otra: desliza hacia los lados para pasarlas o toca un lomo del estante.</string>
     <string name="wav0_home_style">Diseño de Inicio</string>
-    <string name="wav0_home_style_shelves">Estantería</string>
+    <string name="wav0_home_style_shelves">Discos</string>
     <string name="wav0_home_style_classic">Clásico</string>
-    <string name="wav0_home_style_description">La Estantería muestra solo tu música y las novedades pasan a Buscar. Clásico es el Inicio sin fin.</string>
-    <string name="wav0_shelf_recent">Recientes</string>
-    <string name="wav0_shelf_forgotten">Olvidados</string>
-    <string name="wav0_shelf_for_you">Para ti</string>
+    <string name="wav0_home_style_description">Discos muestra solo tu música, cada sección como un objeto distinto, y las novedades pasan a Buscar. Clásico es el Inicio sin fin.</string>
     <string name="wav0_search_new_music_playlists">Listas de novedades</string>
-    <string name="wav0_shelf_artists">Tus artistas</string>
-    <string name="wav0_shelf_mixes">Mixes para ti</string>
-    <string name="wav0_shelf_most_played">Más escuchadas</string>
+    <string name="wav0_turntable_left_off">%1$s, te quedaste en %2$s</string>
+    <string name="wav0_turntable_progress">%1$s, %2$s de %3$s</string>
+    <string name="wav0_crate_title">Tu cajón</string>
+    <string name="wav0_crate_position">%1$d de %2$d</string>
+    <string name="wav0_repeats_title">En repetición</string>
+    <string name="wav0_repeats_month">Más grande, más veces este mes</string>
+    <string name="wav0_repeats_all">Más grande, más veces</string>
+    <string name="wav0_mixtapes_title">Mixtapes para ti</string>
+    <string name="wav0_similar_title">Si te gusta %1$s</string>
+    <string name="wav0_forgotten_title">Hace meses que no suenan</string>
 </resources>

@@ -229,9 +229,12 @@ fun HomeContent(
         }
     val localShelfCache = remember { HomeShelfCache() }
     val showsRecordShelves = Settings.shared.homeStyle == HomeStyle.SHELVES
-    // Record shelves end here; the rest of the feed continues in Search.
+    // Record Home ends here; the rest of the feed continues in Search.
     val feedLoadMore = onLoadMore.takeUnless { showsRecordShelves }
     val scrollConnection = rememberHomePagination(uiState, listState, feedLoadMore)
+    val hasCurrentSong by remember(currentSongId) { derivedStateOf { currentSongId.value != null } }
+    val isTurntableInView = rememberTurntableInView(listState)
+    TurntableLinkEffect(isTurntableInView, currentSongId)
     val motionScheme = MaterialTheme.motionScheme
     val itemFadeInSpec = remember(motionScheme) { motionScheme.defaultEffectsSpec<Float>() }
     val itemPlacementSpec = remember(motionScheme) { motionScheme.defaultSpatialSpec<IntOffset>() }
@@ -243,6 +246,7 @@ fun HomeContent(
         val horizontalShelves = prefersHorizontalShelves(maxWidth, maxHeight)
         val effectiveShelves =
             shelves ?: (shelfCache ?: localShelfCache).build(uiState, text, maxWidth)
+        val recordHome = if (showsRecordShelves) effectiveShelves.recordHome(uiState, libraryShelves) else null
 
         DragScrollableColumn(
             state = listState,
@@ -253,17 +257,18 @@ fun HomeContent(
         ) {
             header?.invoke(this, horizontalShelves)
 
-            val recordShelves = if (showsRecordShelves) effectiveShelves.recordShelves(uiState, libraryShelves) else emptyList()
             // Someone with no music of their own yet gets the first page of the feed instead of a blank Home.
-            if (showsRecordShelves && (recordShelves.isNotEmpty() || uiState.isLoading || uiState.isContentLoading)) {
-                renderRecordShelves(
-                    shelves = recordShelves,
-                    contentWidth = contentWidth,
+            if (recordHome != null && (hasCurrentSong || !recordHome.isEmpty || uiState.isLoading || uiState.isContentLoading)) {
+                renderRecordHome(
+                    home = recordHome,
+                    hasCurrentSong = hasCurrentSong,
+                    isTurntableInView = isTurntableInView,
                     onItemClick = onItemClick,
                     onSpeedDialItemClick = onSpeedDialItemClick ?: onItemClick,
                     onItemLongClick = onItemLongClick,
                     onSpeedDialItemLongClick = onSpeedDialItemLongClick,
                     onShowSurpriseMenu = onShowSurpriseMenu,
+                    onArtistClick = onArtistClick,
                     currentSongId = currentSongId,
                     isPlaying = isPlaying,
                     isItemEnabled = isItemEnabled,

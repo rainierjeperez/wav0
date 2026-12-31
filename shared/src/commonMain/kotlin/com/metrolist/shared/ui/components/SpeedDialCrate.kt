@@ -57,7 +57,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
@@ -67,6 +70,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -76,6 +80,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.wav0_crate_position
 import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.BuiltinPlaylist
 import com.metrolist.shared.model.EpisodeItem
@@ -88,6 +94,7 @@ import com.metrolist.shared.model.displayThumbnailUrl
 import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.ui.theme.rememberArtworkSeedColor
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -210,16 +217,117 @@ internal fun SpeedDialCrate(
         val coverSize = speedDialCrateCoverSize(maxWidth, isLandscape)
         if (isLandscape) {
             Row(horizontalArrangement = Arrangement.spacedBy(24.dp), verticalAlignment = Alignment.Bottom) {
-                CrateCovers(items, pagerState, coverSize, currentSongId, isPlaying, bringToFront, Modifier.width(coverSize), cover)
+                CrateCovers(items, pagerState, coverSize, currentSongId, isPlaying, bringToFront, Modifier.width(coverSize), cover = cover)
                 Column(Modifier.weight(1f)) { Details() }
             }
         } else {
             Column {
-                CrateCovers(items, pagerState, coverSize, currentSongId, isPlaying, bringToFront, Modifier.fillMaxWidth(), cover)
+                CrateCovers(items, pagerState, coverSize, currentSongId, isPlaying, bringToFront, Modifier.fillMaxWidth(), cover = cover)
                 Spacer(Modifier.height(12.dp))
                 Details()
             }
         }
+    }
+}
+
+private val MilkCrateColor = Color(0xFF1F55C4)
+private val MilkCrateRimColor = Color(0xFF3A72E6)
+private val MilkCrateShape = RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp, bottomStart = 14.dp, bottomEnd = 14.dp)
+
+/** How far below the covers the crate reaches, so they stand inside it. */
+private val MilkCrateFloor = 28.dp
+
+/** The covers standing in a plastic milk crate, whose front names the section and the record at the front. */
+@Composable
+internal fun RecordMilkCrate(
+    title: String,
+    items: List<YTItem>,
+    rollTargetKey: String?,
+    currentSongId: State<String?>,
+    isPlaying: State<Boolean>,
+    dice: (@Composable (Modifier) -> Unit)?,
+    modifier: Modifier = Modifier,
+    cover: @Composable (item: YTItem, isFront: Boolean, onBringToFront: () -> Unit, modifier: Modifier) -> Unit,
+) {
+    if (items.isEmpty()) return
+    val pagerState = rememberPagerState(pageCount = { items.size })
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(rollTargetKey) {
+        val target = items.indexOfFirst { canonicalHomeItemId(it) == rollTargetKey }
+        if (target >= 0) pagerState.animateScrollToPage(target)
+    }
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val coverSize = (maxWidth * 0.68f).coerceAtMost(CrateMaxCoverSize)
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+            CrateCovers(
+                items = items,
+                pagerState = pagerState,
+                coverSize = coverSize,
+                currentSongId = currentSongId,
+                isPlaying = isPlaying,
+                onBringToFront = { index -> scope.launch { pagerState.animateScrollToPage(index) } },
+                modifier = Modifier.fillMaxWidth().padding(bottom = MilkCrateFloor),
+                playingAlignment = Alignment.TopStart,
+                cover = cover,
+            )
+            items.getOrNull(pagerState.currentPage)?.let { front ->
+                MilkCrateFront(
+                    title = title,
+                    item = displayedCrateItem(front),
+                    position = stringResource(Res.string.wav0_crate_position, pagerState.currentPage + 1, items.size),
+                    dice = dice,
+                    modifier = Modifier.align(Alignment.BottomCenter).width(coverSize * 1.36f),
+                )
+            }
+        }
+    }
+}
+
+/** Takes no touches of its own, so swiping over the crate still flips the covers behind it. */
+@Composable
+private fun MilkCrateFront(
+    title: String,
+    item: YTItem,
+    position: String,
+    dice: (@Composable (Modifier) -> Unit)?,
+    modifier: Modifier,
+) {
+    Column(
+        modifier
+            .clip(MilkCrateShape)
+            .background(MilkCrateColor)
+            .drawBehind { drawRect(MilkCrateRimColor, size = Size(size.width, 9.dp.toPx())) }
+            .padding(start = 18.dp, end = 14.dp, top = 19.dp, bottom = 14.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.semantics { heading() },
+                )
+                Text(
+                    text = item.title,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Text(position, style = MaterialTheme.typography.bodyMedium, color = Color.White)
+            dice?.invoke(Modifier.size(CrateDiceSize))
+        }
+        Spacer(
+            Modifier.padding(top = 10.dp).fillMaxWidth().height(22.dp).drawBehind {
+                val gap = 11.dp.toPx()
+                val holes = ((size.width + gap) / (30.dp.toPx() + gap)).toInt().coerceAtLeast(1)
+                val hole = (size.width + gap) / holes - gap
+                repeat(holes) { index -> drawRect(Color.Black, Offset(index * (hole + gap), 0f), Size(hole, size.height)) }
+            },
+        )
     }
 }
 
@@ -232,6 +340,7 @@ private fun CrateCovers(
     isPlaying: State<Boolean>,
     onBringToFront: (Int) -> Unit,
     modifier: Modifier,
+    playingAlignment: Alignment = Alignment.BottomEnd,
     cover: @Composable (item: YTItem, isFront: Boolean, onBringToFront: () -> Unit, modifier: Modifier) -> Unit,
 ) {
     val layoutDirection = LocalLayoutDirection.current
@@ -304,7 +413,7 @@ private fun CrateCovers(
                     if (isFront && playback.isCurrent) {
                         Box(
                             Modifier
-                                .align(Alignment.BottomEnd)
+                                .align(playingAlignment)
                                 .padding(10.dp)
                                 .size(40.dp)
                                 .background(MaterialTheme.colorScheme.surface, CircleShape),

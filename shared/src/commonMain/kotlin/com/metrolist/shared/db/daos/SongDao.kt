@@ -55,6 +55,11 @@ data class SongMetadataValues(
     val artistIsLocal: Boolean?,
 )
 
+data class SongPlayCount(
+    val songId: String,
+    val plays: Int,
+)
+
 data class SongPlayTime(
     val id: String,
     val totalPlayTime: Long,
@@ -331,6 +336,32 @@ interface SongDao {
         offset: Int = 0,
         toTimeStamp: Long? = Clock.System.now().toEpochMilliseconds(),
     ): Flow<List<Song>>
+
+    /** WAV0: the songs played most often since [fromTimeStamp], the most repeated first. */
+    @Transaction
+    @Query(
+        """
+        SELECT song.*
+        FROM (SELECT songId, COUNT(*) AS plays, MAX(timestamp) AS lastPlay
+              FROM event
+              WHERE timestamp > :fromTimeStamp
+              GROUP BY songId
+              ORDER BY plays DESC, lastPlay DESC
+              LIMIT :limit) repeats
+        JOIN song ON song.id = repeats.songId
+        ORDER BY repeats.plays DESC, repeats.lastPlay DESC
+    """,
+    )
+    fun mostRepeatedSongs(
+        fromTimeStamp: Long,
+        limit: Int,
+    ): Flow<List<Song>>
+
+    @Query("SELECT songId, COUNT(*) AS plays FROM event WHERE timestamp > :fromTimeStamp GROUP BY songId ORDER BY plays DESC LIMIT :limit")
+    fun songPlayCounts(
+        fromTimeStamp: Long,
+        limit: Int,
+    ): Flow<List<SongPlayCount>>
 
     @Transaction
     @Query(
