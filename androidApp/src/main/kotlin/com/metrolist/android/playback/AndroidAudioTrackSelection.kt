@@ -14,6 +14,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 internal const val ANDROID_MUSIC_TRACK_LOOKUP_TIMEOUT_MS = 10_000L
 
+// The listener is waiting on a tapped song, so a slow lookup gives way to the video's own audio sooner than in a preload.
+internal const val ANDROID_SELECTED_TRACK_LOOKUP_TIMEOUT_MS = 4_000L
+
 internal data class AndroidAudioTrackSelection(
     val song: SongItem,
     val positionMs: Long,

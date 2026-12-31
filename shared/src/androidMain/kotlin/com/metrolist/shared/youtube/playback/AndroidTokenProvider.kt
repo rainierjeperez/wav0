@@ -53,6 +53,18 @@ class AndroidTokenProvider(
         }
     }
 
+    /**
+     * Keeps the minter alive while the app is visible. Returns true when it has gone cold and must be warmed again;
+     * cached tokens are dropped then, because a cache hit would skip restarting the minter.
+     */
+    suspend fun setForeground(foreground: Boolean): Boolean =
+        withContext(Dispatchers.Main.immediate) {
+            remote.keepBound = foreground
+            val cold = foreground && pendingMints.isEmpty() && (minterVisitorData == null || !remote.isConnected)
+            if (cold) resetMinter()
+            cold
+        }
+
     override fun peekCachedPoToken(
         videoId: String,
         visitorData: String,

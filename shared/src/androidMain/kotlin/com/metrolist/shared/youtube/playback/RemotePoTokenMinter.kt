@@ -27,6 +27,18 @@ internal class RemotePoTokenMinter(
     private var pending: CompletableDeferred<Bundle>? = null
     private var requestId = 0
     private val idleUnbind = Runnable { close() }
+    private var expiresAtMs = Long.MAX_VALUE
+
+    val isConnected: Boolean
+        get() = connection != null
+
+    /** While set, an idle minter stays bound until its attestation expires, so the next song skips BotGuard startup. */
+    var keepBound = false
+        set(value) {
+            if (field == value) return
+            field = value
+            if (connection != null && pending == null) scheduleIdleUnbind()
+        }
     private val replies =
         Messenger(
             Handler(Looper.getMainLooper()) { message ->
@@ -82,7 +94,8 @@ internal class RemotePoTokenMinter(
                     YtLogger.w("RemotePoTokenMinter", "PoToken service timed out stage=$stage")
                     throw PoTokenException("PoToken service timed out")
                 }
-            handler.postDelayed(idleUnbind, minOf(IDLE_TIMEOUT_MS, (minted.expiresAtMs - System.currentTimeMillis()).coerceAtLeast(0)))
+            expiresAtMs = minted.expiresAtMs
+            scheduleIdleUnbind()
             succeeded = true
             return minted
         } finally {
@@ -94,8 +107,17 @@ internal class RemotePoTokenMinter(
     fun prewarm() {
         if (connection != null) return
         connect()
+        scheduleIdleUnbind()
+    }
+
+    private fun scheduleIdleUnbind() {
         handler.removeCallbacks(idleUnbind)
-        handler.postDelayed(idleUnbind, IDLE_TIMEOUT_MS)
+        val untilExpiry = (expiresAtMs - System.currentTimeMillis()).coerceAtLeast(0)
+        if (keepBound) {
+            if (expiresAtMs != Long.MAX_VALUE) handler.postDelayed(idleUnbind, untilExpiry)
+        } else {
+            handler.postDelayed(idleUnbind, minOf(IDLE_TIMEOUT_MS, untilExpiry))
+        }
     }
 
     private fun connect(): Connection =
@@ -118,6 +140,7 @@ internal class RemotePoTokenMinter(
         handler.removeCallbacks(idleUnbind)
         val old = connection
         connection = null
+        expiresAtMs = Long.MAX_VALUE
         val error = PoTokenException("PoToken service disconnected")
         pending?.completeExceptionally(error)
         old?.ready?.completeExceptionally(error)
